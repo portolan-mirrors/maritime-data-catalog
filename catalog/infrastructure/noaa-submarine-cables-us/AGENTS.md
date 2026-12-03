@@ -38,7 +38,7 @@ not force a full scan of the largest corridors):
 INSTALL spatial; LOAD spatial;
 SELECT objectid, coalesce(short_name, cable_system, 'unnamed corridor') AS label, region, status
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us-subdivided.parquet')
-WHERE ST_Intersects(geometry, ST_Point(-70.0, 40.5))
+WHERE ST_Intersects(geometry, ST_Point(-79.70397575549998, 26.709839559000045))
 LIMIT 5;
 ```
 

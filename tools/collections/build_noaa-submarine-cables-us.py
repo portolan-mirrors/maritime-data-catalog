@@ -450,7 +450,7 @@ not force a full scan of the largest corridors):
 INSTALL spatial; LOAD spatial;
 SELECT objectid, coalesce(short_name, cable_system, 'unnamed corridor') AS label, region, status
 FROM read_parquet('{sub_url}')
-WHERE ST_Intersects(geometry, ST_Point(-79.70, 26.71))
+WHERE ST_Intersects(geometry, ST_Point(-79.70397575549998, 26.709839559000045))
 LIMIT 5;
 ```
 

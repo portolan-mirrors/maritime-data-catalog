@@ -160,20 +160,21 @@
     {
       "id": "nasa-dist2coast",
       "group": "coast-bathymetry",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point with distance from coast (km)",
       "geometry": "raster",
-      "source_cache": "pae-paha.pacioos.hawaii.edu",
+      "source_cache": "nasa-dist2coast",
       "source_name": "NASA OBPG distance to coast, 0.01 degree (dist2coast_1deg)",
       "source_page": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
       "license": "other",
-      "license_title": "PacIOOS ERDDAP dataset license attribute (NASA terms UNVERIFIED)",
-      "license_url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
-      "license_note": "PROVISIONAL open class: PacIOOS mirror says \"may be used and redistributed for free\" but NASA terms are UNVERIFIED. Hold release until confirmed.",
-      "attribution": "NASA Ocean Biology Processing Group (OBPG); mirrored by PacIOOS (exact wording UNVERIFIED)",
-      "citation": "NASA Ocean Biology Processing Group, dist2coast_1deg (via PacIOOS ERDDAP)",
-      "release": "UNVERIFIED",
+      "license_title": "PacIOOS use limitation: free use and redistribution, not for legal use",
+      "license_url": "https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html",
+      "license_note": "VERIFIED 2026-12-03 on the PacIOOS ISO metadata record and in the ERDDAP `license` global attribute, which carry the same sentence: \"The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies. Neither the data Contributor, University of Hawaii, PacIOOS, NOAA, State of Hawaii nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.\" OPEN QUESTION, recorded rather than resolved: NASA OBPG states no terms of its own for this grid. Its documentation page https://oceancolor.gsfc.nasa.gov/docs/distfromcoast/ now 301-redirects to the Earthdata OB.DAAC landing page, and the general NASA Earthdata policy (https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy) says \"Unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)\" while carving out non-NASA data. Classed `open` on the PacIOOS redistribution permission plus that policy; the collection README and AGENTS.md state the gap. Revisit if NASA republishes the page with explicit terms.",
+      "attribution": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf; distributed by PacIOOS, part of the U.S. Integrated Ocean Observing System",
+      "citation": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf. 2012. Distance to Nearest Coastline: 0.01-Degree Grid. Distributed by the Pacific Islands Ocean Observing System (PacIOOS). http://pacioos.org/metadata/dist2coast_1deg.html. Accessed 2026-12-03.",
+      "release": "NASA OBPG grid created 2012-03-19 (PacIOOS date_created and date_issued); nominal time coverage 2009-06-01; PacIOOS metadata last modified 2026-06-24",
+      "changes_note": "Changes from the source: the PacIOOS ERDDAP netCDF was converted to one global Cloud-Optimized GeoTIFF with gdal_translate and rio-cogeo (DEFLATE, 512-pixel internal tiles, average-resampled overviews). Pixel values are unchanged. One deliberate metadata change: the source declares _FillValue = 0 on the `dist` variable, but the grid is complete and 0 km means \"on the coastline\", so the COG carries no nodata value.",
       "providers": [
         {
           "name": "NASA Ocean Biology Processing Group",
@@ -194,31 +195,45 @@
       ],
       "source_assets": [
         {
-          "key": "dist2coast_1deg",
-          "href": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+          "key": "erddap-netcdf",
+          "href": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc?dist%5B(90.0):1:(-89.99)%5D%5B(-180.0):1:(179.99)%5D",
           "type": "application/x-netcdf",
-          "title": "ERDDAP dataset page (NetCDF grid, variable dist, km); direct download UNVERIFIED"
+          "title": "PacIOOS ERDDAP griddap: the whole grid as netCDF (verified live 2026-12-03; the download this collection converts)"
+        },
+        {
+          "key": "erddap-info",
+          "href": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+          "type": "text/html",
+          "title": "ERDDAP dataset page: variable list and global attributes"
+        },
+        {
+          "key": "iso-metadata",
+          "href": "https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html",
+          "type": "text/html",
+          "title": "PacIOOS ISO metadata record: abstract, lineage, use limitation and suggested citation"
         }
       ],
+      "notes": "VERIFIED LIVE 2026-12-03 and built. The ERDDAP griddap netCDF download works (the dossier recorded it UNVERIFIED): one request returns the whole 36000 x 18000 grid. Attested from the ERDDAP global attributes and the PacIOOS ISO record: signed kilometres, negative over land including land-locked water; computed by NASA OBPG with GMT from GMT's intermediate-resolution coastline (source GSHHS) on a 0.04 degree grid, then bilinearly interpolated to 0.01 degrees; \"an uncertainty of up to 1 km in the computed distance at any given point\". The dataset id says `1deg` and the grid is 0.01 degree; that mismatch is the producer's. _FillValue is declared as 0, which would blank every coastal cell: dropped, see changes_note.",
       "license_class": "open"
     },
     {
       "id": "gebco-2025-grid",
       "group": "coast-bathymetry",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point with sea-surface depth (m); shallow-water flag",
       "geometry": "raster",
-      "source_cache": "data.source.coop/ausantarctic/gebco",
+      "source_cache": "gebco-2025-grid",
       "source_name": "GEBCO_2025 Grid (15 arc-second, elevation and bathymetry)",
       "source_page": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid",
       "license": "other",
       "license_title": "GEBCO Grid terms of use (public domain)",
       "license_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
-      "license_note": "GEBCO page states: \"The GEBCO Grid is placed in the public domain and may be used free of charge. Use of the GEBCO Grid indicates that the user accepts the conditions of use and disclaimer information.\" Source Cooperative search summary says 'GEBCO Data Licence, free to use with attribution'; not read on the source page. Reconcile before release.",
+      "license_note": "RECONCILED 2026-12-03 on gebco.net itself, which is controlling: \"The GEBCO Grid is placed in the public domain and may be used free of charge. Use of the GEBCO Grid indicates that the user accepts the conditions of use and disclaimer information.\" The fuller terms let users copy, publish, distribute, adapt and commercially exploit the grid, and ask that the source be acknowledged, that no official status or GEBCO/IHO/IOC endorsement be implied, and that the grid not be misrepresented. Disclaimer: supplied as is, and not to be used for navigation or any purpose relating to safety at sea. The \"GEBCO Data Licence, free to use with attribution\" wording seen in a Source Cooperative search summary is not GEBCO's own and does not appear on gebco.net; the attribution request is a request, not a licence condition. Terms page: https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use, and GEBCO_Grid_terms_of_use.pdf ships beside the data in the CEDA archive.",
       "attribution": "GEBCO Compilation Group (2025), GEBCO 2025 Grid",
-      "citation": "GEBCO Compilation Group (2025). GEBCO 2025 Grid. DOI for 2025 UNVERIFIED (two DOIs seen; confirm on the GEBCO_2025 release page).",
-      "release": "GEBCO_2025 (released 2025-08-06)",
+      "citation": "GEBCO Compilation Group (2025) GEBCO 2025 Grid (doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29)",
+      "release": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)",
+      "changes_note": "Changes from the source: GEBCO's eight published 90-by-90-degree GeoTIFF tiles were mosaicked with gdalbuildvrt and written as one global Cloud-Optimized GeoTIFF with rio-cogeo (DEFLATE, PREDICTOR=2, BIGTIFF, 512-pixel internal tiles, average-resampled overviews). Pixel values, grid and CRS are unchanged. This is the ice-surface elevation variant; GEBCO's separate sub-ice topography grid and Type Identifier (TID) grid are not mirrored here.",
       "providers": [
         {
           "name": "GEBCO Bathymetric Compilation Group",
@@ -230,28 +245,61 @@
           "url": "https://www.gebco.net/"
         },
         {
-          "name": "Australian Antarctic Division",
-          "description": "Produces the cloud-optimized GeoTIFF mirror on Source Cooperative.",
+          "name": "Nippon Foundation-GEBCO Seabed 2030 Project",
+          "description": "Funds and coordinates the compilation of the global grid.",
           "roles": [
             "producer"
           ],
-          "url": "https://source.coop/ausantarctic/gebco"
+          "url": "https://seabed2030.org/"
+        },
+        {
+          "name": "CEDA Archive",
+          "description": "Hosts GEBCO's published grids for the British Oceanographic Data Centre.",
+          "roles": [
+            "host"
+          ],
+          "url": "https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025"
         }
       ],
       "source_assets": [
         {
-          "key": "GEBCO_2025.tif",
-          "href": "https://data.source.coop/ausantarctic/gebco/GEBCO_2025.tif",
-          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "GEBCO 2025 COG on Source Cooperative (3,263,078,317 bytes)"
+          "key": "geotiff-tiles",
+          "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip",
+          "type": "application/zip",
+          "title": "GEBCO_2025 ice-surface elevation, eight 90-by-90-degree GeoTIFF tiles (the download this collection converts; verified live 2026-12-03)"
+        },
+        {
+          "key": "netcdf",
+          "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/netcdf/GEBCO_2025.nc",
+          "type": "application/x-netcdf",
+          "title": "GEBCO_2025 ice-surface elevation as one global netCDF (7.5 GB per GEBCO's product page)"
+        },
+        {
+          "key": "tid-grid",
+          "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/type_identifier_grid/geotiff/gebco_2025_tid_geotiff.zip",
+          "type": "application/zip",
+          "title": "GEBCO_2025 Type Identifier (TID) grid: what kind of data lies behind each cell. Not mirrored here; the only way to tell measured from predicted bathymetry"
+        },
+        {
+          "key": "documentation",
+          "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/GEBCO_Grid_documentation.pdf",
+          "type": "application/pdf",
+          "title": "GEBCO Grid documentation (grid definition, compilation method)"
+        },
+        {
+          "key": "terms-pdf",
+          "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/GEBCO_Grid_terms_of_use.pdf",
+          "type": "application/pdf",
+          "title": "GEBCO Grid terms of use, as shipped beside the data"
         },
         {
           "key": "gebco-download-app",
           "href": "https://download.gebco.net/",
-          "type": "application/x-netcdf",
-          "title": "GEBCO download app (netCDF, GeoTIFF, ESRI ASCII subsets)"
+          "type": "text/html",
+          "title": "GEBCO download app, for a user-defined area (netCDF, GeoTIFF, Esri ASCII)"
         }
       ],
+      "notes": "VERIFIED LIVE 2026-12-03 and built from GEBCO's own files, not from a third-party mirror. DOWNLOADS MOVED HOSTS: GEBCO's files are now in the CEDA archive (dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/...); every bodc.ac.uk/data/open_download/gebco/... path 404s, and the gebco.net download page has rolled over to GEBCO_2026, so the 2025 URLs above came from the CEDA directory listing. DOI RESOLVED: 10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 is GEBCO_2025 (the dossier noted two DOIs in circulation; 10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa is GEBCO_2026). Attested grid facts: 15 arc-second interval, 43200 rows x 86400 columns, 3,732,480,000 points, pixel-centre registered, 2-byte integer metres with negative as depth, WGS84 assumed, vertical datum assumed mean sea level. The Source Cooperative ausantarctic COG (3,263,078,317 bytes) is still a valid mirror and is left in assessed_sources, but the producer's own tiles are what this collection republishes.",
       "license_class": "open"
     },
     {

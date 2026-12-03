@@ -85,10 +85,10 @@
   {
    "id": "noaa-submarine-cables-us",
    "group": "infrastructure",
-   "built": false,
+   "built": true,
    "tier": 1,
-   "join_role": "label point near charted submarine cable in US waters",
-   "geometry": "line",
+   "join_role": "point-in-polygon: is a vessel inside a charted submarine cable corridor in US waters",
+   "geometry": "polygon",
    "source_cache": "noaa-submarine-cables-us",
    "source_name": "NOAA OCM Submarine Cables (MarineCadastre)",
    "source_page": "https://www.fisheries.noaa.gov/inport/item/66190",
@@ -112,10 +112,10 @@
    ],
    "source_assets": [
     {
-     "key": "shapefile",
+     "key": "geopackage",
      "href": "https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip",
      "type": "application/zip",
-     "title": "Shapefile zip (8.0 MB)"
+     "title": "GeoPackage zip, 2,816 MultiPolygon features, NAD83/EPSG:4269 (8.0 MB; CORRECTED 2026-12-03 from 'Shapefile zip' -- the zip holds SubmarineCable.gpkg, not a .shp, and the layer is MultiPolygon, not line)"
     },
     {
      "key": "featureserver",
@@ -124,7 +124,8 @@
      "title": "ArcGIS FeatureServer"
     }
    ],
-   "license_class": "open"
+   "license_class": "open",
+   "notes": "CORRECTED 2026-12-03 while building: the registry and docs/research/cables.md described this product as line geometry. The actual download is a GeoPackage (not a shapefile) whose layer is MultiPolygon (charted cable-corridor polygons), not LineString. `geometry` above is corrected to `polygon` and `join_role` to a point-in-polygon framing. Because the geometry is polygon, the fill-based map styles the builder ships carry a real legend natively; the companion-point-layer workaround BUILDER_BRIEF.md calls for line-only cable collections is not needed for this one. See catalog/infrastructure/noaa-submarine-cables-us/README.md for the full correction note."
   },
   {
    "id": "emodnet-telecom-cables",

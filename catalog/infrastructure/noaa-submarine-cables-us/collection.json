@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:47:13Z",
+  "updated": "2026-12-03T22:48:52Z",
   "assets": {
     "data": {
       "href": "./noaa-submarine-cables-us.parquet",
@@ -256,7 +256,7 @@
     {
       "name": "owner",
       "type": "string",
-      "description": "Source column `owner`. The cable's operator or owner, populated on only 368 of 2,816 rows (118 distinct values where given); the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Telxius` (10)."
+      "description": "Source column `owner`. The cable's operator or owner, populated on only 368 of 2,816 rows (118 distinct values where given); the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Pacific Carriage Limited Inc` (10)."
     },
     {
       "name": "status",

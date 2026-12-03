@@ -36,7 +36,7 @@ geometry after `ST_MakeValid` (all of them, in this release).
 `region` is always populated; `short_name`, `cable_system` and `owner` are not: only 389
 of 2,816 rows (13.8%) carry any of the three, meaning most rows are an
 unnamed charted corridor. Where `owner` is given (368 rows, 118 distinct
-values), the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Telxius` (10).
+values), the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Pacific Carriage Limited Inc` (10).
 
 ## Status
 
