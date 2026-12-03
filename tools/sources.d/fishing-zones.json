@@ -1,0 +1,186 @@
+{
+  "collections": [
+    {
+      "id": "fao-major-fishing-areas",
+      "group": "fisheries",
+      "built": false,
+      "tier": 1,
+      "license_class": "open",
+      "join_role": "label point with FAO fishing area code and name (all levels)",
+      "geometry": "polygon",
+      "source_cache": "fisheries/fao-major-fishing-areas",
+      "source_name": "FAO Major Fishing Areas for Statistical Purposes (FAO_AREAS_ERASE)",
+      "source_page": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_note": "FAO record: made available under CC BY 4.0; use also subject to the FAO Statistical Database Terms of Use; FAO boundary disclaimer applies. 370 features: MAJOR 19, SUBAREA 89 (15 draft), DIVISION 165 (2 draft), SUBDIVISION 91, SUBUNIT 6.",
+      "attribution": "(c) FAO",
+      "citation": "FAO. 2024. FAO Major Fishing Areas for Statistical Purposes. In: FAO Fisheries and Aquaculture Division [online]. Accessed on <date>. https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+      "release": "2026.1.0 (revised 2026-02-02)",
+      "providers": [
+        {
+          "name": "FAO Fisheries and Aquaculture Division",
+          "description": "Producer of FAO fishing area layers",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.fao.org/fishery/en/area"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",
+          "type": "application/zip",
+          "title": "FAO_AREAS_ERASE shapefile (WFS)"
+        },
+        {
+          "key": "data-nocoastline",
+          "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_NOCOASTLINE&outputFormat=application/json",
+          "type": "application/geo+json",
+          "title": "FAO_AREAS_NOCOASTLINE GeoJSON (WFS)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://www.fao.org/fishery/geoserver/wfs",
+          "type": "application/xml",
+          "title": "FAO Fisheries GeoServer WFS"
+        },
+        {
+          "key": "metadata",
+          "href": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+          "type": "text/html",
+          "title": "FAO GeoNetwork record"
+        }
+      ]
+    },
+    {
+      "id": "fao-rfb-competence-areas",
+      "group": "fisheries",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label point with regional fishery body(ies) whose competence area contains it",
+      "geometry": "polygon",
+      "source_cache": "fisheries/fao-rfb-competence-areas",
+      "source_name": "FAO RFB competence areas (fifao:RFB_COMP)",
+      "source_page": "https://www.fao.org/fishery/geoserver/wfs",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (assumed; UNVERIFIED for this layer)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_note": "UNVERIFIED: licence not stated on the layer; assumed same as FAO Major Fishing Areas record. Confirm before building. 106 features for ~55 bodies; overlapping; competence area is not a regulatory convention area.",
+      "attribution": "(c) FAO",
+      "citation": "FAO. Regional fishery body competence areas. FAO Fisheries and Aquaculture Division [online]. Accessed on <date>.",
+      "release": "rolling (checked 2026-12-03)",
+      "providers": [
+        {
+          "name": "FAO Fisheries and Aquaculture Division",
+          "description": "Producer of FAO fishing area layers",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.fao.org/fishery/en/area"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:RFB_COMP&outputFormat=application/json",
+          "type": "application/geo+json",
+          "title": "RFB_COMP GeoJSON (WFS)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://www.fao.org/fishery/geoserver/wfs",
+          "type": "application/xml",
+          "title": "FAO Fisheries GeoServer WFS"
+        }
+      ]
+    },
+    {
+      "id": "ccamlr-statistical-areas",
+      "group": "fisheries",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label point with CCAMLR statistical area, subarea or division (Southern Ocean)",
+      "geometry": "polygon",
+      "source_cache": "fisheries/ccamlr-statistical-areas",
+      "source_name": "CCAMLR Statistical Areas, Subareas and Divisions v0.9",
+      "source_page": "https://github.com/ccamlr/data/tree/main/geographical_data/asd",
+      "license": "CC0-1.0",
+      "license_title": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_note": "ASD README: 'This dataset is licensed under a CC0 license'. Repo-wide note: some datasets derive from others and carry originating terms (not applicable to ASD as stated).",
+      "attribution": "CCAMLR",
+      "citation": "CCAMLR. 2022. Geographical data layer: CCAMLR Statistical Areas, Subareas and Divisions. Version 0.9, URL: https://github.com/ccamlr/data/tree/main/geographical_data/asd/versions/v0.9",
+      "release": "v0.9 (2022-08-04)",
+      "providers": [
+        {
+          "name": "CCAMLR Secretariat",
+          "description": "Commission for the Conservation of Antarctic Marine Living Resources",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.ccamlr.org"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://raw.githubusercontent.com/ccamlr/data/main/geographical_data/asd/CCAMLR_ASD_EPSG4326.shp",
+          "type": "application/x-shapefile",
+          "title": "ASD shapefile EPSG:4326 (with .dbf, .shx, .prj alongside)"
+        },
+        {
+          "key": "geojson",
+          "href": "https://raw.githubusercontent.com/ccamlr/data/main/geographical_data/asd/CCAMLR_ASD.json",
+          "type": "application/geo+json",
+          "title": "ASD GeoJSON (1.09 MB)"
+        },
+        {
+          "key": "readme",
+          "href": "https://raw.githubusercontent.com/ccamlr/data/main/geographical_data/asd/README.md",
+          "type": "text/markdown",
+          "title": "ASD README"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "ICES Statistical Areas",
+      "url": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
+      "verdict": "deferred",
+      "reason": "Licence only 'ICES Data Policy' (text not retrievable; CC BY 4.0 only per third-party catalogue). Subdivides FAO Area 27, already covered by FAO layer. Download: https://gis.ices.dk/shapefiles/ICES_areas.zip (14.9 MB)."
+    },
+    {
+      "name": "ICES statistical rectangles",
+      "url": "https://www.eea.europa.eu/data-and-maps/data/external/ices-statistical-rectangles",
+      "verdict": "deferred",
+      "reason": "Same ICES licence question; EEA copy licence unchecked."
+    },
+    {
+      "name": "Other RFMO convention areas as separate sets (IOTC, WCPFC, ICCAT, IATTC, NAFO, NEAFC, SPRFMO, SIOFA, GFCM)",
+      "url": "https://www.fao.org/fishery/geoserver/wfs",
+      "verdict": "deferred",
+      "reason": "Use FAO rfb:RFB_* layers as one common source; individual producer licences not checked. VME/closure layers on the FAO WFS (vme:*) are a later candidate."
+    },
+    {
+      "name": "ArcGIS Hub copy of FAO Major Fishing Areas",
+      "url": "https://hub.arcgis.com/datasets/EsriOceans::fao-major-fishing-areas/about",
+      "verdict": "rejected",
+      "reason": "Shows 'No License Provided'; use FAO's own record (CC BY 4.0)."
+    },
+    {
+      "name": "AADC / data.gov.au CCAMLR area copies",
+      "url": "https://data.aad.gov.au/metadata/records/ccamlr_subareas_gis",
+      "verdict": "rejected",
+      "reason": "Superseded by CCAMLR's own repo (CC0); one copy licence 'Not Specified'."
+    }
+  ]
+}

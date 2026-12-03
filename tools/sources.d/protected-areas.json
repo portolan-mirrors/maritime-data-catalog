@@ -1,0 +1,282 @@
+{
+  "collections": [
+    {
+      "id": "wdpa-marine",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 3,
+      "license_class": "link-only",
+      "join_role": "label point inside a WDPA marine protected area (link-only; needs UNEP-WCMC permission)",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/wdpa-marine",
+      "source_name": "World Database on Protected Areas (marine subset)",
+      "source_page": "https://www.protectedplanet.net/en/legal",
+      "license": "other",
+      "license_title": "UNEP-WCMC and IUCN Protected Planet terms",
+      "license_url": "https://www.protectedplanet.net/en/legal",
+      "license_note": "Terms: users 'may not redistribute the WDPCA and GD-PAME Data ... by any means including ... web downloads'; sub-licensing incl. Derivative Works and commercial use need written permission. Metadata-only collection; no data assets.",
+      "attribution": "UNEP-WCMC and IUCN (year), Protected Planet: The World Database on Protected Areas (WDPA). Available at: www.protectedplanet.net",
+      "citation": "UNEP-WCMC and IUCN (year), Protected Planet: [component database]. Available at: www.protectedplanet.net",
+      "release": "monthly (UNVERIFIED)",
+      "providers": [
+        {
+          "name": "UNEP-WCMC and IUCN",
+          "description": "Producers of WDPA/WDOECM",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.protectedplanet.net/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-page",
+          "href": "https://www.protectedplanet.net/en/thematic-areas/wdpa",
+          "type": "text/html",
+          "title": "Protected Planet WDPA (UNVERIFIED path)"
+        },
+        {
+          "key": "terms",
+          "href": "https://www.protectedplanet.net/en/legal",
+          "type": "text/html",
+          "title": "Terms of use"
+        }
+      ]
+    },
+    {
+      "id": "mpatlas",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 3,
+      "license_class": "link-only",
+      "join_role": "label point inside an MPAtlas-assessed MPA (link-only)",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/mpatlas",
+      "source_name": "MPAtlas",
+      "source_page": "https://www.marine-conservation.org/mpatlas/download/",
+      "license": "other",
+      "license_title": "Marine Conservation Institute MPAtlas Data Use terms",
+      "license_url": "https://www.marine-conservation.org/data-use/",
+      "license_note": "Non-commercial; no redistribution incl. web downloads; derived works need permission for commercial use; request form. Metadata-only collection.",
+      "attribution": "Marine Conservation Institute [and Partners]. (year), MPAtlas [On-line]. Glen Ellen, CA. Available at: mpatlas.org",
+      "citation": "Marine Conservation Institute [and Partners]. (year), MPAtlas [On-line]. Glen Ellen, CA. Available at: mpatlas.org",
+      "release": "continuously updated",
+      "providers": [
+        {
+          "name": "Marine Conservation Institute",
+          "description": "Producer of MPAtlas",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marine-conservation.org/mpatlas/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "download-request",
+          "href": "https://www.marine-conservation.org/mpatlas/download/",
+          "type": "text/html",
+          "title": "MPAtlas download request"
+        },
+        {
+          "key": "terms",
+          "href": "https://www.marine-conservation.org/data-use/",
+          "type": "text/html",
+          "title": "Data use and terms"
+        }
+      ]
+    },
+    {
+      "id": "protectedseas-navigator",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 1,
+      "license_class": "open",
+      "join_role": "label point inside an MPA with protection level and fishing regulation",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/protectedseas-navigator",
+      "source_name": "ProtectedSeas Navigator",
+      "source_page": "https://navigatormap.org/data-request/",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Terms page: 'licensed under a Creative Commons Attribution 4.0 International License'; also says data 'may be subject to additional terms' and requires indemnity on distribution. Obtain written confirmation before mirroring. Data by request (no stable URL).",
+      "attribution": "The ProtectedSeas Navigator Map of Conservation Regulations, ProtectedSeas, https://mpa.protectedseas.net/",
+      "citation": "Navigator Data Download, ProtectedSeas, https://protectedseas.net/mpa-download-data (last visited date)",
+      "release": "Esri layers last updated 2026-07-14",
+      "providers": [
+        {
+          "name": "ProtectedSeas (Anthropocene Institute)",
+          "description": "Producer of Navigator",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://protectedseas.net/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data-request",
+          "href": "https://navigatormap.org/data-request/",
+          "type": "text/html",
+          "title": "Navigator data request"
+        },
+        {
+          "key": "terms",
+          "href": "https://www.protectedseas.net/terms",
+          "type": "text/html",
+          "title": "Terms of use"
+        }
+      ]
+    },
+    {
+      "id": "noaa-mpa-inventory",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label point inside a US marine protected area with managing agency and protection level",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/noaa-mpa-inventory",
+      "source_name": "NOAA Marine Protected Areas Inventory 2023",
+      "source_page": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
+      "license": "LicenseRef-US-Gov-Public-Domain",
+      "license_title": "US Government work, public domain",
+      "license_url": "https://www.fisheries.noaa.gov/inport/item/69506",
+      "license_note": "InPort: 'These data are in the Public domain. The data are not to be used for navigation.'",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior",
+      "citation": "NOAA National MPA Center. Marine Protected Areas (MPA) Inventory 2023. https://www.fisheries.noaa.gov/inport/item/69506",
+      "release": "2023 (revised 2024; newer v2024 hub item exists)",
+      "providers": [
+        {
+          "name": "NOAA National Marine Protected Areas Center",
+          "description": "Producer",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://marineprotectedareas.noaa.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.zip",
+          "type": "application/zip",
+          "title": "Zipped file geodatabase (25.9 MB)"
+        },
+        {
+          "key": "spreadsheet",
+          "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.xlsx",
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "title": "Excel attributes"
+        },
+        {
+          "key": "metadata",
+          "href": "https://www.fisheries.noaa.gov/inport/item/69506",
+          "type": "text/html",
+          "title": "InPort metadata"
+        }
+      ]
+    },
+    {
+      "id": "eea-natura2000-marine",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label point inside a Natura 2000 site (marine subset)",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/eea-natura2000-marine",
+      "source_name": "Natura 2000 (vector) end 2024",
+      "source_page": "https://www.eea.europa.eu/data-and-maps/data/natura-12",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "EEA SDI records for earlier versions state 'License CC-BY 4.0'; end-2024 record not read (EEA services down on 2026-12-03). UNVERIFIED for this version.",
+      "attribution": "European Environment Agency, Natura 2000 data (DG ENV / member states)",
+      "citation": "European Environment Agency. Natura 2000 (vector) - version end 2024.",
+      "release": "end 2024 (a Dec 2025 release possible; UNVERIFIED)",
+      "providers": [
+        {
+          "name": "European Environment Agency",
+          "description": "Publisher; data from DG ENV and member states",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.eea.europa.eu/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "record",
+          "href": "https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8",
+          "type": "text/html",
+          "title": "EEA SDI catalogue record"
+        },
+        {
+          "key": "landing",
+          "href": "https://www.eea.europa.eu/data-and-maps/data/natura-12",
+          "type": "text/html",
+          "title": "EEA data page"
+        }
+      ]
+    },
+    {
+      "id": "osm-protected-areas",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 3,
+      "license_class": "share-alike",
+      "join_role": "label point inside an OSM-mapped protected area (patchy at sea)",
+      "geometry": "polygon",
+      "source_cache": "protected-areas/osm-protected-areas",
+      "source_name": "OSM boundary=protected_area",
+      "source_page": "https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dprotected_area",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "ODbL share-alike; keep out of open collections.",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "citation": "OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+      "release": "rolling",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Producers",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "tag-docs",
+          "href": "https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dprotected_area",
+          "type": "text/html",
+          "title": "Tag documentation"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "Regional MPA sets (CAPAD, CPCAD, JNCC, OSPAR, HELCOM)",
+      "url": "https://www.protectedplanet.net/",
+      "verdict": "deferred",
+      "reason": "Not researched; licenses and URLs unverified. Revisit for regional depth."
+    },
+    {
+      "name": "EMODnet Human Activities Natura 2000 layer",
+      "url": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ac911c34-1692-4642-a031-87bcb5822158",
+      "verdict": "deferred",
+      "reason": "Derived from EEA Natura 2000 with a COAST_MAR flag; prefer EEA source, use EMODnet as convenience WFS if EEA stays down."
+    }
+  ]
+}

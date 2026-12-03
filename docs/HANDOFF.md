@@ -8,16 +8,37 @@ is published. The research was done by web agents and is uneven: every claim
 marked **UNVERIFIED** in `docs/research/` must be checked on the source page
 before a builder relies on it.
 
-## Research in progress
+## Research
 
-Dossiers (`docs/research/<theme>.md`) and registry drafts
-(`tools/sources.d/<theme>.json`) were being written by agents when this
-scaffold was pushed. They arrive in a later commit. If a theme is still
-missing, regenerate it with [docs/agents/dossier-brief.md](agents/dossier-brief.md).
-Themes: marine-regions, protected-areas, fishing-zones, ports-anchorages,
-traffic-infrastructure, cables, maritime-security, coast-bathymetry,
-other-candidates. The raw leads from the first research pass, with their
-verification status, are in [docs/research/_leads.md](research/_leads.md).
+Nine dossiers in `docs/research/` and matching registry drafts in
+`tools/sources.d/` propose 63 collections across the theme groups, each
+with a tier and a `license_class`. They were written by web agents on
+2026-12-03. Several sites were unreachable from that environment
+(msi.nga.mil, some EEA, WWF, UKMTO and Zenodo pages), so every
+**UNVERIFIED** item needs a check before its builder is written. To redo
+or add a theme, use [docs/agents/dossier-brief.md](agents/dossier-brief.md).
+The raw leads from the first pass are in
+[docs/research/_leads.md](research/_leads.md).
+
+Verification hotspots, from the agents' reports:
+
+- NGA World Port Index and ASAM: not reachable from the research
+  environment. ASAM's API is reportedly retired and the archive frozen.
+  Check from a US network.
+- TeleGeography: the CC BY-NC-SA 3.0 wording is quoted only from forks;
+  the official GitHub repo 404s. Confirm with TeleGeography.
+- ProtectedSeas Navigator: CC BY 4.0 plus extra terms and an indemnity
+  clause, data by request. Get written confirmation.
+- GEBCO: "public domain" on gebco.net versus "licence with attribution"
+  elsewhere.
+- MARPOL ECAs: the Marine Regions layer is from 2019 and lacks the
+  Mediterranean SOx ECA (in force 2025-05-01). A digitized derived set may
+  be needed.
+- JWC Listed Areas: JWLA-033 gives vertex coordinates in text, so a
+  digitized collection is feasible; the copyright position is unchecked.
+- World Bank density: the download URL is unverified.
+- NSIDC sea ice sits in `coast-bathymetry` for lack of an environment
+  group; add one if more environmental layers arrive.
 
 ## Purpose, in one query
 

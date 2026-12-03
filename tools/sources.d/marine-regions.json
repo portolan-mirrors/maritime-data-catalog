@@ -1,0 +1,615 @@
+{
+  "collections": [
+    {
+      "id": "marineregions-eez",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point with EEZ name and sovereign",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_EEZ_v12_20231025_gpkg.zip",
+      "source_name": "World EEZ v12",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. https://doi.org/10.14284/632",
+      "release": "v12 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World EEZ v12 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/632",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-territorial-sea-12nm",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point in territorial sea",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_12NM_v4_20231025_gpkg.zip",
+      "source_name": "World 12 nm Zone v4",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Territorial Seas (12NM), version 4. https://doi.org/10.14284/633",
+      "release": "v4 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_12NM_v4_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World 12 nm Zone v4 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/633",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-contiguous-zone-24nm",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point in contiguous zone",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_24NM_v4_20231025_gpkg.zip",
+      "source_name": "World 24 nm Zone v4",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Contiguous Zones (24NM), version 4. https://doi.org/10.14284/630",
+      "release": "v4 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_24NM_v4_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World 24 nm Zone v4 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/630",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-internal-waters",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point in internal waters (inside baselines)",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_Internal_Waters_v4_20231025_gpkg.zip",
+      "source_name": "World Internal Waters v4",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Internal Waters, version 4. https://doi.org/10.14284/631",
+      "release": "v4 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_Internal_Waters_v4_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World Internal Waters v4 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/631",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-archipelagic-waters",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point in archipelagic waters",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_Archipelagic_Waters_v4_20231025_gpkg.zip",
+      "source_name": "World Archipelagic Waters v4",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Archipelagic Waters, version 4. https://doi.org/10.14284/629",
+      "release": "v4 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_Archipelagic_Waters_v4_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World Archipelagic Waters v4 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/629",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-high-seas",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as high seas (outside all EEZs)",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_High_Seas_v2_20241010_gpkg.zip",
+      "source_name": "World High Seas v2",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, version 2. https://doi.org/10.14284/696",
+      "release": "v2 (2024-10-10)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_High_Seas_v2_20241010_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World High Seas v2 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/696",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-extended-continental-shelf",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 3,
+      "join_role": "label point over extended continental shelf (seabed rights)",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_ECS_v2_20241010_gpkg.zip",
+      "source_name": "World Extended Continental Shelves v2",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: Extended Continental Shelves, version 2. https://doi.org/10.14284/697",
+      "release": "v2 (2024-10-10)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_ECS_v2_20241010_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World Extended Continental Shelves v2 (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/697",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-eez-boundaries",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "distance to maritime boundary; flag unsettled/joint-regime lines",
+      "geometry": "line",
+      "source_cache": "marine-regions/World_EEZ_v12_20231025_gpkg.zip",
+      "source_name": "World EEZ v12 boundary polylines",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Lines are included in the EEZ download and served as WFS layer eez_boundaries (2349 features, 2026-12-03).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase, version 12. https://doi.org/10.14284/628",
+      "release": "v12 (2023-10-25)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
+          "type": "application/geopackage+sqlite3",
+          "title": "World EEZ v12 boundary polylines (GeoPackage zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_boundaries&outputFormat=application/json",
+          "type": "application/xml",
+          "title": "VLIZ MarineRegions WFS"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/632",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-eez-iho",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point with IHO sea name plus EEZ sovereign in one lookup",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/Intersect_EEZ_IHO_v5_20241010.zip",
+      "source_name": "EEZ and IHO sea areas intersect v5",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. https://doi.org/10.14284/699",
+      "release": "v5 (2024-10-10; from EEZ v12)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=Intersect_EEZ_IHO_v5_20241010.zip",
+          "type": "application/zip",
+          "title": "Intersect EEZ IHO v5 (shapefile zip; form-gated page)"
+        },
+        {
+          "key": "wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+          "type": "application/xml",
+          "title": "VLIZ WFS (layer eez_iho)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.14284/699",
+          "title": "DOI"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marineregions-iho-sea-areas",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 3,
+      "join_role": "label point with IHO ocean/sea name",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/World_Seas_IHO_v3.zip",
+      "source_name": "IHO Sea Areas v3",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_title": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_note": "Product-level download form states NC-SA, which differs from the site-wide 'CC-BY since v11' statement. Mirror with NonCommercial/ShareAlike notices. VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (2018). IHO Sea Areas, version 3. https://doi.org/10.14284/323",
+      "release": "v3 (2018)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=World_Seas_IHO_v3.zip",
+          "type": "application/zip",
+          "title": "IHO Sea Areas v3 (shapefile zip; form-gated page)"
+        }
+      ],
+      "license_class": "noncommercial"
+    },
+    {
+      "id": "marineregions-longhurst-provinces",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 3,
+      "join_role": "label point with Longhurst biogeochemical province",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/longhurst_v4_2010.zip",
+      "source_name": "Longhurst Provinces v4",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_title": "CC-BY-NC-SA (version not stated on form)",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_note": "Download form says only 'This product is licensed under CC-BY-NC-SA' (version unstated; 4.0 assumed). VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Longhurst, A.R. (2006). Ecological Geography of the Sea, 2nd ed. Academic Press. Via Flanders Marine Institute (VLIZ), Marine Regions.",
+      "release": "v4 (March 2010)",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "data",
+          "href": "https://www.marineregions.org/download_file.php?name=longhurst_v4_2010.zip",
+          "type": "application/zip",
+          "title": "Longhurst Provinces v4 (shapefile zip; form-gated page)"
+        }
+      ],
+      "license_class": "noncommercial"
+    },
+    {
+      "id": "marineregions-marpol-eca-2019",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point inside a MARPOL Annex VI Emission Control Area",
+      "geometry": "polygon",
+      "source_cache": "marine-regions/eca_reg14_sox_pm.zip",
+      "source_name": "MARPOL Annex VI ECAs (Reg 13 NOx, Reg 14 SOx/PM), VLIZ 2019 outlines",
+      "source_page": "https://www.marineregions.org/sources.php#eca",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "STALE: coordinates processed June 2019; WFS SOx layer has 6 areas and no Mediterranean (in force 1 May 2025). Do not mirror unmodified; prefer a derived updated set from IMO coordinates. VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+      "citation": "Flanders Marine Institute (VLIZ), Belgium (2020). Emission Control Areas (ECAs) designated under regulation 14 of MARPOL Annex VI (SOx and particulate matter emission control). https://www.marineregions.org/",
+      "release": "2019 outlines, citation year 2020",
+      "providers": [
+        {
+          "name": "Flanders Marine Institute (VLIZ)",
+          "description": "Producer of Marine Regions",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.marineregions.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "sox",
+          "href": "https://www.marineregions.org/download_file.php?name=eca_reg14_sox_pm.zip",
+          "type": "application/zip",
+          "title": "ECA Reg 14 SOx/PM (form-gated page)"
+        },
+        {
+          "key": "nox",
+          "href": "https://www.marineregions.org/download_file.php?name=eca_reg13_nox.zip",
+          "type": "application/zip",
+          "title": "ECA Reg 13 NOx (form-gated page)"
+        }
+      ],
+      "license_class": "open"
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "MEOW / PPOW (UNEP-WCMC WCMC-036; TNC/WWF)",
+      "url": "https://resources.unep-wcmc.org/products/80567b4443f4457b822f645a2f0d70cf",
+      "verdict": "deferred",
+      "reason": "No license stated on product page (links to UNEP-WCMC Terms & Conditions); TNC copy has no open license; WWF page returned 403. Boundaries extend ~200 nm from land. Revisit after reading UNEP-WCMC terms."
+    },
+    {
+      "name": "Marine Regions Longhurst/IHO v3 via CC BY group",
+      "url": "https://www.marineregions.org/downloads.php",
+      "verdict": "rejected",
+      "reason": "Both are NC-SA per product form; routed to noncommercial group instead of marineregions."
+    },
+    {
+      "name": "Marine Regions ECA layers as-is (2019)",
+      "url": "https://www.marineregions.org/sources.php#eca",
+      "verdict": "deferred",
+      "reason": "Missing Mediterranean SOx ECA (in force 2025-05-01) and any newer ECAs; build derived set from IMO coordinates."
+    },
+    {
+      "name": "Maritime Boundaries v11 and older (EEZ v1-v10)",
+      "url": "https://www.marineregions.org/downloads.php",
+      "verdict": "rejected",
+      "reason": "Superseded by v12; older than CC BY (pre-v11) terms differ."
+    },
+    {
+      "name": "Marine Regions WFS bulk use",
+      "url": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
+      "verdict": "deferred",
+      "reason": "Capabilities AccessConstraints: 'Please contact VLIZ if you want to use a layer'. Use only after VLIZ confirms."
+    }
+  ]
+}
