@@ -1,0 +1,26 @@
+# What publishes, and where. Copied from global-airports-catalog.
+#
+# Everything under publish_dir is synced 1:1 to write_prefix. Data files are
+# never placed under publish_dir, so they cannot be published by accident.
+# Source Cooperative serves these objects: data.source.coop returns raw bytes,
+# source.coop renders the human-facing page.
+
+# Local publishes use `source-coop login` credentials through endpoint_url.
+# CI with an approved IAM role writes to
+# s3://us-west-2.opendata.source.coop/portolan-mirrors/maritime-data-catalog
+# with no endpoint_url instead.
+write_prefix: s3://portolan-mirrors/maritime-data-catalog
+
+public_base: https://data.source.coop/portolan-mirrors/maritime-data-catalog
+
+region: us-west-2
+
+endpoint_url: https://data.source.coop
+
+profile: source-coop-svc
+
+publish_dir: catalog
+
+# Built GeoParquet, PMTiles and COGs, read by tools/upload_data.py. The
+# source files under sources/ are never uploaded.
+data_dir: staging/publish
