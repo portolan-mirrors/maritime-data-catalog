@@ -120,7 +120,7 @@
     {
       "id": "offshore-structures",
       "group": "derived",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "what fixed structure is this vessel next to - crew-transfer and wind-farm service-vessel attribution, and the input to the dist_to_platform_km band of derived/distance-fields",
@@ -136,18 +136,27 @@
       "citation": "Portolan maritime-data-catalog. derived/offshore-structures. Built from the collections listed in its inputs field; cite those producers as well.",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 7",
+      "changes_note": "Changes from the sources: the four input schemas are normalized onto one (structure_kind, status_class, install_year, water_depth_m, country_iso3, coverage_region), every row keeps source_collection and source_id, rows within 150 m of a higher-priority row from another input are flagged in duplicate_of rather than dropped, and EMODnet wind-farm outlines are carried as a representative interior point with the outlines in a companion asset. No value is invented: a column a producer does not publish is null, and the README says why. Columns marked *Derived.* are computed here.",
       "inputs": [
         "boem-gom-platforms",
         "emodnet-oil-gas-installations",
         "emodnet-wind-farms",
         "noaa-wrecks-obstructions"
       ],
-      "notes": "BUILD THIS FIRST of the derived group: derived/distance-fields and derived/sensitive-areas should read it instead of its four sources. Schema: structure_id, structure_kind (platform|wind_turbine|wind_farm|oil_gas_installation|wreck|obstruction), name, operator, status, install_year, water_depth_m, country_iso3, source_collection, source_id, duplicate_of, coverage_region. About 50k points, under 20 MB; wind farms also keep their polygon in a companion asset. Dedup rule, which is the documented value of the collection: normalize each source to the common schema, then an ST_DWithin self-join at 150 m in EPSG:6933 with priority BOEM > EMODnet > NOAA, keeping the highest priority and recording duplicate_of. COVERAGE is US + Europe + Gulf of Mexico; carry coverage_region on every row so silence is not read as absence.",
+      "input_versions": {
+        "infrastructure/boem-gom-platforms": "monthly; Platforms.gdb.zip modified 2026-12-01 and platstrufixed.zip 2026-12-01, both retrieved 2026-12-03",
+        "infrastructure/emodnet-oil-gas-installations": "2024-02-16 revision, dataset EMODnet_HA_OG_OffshoreInstallations_20240216 (annual)",
+        "infrastructure/emodnet-wind-farms": "2026-07-10 revision, dataset EMODnet_HA_Energy_WindFarms_20260710 (annual)",
+        "infrastructure/noaa-wrecks-obstructions": "read from the live ENC Direct service on 2026-12-03"
+      },
+      "derived_at": "2026-12-03",
+      "notes": "BUILT 2026-12-03 by tools/collections/build_offshore-structures.py: 82,610 rows (7,317 BOEM platforms, 1,617 EMODnet oil and gas, 1,231 EMODnet wind farms, 72,445 NOAA wrecks and obstructions), of which 84 NOAA rows are flagged as duplicates of BOEM platforms at 0.4-127.1 m, leaving 82,526 distinct structures. The schema came out as designed plus status_class, the documented normalization of the four status vocabularies; structure_kind carries no wind_turbine rows because no open input publishes turbine-level geometry. 3.2 MB GeoParquet, 0.9 MB wind-farm-outline companion, 16.6 MB PMTiles. Still the first dependency of derived/distance-fields and derived/sensitive-areas, which should read it instead of its four sources. Dedup rule, which is the documented value of the collection: candidate pairs across a priority boundary only (BOEM > EMODnet > NOAA), a 0.01 degree cell and 200 m EPSG:6933 ST_DWithin prefilter, then an exact ST_Distance_Sphere test at 150 m; the loser keeps every attribute and records the winner in duplicate_of, so the default query filter is duplicate_of IS NULL. COVERAGE is US + Europe + Gulf of Mexico; coverage_region is on every row so silence is not read as absence.",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
-          "description": "Builds this collection from the source collections listed in inputs.",
+          "description": "Normalizes, deduplicates and publishes this collection from the source collections listed in inputs; the rows are produced here from the input producers' data, each of which is credited in the collection README.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
