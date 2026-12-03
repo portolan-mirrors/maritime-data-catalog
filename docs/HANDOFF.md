@@ -8,6 +8,17 @@ is published. The research was done by web agents and is uneven: every claim
 marked **UNVERIFIED** in `docs/research/` must be checked on the source page
 before a builder relies on it.
 
+## Research in progress
+
+Dossiers (`docs/research/<theme>.md`) and registry drafts
+(`tools/sources.d/<theme>.json`) were being written by agents when this
+scaffold was pushed. They arrive in a later commit. If a theme is still
+missing, regenerate it with [docs/agents/dossier-brief.md](agents/dossier-brief.md).
+Themes: marine-regions, protected-areas, fishing-zones, ports-anchorages,
+traffic-infrastructure, cables, maritime-security, coast-bathymetry,
+other-candidates. The raw leads from the first research pass, with their
+verification status, are in [docs/research/_leads.md](research/_leads.md).
+
 ## Purpose, in one query
 
 ```sql
