@@ -278,10 +278,14 @@ def geometry_kinds(parquet: Path) -> set[str]:
 # - Lines: left alone (submarine cables, pipelines, fairways, traffic separation schemes).
 #   tylertoo has no line-to-point collapse.
 # Each entry gives the flags to add, and the flags that mean the builder decides this itself.
+# The maintainer wants low zooms to show lots of data: tylertoo's default
+# point thinning (grid cell 4 x GSD) thins far too much there
+# (https://github.com/geoparquet-io/tylertoo/issues/947). A 1 x GSD cell
+# keeps ~16x more points per tile; the size valve still bounds tile bytes.
 TILING_DEFAULTS = {
     "point": {
-        "flags": ["--no-density-drop", "--point-thinning", "1"],
-        "overrides": ("--no-density-drop", "--point-thinning", "--drop-rate", "--verbatim"),
+        "flags": ["--point-thinning", "1"],
+        "overrides": ("--point-thinning", "--verbatim", "--cluster"),
     },
 }
 
@@ -317,11 +321,14 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
 
 
 def gpio_sort(unsorted: Path, out: Path, row_group_size: int = 16384) -> str:
-    """Hilbert-sort, add the 1.1 bbox covering column, zstd. Returns gpio check summary.
+    """Hilbert-sort, write GeoParquet 2.0 with a bbox covering column, zstd.
 
-    Row groups of ~10k rows let a reader skip most of a file on a bbox filter.
+    GeoParquet 2.0 stores geometry as the Parquet GEOMETRY logical type, so
+    readers prune row groups from the column-chunk bounding boxes; the bbox
+    covering column stays for 1.x readers. Row groups of ~10k rows let a
+    reader skip most of a file on a bbox filter.
     """
-    run([BIN / "gpio", "sort", "hilbert", "--add-bbox", "--geoparquet-version", "1.1",
+    run([BIN / "gpio", "sort", "hilbert", "--add-bbox", "--geoparquet-version", "2.0",
          "--compression", "zstd", "--row-group-size", str(row_group_size), "--overwrite", unsorted, out])
     chk = subprocess.run([str(BIN / "gpio"), "check", "all", str(out)], capture_output=True, text=True)
     return " | ".join(line.strip() for line in chk.stdout.splitlines() if line.strip())[:600]

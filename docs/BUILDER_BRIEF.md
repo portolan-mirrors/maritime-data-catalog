@@ -47,7 +47,11 @@ themselves (they wait for `tests/run_all.py`).
 
 ## Data rules
 
-- GeoParquet 1.1, Hilbert-sorted, bbox column, zstd. Geometry in CRS84.
+- GeoParquet 2.0 (released 2026-11), Hilbert-sorted, bbox column, zstd.
+  Geometry in CRS84. Write 2.0 through `marcommon.gpio_sort` (gpio
+  `--geoparquet-version 2.0`) or DuckDB `COPY ... (FORMAT parquet,
+  GEOPARQUET_VERSION 'V2')`. GDAL 3.10 cannot write the Parquet-native
+  geometry type, so never make ogr2ogr the last writer.
 - Keep every source row; NULL geometry where the source has none. Report
   total, with-geometry and tiled counts in README and AGENTS.md.
 - snake_case column names; name the source column in each description.
@@ -61,6 +65,10 @@ themselves (they wait for `tests/run_all.py`).
 ## Tiles and styles
 
 - Tiles with tylertoo, never tippecanoe (inherited maintainer decision).
+- Keep low zooms dense. tylertoo's default point thinning drops too much
+  at low zoom (tylertoo issue 947); `marcommon.tylertoo` already passes
+  `--point-thinning 1`. Do not pass a larger value, and check the z0-z4
+  tiles of every point collection actually show the data's shape.
 - 5 or more styles where the data supports distinct readings (3 minimum),
   one default, palettes distinct from sibling collections. The browser
   derives a legend from a `match` or `step` colour on a circle or fill
@@ -69,6 +77,19 @@ themselves (they wait for `tests/run_all.py`).
 - Every `match` branch value must occur in the data.
 
 ## Docs
+
+The maintainer wants these to be exemplar documentation instances of the
+Portolan spec best practices, not minimum-compliant ones:
+
+- Every `table:columns` entry carries a real description: what the value
+  means, its units, its range or code list, the producer's own column
+  name, and a link to the producer's data dictionary where one exists.
+- Descriptions link generously: the producer's dataset page, the data
+  dictionary, the license page, the download endpoint, the format spec
+  pages on first mention, and the related collections in this catalog.
+- Data caveats are stated where the reader will hit them: coverage
+  limits, vintage and update cadence, known gaps, positional accuracy,
+  and what the collection must not be used for.
 
 - README: what a row is, coverage with computed numbers, quirks, the
   license in the producer's words, where to fix data upstream, further
