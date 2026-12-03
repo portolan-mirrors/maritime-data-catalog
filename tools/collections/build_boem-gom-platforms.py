@@ -312,7 +312,7 @@ def build_parquet(f: dict[str, Path]) -> dict:
     unsorted = TMP / "unsorted.parquet"
     con.execute(f"COPY (SELECT {sel}, ST_AsWKB(ST_MakeValid(geometry)) AS geometry "
                 f"FROM read_parquet('{stage}')) TO '{unsorted}' (FORMAT parquet, COMPRESSION zstd)")
-    log("gpio check: " + gpio_sort(unsorted, PARQUET, row_group_size=2048))
+    log("gpio check: " + gpio_sort(unsorted, PARQUET))
     unsorted.unlink()
     eunat.check_columns(PARQUET, [c for c, _, _ in COLUMNS])
 
@@ -372,11 +372,14 @@ STYLES = [
     {"file": "install-era.json", "default": False, "title": "Decade installed",
      "description": "Pale-to-dark rust steps by the decade of `install_date`: before 1960, then "
                     "each decade to the 2020s. The Gulf's build-out moved from the shelf to deep "
-                    "water over those decades, so this reads as a map of that move."},
+                    "water over those decades, so this reads as a map of that move. The "
+                    "structures with no install date take the palest colour as well, so read the "
+                    "pale end as 'pre-1960 or undated'."},
     {"file": "complex-size.json", "default": False, "title": "Structures in the complex",
      "description": "Pale-to-dark rust steps by how many structures share this `complex_id_num`: "
                     "a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the "
-                    "multi-structure production hubs."},
+                    "multi-structure production hubs, and they are where the pipelines in "
+                    "`infrastructure/boem-gom-pipelines` converge."},
     {"file": "major-structure.json", "default": False, "title": "Major structure",
      "description": "Dark rust where BSEE flags the structure as major (at least 6 completions, "
                     "or more than 2 pieces of production equipment), pale rust where it does not, "
@@ -455,6 +458,7 @@ def facts(build: dict) -> dict:
     import duckdb
 
     con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial;")
     p = PARQUET.as_posix()
     q = lambda sql: con.execute(sql).fetchall()
     f = dict(build)
@@ -483,11 +487,22 @@ def facts(build: dict) -> dict:
     f["nodate_unmatched"] = q(f"""SELECT count(*) FROM '{p}'
         WHERE install_date IS NULL AND structure_type_code IS NULL""")[0][0]
     f["pre1947"] = q(f"SELECT count(*) FROM '{p}' WHERE install_date < '1947-01-01'")[0][0]
+    # A sample vessel position for the AGENTS.md recipe: 200 m east of a real
+    # standing platform, so the documented query returns rows against this
+    # release instead of being a plausible-looking query that finds nothing.
+    con.execute("LOAD spatial;")
+    f["sample"] = q(f"""SELECT round(ST_X(geometry) + 0.002, 5), round(ST_Y(geometry), 5),
+                         structure_id FROM '{p}'
+                         WHERE status = 'standing' AND structure_type_code = 'FIXED'
+                         ORDER BY structures_in_complex DESC, slot_count DESC NULLS LAST,
+                                  structure_id LIMIT 1""")[0]
     f["dup_id"] = q(f"SELECT count(*) - count(DISTINCT structure_id) FROM '{p}'")[0][0]
     return f
 
 
 def description(f) -> str:
+    kinds = [(c, n) for c, _, n in f["by_type"] if c != "(no match)"]
+    named = ", ".join(boem.sentence(f["types"][c]).lower() for c, _ in kinds[:6])
     return (
         f"{f['n']:,} point locations of oil and gas structures on the federal Outer Continental "
         f"Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center]({MAPPING_PAGE}) "
@@ -495,8 +510,9 @@ def description(f) -> str:
         f"{f['removed']:,} that it has, in {f['complexes']:,} complexes. Each row carries the "
         f"structure's complex and structure number, its name, install and removal dates, and - "
         f"joined from BSEE's own [Platform Structures]({STRU_LAYOUT}) table - its structure type "
-        f"(fixed leg, caisson, spar, tension-leg, semi-submersible, FPSO, subsea manifold and the "
-        f"rest of a [15-value code list]({STRU_VALUES})), deck, slot and completion counts, and its "
+        f"(the {len(kinds)} types that occur here, decoded from BSEE's "
+        f"[published code list]({STRU_VALUES}): {named} and more), deck, slot and completion "
+        f"counts, and its "
         f"OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms "
         f"separately and they are not in this collection, so empty water off California means "
         f"'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and "
@@ -662,13 +678,19 @@ platform.
 
 ## Recipes (tested against this release)
 
-Vessel positions near a standing platform. The 500 m test below is a
-point-in-circle join on the sphere; `ST_DWithin_Sphere` takes metres.
+Vessel positions within 500 m of a standing platform. The first position below
+is 200 m east of structure `{f['sample'][2]}` and matches; the second is open
+water in the deep Gulf and matches nothing, which is what the join should do.
+
+The degree box in the `ON` clause is not decoration: it lets the reader's engine
+prune row groups with the `bbox` covering column before any distance is
+computed. `ST_Distance_Sphere` then gives metres, and it takes points only -
+which is all this collection holds.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, ts, lon, lat) AS (VALUES
-  (367000001, TIMESTAMP '2026-06-01 12:00:00', -94.69621, 28.93873),
+  (367000001, TIMESTAMP '2026-06-01 12:00:00', {f['sample'][0]}, {f['sample'][1]}),
   (367000002, TIMESTAMP '2026-06-01 12:05:00', -90.00000, 27.00000)
 )
 SELECT v.mmsi, p.structure_id, p.structure_type_desc, p.area_code, p.block_number,
@@ -676,7 +698,9 @@ SELECT v.mmsi, p.structure_id, p.structure_type_desc, p.area_code, p.block_numbe
 FROM vessels v
 JOIN read_parquet('{url}') p
   ON p.status = 'standing'
- AND ST_DWithin_Sphere(ST_Point(v.lon, v.lat), p.geometry, 500)
+ AND p.bbox.xmin BETWEEN v.lon - 0.01 AND v.lon + 0.01
+ AND p.bbox.ymin BETWEEN v.lat - 0.01 AND v.lat + 0.01
+ AND ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry) <= 500
 ORDER BY metres;
 ```
 
@@ -698,8 +722,10 @@ FROM read_parquet('{url}')
 GROUP BY 1 HAVING count(*) > 4 ORDER BY structures DESC LIMIT 10;
 ```
 
-Reading only the Green Canyon blocks, with the bbox covering column doing the
-row-group pruning:
+The newest standing structures in one OCS protraction area (Green Canyon, the
+deep-water area south of Louisiana). `area_code` is BSEE's own two-letter area
+code, so this is the cheap way to narrow by place when you do not have a
+bounding box:
 
 ```sql
 SELECT structure_id, structure_type_desc, install_year

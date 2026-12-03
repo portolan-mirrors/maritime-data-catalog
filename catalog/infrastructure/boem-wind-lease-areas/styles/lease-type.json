@@ -1,0 +1,145 @@
+{
+  "version": 8,
+  "name": "BOEM offshore wind leases by lease type",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-wind-lease-areas"
+  },
+  "sources": {
+    "boem-wind-lease-areas": {
+      "type": "vector",
+      "url": "pmtiles://../boem-wind-lease-areas.pmtiles",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)"
+    }
+  },
+  "layers": [
+    {
+      "id": "type",
+      "type": "fill",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "lease_type"
+          ],
+          "Commercial",
+          "#b2491f",
+          "Easement",
+          "#2f6f8f",
+          "Research",
+          "#c9a227",
+          "#9a9a9a"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "type-outline",
+      "type": "line",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "lease_type"
+          ],
+          "Commercial",
+          "#b2491f",
+          "Easement",
+          "#2f6f8f",
+          "Research",
+          "#c9a227",
+          "#9a9a9a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "type-dot",
+      "type": "circle",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "lease_type"
+          ],
+          "Commercial",
+          "#b2491f",
+          "Easement",
+          "#2f6f8f",
+          "Research",
+          "#c9a227",
+          "#9a9a9a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "lease_type"
+          ],
+          "Commercial",
+          "rgba(255,255,255,0.85)",
+          "Easement",
+          "rgba(255,255,255,0.85)",
+          "Research",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

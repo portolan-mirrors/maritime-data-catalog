@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/collection.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html).
+License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html).
 
 15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Pipelines` geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). **Current and historic**: two thirds of the file is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. **Gulf of Mexico only**; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately and they are not here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data "is not to be used for navigational purposes". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.
 
@@ -30,9 +30,11 @@ tell them apart.
 - **Current and historic.** Only 2,938 of 15,592 segments
   (18.8%) are active. An abandoned line is usually
   still on the seabed; a removed one is not. Both are in the file.
-- **Monthly**, per BSEE's metadata, and this release's file was published by BSEE
-  on the date in `maritime:source_release` in
-  [collection.json](collection.json).
+- **Monthly**, per BSEE's metadata, but the metadata page lags the data file.
+  The FGDC page is dated 2026-03-02 and states a feature count of
+  15,480; this release holds 15,592 segments. Where the two
+  disagree, the file wins. The exact file date this collection mirrors is in
+  the "Mirrored release" line below.
 - **Accuracy.** As with BSEE's platforms, the geometry is an approximate mapping
   product, "not to be used for navigational purposes"
   ([metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Reprojecting NAD27 to WGS84 moved segment centroids
@@ -134,6 +136,12 @@ or circle layer, so a line-only collection would ship five styles and no legend
 at all. It is also the cheaper file to query when the question is "which
 pipelines end at this platform".
 
+- GeoParquet: [`boem-gom-pipelines-endpoints.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet)
+- PMTiles (layer `boem-gom-pipelines-endpoints`): [`boem-gom-pipelines-endpoints.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.pmtiles)
+
+The Files table below lists only the primary assets; both endpoint files are
+also in `assets` in [collection.json](collection.json).
+
 ## Fixing the data
 
 Errors belong with BSEE. Its metadata asks that they go to the BSEE Public
@@ -169,7 +177,7 @@ Column meanings: `table:columns` in the same file, and the
 |---|---|
 | Pipeline status (default) | Rust for the active segments, greys for the abandoned, removed and combined ones, yellow for out of service, pale rust for proposed abandonment or removal, green for proposed. Lines plus a dot at each segment end: the legend comes from the dots, because the data browser derives none from a line layer. |
 | What the line carries | Colour by product group: dark rust oil, mid rust gas, rust oil and gas together, blue umbilicals and cables, teal water and chemical lines, grey service and other. Grouped from BSEE's 43 product codes, which include power cables and tow routes - not every row is a pipeline. Legend from the endpoint dots. |
-| Nominal diameter | Pale-to-dark rust steps by nominal outside diameter: under 4 inches, 4-7, 8-11, 12-19, 20-29, and 30 inches and over. Line width grows with the same bands. Legend from the endpoint dots. |
+| Nominal diameter | Pale-to-dark rust steps by nominal outside diameter: under 4 inches, 4-7, 8-11, 12-19, 20-29, and 30 inches and over. Line width grows with the same bands. Segments for which BSEE publishes no size code take the palest colour too, so read the pale end as 'small or unsized'. Legend from the endpoint dots. |
 | Approved under lease or right-of-way | Rust where the segment was approved under lease terms, pale rust under a right-of-way, dark rust under a right of use and easement, blue where the approval is a state one. This is the difference between a field flowline and a trunkline, and it is what decides which BSEE table holds the permit. Legend from the endpoint dots. |
 | Active segments only | One rust line and two dots per segment that BSEE records as active, with everything historic hidden. This is the layer to use as an obstruction overlay; the default style shows how much of the file is history. |
 
@@ -180,14 +188,16 @@ Original source: [BOEM/BSEE Gulf of Mexico pipelines](https://www.data.boem.gov/
 Original files:
 
 - [Pipelines.gdb.zip](https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip)
+- [Pipelines FGDC metadata (the data dictionary, and the only published code lists for STATUS_CODE, PROD_CODE, PPL_SIZE_CODE and APRV_CODE)](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)
+- [BSEE pipeline permits, right-of-way descriptions and locations, keyed by segment number](https://www.data.bsee.gov/Main/Pipeline.aspx)
 
-Mirrored release: **file modified 2026-12-01**.
+Mirrored release: **monthly; Pipelines.gdb.zip modified 2026-12-01, retrieved 2026-12-03. The FGDC metadata is dated 2026-03-02 with a currentness range of 2026-03-02 to 2026-04-01 and a feature count of 15,480; the December file holds 15,592 segments, so the metadata page lags the data file**.
 
-License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html). US Government work; NAD27 likely as for platforms (UNVERIFIED for pipelines). Not for navigation.
+License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). Verified 2026-12-03 against the Pipelines FGDC metadata, whose Access_Constraints read: "The data was developed within the U.S. Government; no proprietary rights may be attached to them nor may they be sold to the U.S. Government as part of any procurement of ADP products or services." Use_Constraints add "Data is not to be used for navigational purposes." NAD27 is CONFIRMED for pipelines (EPSG:4267, Clarke 1866, read from the layer SRS); reprojecting to CRS84 moves segment centroids 0.7-30.2 m (median 10.2 m, measured at build time).
 
 Attribution: *BSEE/BOEM Data Center*
 
-Cite as: *BSEE/BOEM. Pipelines, Gulf of America OCS. data.boem.gov*
+Cite as: *Bureau of Safety and Environmental Enforcement, Office of Technical Data Management, Data Administration Unit. Pipelines (Gulf of Mexico OCS). https://www.data.boem.gov/Main/Mapping.aspx. Retrieved 2026-12-03.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

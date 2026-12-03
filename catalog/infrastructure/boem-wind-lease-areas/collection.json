@@ -1,0 +1,439 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/boem-wind-lease-areas",
+  "title": "Offshore wind lease areas, US Outer Continental Shelf (BOEM)",
+  "description": "52 polygons covering the active offshore wind leases on the United States Outer Continental Shelf, as [BOEM's Offshore Wind Lease Outlines](https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) feature service publishes them: 45 lease numbers held by 43 lessees, 14,499 km2 in all, from 2012-12-01 to 2024-12-16. A row is a commercial lease, a research lease, or the export-cable easement that serves one: BOEM dissolves a lease's blocks into one outline but keeps the easement separate, so a lease number can appear more than once. Attributes are the lessee, the lease date and term, the state, the protraction diagram, the planned project names, and links to the lease document and the project's Federal Permitting Dashboard page. Coverage is the Atlantic, the Pacific (5 lease areas off California) and the Gulf of Mexico (1, which BOEM labels `Louisanna/Texas`). **Lease outlines only.** BOEM also publishes wind planning areas and wind energy areas; those are proposals, and since the January 2025 withdrawal of unleased OCS areas from wind leasing (recited in BOEM's [rescission of its leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)) they no longer indicate where leasing will happen next. A companion `-subdivided` GeoParquet cuts the polygons into parts of at most 256 vertices for fast point-in-polygon joins. US Government work, [public domain](https://www.usa.gov/publicdomain/label/1.0/). Not for navigation. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
+  "license": "other",
+  "keywords": [
+    "offshore wind",
+    "wind leases",
+    "renewable energy",
+    "infrastructure",
+    "Outer Continental Shelf",
+    "BOEM",
+    "United States",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Bureau of Ocean Energy Management",
+      "description": "Leases and maps the US outer continental shelf for renewable energy.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.boem.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Bureau of Ocean Energy Management (BOEM), Renewable Energy GIS Data",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -124.811561,
+          29.028114,
+          -68.572707,
+          43.341308
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2012-12-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:04:04Z",
+  "assets": {
+    "data": {
+      "href": "./boem-wind-lease-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Wind lease areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2293004,
+      "file:checksum": "12204360358f735b5767d495b9591095aa7aeb21110a38e7431c814c571a4c154c97",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 52
+    },
+    "pmtiles": {
+      "href": "./boem-wind-lease-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind lease areas, PMTiles (layer: boem-wind-lease-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 512965,
+      "file:checksum": "12205197f783641b11fd9374dce5c0dd55ecc9e97edb3679041a65a010dec869a0e6",
+      "pmtiles:layers": [
+        "boem-wind-lease-areas"
+      ]
+    },
+    "style-lease-type": {
+      "href": "./styles/lease-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Lease type",
+      "description": "Rust for commercial leases, blue for the export-cable easements that serve them, yellow for the research lease. The easements are the long thin polygons running shoreward; BOEM keeps them as separate rows that share the lease number.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2902,
+      "file:checksum": "12205102a8ac8221de00add159e9c546bbc354116c2609075960be971d954b3533f3"
+    },
+    "style-lessee": {
+      "href": "./styles/lessee.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Lessee",
+      "description": "Colour by lessee, for the 10 companies holding the most rows in this release: Ocean Wind LLC, Vineyard Wind 1 LLC, Avangrid Renewables, LLC, Invenergy NE Offshore Wind, LLC, South Fork Wind, LLC, Sunrise Wind, LLC, Virginia Department of Energy, Atlantic Shores Offshore Wind (ASOW) Project 1, LLC, Atlantic Shores Offshore Wind (ASOW) Project 2, LLC, Atlantic Shores Offshore Wind Bight, LLC. The other 33 lessees share the grey fallback. `company` is the legal entity on the lease, so a project can change colour when it changes owner.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5045,
+      "file:checksum": "1220a730d58c34f5fe4a93f5ce7d04a3dd79de06daca753d463f4eb6306ff43ee03b"
+    },
+    "style-state": {
+      "href": "./styles/state.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "State the lease is off",
+      "description": "Colour by the state a lease lies off, normalised to USPS codes: MA, NJ, NY-NJ, CA, NC, VA, NY, RI-MA, DE, ME, DE-MD, LA-TX, MD, RI. Hyphenated codes are leases BOEM records against two states. BOEM's own `state` column has 15 spellings for these 14 codes, including two misspellings, which is why the style uses the normalised column.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4641,
+      "file:checksum": "1220bd2c23d372928adc1661d1932e8c2d401add6a1fd75d766e583336105d0bb504"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Lease area",
+      "description": "Pale-to-dark rust steps by geodesic area: under 50 km2, 50-149, 150-299, 300-499, 500-699, and 700 km2 and over. Computed from the geometry rather than read from BOEM's `ACRES`, which is null on several rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3098,
+      "file:checksum": "12204ec3e67c8e81c088a2347bc35b234b6f9cb1211ff67a36d7288c01fb3eb6f9e2"
+    },
+    "style-lease-era": {
+      "href": "./styles/lease-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "When the lease was issued",
+      "description": "Pale-to-dark rust steps by the year of issue: before 2015, 2015-2018, 2019-2021, 2022-2023, and 2024 onward. Rows with no published lease date take the palest colour.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2977,
+      "file:checksum": "12207d6a86e50e76461643e0d77ebe4b91f4b89a88d57b87747fad4a3e80a33cddcf"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every lease area, one colour",
+      "description": "A single rust fill for every lease and easement, for use as a reference layer under vessel tracks. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1555,
+      "file:checksum": "1220a532384ba92700b9297f67ba92a4658baa5c97bf7450e55b60d871cd7b9e428b"
+    },
+    "wind-lease-outlines": {
+      "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer",
+      "type": "application/json",
+      "title": "Wind Lease Outlines FeatureServer",
+      "roles": [
+        "source"
+      ]
+    },
+    "active-wind-leases": {
+      "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer",
+      "type": "application/json",
+      "title": "Active Wind Leases FeatureServer",
+      "roles": [
+        "source"
+      ]
+    },
+    "shapefiles": {
+      "href": "https://www.boem.gov/renewable-energy/boem-renewable-energy-shapefiles",
+      "type": "text/html",
+      "title": "BOEM renewable energy shapefiles page (file downloads, which lag the feature service)",
+      "roles": [
+        "source"
+      ]
+    },
+    "agol-item": {
+      "href": "https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357",
+      "type": "text/html",
+      "title": "Offshore Wind Lease Outlines, ArcGIS Online item (BOEM's own license statement and modification date)",
+      "roles": [
+        "source"
+      ]
+    },
+    "layer-schema": {
+      "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json",
+      "type": "application/json",
+      "title": "Layer 8 schema, with the field aliases used as this collection's column documentation",
+      "roles": [
+        "source"
+      ]
+    },
+    "subdivided": {
+      "href": "./boem-wind-lease-areas-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Wind lease areas, subdivided GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2373209,
+      "file:checksum": "1220f97b1cac0f03c7ab45d2c1da8f8cfd5f67f9d3cf023501c5dc4719a8ed610ef7",
+      "description": "The same lease areas cut into parts of at most 256 vertices, with the key columns repeated and a `part_index`, so a point-in-polygon join over millions of vessel positions reads few bytes per probe. Group by `lease_area_id` to return to one row per lease area. Columns: `lease_area_id`, `part_index`, `lease_number`, `lease_type`, `company`, `state_code`, `lease_year`, `area_km2`, `geometry`, `bbox`.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1326
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-wind-lease-areas/collection.json",
+      "type": "application/json",
+      "title": "Offshore wind lease areas, US Outer Continental Shelf (BOEM)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/boem-wind-lease-areas.png",
+      "type": "image/png",
+      "title": "Offshore wind lease areas, US Outer Continental Shelf (BOEM) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data",
+      "type": "text/html",
+      "title": "BOEM Renewable Energy: wind lease outlines and active wind leases (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/publicdomain/label/1.0/",
+      "type": "text/html",
+      "title": "U.S. Government Work (public domain)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./boem-wind-lease-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind lease areas, PMTiles (layer: boem-wind-lease-areas)",
+      "pmtiles:layers": [
+        "boem-wind-lease-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-wind-lease-areas/collection.json",
+      "type": "text/html",
+      "title": "Offshore wind lease areas, US Outer Continental Shelf (BOEM) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 52,
+  "table:columns": [
+    {
+      "name": "lease_number",
+      "type": "string",
+      "description": "Source column `LEASE_NUMBER`, BOEM's lease identifier such as `OCS-A 0486`. **Not unique**: a lease and its export-cable easement are separate rows with the same number. Use `lease_area_id` as the row key, and this column to join to BOEM's lease documents and to its [Wind Leases block-level service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer)."
+    },
+    {
+      "name": "lease_area_id",
+      "type": "string",
+      "description": "Derived. `lease_number`, the lease type, and an ordinal where one lease has more than one polygon of the same type (largest area first), for example `OCS-A 0498-easement-2`. Unique in this file. It is stable for as long as a lease keeps the same polygons; BOEM publishes no per-polygon identifier of its own."
+    },
+    {
+      "name": "lease_type",
+      "type": "string",
+      "description": "Source column `LEASE_TYPE`, alias 'Lease Type' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)). `Commercial`, `Research` or `Easement`. An easement row is the export-cable corridor that serves a lease: BOEM's service description says \"Easement sections are not dissolved into the lease but are considered part of the lease agreement\" ([BOEM's Offshore Wind Lease Outlines service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer)), so a cable corridor is a long thin polygon alongside the block-shaped lease."
+    },
+    {
+      "name": "resource",
+      "type": "string",
+      "description": "Source column `RESOURCE`, alias 'Resource' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)). `Wind` throughout this service; BOEM publishes marine hydrokinetic leases through a separate layer."
+    },
+    {
+      "name": "company",
+      "type": "string",
+      "description": "Source column `COMPANY`, alias 'Company' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the lessee. A label rather than a key: BOEM writes the legal entity, which changes with project ownership, and one project can appear under a parent and a subsidiary name. Some values carry a trailing line break in the source; it is stripped here."
+    },
+    {
+      "name": "lease_date",
+      "type": "string",
+      "description": "Source column `LEASE_DATE`, alias 'Date of Lease Issue' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)). Published as text in US `MM/DD/YYYY` order, sometimes with a leading space; reproduced as published, with surrounding whitespace stripped. Use `lease_date_iso` for comparisons."
+    },
+    {
+      "name": "lease_date_iso",
+      "type": "date",
+      "description": "Derived. `lease_date` parsed as `MM/DD/YYYY`. Null where BOEM publishes no date or a value that does not parse; the count is in the README."
+    },
+    {
+      "name": "lease_year",
+      "type": "int32",
+      "description": "Derived. Calendar year of `lease_date_iso`."
+    },
+    {
+      "name": "lease_term",
+      "type": "string",
+      "description": "Source column `LEASE_TERM`, alias 'Length of Lease' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)), as text: '25 Years', '33 Years', ' 39 years'. Reproduced as published, whitespace-stripped."
+    },
+    {
+      "name": "lease_term_years",
+      "type": "int32",
+      "description": "Derived. The integer in `lease_term`. Null where BOEM publishes none."
+    },
+    {
+      "name": "project_easement",
+      "type": "string",
+      "description": "Source column `PROJECT_EASEMENT`, alias 'Project Easement' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)). A date where the easement has been granted, `TBD` where it has not; `TDB` also occurs, which is BOEM's typo for the same thing. Reproduced as published: this catalog does not correct the producer's values, only documents them."
+    },
+    {
+      "name": "acres",
+      "type": "int64",
+      "description": "Source column `ACRES`, alias 'Acres' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - BOEM's own area figure for the lease area. Null for some rows, mostly easements. Compare with `area_km2`, which is computed from the geometry: where the two disagree the lease has been modified since the acreage was recorded."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Geodesic area of the polygon in square kilometres, computed with pyproj's `Geod(ellps='WGS84')`. Never null, so it is the safe column to band or sort on."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Source column `STATE`, alias 'State' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the state the lease is off, as BOEM writes it, whitespace-stripped. BOEM's values are inconsistent: full names, two-letter codes (`CA`, `NY/NJ`), and the misspellings `Massachussets` and `Louisanna/Texas`. They are reproduced as published; `state_code` is the normalised version."
+    },
+    {
+      "name": "state_code",
+      "type": "string",
+      "description": "Derived. `state` mapped to USPS two-letter codes, with a hyphen where a lease is off two states (`RI-MA`, `NY-NJ`, `DE-MD`, `LA-TX`). The mapping is in [AGENTS.md](AGENTS.md). It exists because BOEM's own `state` column has more spellings than states, which makes an unreadable legend."
+    },
+    {
+      "name": "sovereign_iso3",
+      "type": "string",
+      "description": "Derived. `USA` for every row: these are leases on the United States Outer Continental Shelf. Present so this collection joins to the rest of the catalog and to an AIS flag state on the same column name."
+    },
+    {
+      "name": "protraction_number",
+      "type": "string",
+      "description": "Source column `PROTRACTION_NUMBER`, alias 'Protraction Number' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)), for example `NK19-07`. The identifier of the Official Protraction Diagram, BOEM's chart of OCS lease blocks, that the lease sits on."
+    },
+    {
+      "name": "protraction_name",
+      "type": "string",
+      "description": "Source column `PROTRACTION_NAME`, alias 'Name of Protraction Diagram' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)), for example `Providence`."
+    },
+    {
+      "name": "project_name_1",
+      "type": "string",
+      "description": "Source column `PROJECT_NAME_1`, alias 'Name of First Planned Project' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)). The project name the public knows a lease by (`Vineyard Wind 1`, `Revolution Wind`), where a project has been named. A lease can hold more than one project."
+    },
+    {
+      "name": "project_name_2",
+      "type": "string",
+      "description": "Source column `PROJECT_NAME_2`, alias 'Name of Second Planned Project' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json))."
+    },
+    {
+      "name": "project_name_3",
+      "type": "string",
+      "description": "Source column `PROJECT_NAME_3`, alias 'Name of Third Planned Project' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json))."
+    },
+    {
+      "name": "lease_document_1",
+      "type": "string",
+      "description": "Source column `LEASE_DOCUMENT1`, alias 'Lease Document1 Link' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - a URL on boem.gov for the lease or right-of-way grant PDF."
+    },
+    {
+      "name": "lease_document_2",
+      "type": "string",
+      "description": "Source column `LEASE_DOCUMENT2`, alias 'Lease Document2 Link' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - a second URL, usually the project's BOEM page."
+    },
+    {
+      "name": "fast41_url",
+      "type": "string",
+      "description": "Source column `FAST41`, alias 'Link to FAST41 Project Page' ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the project's entry on the [Federal Permitting Dashboard](https://www.permits.performance.gov/), where a project is covered by Title 41 of the FAST Act. BOEM also writes the literal text `n/a - constructed` here; it is reproduced as published rather than turned into a null."
+    },
+    {
+      "name": "objectid",
+      "type": "int64",
+      "description": "Source column `OBJECTID` ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the feature service's internal row number. Kept so a row can be traced back to the live service, but **not** a stable identifier: ArcGIS renumbers it when a layer is republished. Use `lease_area_id`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon or MultiPolygon, as BOEM's feature service delivers it with `outSR=4326`, passed through `ST_MakeValid`. Stored as the Parquet-native GEOMETRY logical type (GeoParquet 2.0). BOEM serves the layer in Web Mercator (EPSG:3857) by default; this collection asked for geographic coordinates."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax), so a 1.x reader can prune row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "built from the live feature service on 2026-12-03 (52 features); the ArcGIS Online item was last modified 2026-04-03 and the newest lease date in the release is 2024-12-16. CORRECTED: the registry's \"last file update 2025-02-05\" is the date BOEM's GIS page gives for the Renewable Energy Leases and Planning Areas *file* downloads, which lag the service; BOEM states no cadence for the service itself",
+  "maritime:coverage": "United States Outer Continental Shelf",
+  "maritime:subdivided_asset": "boem-wind-lease-areas-subdivided.parquet"
+}

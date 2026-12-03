@@ -1,0 +1,233 @@
+{
+  "version": 8,
+  "name": "BOEM offshore wind leases by state",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-wind-lease-areas"
+  },
+  "sources": {
+    "boem-wind-lease-areas": {
+      "type": "vector",
+      "url": "pmtiles://../boem-wind-lease-areas.pmtiles",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)"
+    }
+  },
+  "layers": [
+    {
+      "id": "state",
+      "type": "fill",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state_code"
+          ],
+          "MA",
+          "#b2491f",
+          "NJ",
+          "#e8a373",
+          "NY-NJ",
+          "#7a3312",
+          "CA",
+          "#c9a227",
+          "NC",
+          "#2f6f8f",
+          "VA",
+          "#3f8f7a",
+          "NY",
+          "#8e4b8a",
+          "RI-MA",
+          "#5a2208",
+          "DE",
+          "#d88a5a",
+          "ME",
+          "#9a3f17",
+          "DE-MD",
+          "#6f7c3f",
+          "LA-TX",
+          "#1f4e63",
+          "MD",
+          "#a8761a",
+          "RI",
+          "#5e2a6b",
+          "#9a9a9a"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "state-outline",
+      "type": "line",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "state_code"
+          ],
+          "MA",
+          "#b2491f",
+          "NJ",
+          "#e8a373",
+          "NY-NJ",
+          "#7a3312",
+          "CA",
+          "#c9a227",
+          "NC",
+          "#2f6f8f",
+          "VA",
+          "#3f8f7a",
+          "NY",
+          "#8e4b8a",
+          "RI-MA",
+          "#5a2208",
+          "DE",
+          "#d88a5a",
+          "ME",
+          "#9a3f17",
+          "DE-MD",
+          "#6f7c3f",
+          "LA-TX",
+          "#1f4e63",
+          "MD",
+          "#a8761a",
+          "RI",
+          "#5e2a6b",
+          "#9a9a9a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "state-dot",
+      "type": "circle",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "state_code"
+          ],
+          "MA",
+          "#b2491f",
+          "NJ",
+          "#e8a373",
+          "NY-NJ",
+          "#7a3312",
+          "CA",
+          "#c9a227",
+          "NC",
+          "#2f6f8f",
+          "VA",
+          "#3f8f7a",
+          "NY",
+          "#8e4b8a",
+          "RI-MA",
+          "#5a2208",
+          "DE",
+          "#d88a5a",
+          "ME",
+          "#9a3f17",
+          "DE-MD",
+          "#6f7c3f",
+          "LA-TX",
+          "#1f4e63",
+          "MD",
+          "#a8761a",
+          "RI",
+          "#5e2a6b",
+          "#9a9a9a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "state_code"
+          ],
+          "MA",
+          "rgba(255,255,255,0.85)",
+          "NJ",
+          "rgba(20,20,20,0.6)",
+          "NY-NJ",
+          "rgba(255,255,255,0.85)",
+          "CA",
+          "rgba(20,20,20,0.6)",
+          "NC",
+          "rgba(255,255,255,0.85)",
+          "VA",
+          "rgba(20,20,20,0.6)",
+          "NY",
+          "rgba(255,255,255,0.85)",
+          "RI-MA",
+          "rgba(255,255,255,0.85)",
+          "DE",
+          "rgba(20,20,20,0.6)",
+          "ME",
+          "rgba(255,255,255,0.85)",
+          "DE-MD",
+          "rgba(20,20,20,0.6)",
+          "LA-TX",
+          "rgba(255,255,255,0.85)",
+          "MD",
+          "rgba(20,20,20,0.6)",
+          "RI",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

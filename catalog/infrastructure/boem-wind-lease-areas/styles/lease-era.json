@@ -1,0 +1,153 @@
+{
+  "version": 8,
+  "name": "BOEM offshore wind leases by year of issue",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-wind-lease-areas"
+  },
+  "sources": {
+    "boem-wind-lease-areas": {
+      "type": "vector",
+      "url": "pmtiles://../boem-wind-lease-areas.pmtiles",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)"
+    }
+  },
+  "layers": [
+    {
+      "id": "era",
+      "type": "fill",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "lease_year"
+          ],
+          "#f3c7a8",
+          2015,
+          "#e8a373",
+          2019,
+          "#c76332",
+          2022,
+          "#9a3f17",
+          2024,
+          "#5a2208"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "era-outline",
+      "type": "line",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "lease_year"
+          ],
+          "#f3c7a8",
+          2015,
+          "#e8a373",
+          2019,
+          "#c76332",
+          2022,
+          "#9a3f17",
+          2024,
+          "#5a2208"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "era-dot",
+      "type": "circle",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "lease_year"
+          ],
+          "#f3c7a8",
+          2015,
+          "#e8a373",
+          2019,
+          "#c76332",
+          2022,
+          "#9a3f17",
+          2024,
+          "#5a2208"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "lease_year"
+          ],
+          "rgba(20,20,20,0.6)",
+          2015,
+          "rgba(20,20,20,0.6)",
+          2019,
+          "rgba(20,20,20,0.6)",
+          2022,
+          "rgba(255,255,255,0.85)",
+          2024,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

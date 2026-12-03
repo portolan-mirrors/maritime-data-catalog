@@ -118,7 +118,7 @@
     {
       "id": "noaa-shipping-fairways-lanes",
       "group": "shipping-traffic",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as in a US fairway, traffic lane or zone",
       "geometry": "polygon",
@@ -132,6 +132,7 @@
       "attribution": "NOAA Office of Coast Survey; MarineCadastre.gov",
       "citation": "NOAA Office of Coast Survey. Shipping Fairways, Lanes, and Zones for US waters.",
       "release": "zip 2020-11-09; record updated 2026-03-04",
+      "notes": "Built 2026-12-03 from the zipped shapefile. The shapefile is already EPSG:4326, so no reprojection is applied. 332 rows, POLYGON only: there is no line subset, despite the layer name, so the styles plan's 'line subset flagged no-legend' does not apply. It carries four source fields and no identifier or date column at all: OBJL (S-57 object class, as text), THEMELAYER (8 values), OBJNAM (set on 30 rows) and INFORM (set on 173). One S-57 class covers several theme layers: OBJL 112 RESARE spans 'Area to be Avoided', 'Speed Restrictions/Right Whales' and 'Particularly Sensitive Sea Area', so THEMELAYER is the better legend key. The DBF records DBF_DATE_LAST_UPDATE=2020-11-08, which agrees with the zip's Last-Modified and contradicts the weekly maintenance frequency InPort claims.",
       "providers": [
         {
           "name": "NOAA Office of Coast Survey",

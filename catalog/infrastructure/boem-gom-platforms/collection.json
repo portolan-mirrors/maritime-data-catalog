@@ -3,13 +3,13 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "infrastructure/boem-gom-platforms",
   "title": "Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM)",
-  "description": "7,317 point locations of oil and gas structures on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Platforms` geodatabase: 1,520 that BSEE has not recorded as removed and 5,797 that it has, in 6,399 complexes. Each row carries the structure's complex and structure number, its name, install and removal dates, and - joined from BSEE's own [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) table - its structure type (fixed leg, caisson, spar, tension-leg, semi-submersible, FPSO, subsea manifold and the rest of a [15-value code list](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)), deck, slot and completion counts, and its OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms separately and they are not in this collection, so empty water off California means 'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and \"NOT an OFFICIAL record\", and says the data \"is not to be used for navigational purposes\". Reprojected from NAD27 to CRS84, a shift of 1-30 m. US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
+  "description": "7,317 point locations of oil and gas structures on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Platforms` geodatabase: 1,520 that BSEE has not recorded as removed and 5,797 that it has, in 6,399 complexes. Each row carries the structure's complex and structure number, its name, install and removal dates, and - joined from BSEE's own [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) table - its structure type (the 11 types that occur here, decoded from BSEE's [published code list](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields): fixed leg platform, caisson, well protector, semi submersible (column stabilized unit) floating production system, spar platform - floating production system, tension leg platform and more), deck, slot and completion counts, and its OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms separately and they are not in this collection, so empty water off California means 'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and \"NOT an OFFICIAL record\", and says the data \"is not to be used for navigational purposes\". Reprojected from NAD27 to CRS84, a shift of 1-30 m. US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
   "license": "other",
   "keywords": [
     "offshore platforms",
@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:36:54Z",
+  "updated": "2026-12-03T23:05:40Z",
   "assets": {
     "data": {
       "href": "./boem-gom-platforms.parquet",
@@ -73,8 +73,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 489914,
-      "file:checksum": "1220ba1d796ac755f80ba69f09230c8d90d97270fcc96996d372c0078e46c7bbe6b2",
+      "file:size": 488575,
+      "file:checksum": "12202719127d3efd9f9ad7707976e1c4c7f0c8d801d3803a2b653b955ba14dc93c59",
       "table:primary_geometry": "geometry",
       "table:row_count": 7317
     },
@@ -95,7 +95,7 @@
       "href": "./styles/structure-type.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Structure type",
-      "description": "Colour is BSEE's structure type: rust for fixed-leg platforms and well protectors, pale rust for caissons, blues for subsea equipment (underwater completions, manifolds, templates, anchors), yellows for the floating production systems (spar, tension-leg), purple for semi-submersibles and FPSOs. Grey where BSEE's Platform Structures file has no matching record.",
+      "description": "Colour is BSEE's `Structure Type Code`, the 11 types that occur in this release: Fixed Leg Platform (3,790), Caisson (2,583), Well Protector (642), Semi Submersible (Column Stabilized Unit) Floating Production System (21), SPAR Platform - floating production system (19), Tension leg platform (14), Mobile Production Unit (5), Mini Tension Leg Platform (5), Compliant tower (3), Floating production, storage and offloading (2), Subsea templates (1). Rust tones are the fixed structures (fixed leg, caisson, well protector), yellows the floating production systems (spar, tension-leg), purples the semi-submersibles and FPSOs, blues anything subsea. Grey is the 232 rows for which BSEE's Platform Structures table has no record.",
       "roles": [
         "style",
         "default"
@@ -118,7 +118,7 @@
       "href": "./styles/install-era.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Decade installed",
-      "description": "Pale-to-dark rust steps by the decade of `install_date`: before 1960, then each decade to the 2020s. The Gulf's build-out moved from the shelf to deep water over those decades, so this reads as a map of that move.",
+      "description": "Pale-to-dark rust steps by the decade of `install_date`: before 1960, then each decade to the 2020s. The Gulf's build-out moved from the shelf to deep water over those decades, so this reads as a map of that move. The structures with no install date take the palest colour as well, so read the pale end as 'pre-1960 or undated'.",
       "roles": [
         "style"
       ],
@@ -129,7 +129,7 @@
       "href": "./styles/complex-size.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Structures in the complex",
-      "description": "Pale-to-dark rust steps by how many structures share this `complex_id_num`: a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the multi-structure production hubs.",
+      "description": "Pale-to-dark rust steps by how many structures share this `complex_id_num`: a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the multi-structure production hubs, and they are where the pipelines in `infrastructure/boem-gom-pipelines` converge.",
       "roles": [
         "style"
       ],
@@ -169,7 +169,32 @@
     "metadata": {
       "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
       "type": "text/html",
-      "title": "Metadata",
+      "title": "Platforms FGDC metadata (the data dictionary for the geodatabase's five attribute columns)",
+      "roles": [
+        "source"
+      ]
+    },
+    "structures-ascii": {
+      "href": "https://www.data.bsee.gov/Platform/Files/platstrufixed.zip",
+      "type": "application/zip",
+      "title": "Platform Structures, fixed-width ASCII (platstrufixed.zip)",
+      "roles": [
+        "source"
+      ],
+      "description": "BSEE's Platform Structures table, joined here on complex id and structure number for the structure type, deck, slot and completion counts and OCS block address that the mapping geodatabase omits. The delimited variant, platstrudelimit.zip, returns a 404 page (verified 2026-12-03), so the fixed-width form is used with the published start positions."
+    },
+    "structures-layout": {
+      "href": "https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures",
+      "type": "text/html",
+      "title": "Field Definitions for Platform Structures (fixed-width layout and attribute definitions)",
+      "roles": [
+        "source"
+      ]
+    },
+    "structures-values": {
+      "href": "https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields",
+      "type": "text/html",
+      "title": "Field Values for Platform Structures (structure-type and OCS area-code lists)",
       "roles": [
         "source"
       ]
@@ -422,6 +447,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "maritime:source_release": "monthly; file modified 2026-12-01",
+  "maritime:source_release": "monthly; Platforms.gdb.zip modified 2026-12-01 and platstrufixed.zip 2026-12-01, both retrieved 2026-12-03; the FGDC metadata is dated 2026-03-02 with a currentness range of 2026-03-02 to 2026-04-01, so the metadata page lags the data file",
   "maritime:coverage": "Gulf of Mexico federal Outer Continental Shelf"
 }

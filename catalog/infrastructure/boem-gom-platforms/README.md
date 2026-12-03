@@ -4,7 +4,7 @@
 
 License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html).
 
-7,317 point locations of oil and gas structures on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Platforms` geodatabase: 1,520 that BSEE has not recorded as removed and 5,797 that it has, in 6,399 complexes. Each row carries the structure's complex and structure number, its name, install and removal dates, and - joined from BSEE's own [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) table - its structure type (fixed leg, caisson, spar, tension-leg, semi-submersible, FPSO, subsea manifold and the rest of a [15-value code list](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)), deck, slot and completion counts, and its OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms separately and they are not in this collection, so empty water off California means 'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and "NOT an OFFICIAL record", and says the data "is not to be used for navigational purposes". Reprojected from NAD27 to CRS84, a shift of 1-30 m. US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.
+7,317 point locations of oil and gas structures on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Platforms` geodatabase: 1,520 that BSEE has not recorded as removed and 5,797 that it has, in 6,399 complexes. Each row carries the structure's complex and structure number, its name, install and removal dates, and - joined from BSEE's own [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) table - its structure type (the 11 types that occur here, decoded from BSEE's [published code list](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields): fixed leg platform, caisson, well protector, semi submersible (column stabilized unit) floating production system, spar platform - floating production system, tension leg platform and more), deck, slot and completion counts, and its OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms separately and they are not in this collection, so empty water off California means 'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and "NOT an OFFICIAL record", and says the data "is not to be used for navigational purposes". Reprojected from NAD27 to CRS84, a shift of 1-30 m. US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.
 
 ## What a row is
 
@@ -46,7 +46,15 @@ short strings ('A', '11'), so they do not identify a platform on their own.
   from BSEE's [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) fixed-width dump
   (7,092 records) on `complex_id_num` + `structure_number`;
   232 of 7,317 rows (3.2%)
-  find no record there and carry nulls for those columns.
+  find no record there and carry nulls for those columns. Those are the same
+  rows that carry no `install_date`: 232 rows lack one, and
+  232 of them are the unmatched rows, so a structure
+  missing from the Platform Structures table is one BSEE has not dated either.
+  Read the group as "mapped but not yet described".
+- **One install date predates BSEE's own domain.** BSEE documents
+  `INSTALL_DATE` as running from 1947-01-01; 1 row is earlier
+  (1942-01-01). It is kept rather than clipped. Do not read the
+  day as exact either: many values fall on the first of a month or of a year.
 
 ## Structure types
 
@@ -61,8 +69,8 @@ Decoded from BSEE's published [code list](https://www.data.bsee.gov/Main/HtmlPag
 | `SEMI` | Semi Submersible (Column Stabilized Unit) Floating Production System | 21 |
 | `SPAR` | SPAR Platform - floating production system | 19 |
 | `TLP` | Tension leg platform | 14 |
-| `MTLP` | Mini Tension Leg Platform | 5 |
 | `MOPU` | Mobile Production Unit | 5 |
+| `MTLP` | Mini Tension Leg Platform | 5 |
 | `CT` | Compliant tower | 3 |
 | `FPSO` | Floating production, storage and offloading | 2 |
 | `SSTMP` | Subsea templates | 1 |
@@ -140,10 +148,10 @@ Column meanings: `table:columns` in the same file, and the
 
 | Style | What it shows |
 |---|---|
-| Structure type (default) | Colour is BSEE's structure type: rust for fixed-leg platforms and well protectors, pale rust for caissons, blues for subsea equipment (underwater completions, manifolds, templates, anchors), yellows for the floating production systems (spar, tension-leg), purple for semi-submersibles and FPSOs. Grey where BSEE's Platform Structures file has no matching record. |
+| Structure type (default) | Colour is BSEE's `Structure Type Code`, the 11 types that occur in this release: Fixed Leg Platform (3,790), Caisson (2,583), Well Protector (642), Semi Submersible (Column Stabilized Unit) Floating Production System (21), SPAR Platform - floating production system (19), Tension leg platform (14), Mobile Production Unit (5), Mini Tension Leg Platform (5), Compliant tower (3), Floating production, storage and offloading (2), Subsea templates (1). Rust tones are the fixed structures (fixed leg, caisson, well protector), yellows the floating production systems (spar, tension-leg), purples the semi-submersibles and FPSOs, blues anything subsea. Grey is the 232 rows for which BSEE's Platform Structures table has no record. |
 | Standing or removed | Rust where BSEE has recorded no removal date, grey where it has. Two thirds of the file is history: a removed structure is no longer an obstruction. |
-| Decade installed | Pale-to-dark rust steps by the decade of `install_date`: before 1960, then each decade to the 2020s. The Gulf's build-out moved from the shelf to deep water over those decades, so this reads as a map of that move. |
-| Structures in the complex | Pale-to-dark rust steps by how many structures share this `complex_id_num`: a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the multi-structure production hubs. |
+| Decade installed | Pale-to-dark rust steps by the decade of `install_date`: before 1960, then each decade to the 2020s. The Gulf's build-out moved from the shelf to deep water over those decades, so this reads as a map of that move. The structures with no install date take the palest colour as well, so read the pale end as 'pre-1960 or undated'. |
+| Structures in the complex | Pale-to-dark rust steps by how many structures share this `complex_id_num`: a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the multi-structure production hubs, and they are where the pipelines in `infrastructure/boem-gom-pipelines` converge. |
 | Major structure | Dark rust where BSEE flags the structure as major (at least 6 completions, or more than 2 pieces of production equipment), pale rust where it does not, grey where the flag is missing. |
 | Every structure, one colour | A single rust dot per structure, standing or removed, for use as a reference layer under other data. No legend, by design. |
 
@@ -154,15 +162,18 @@ Original source: [BOEM/BSEE Gulf of Mexico platforms](https://www.data.boem.gov/
 Original files:
 
 - [Platforms.gdb.zip](https://www.data.boem.gov/Mapping/Files/Platforms.gdb.zip)
-- [Metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)
+- [Platforms FGDC metadata (the data dictionary for the geodatabase's five attribute columns)](https://www.data.boem.gov/Mapping/Files/platform_meta.html)
+- [Platform Structures, fixed-width ASCII (platstrufixed.zip)](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip)
+- [Field Definitions for Platform Structures (fixed-width layout and attribute definitions)](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)
+- [Field Values for Platform Structures (structure-type and OCS area-code lists)](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)
 
-Mirrored release: **monthly; file modified 2026-12-01**.
+Mirrored release: **monthly; Platforms.gdb.zip modified 2026-12-01 and platstrufixed.zip 2026-12-01, both retrieved 2026-12-03; the FGDC metadata is dated 2026-03-02 with a currentness range of 2026-03-02 to 2026-04-01, so the metadata page lags the data file**.
 
-License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html). "The data was developed within the U.S. Government and has no proprietary rights attached." NAD27 coordinates: reproject. Not for navigation.
+License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html). Verified 2026-12-03 against the FGDC metadata's Access_Constraints, whose wording is: "The data was developed within the U.S. Government; no proprietary rights may be attached to them nor may they be sold to the U.S. Government as part of any procurement of ADP products or services." Use_Constraints add: "Data is not intended to be used as legal documentation" and "Data is not to be used for navigational purposes." The geodatabase is NAD27 (EPSG:4267, Clarke 1866), confirmed from the layer SRS; reprojecting to CRS84 moves points 0.7-30.0 m (median 12.9 m, measured at build time).
 
 Attribution: *BSEE/BOEM Data Center*
 
-Cite as: *BSEE/BOEM. Oil and Gas Platforms, Gulf of America OCS. data.boem.gov*
+Cite as: *Bureau of Safety and Environmental Enforcement, Office of Technical Data Management, Data Administration Unit. Platforms (Gulf of Mexico OCS). https://www.data.boem.gov/Main/Mapping.aspx, with structure attributes from Platform Structures, https://www.data.bsee.gov/Main/Platform.aspx. Retrieved 2026-12-03.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

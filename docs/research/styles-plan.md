@@ -190,6 +190,20 @@ by-structure-type; by-status (active/removed/idle); by-install-era
 (`step` on decade); by-water-depth (`step`); monochrome-structure.
 Rust family.
 
+**Built 2026-12-03. What the schema allowed.** The mapping geodatabase has
+five attribute columns and none of them is a type, a status or a depth; see
+`docs/research/traffic-infrastructure.md`. Shipped, six styles:
+`structure-type` (default, `match` on `structure_type_code`, 11 branches
+present out of BSEE's 14, joined from the Platform Structures table),
+`status` (`match` on a status derived from `REMOVAL_DATE`: standing 1,520,
+removed 5,797), `install-era` (`step` on decade, 1942-2025),
+`complex-size` (`step` on structures per complex, 1-17),
+`major-structure` (`match` on BSEE's `Major Structure Flag`) and
+`monochrome`. **by-water-depth is impossible** from this source: BSEE
+publishes water depth only through an online query, not as a per-structure
+column. Every branch is checked against the data at build time and the
+build fails on a type code with no colour.
+
 ### `infrastructure/boem-gom-pipelines` (line) — companion-point fix
 
 Line geometry → no legend under any expression. Line styles (rust):
@@ -198,6 +212,37 @@ monochrome — all no-legend, noted in descriptions. **Build the
 companion point layer** (derived endpoints or along-line samples with
 the same attributes) carrying a `match` circle style with a real
 legend; this is the case the brief anticipated.
+
+**Built 2026-12-03. The companion-point fix, as planned.** The collection
+publishes a second GeoParquet and a second tileset,
+`boem-gom-pipelines-endpoints` (31,184 points: both ends of every segment,
+carrying the segment's attributes), and **every** style draws the lines and
+the endpoint circles with the same expression, so the legend is the dots'.
+Shipped, five styles: `status` (default, `match` on `status_code`, all 10
+codes present in the data), `product` (`match` on a derived `prod_group`,
+because BSEE's `PROD_CODE` has 43 values and 37 of them occur here),
+`diameter` (`step` on a diameter parsed from BSEE's text size codes, with
+line width stepped the same way), `approval` (`match` on `aprv_code`, all
+four values) and `active-only` (a filtered monochrome, which is the layer
+to use as an obstruction overlay). All four coded columns are decoded from
+the `Enumerated_Domain` blocks of BSEE's own FGDC metadata, so none of
+these category lists is a guess.
+
+### `infrastructure/boem-wind-lease-areas` — 6 styles (added after this plan was written)
+
+This collection was proposed in `docs/research/gap-analysis.md` section 1
+item 5, after this plan, so it had no section here. **Built 2026-12-03**,
+polygons, rust family at the light-to-mid end: `lease-type` (default,
+`match` fill on `lease_type`: commercial rust, easement blue, research
+yellow — easements are the long thin export-cable corridors, so the colour
+split is also a shape split), `lessee` (`match` on `company`, capped at the
+ten with the most rows out of 44, the rest grey), `state` (`match` on a
+derived `state_code`, because BOEM's own `STATE` column has 16 spellings
+for 15 states), `area` (`step` on a geodesic `area_km2`, used rather than
+BOEM's `ACRES` because that column is null on 5 rows), `lease-era` (`step`
+on year of issue) and `monochrome`. Every branch is verified against the
+data, and an unmapped state label fails the build rather than falling
+silently into the fallback.
 
 ### `shipping-traffic/noaa-shipping-fairways-lanes` — 3-4 styles
 

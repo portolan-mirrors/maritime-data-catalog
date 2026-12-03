@@ -43,13 +43,19 @@ platform.
 
 ## Recipes (tested against this release)
 
-Vessel positions near a standing platform. The 500 m test below is a
-point-in-circle join on the sphere; `ST_DWithin_Sphere` takes metres.
+Vessel positions within 500 m of a standing platform. The first position below
+is 200 m east of structure `21411-1` and matches; the second is open
+water in the deep Gulf and matches nothing, which is what the join should do.
+
+The degree box in the `ON` clause is not decoration: it lets the reader's engine
+prune row groups with the `bbox` covering column before any distance is
+computed. `ST_Distance_Sphere` then gives metres, and it takes points only -
+which is all this collection holds.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, ts, lon, lat) AS (VALUES
-  (367000001, TIMESTAMP '2026-06-01 12:00:00', -94.69621, 28.93873),
+  (367000001, TIMESTAMP '2026-06-01 12:00:00', -92.0597, 29.44177),
   (367000002, TIMESTAMP '2026-06-01 12:05:00', -90.00000, 27.00000)
 )
 SELECT v.mmsi, p.structure_id, p.structure_type_desc, p.area_code, p.block_number,
@@ -57,7 +63,9 @@ SELECT v.mmsi, p.structure_id, p.structure_type_desc, p.area_code, p.block_numbe
 FROM vessels v
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet') p
   ON p.status = 'standing'
- AND ST_DWithin_Sphere(ST_Point(v.lon, v.lat), p.geometry, 500)
+ AND p.bbox.xmin BETWEEN v.lon - 0.01 AND v.lon + 0.01
+ AND p.bbox.ymin BETWEEN v.lat - 0.01 AND v.lat + 0.01
+ AND ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry) <= 500
 ORDER BY metres;
 ```
 
@@ -79,8 +87,10 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catal
 GROUP BY 1 HAVING count(*) > 4 ORDER BY structures DESC LIMIT 10;
 ```
 
-Reading only the Green Canyon blocks, with the bbox covering column doing the
-row-group pruning:
+The newest standing structures in one OCS protraction area (Green Canyon, the
+deep-water area south of Louisiana). `area_code` is BSEE's own two-letter area
+code, so this is the cheap way to narrow by place when you do not have a
+bounding box:
 
 ```sql
 SELECT structure_id, structure_type_desc, install_year

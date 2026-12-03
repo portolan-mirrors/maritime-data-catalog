@@ -11,8 +11,11 @@ branch would colour in the built GeoParquet:
   in the fallback colour, which is sometimes intended, e.g. "other");
 - a `step` band with no rows fails.
 
-Structural checks (version 8, a pmtiles source pointing at the collection's
-own tiles, a source-layer that the tiles carry) run always. Value checks
+Structural checks (version 8, every pmtiles source pointing at one of the
+collection's own tilesets, a source-layer that one of them carries) run
+always. A collection may publish several tilesets: a line collection tiles a
+companion point layer so its styles can carry a legend, and its styles draw
+both. Value checks
 need the built data under staging/publish/ and skip when it is absent, as in
 CI. Run locally after every rebuild:
 
@@ -74,8 +77,18 @@ def main() -> int:
             if any("style" in v.get("roles", []) for v in coll["assets"].values()):
                 errors.append(f"{cid}: has style assets but no data asset")
             continue
-        layers = coll["assets"].get("pmtiles", {}).get("pmtiles:layers", [])
-        pm_name = Path(coll["assets"].get("pmtiles", {}).get("href", "")).name
+        # A collection can publish more than one tileset. A line collection
+        # (pipelines, cables) gets no legend from a line layer, so AGENTS.md
+        # "Tiles and styles" has it tile a companion point layer as well, and its
+        # styles draw both: the lines for the geography, the circles for the
+        # legend. Every PMTiles asset of the collection is therefore a legitimate
+        # style source, and every layer any of them carries a legitimate
+        # source-layer.
+        tilesets = {Path(v["href"]).name: v.get("pmtiles:layers", [])
+                    for v in coll["assets"].values()
+                    if str(v.get("type", "")).endswith("pmtiles")}
+        layers = sorted({ly for lys in tilesets.values() for ly in lys})
+        pm_names = sorted(tilesets)
         data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
         style_assets = {k: v for k, v in coll["assets"].items() if "style" in v.get("roles", [])}
         if len(style_assets) < 3:
@@ -91,8 +104,10 @@ def main() -> int:
             if style.get("version") != 8:
                 errors.append(f"{name}: version is not 8")
             for sname, src in style.get("sources", {}).items():
-                if src.get("type") == "vector" and src.get("url") != f"pmtiles://../{pm_name}":
-                    errors.append(f"{name}: source {sname} url {src.get('url')} is not pmtiles://../{pm_name}")
+                if (src.get("type") == "vector"
+                        and src.get("url") not in [f"pmtiles://../{n}" for n in pm_names]):
+                    errors.append(f"{name}: source {sname} url {src.get('url')} is not one of "
+                                  + ", ".join(f"pmtiles://../{n}" for n in pm_names))
             for layer in style.get("layers", []):
                 sl = layer.get("source-layer")
                 if sl and sl not in layers:

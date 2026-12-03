@@ -46,6 +46,10 @@ not mix this file with an unprojected NAD27 one.
   it is an artifact of the geodatabase, not a measurement.
 - Every geometry is a single-part MultiLineString, so expect `MULTILINESTRING`
   from `ST_GeometryType`, not `LINESTRING`.
+- **The collection's temporal extent is BSEE's currentness window**
+  (2026-03-02 to 2026-04-01), not the age of the pipelines. BSEE
+  publishes no install or abandonment date per segment, so there is nothing
+  better to put there; do not read it as "these lines were built in 2026".
 
 ## The product grouping
 
@@ -64,20 +68,37 @@ Derived by this catalog from the `PROD_CODE` code list in
 
 ## Recipes (tested against this release)
 
-Vessel positions within 500 m of an active pipeline, with what the line carries:
+Vessel positions within 500 m of an active pipeline, with what the line carries.
+The first position is about 200 m off segment `17364` and matches; the
+second is open water in the eastern Gulf and matches nothing.
+
+DuckDB's `ST_Distance_Sphere` takes points only, and this collection holds
+lines, so the distance is computed in a projected CRS: UTM zone 15N
+(EPSG:32615), whose central meridian is 93 W. That is good to about a per cent
+near the middle of the Gulf and a couple of per cent at its east and west ends -
+fine for a 500 m test, not for a survey. The degree box in the join is what lets
+the engine prune row groups with the `bbox` covering column before projecting
+anything.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, ts, lon, lat) AS (VALUES
-  (367000001, TIMESTAMP '2026-06-01 12:00:00', -91.00, 28.60),
+  (367000001, TIMESTAMP '2026-06-01 12:00:00', -88.49204, 30.33251),
   (367000002, TIMESTAMP '2026-06-01 12:05:00', -86.00, 26.00)
+), near AS (
+  SELECT v.mmsi, v.ts, p.segment_num, p.prod_group, p.prod_desc, p.diameter_in,
+         ST_Distance(ST_Transform(ST_Point(v.lon, v.lat), 'OGC:CRS84', 'EPSG:32615'),
+                     ST_Transform(p.geometry, 'OGC:CRS84', 'EPSG:32615')) AS metres
+  FROM vessels v
+  JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines.parquet') p
+    ON p.status_code = 'ACT'
+   AND p.bbox.xmin < v.lon + 0.02 AND p.bbox.xmax > v.lon - 0.02
+   AND p.bbox.ymin < v.lat + 0.02 AND p.bbox.ymax > v.lat - 0.02
 )
-SELECT v.mmsi, p.segment_num, p.prod_group, p.prod_desc, round(p.diameter_in) AS inches,
-       round(ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry)) AS metres
-FROM vessels v
-JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines.parquet') p
-  ON p.status_code = 'ACT'
- AND ST_DWithin_Sphere(ST_Point(v.lon, v.lat), p.geometry, 500)
+SELECT mmsi, segment_num, prod_group, prod_desc, round(diameter_in) AS inches,
+       round(metres) AS metres
+FROM near
+WHERE metres <= 500
 ORDER BY metres
 LIMIT 10;
 ```
@@ -96,13 +117,28 @@ platforms collection:
 
 ```sql
 INSTALL spatial; LOAD spatial;
-SELECT s.structure_id, s.structure_type_desc, count(*) AS pipeline_ends
-FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet') s
-JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet') e
-  ON ST_DWithin_Sphere(s.geometry, e.geometry, 250)
-WHERE s.status = 'standing' AND e.status_code = 'ACT'
+WITH ends AS (
+  SELECT segment_num, ST_X(geometry) AS lon, ST_Y(geometry) AS lat, geometry
+  FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet') WHERE status_code = 'ACT'
+), plats AS (
+  SELECT structure_id, structure_type_desc,
+         ST_X(geometry) AS lon, ST_Y(geometry) AS lat, geometry
+  FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet')
+  WHERE status = 'standing'
+)
+SELECT p.structure_id, coalesce(p.structure_type_desc, '(not in BSEE''s structures table)') AS kind,
+       count(*) AS pipeline_ends
+FROM plats p
+JOIN ends e
+  ON e.lon BETWEEN p.lon - 0.004 AND p.lon + 0.004
+ AND e.lat BETWEEN p.lat - 0.004 AND p.lat + 0.004
+ AND ST_Distance_Sphere(p.geometry, e.geometry) <= 250
 GROUP BY 1, 2 ORDER BY pipeline_ends DESC LIMIT 10;
 ```
+
+Both sides are points there, so `ST_Distance_Sphere` works directly; the degree
+box keeps the join from becoming a cross product of
+31,184 endpoints against every standing structure.
 
 Where BSEE's federal-portion length falls furthest short of the drawn line,
 which is where a segment runs into state waters:

@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "BOEM offshore wind leases",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-wind-lease-areas"
+  },
+  "sources": {
+    "boem-wind-lease-areas": {
+      "type": "vector",
+      "url": "pmtiles://../boem-wind-lease-areas.pmtiles",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "fill-color": "#b2491f",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "line-color": "#b2491f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "circle-color": "#b2491f",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8
+      }
+    }
+  ]
+}

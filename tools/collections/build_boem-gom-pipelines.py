@@ -246,7 +246,7 @@ def build_parquet(f: dict[str, Path]) -> dict:
     unsorted = TMP / "unsorted.parquet"
     con.execute(f"COPY (SELECT {sel}, ST_AsWKB(ST_MakeValid(geometry)) AS geometry "
                 f"FROM read_parquet('{stage}')) TO '{unsorted}' (FORMAT parquet, COMPRESSION zstd)")
-    log("gpio check (lines): " + gpio_sort(unsorted, PARQUET, row_group_size=2048))
+    log("gpio check (lines): " + gpio_sort(unsorted, PARQUET))
     unsorted.unlink()
     eunat.check_columns(PARQUET, [c for c, _, _ in COLUMNS])
 
@@ -272,7 +272,7 @@ def build_parquet(f: dict[str, Path]) -> dict:
     con.execute(f"COPY (SELECT {pt_sel}, ST_AsWKB(geometry) AS geometry "
                 f"FROM read_parquet('{pt_stage}')) TO '{pt_unsorted}' "
                 f"(FORMAT parquet, COMPRESSION zstd)")
-    log("gpio check (endpoints): " + gpio_sort(pt_unsorted, PT_PARQUET, row_group_size=2048))
+    log("gpio check (endpoints): " + gpio_sort(pt_unsorted, PT_PARQUET))
     pt_unsorted.unlink()
     eunat.check_columns(PT_PARQUET, [c for c, _, _ in PT_COLUMNS])
 
@@ -285,7 +285,14 @@ def build_parquet(f: dict[str, Path]) -> dict:
           JOIN (SELECT SEGMENT_NUM s, Shape geometry
                 FROM read_parquet('{nad27}')) b USING (s))""").fetchone()
     log(f"NAD27 -> WGS84 shift: min {shift[0]} m, median {shift[1]} m, max {shift[2]} m")
+    meta_text = f["meta"].read_text(encoding="utf-8", errors="replace")
+    import html as _html
+    meta_text = _html.unescape(re.sub(r"<[^>]+>", "\n", meta_text))
+    pub = re.search(r"Publication_Date:?\s*\n?\s*(\d{8})", meta_text)
+    cnt = re.search(r"Point_and_Vector_Object_Count:?\s*\n?\s*(\d+)", meta_text)
     return {"shift": shift, "codes": codes, "n_pts": len(pts),
+            "meta_pub": f"{pub.group(1)[:4]}-{pub.group(1)[4:6]}-{pub.group(1)[6:]}" if pub else None,
+            "meta_count": int(cnt.group(1)) if cnt else None,
             "undecoded": undecoded, "unplaced": unplaced,
             "period": boem.fgdc_period(f["meta"])}
 
@@ -349,7 +356,9 @@ STYLES = [
     {"file": "diameter.json", "default": False, "title": "Nominal diameter",
      "description": "Pale-to-dark rust steps by nominal outside diameter: under 4 inches, 4-7, "
                     "8-11, 12-19, 20-29, and 30 inches and over. Line width grows with the same "
-                    "bands. Legend from the endpoint dots."},
+                    "bands. Segments for which BSEE publishes no size code take the palest "
+                    "colour too, so read the pale end as 'small or unsized'. Legend from the "
+                    "endpoint dots."},
     {"file": "approval.json", "default": False, "title": "Approved under lease or right-of-way",
      "description": "Rust where the segment was approved under lease terms, pale rust under a "
                     "right-of-way, dark rust under a right of use and easement, blue where the "
@@ -444,6 +453,15 @@ def facts(build: dict) -> dict:
     f["vertices"] = q(f"SELECT sum(ST_NPoints(geometry)), max(ST_NPoints(geometry)) FROM '{p}'")[0]
     f["pt_n"] = q(f"SELECT count(*) FROM '{PT_PARQUET.as_posix()}'")[0][0]
     f["dup_seg"] = q(f"SELECT count(*) - count(DISTINCT segment_num) FROM '{p}'")[0][0]
+    # A sample vessel position for the AGENTS.md recipe: about 200 m off a vertex
+    # of a long active segment, so the documented query returns rows against this
+    # release rather than looking plausible and finding nothing.
+    f["sample"] = q(f"""WITH longest AS (
+          SELECT segment_num, ST_Dump(geometry) AS d FROM '{p}'
+          WHERE status_code = 'ACT' AND length_km > 20
+          ORDER BY length_km DESC, segment_num LIMIT 1)
+        SELECT round(ST_X(ST_PointN(unnest(d).geom, 2)) + 0.002, 5),
+               round(ST_Y(ST_PointN(unnest(d).geom, 2)), 5), segment_num FROM longest""")[0]
     return f
 
 
@@ -501,9 +519,11 @@ tell them apart.
 - **Current and historic.** Only {f['active']:,} of {f['n']:,} segments
   ({eunat.pct(f['active'], f['n'])}) are active. An abandoned line is usually
   still on the seabed; a removed one is not. Both are in the file.
-- **Monthly**, per BSEE's metadata, and this release's file was published by BSEE
-  on the date in `maritime:source_release` in
-  [collection.json](collection.json).
+- **Monthly**, per BSEE's metadata, but the metadata page lags the data file.
+  The FGDC page is dated {f['meta_pub']} and states a feature count of
+  {f['meta_count']:,}; this release holds {f['n']:,} segments. Where the two
+  disagree, the file wins. The exact file date this collection mirrors is in
+  the "Mirrored release" line below.
 - **Accuracy.** As with BSEE's platforms, the geometry is an approximate mapping
   product, "not to be used for navigational purposes"
   ([metadata]({GDB_META})). Reprojecting NAD27 to WGS84 moved segment centroids
@@ -569,6 +589,12 @@ the data browser derives a legend only from a `match` or `step` colour on a fill
 or circle layer, so a line-only collection would ship five styles and no legend
 at all. It is also the cheaper file to query when the question is "which
 pipelines end at this platform".
+
+- GeoParquet: [`{PT_PARQUET.name}`]({PUBLIC_BASE}/{coll_path(ID)}/{PT_PARQUET.name})
+- PMTiles (layer `{POINTS_ID}`): [`{PT_PMTILES.name}`]({PUBLIC_BASE}/{coll_path(ID)}/{PT_PMTILES.name})
+
+The Files table below lists only the primary assets; both endpoint files are
+also in `assets` in [collection.json](collection.json).
 
 ## Fixing the data
 
@@ -642,6 +668,10 @@ not mix this file with an unprojected NAD27 one.
   it is an artifact of the geodatabase, not a measurement.
 - Every geometry is a single-part MultiLineString, so expect `MULTILINESTRING`
   from `ST_GeometryType`, not `LINESTRING`.
+- **The collection's temporal extent is BSEE's currentness window**
+  ({f['period'][0]} to {f['period'][1]}), not the age of the pipelines. BSEE
+  publishes no install or abandonment date per segment, so there is nothing
+  better to put there; do not read it as "these lines were built in 2026".
 
 ## The product grouping
 
@@ -655,20 +685,37 @@ Derived by this catalog from the `PROD_CODE` code list in
 
 ## Recipes (tested against this release)
 
-Vessel positions within 500 m of an active pipeline, with what the line carries:
+Vessel positions within 500 m of an active pipeline, with what the line carries.
+The first position is about 200 m off segment `{f['sample'][2]}` and matches; the
+second is open water in the eastern Gulf and matches nothing.
+
+DuckDB's `ST_Distance_Sphere` takes points only, and this collection holds
+lines, so the distance is computed in a projected CRS: UTM zone 15N
+(EPSG:32615), whose central meridian is 93 W. That is good to about a per cent
+near the middle of the Gulf and a couple of per cent at its east and west ends -
+fine for a 500 m test, not for a survey. The degree box in the join is what lets
+the engine prune row groups with the `bbox` covering column before projecting
+anything.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, ts, lon, lat) AS (VALUES
-  (367000001, TIMESTAMP '2026-06-01 12:00:00', -91.00, 28.60),
+  (367000001, TIMESTAMP '2026-06-01 12:00:00', {f['sample'][0]}, {f['sample'][1]}),
   (367000002, TIMESTAMP '2026-06-01 12:05:00', -86.00, 26.00)
+), near AS (
+  SELECT v.mmsi, v.ts, p.segment_num, p.prod_group, p.prod_desc, p.diameter_in,
+         ST_Distance(ST_Transform(ST_Point(v.lon, v.lat), 'OGC:CRS84', 'EPSG:32615'),
+                     ST_Transform(p.geometry, 'OGC:CRS84', 'EPSG:32615')) AS metres
+  FROM vessels v
+  JOIN read_parquet('{url}') p
+    ON p.status_code = 'ACT'
+   AND p.bbox.xmin < v.lon + 0.02 AND p.bbox.xmax > v.lon - 0.02
+   AND p.bbox.ymin < v.lat + 0.02 AND p.bbox.ymax > v.lat - 0.02
 )
-SELECT v.mmsi, p.segment_num, p.prod_group, p.prod_desc, round(p.diameter_in) AS inches,
-       round(ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry)) AS metres
-FROM vessels v
-JOIN read_parquet('{url}') p
-  ON p.status_code = 'ACT'
- AND ST_DWithin_Sphere(ST_Point(v.lon, v.lat), p.geometry, 500)
+SELECT mmsi, segment_num, prod_group, prod_desc, round(diameter_in) AS inches,
+       round(metres) AS metres
+FROM near
+WHERE metres <= 500
 ORDER BY metres
 LIMIT 10;
 ```
@@ -687,13 +734,28 @@ platforms collection:
 
 ```sql
 INSTALL spatial; LOAD spatial;
-SELECT s.structure_id, s.structure_type_desc, count(*) AS pipeline_ends
-FROM read_parquet('{PUBLIC_BASE}/{coll_path("boem-gom-platforms")}/boem-gom-platforms.parquet') s
-JOIN read_parquet('{pt_url}') e
-  ON ST_DWithin_Sphere(s.geometry, e.geometry, 250)
-WHERE s.status = 'standing' AND e.status_code = 'ACT'
+WITH ends AS (
+  SELECT segment_num, ST_X(geometry) AS lon, ST_Y(geometry) AS lat, geometry
+  FROM read_parquet('{pt_url}') WHERE status_code = 'ACT'
+), plats AS (
+  SELECT structure_id, structure_type_desc,
+         ST_X(geometry) AS lon, ST_Y(geometry) AS lat, geometry
+  FROM read_parquet('{PUBLIC_BASE}/{coll_path("boem-gom-platforms")}/boem-gom-platforms.parquet')
+  WHERE status = 'standing'
+)
+SELECT p.structure_id, coalesce(p.structure_type_desc, '(not in BSEE''s structures table)') AS kind,
+       count(*) AS pipeline_ends
+FROM plats p
+JOIN ends e
+  ON e.lon BETWEEN p.lon - 0.004 AND p.lon + 0.004
+ AND e.lat BETWEEN p.lat - 0.004 AND p.lat + 0.004
+ AND ST_Distance_Sphere(p.geometry, e.geometry) <= 250
 GROUP BY 1, 2 ORDER BY pipeline_ends DESC LIMIT 10;
 ```
+
+Both sides are points there, so `ST_Distance_Sphere` works directly; the degree
+box keeps the join from becoming a cross product of
+{f['pt_n']:,} endpoints against every standing structure.
 
 Where BSEE's federal-portion length falls furthest short of the drawn line,
 which is where a segment runs into state waters:

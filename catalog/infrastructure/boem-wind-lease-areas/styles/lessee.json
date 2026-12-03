@@ -1,0 +1,201 @@
+{
+  "version": 8,
+  "name": "BOEM offshore wind leases by lessee",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-wind-lease-areas"
+  },
+  "sources": {
+    "boem-wind-lease-areas": {
+      "type": "vector",
+      "url": "pmtiles://../boem-wind-lease-areas.pmtiles",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)"
+    }
+  },
+  "layers": [
+    {
+      "id": "lessee",
+      "type": "fill",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "company"
+          ],
+          "Ocean Wind LLC",
+          "#b2491f",
+          "Vineyard Wind 1 LLC",
+          "#e8a373",
+          "Avangrid Renewables, LLC",
+          "#7a3312",
+          "Invenergy NE Offshore Wind, LLC",
+          "#c9a227",
+          "South Fork Wind, LLC",
+          "#2f6f8f",
+          "Sunrise Wind, LLC",
+          "#3f8f7a",
+          "Virginia Department of Energy",
+          "#8e4b8a",
+          "Atlantic Shores Offshore Wind (ASOW) Project 1, LLC",
+          "#5a2208",
+          "Atlantic Shores Offshore Wind (ASOW) Project 2, LLC",
+          "#d88a5a",
+          "Atlantic Shores Offshore Wind Bight, LLC",
+          "#9a3f17",
+          "#9a9a9a"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "lessee-outline",
+      "type": "line",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "company"
+          ],
+          "Ocean Wind LLC",
+          "#b2491f",
+          "Vineyard Wind 1 LLC",
+          "#e8a373",
+          "Avangrid Renewables, LLC",
+          "#7a3312",
+          "Invenergy NE Offshore Wind, LLC",
+          "#c9a227",
+          "South Fork Wind, LLC",
+          "#2f6f8f",
+          "Sunrise Wind, LLC",
+          "#3f8f7a",
+          "Virginia Department of Energy",
+          "#8e4b8a",
+          "Atlantic Shores Offshore Wind (ASOW) Project 1, LLC",
+          "#5a2208",
+          "Atlantic Shores Offshore Wind (ASOW) Project 2, LLC",
+          "#d88a5a",
+          "Atlantic Shores Offshore Wind Bight, LLC",
+          "#9a3f17",
+          "#9a9a9a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "lessee-dot",
+      "type": "circle",
+      "source": "boem-wind-lease-areas",
+      "source-layer": "boem-wind-lease-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "company"
+          ],
+          "Ocean Wind LLC",
+          "#b2491f",
+          "Vineyard Wind 1 LLC",
+          "#e8a373",
+          "Avangrid Renewables, LLC",
+          "#7a3312",
+          "Invenergy NE Offshore Wind, LLC",
+          "#c9a227",
+          "South Fork Wind, LLC",
+          "#2f6f8f",
+          "Sunrise Wind, LLC",
+          "#3f8f7a",
+          "Virginia Department of Energy",
+          "#8e4b8a",
+          "Atlantic Shores Offshore Wind (ASOW) Project 1, LLC",
+          "#5a2208",
+          "Atlantic Shores Offshore Wind (ASOW) Project 2, LLC",
+          "#d88a5a",
+          "Atlantic Shores Offshore Wind Bight, LLC",
+          "#9a3f17",
+          "#9a9a9a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "company"
+          ],
+          "Ocean Wind LLC",
+          "rgba(255,255,255,0.85)",
+          "Vineyard Wind 1 LLC",
+          "rgba(20,20,20,0.6)",
+          "Avangrid Renewables, LLC",
+          "rgba(255,255,255,0.85)",
+          "Invenergy NE Offshore Wind, LLC",
+          "rgba(20,20,20,0.6)",
+          "South Fork Wind, LLC",
+          "rgba(255,255,255,0.85)",
+          "Sunrise Wind, LLC",
+          "rgba(20,20,20,0.6)",
+          "Virginia Department of Energy",
+          "rgba(255,255,255,0.85)",
+          "Atlantic Shores Offshore Wind (ASOW) Project 1, LLC",
+          "rgba(255,255,255,0.85)",
+          "Atlantic Shores Offshore Wind (ASOW) Project 2, LLC",
+          "rgba(20,20,20,0.6)",
+          "Atlantic Shores Offshore Wind Bight, LLC",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

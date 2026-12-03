@@ -62,6 +62,16 @@ themselves (they wait for `tests/run_all.py`).
 - Add a `iso3` / `sovereign_iso3` column wherever the source names a
   country, so collections join to each other and to the AIS flag state.
 
+## duckdb-spatial limits (this machine's build)
+
+Measured by the BOEM builder: `ST_Distance_Spheroid` and
+`ST_Length_Spheroid` return NaN, `ST_DWithin_Spheroid` is unusable,
+`ST_Distance_Sphere` takes POINT only, and there is no `ST_Subdivide`.
+Work around them: a degree-box prefilter plus `ST_Distance_Sphere` for
+point-to-point, `ST_Transform` to a metric CRS for point-to-line,
+`pyproj.Geod` for lengths and areas, and
+`tools/collections/fisheries_subdivide.py` (shapely) for subdivision.
+
 ## Tiles and styles
 
 - Tiles with tylertoo, never tippecanoe (inherited maintainer decision).

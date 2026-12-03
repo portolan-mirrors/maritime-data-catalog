@@ -133,6 +133,46 @@ noted in the dossier. Retry msi.nga.mil periodically.
   **404 (verified)** — use BOEM's services. BOEM's "planning areas" were
   rescinded 2025-07-30, so only lease outlines are current.
 
+**Built 2026-12-03. Corrections from the build [A]:**
+
+- Both FeatureServer URLs above are confirmed present on BOEM's GIS data page
+  and both services answer. Layer 8 of `Wind_Lease_Boundaries__BOEM_` is
+  `Offshore Wind Lease Outlines`, 52 polygons.
+- **The license is attested, not inferred.** The layer's ArcGIS Online item
+  (`709831444a234968966667d84bcc0357`) carries
+  `licenseInfo: https://www.usa.gov/publicdomain/label/1.0/`, the U.S.
+  Government Works public-domain label, and `accessInformation` naming BOEM's
+  Office of Renewable Energy Programs. `license_url` in the registry pointed at
+  the GIS data page, which states no terms; it now points at the label.
+- **"last file update 2025-02-05" is the file downloads' date, not the
+  service's.** The ArcGIS Online item was last modified 2026-04-03; the newest
+  lease in the release is dated 2024-12-16. BOEM states no cadence for the
+  service.
+- **Not Atlantic-only.** Coverage is the Atlantic, the Pacific (5 lease areas
+  off California) and the Gulf of America (1). The gap statement above reads as
+  if the build-out were Atlantic only.
+- **A `-subdivided` companion is needed after all.** 52 polygons sounded small,
+  but one export-cable easement is a digitised corridor holding 197,057 of the
+  file's 207,496 vertices, so a point-in-polygon probe reads it whole. The
+  companion holds 1,326 parts of at most 256 vertices.
+- **The rescission claim above is wrong as written**, and is kept only so the
+  correction has something to point at. BOEM still publishes planning-area
+  layers on its GIS page. What is attested: a presidential memorandum of
+  2025-01-20 invoked OCSLA section 12(a) to withdraw unleased OCS areas from
+  wind leasing indefinitely, and BOEM rescinded 30 CFR 585.150 — the two-yearly
+  renewable energy leasing schedule — by direct final rule published 2025-08-05,
+  effective 2025-09-04
+  ([FR 2025-14805](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)),
+  which recites that withdrawal. The build decision is unchanged: lease outlines
+  only, because a lease is a property interest a vessel can be inside while a
+  planning area is a proposal.
+- **BOEM's own values are untidy** and are published as they stand: `STATE` has
+  16 spellings for 15 states, including `Massachussets` and `Louisanna/Texas`;
+  `PROJECT_EASEMENT` carries both `TBD` and the typo `TDB`; `FAST41` sometimes
+  holds the literal text `n/a - constructed`. `LEASE_NUMBER` is **not** unique
+  (45 numbers over 52 rows) because an export-cable easement shares its lease's
+  number.
+
 ### 6. `maritime-security/marinecadastre-danger-zones-restricted-areas`
 
 - Source:
