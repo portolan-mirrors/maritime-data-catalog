@@ -1,0 +1,360 @@
+{
+  "collections": [
+    {
+      "id": "osm-water-polygons",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as water vs land (at sea vs on land/in port)",
+      "geometry": "polygon",
+      "source_cache": "osmdata.openstreetmap.de",
+      "source_name": "OpenStreetMap water polygons (split, EPSG:4326)",
+      "source_page": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License (ODbL) 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "Page states: \"Data is copyright OpenStreetMap contributors and available under the ODbL. [More...](/info/license.html)\" Share-alike applies to derived databases. Host usage policy for bulk redistribution is UNVERIFIED.",
+      "attribution": "© OpenStreetMap contributors",
+      "citation": "OpenStreetMap contributors, water-polygons (osmdata.openstreetmap.de)",
+      "release": "UNVERIFIED (regenerated periodically; no date on page)",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Source coastline and water data (OSM).",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "osmdata.openstreetmap.de",
+          "description": "Community mirror that derives and serves OSM water and land polygons as shapefiles.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://osmdata.openstreetmap.de/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "water-polygons-split-4326",
+          "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip",
+          "type": "application/zip",
+          "title": "Water polygons, split, EPSG:4326 (~910 MB)"
+        },
+        {
+          "key": "water-polygons-split-3857",
+          "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-3857.zip",
+          "type": "application/zip",
+          "title": "Water polygons, split, EPSG:3857 (~935 MB)"
+        },
+        {
+          "key": "simplified-water-polygons-split-3857",
+          "href": "https://osmdata.openstreetmap.de/download/simplified-water-polygons-split-3857.zip",
+          "type": "application/zip",
+          "title": "Simplified water polygons, EPSG:3857, for zoom 0-9 (~24 MB)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+          "title": "Dataset page"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "osm-land-polygons",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 2,
+      "join_role": "cross-check land test for points; land/water decision with osm-water-polygons",
+      "geometry": "polygon",
+      "source_cache": "osmdata.openstreetmap.de",
+      "source_name": "OpenStreetMap land polygons (complete, EPSG:4326)",
+      "source_page": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License (ODbL) 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "Same OSM-derived license as osm-water-polygons. Land-polygon page link was not read; the download was HEAD-checked only.",
+      "attribution": "© OpenStreetMap contributors",
+      "citation": "OpenStreetMap contributors, land-polygons (osmdata.openstreetmap.de)",
+      "release": "UNVERIFIED (regenerated periodically; no date on page)",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Source coastline and land data (OSM).",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "osmdata.openstreetmap.de",
+          "description": "Community mirror serving derived land polygons.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://osmdata.openstreetmap.de/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "land-polygons-complete-4326",
+          "href": "https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip",
+          "type": "application/zip",
+          "title": "Land polygons, complete, EPSG:4326 (~927 MB)"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "osm-coastlines",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 2,
+      "join_role": "distance from point to coastline (fallback if NASA dist2coast is not used)",
+      "geometry": "line",
+      "source_cache": "osmdata.openstreetmap.de",
+      "source_name": "OpenStreetMap coastlines (split, EPSG:4326)",
+      "source_page": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License (ODbL) 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "Same OSM-derived license. Coastline page link was not read; the download was HEAD-checked only.",
+      "attribution": "© OpenStreetMap contributors",
+      "citation": "OpenStreetMap contributors, coastlines (osmdata.openstreetmap.de)",
+      "release": "UNVERIFIED (regenerated periodically; no date on page)",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Source coastline data (OSM).",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "osmdata.openstreetmap.de",
+          "description": "Community mirror serving coastline shapefiles.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://osmdata.openstreetmap.de/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "coastlines-split-4326",
+          "href": "https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip",
+          "type": "application/zip",
+          "title": "Coastlines, split, EPSG:4326 (~929 MB)"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "natural-earth-marine-polys",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point with named sea or ocean (coarse)",
+      "geometry": "polygon",
+      "source_cache": "naturalearth.s3.amazonaws.com",
+      "source_name": "Natural Earth 10m marine and ocean polygons",
+      "source_page": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "license": "other",
+      "license_title": "Natural Earth Terms of Use (public domain)",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_note": "Page states: \"All versions of _Natural Earth_ raster + vector map data found on this website are in the public domain.\" Attribution not required.",
+      "attribution": "Made with Natural Earth.",
+      "citation": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+      "release": "Natural Earth 10m physical, current release (exact version UNVERIFIED)",
+      "providers": [
+        {
+          "name": "Natural Earth",
+          "description": "Volunteer-maintained public domain map data.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "ne_10m_geography_marine_polys",
+          "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip",
+          "type": "application/zip",
+          "title": "Marine polygons (named seas), 10m (~0.9 MB)"
+        },
+        {
+          "key": "ne_10m_ocean",
+          "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip",
+          "type": "application/zip",
+          "title": "Ocean polygon, 10m (~3.2 MB)"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "nasa-dist2coast",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point with distance from coast (km)",
+      "geometry": "raster",
+      "source_cache": "pae-paha.pacioos.hawaii.edu",
+      "source_name": "NASA OBPG distance to coast, 0.01 degree (dist2coast_1deg)",
+      "source_page": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+      "license": "other",
+      "license_title": "PacIOOS ERDDAP dataset license attribute (NASA terms UNVERIFIED)",
+      "license_url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+      "license_note": "PROVISIONAL open class: PacIOOS mirror says \"may be used and redistributed for free\" but NASA terms are UNVERIFIED. Hold release until confirmed.",
+      "attribution": "NASA Ocean Biology Processing Group (OBPG); mirrored by PacIOOS (exact wording UNVERIFIED)",
+      "citation": "NASA Ocean Biology Processing Group, dist2coast_1deg (via PacIOOS ERDDAP)",
+      "release": "UNVERIFIED",
+      "providers": [
+        {
+          "name": "NASA Ocean Biology Processing Group",
+          "description": "Producer of the distance-to-coast grid.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://oceancolor.gsfc.nasa.gov/"
+        },
+        {
+          "name": "PacIOOS (University of Hawaii)",
+          "description": "ERDDAP mirror and distribution.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "dist2coast_1deg",
+          "href": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+          "type": "application/x-netcdf",
+          "title": "ERDDAP dataset page (NetCDF grid, variable dist, km); direct download UNVERIFIED"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "gebco-2025-grid",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point with sea-surface depth (m); shallow-water flag",
+      "geometry": "raster",
+      "source_cache": "data.source.coop/ausantarctic/gebco",
+      "source_name": "GEBCO_2025 Grid (15 arc-second, elevation and bathymetry)",
+      "source_page": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid",
+      "license": "other",
+      "license_title": "GEBCO Grid terms of use (public domain)",
+      "license_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "license_note": "GEBCO page states: \"The GEBCO Grid is placed in the public domain and may be used free of charge. Use of the GEBCO Grid indicates that the user accepts the conditions of use and disclaimer information.\" Source Cooperative search summary says 'GEBCO Data Licence, free to use with attribution'; not read on the source page. Reconcile before release.",
+      "attribution": "GEBCO Compilation Group (2025), GEBCO 2025 Grid",
+      "citation": "GEBCO Compilation Group (2025). GEBCO 2025 Grid. DOI for 2025 UNVERIFIED (two DOIs seen; confirm on the GEBCO_2025 release page).",
+      "release": "GEBCO_2025 (released 2025-08-06)",
+      "providers": [
+        {
+          "name": "GEBCO Bathymetric Compilation Group",
+          "description": "Compiles the GEBCO grid under the Seabed 2030 project.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.gebco.net/"
+        },
+        {
+          "name": "Australian Antarctic Division",
+          "description": "Produces the cloud-optimized GeoTIFF mirror on Source Cooperative.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://source.coop/ausantarctic/gebco"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "GEBCO_2025.tif",
+          "href": "https://data.source.coop/ausantarctic/gebco/GEBCO_2025.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "title": "GEBCO 2025 COG on Source Cooperative (3,263,078,317 bytes)"
+        },
+        {
+          "key": "gebco-download-app",
+          "href": "https://download.gebco.net/",
+          "type": "application/x-netcdf",
+          "title": "GEBCO download app (netCDF, GeoTIFF, ESRI ASCII subsets)"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "gfw-distance-from-port",
+      "group": "ports",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point with distance to nearest port (km); hold, prefer derived WPI-based distance",
+      "geometry": "raster",
+      "source_cache": "globalfishingwatch.org",
+      "source_name": "Global Fishing Watch distance from port (static)",
+      "source_page": "https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1",
+      "license": "CC-BY-NC-4.0",
+      "license_title": "Creative Commons Attribution-NonCommercial 4.0 International (site-wide GFW terms; dataset license UNVERIFIED)",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "license_note": "GFW states site and services are for non-commercial use under CC BY-NC 4.0 (per vessel identity page, as summarized). This dataset's own license is UNVERIFIED. A third-party ArcGIS listing shows CC BY-NC-SA 4.0 for a different GFW layer; conflict unresolved. Requires GFW login to download.",
+      "attribution": "Global Fishing Watch (exact wording UNVERIFIED)",
+      "citation": "Global Fishing Watch, distance from port (UNVERIFIED version)",
+      "release": "UNVERIFIED (BigQuery source pipe_static.distance_from_port_20201105)",
+      "providers": [
+        {
+          "name": "Global Fishing Watch",
+          "description": "Producer of the distance-from-port static dataset.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://globalfishingwatch.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "gfw-distance-from-port",
+          "href": "https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1",
+          "type": "text/html",
+          "title": "GFW data download portal entry (login required; format UNVERIFIED)"
+        }
+      ],
+      "license_class": "noncommercial"
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "GEBCO SCUFN Gazetteer of Undersea Feature Names",
+      "url": "https://www.gebco.net/data-products/undersea-feature-names",
+      "verdict": "deferred",
+      "reason": "License not found on GEBCO or NCEI pages (citation required only). Low join value for vessel points (seafloor feature names). Revisit when license confirmed."
+    },
+    {
+      "name": "GEBCO 2024 sub-ice COG on Zenodo (record 15741950)",
+      "url": "https://zenodo.org/records/15741950",
+      "verdict": "rejected",
+      "reason": "Holds the GEBCO 2024 sub-ice grid, not 2025. Zenodo license shown as CC BY 4.0, which is not the GEBCO grid terms. Use GEBCO 2025 from Source Cooperative or gebco.net instead."
+    },
+    {
+      "name": "GEBCO 2025 grid on Source Cooperative (ausantarctic)",
+      "url": "https://source.coop/ausantarctic/gebco",
+      "verdict": "deferred",
+      "reason": "Accepted as gebco-2025-grid. Listed here to note this mirror already hosts GEBCO 2024, 2025 and 2026 COGs; prefer link-only over a 3 GB copy unless a tiling step is planned."
+    }
+  ]
+}

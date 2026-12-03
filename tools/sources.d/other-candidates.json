@@ -1,0 +1,244 @@
+{
+  "collections": [
+    {
+      "id": "noaa-wrecks-obstructions",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "flag points within a buffer of a charted wreck or obstruction (US waters)",
+      "geometry": "point",
+      "source_cache": "nauticalcharts.noaa.gov",
+      "source_name": "NOAA Office of Coast Survey Wrecks and Obstructions Database",
+      "source_page": "https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html",
+      "license": "CC0-1.0",
+      "license_title": "CC0 1.0 Universal (per NOAA Data Catalog license field)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_note": "NOAA data catalog license field lists CC0 1.0 [R, catalog.data.gov]. Data Basin mirrors show CC BY 3.0 [R]. Confirm on the NOAA page before release. Wreck ownership and access law is separate and not resolved by the license.",
+      "attribution": "NOAA Office of Coast Survey",
+      "citation": "NOAA Office of Coast Survey, Wrecks and Obstructions Database (UNVERIFIED version)",
+      "release": "UNVERIFIED (periodic update)",
+      "providers": [
+        {
+          "name": "NOAA Office of Coast Survey",
+          "description": "Maintains the wrecks and obstructions database.",
+          "roles": ["producer", "licensor"],
+          "url": "https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wrecks-obstructions-shapefile",
+          "href": "https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html",
+          "type": "application/zip",
+          "title": "Shapefile download (exact URL UNVERIFIED; listed on source page per search summary)"
+        }
+      ],
+      "links": [
+        {"rel": "about", "href": "https://www.fisheries.noaa.gov/inport/item/70439", "title": "InPort record"}
+      ]
+    },
+    {
+      "id": "sar-regions",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "license_class": "link-only",
+      "join_role": "label point with its search and rescue region name",
+      "geometry": "polygon",
+      "source_cache": "services.arcgis.com/UpqbsAzIhYvD0Asu",
+      "source_name": "Search and Rescue Regions (ArcGIS view)",
+      "source_page": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer",
+      "license": "other",
+      "license_title": "UNVERIFIED (no license text found)",
+      "license_url": "",
+      "license_note": "Service copyright field: \"Australian Maritime Safety Authority, International Maritime Organisation\". No license text found on AMSA or IMO pages. Link-only until terms are read.",
+      "attribution": "Australian Maritime Safety Authority, International Maritime Organisation",
+      "citation": "AMSA and IMO, Search and Rescue Regions (ArcGIS view; version UNVERIFIED)",
+      "release": "UNVERIFIED",
+      "providers": [
+        {
+          "name": "Australian Maritime Safety Authority",
+          "description": "Co-credited producer of the SAR region boundaries.",
+          "roles": ["producer"],
+          "url": "https://www.amsa.gov.au/"
+        },
+        {
+          "name": "International Maritime Organization",
+          "description": "Co-credited producer of the SAR region boundaries.",
+          "roles": ["producer"],
+          "url": "https://www.imo.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "sar-regions-layer-2",
+          "href": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2",
+          "type": "application/json",
+          "title": "ArcGIS FeatureServer layer 2, polygon, 7 features, field Name"
+        }
+      ]
+    },
+    {
+      "id": "nsidc-sea-ice-index",
+      "group": "coast-bathymetry",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label point and date with sea-ice presence or concentration (polar context flag)",
+      "geometry": "raster",
+      "source_cache": "noaadata.apps.nsidc.org/NOAA/G02135",
+      "source_name": "NSIDC Sea Ice Index, Version 4 (G02135)",
+      "source_page": "https://nsidc.org/data/g02135/versions/4",
+      "license": "other",
+      "license_title": "NSIDC citation policy (no formal license; citation required)",
+      "license_url": "https://nsidc.org/about/data-use-and-copyright",
+      "license_note": "NSIDC v4 page: \"As a condition of using these data, you must cite the use of this data set.\" No formal license named. Provisional open class; confirm with NSIDC before redistribution. Data set has been downgraded to a \"Basic\" Level of Service.",
+      "attribution": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index (G02135, Version 4). National Snow and Ice Data Center.",
+      "citation": "Fetterer et al. (2025). Sea Ice Index (G02135, Version 4). [Data Set]. Boulder, Colorado USA: National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50",
+      "release": "Version 4 (AMSR2 input from 2025-01-01 forward)",
+      "providers": [
+        {
+          "name": "National Snow and Ice Data Center",
+          "description": "Distributes the Sea Ice Index.",
+          "roles": ["producer", "licensor"],
+          "url": "https://nsidc.org/"
+        },
+        {
+          "name": "NOAA",
+          "description": "Funds and co-produces the Sea Ice Index (NOAA/NSIDC).",
+          "roles": ["producer"],
+          "url": "https://www.noaa.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "noaa-g02135-root",
+          "href": "https://noaadata.apps.nsidc.org/NOAA/G02135/",
+          "type": "text/html",
+          "title": "HTTPS directory for G02135 (CSV, GeoTIFF, PNG, shapefile)"
+        }
+      ]
+    },
+    {
+      "id": "ramsar-sites",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 2,
+      "license_class": "link-only",
+      "join_role": "label point inside a Ramsar wetland site",
+      "geometry": "polygon",
+      "source_cache": "rsis.ramsar.org",
+      "source_name": "Ramsar Sites Information Service (boundaries and centroids)",
+      "source_page": "https://rsis.ramsar.org/ris-search/",
+      "license": "other",
+      "license_title": "Ramsar licence information (text not extracted)",
+      "license_url": "https://www.ramsar.org/licence-information",
+      "license_note": "Licence page linked from RSIS; text could not be extracted on 2026-12-03. Link-only until the licence is read and confirmed to allow redistribution. Map page states materials are \"as-is and as-available\".",
+      "attribution": "Ramsar Convention Secretariat (exact wording UNVERIFIED)",
+      "citation": "Ramsar Convention Secretariat, Ramsar Sites Information Service (version UNVERIFIED)",
+      "release": "UNVERIFIED (about 2,536 sites per RSIS page)",
+      "providers": [
+        {
+          "name": "Ramsar Convention Secretariat",
+          "description": "Maintains the Ramsar Sites Information Service.",
+          "roles": ["producer", "licensor"],
+          "url": "https://rsis.ramsar.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "ramsar-rsis-download",
+          "href": "https://rsis.ramsar.org/ris-search/",
+          "type": "text/html",
+          "title": "RSIS search and export page (Centroids and Boundaries downloads; formats UNVERIFIED)"
+        }
+      ]
+    },
+    {
+      "id": "unesco-marine-world-heritage",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 3,
+      "license_class": "share-alike",
+      "join_role": "label point inside a marine or coastal World Heritage property",
+      "geometry": "polygon",
+      "source_cache": "data.unesco.org",
+      "source_name": "UNESCO World Heritage List, marine and coastal filter of whc001",
+      "source_page": "https://data.unesco.org/explore/dataset/whc001/export/",
+      "license": "CC-BY-SA-4.0",
+      "license_title": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_note": "DataHub download prompt names CC BY-SA 4.0 [R, search summary; not read on the page]. Confirm exact wording and UNESCO syndication terms (https://whc.unesco.org/en/syndication) before build. Marine selection not defined by UNESCO; needs a derived filter.",
+      "attribution": "UNESCO World Heritage Centre, World Heritage List",
+      "citation": "UNESCO World Heritage Centre, World Heritage List (whc001, DataHub; version UNVERIFIED)",
+      "release": "UNVERIFIED (47th session list, 2025, per IHP-WINS [R])",
+      "providers": [
+        {
+          "name": "UNESCO World Heritage Centre",
+          "description": "Maintains the World Heritage List.",
+          "roles": ["producer", "licensor"],
+          "url": "https://whc.unesco.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "whc001-export",
+          "href": "https://data.unesco.org/explore/dataset/whc001/export/",
+          "type": "text/html",
+          "title": "DataHub export page (CSV, GeoJSON, Shapefile; 50,000-record cap)"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "IMO Particularly Sensitive Sea Areas (PSSA)",
+      "url": "https://www.imo.org/en/ourwork/environment/pages/pssas.aspx",
+      "verdict": "deferred",
+      "reason": "No global IMO GIS or license found. Only national subsets (Dutch Wadden Sea, UK via Marine Scotland OGL) are open; a global set would need derivation from IMO resolutions. Context flag only."
+    },
+    {
+      "name": "ISA DeepData contract areas",
+      "url": "https://www.isa.org.jm/deepdata-database/maps/",
+      "verdict": "rejected",
+      "reason": "ISA page requires written permission for reproduction. Low vessel-traffic value. Link to the ISA viewer only (link-only); do not mirror."
+    },
+    {
+      "name": "Overture Maps base theme (water)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "verdict": "rejected",
+      "reason": "Water is ODbL and derived from OSM; duplicates coast-bathymetry osm-water-polygons with no added value."
+    },
+    {
+      "name": "Overture Maps infrastructure theme",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "verdict": "deferred",
+      "reason": "Theme license not found in the attribution page extract (UNVERIFIED). Features are mostly land-based; offshore coverage not confirmed. Revisit after license check."
+    },
+    {
+      "name": "NOAA ENC / AWOIS (legacy wrecks service)",
+      "url": "https://www.nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html",
+      "verdict": "rejected",
+      "reason": "AWOIS is retired per NOAA; use the current wrecks and obstructions database (accepted as noaa-wrecks-obstructions)."
+    },
+    {
+      "name": "UNESCO DataHub whc001 full list",
+      "url": "https://data.unesco.org/explore/dataset/whc001/export/",
+      "verdict": "deferred",
+      "reason": "Not a marine dataset. Only the marine and coastal filter (accepted as unesco-marine-world-heritage, tier 3) is worth building."
+    },
+    {
+      "name": "Glo-CoH coastal World Heritage dataset (Scientific Data, 2026)",
+      "url": "https://www.nature.com/articles/s41597-026-07758-3",
+      "verdict": "deferred",
+      "reason": "Coastal World Heritage polygons under 20 m AMSL. License not verified in this session. Revisit as a possible alternative to the derived marine filter."
+    },
+    {
+      "name": "Marine Scotland IMO MARPOL/PSSA 1:1M (UK)",
+      "url": "https://marine.gov.scot/?q=maps%2F575",
+      "verdict": "deferred",
+      "reason": "UK-only subset, Open Government Licence per search summary. Consider only if a UK-specific PSSA layer is needed."
+    }
+  ]
+}

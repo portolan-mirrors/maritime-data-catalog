@@ -1,0 +1,146 @@
+# Coast, land/water and bathymetry sources
+
+Research date: 2026-12-03
+
+Provenance tags: **[A]** attested on producer page (URL). **[R]** researched from another page (URL). **UNVERIFIED** not confirmed.
+
+## TL;DR
+
+- Build first: **OSM water polygons** (land/water classification for every AIS point; ODbL, group `coast-bathymetry`, license_class `share-alike`) and the **GEBCO 2025 grid** (depth at point; public domain per gebco.net, group `coast-bathymetry`, license_class `open`). Both are large; subdivide or pre-tile before joins.
+- Build second, coarse: **Natural Earth marine polygons** (named sea areas, public domain, group `maritime-zones`), and **NASA distance-to-coast** (1 km-ish distance raster, group `coast-bathymetry`, held pending NASA's formal terms).
+- Defer: **GEBCO SCUFN gazetteer** (license unresolved; low join value for vessel points).
+- Noncommercial only: **GFW distance-from-port** raster (CC BY-NC 4.0 site-wide; this dataset's own license UNVERIFIED). Mirror only with clear notice, or derive distance-to-port from World Port Index / OSM ports instead.
+- Do not build a GEBCO copy from the Zenodo record: it is the GEBCO **2024** sub-ice COG, not 2025.
+
+## OpenStreetMap water and land polygons
+
+- Publisher: OpenStreetMap, served via osmdata.openstreetmap.de (community-run mirror of OSM-derived coastline polygons).
+- Landing: https://osmdata.openstreetmap.de/data/water-polygons.html [A]
+- Downloads (HEAD 200 on 2026-12-03, sizes from Content-Length) [A for water page; [R] for land and coastlines via HEAD only]:
+  - `https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip` (910 MB) [A]
+  - `https://osmdata.openstreetmap.de/download/water-polygons-split-3857.zip` (935 MB) [A link on page; size R]
+  - `https://osmdata.openstreetmap.de/download/simplified-water-polygons-split-3857.zip` (24 MB) [A link on page; size R]. Page describes it as "Simplified polygons, use for zoom level 0-9."
+  - `https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip` (927 MB) [R]
+  - `https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip` (HEAD 200) [R]
+  - `https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip` (929 MB) [R]
+- Format: ESRI Shapefile, zipped. Geometry: polygon. CRS: EPSG:4326 and EPSG:3857 variants.
+- Version: the page does not state a release date. Regeneration cadence: UNVERIFIED (earlier notes say roughly daily; not confirmed on the page).
+- License: "Data is copyright OpenStreetMap contributors and available under the ODbL. [More...](/info/license.html)" [A, https://osmdata.openstreetmap.de/data/water-polygons.html]. ODbL share-alike applies to derived databases. Group `coast-bathymetry`; license_class `share-alike`.
+- Attribution: "© OpenStreetMap contributors" [R, standard OSM attribution; confirm wording on https://www.openstreetmap.org/copyright].
+- AIS-join notes:
+  - Label: a point inside a water polygon is "water"; inside land is "land". Use water polygons for "at sea" vs "in port/on land" classification; use land polygons as a cross-check.
+  - Water polygons are the complement of land within the coastline data. Coastline-derived polygons can be invalid or self-touching at tile borders; run `make_valid` before indexing.
+  - Antimeridian and 0-360 handling: UNVERIFIED for these files. Test a point at lon 179.9 and -179.9 before building. The 4326 split files are the usual base; reproject only once.
+  - Large polygons: the ocean polygons span whole basins. Split into tiles (the split files already do this) before any spatial join; index with a GeoParquet bbox column.
+- Proposed collections: `coast-bathymetry/osm-water-polygons` (tier 1), `coast-bathymetry/osm-coastlines` (tier 2, line, used for distance-to-coast only if the NASA raster is not used), optional `coast-bathymetry/osm-land-polygons` (tier 2, same license as water).
+- Open questions:
+  - Confirm whether `osmdata.openstreetmap.de` permits bulk redistribution of its mirror. The OSM license permits redistribution with ODbL terms, but the host's own usage policy is UNVERIFIED.
+  - Confirm regeneration cadence and the release/date stamp to put in `release`.
+
+## Natural Earth marine and ocean polygons
+
+- Publisher: Natural Earth (volunteer-maintained; naturalearthdata.com).
+- Landing: https://www.naturalearthdata.com/downloads/10m-physical-vectors/ [A]
+- Downloads (HEAD 200 on 2026-12-03):
+  - `https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip` (3.2 MB) [R]
+  - `https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip` (0.94 MB) [R]
+  - `https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/` lists `ne_10m_ocean.zip`, `ne_10m_ocean_scale_rank.zip`, and `ocean_label_points.zip` [A, landing page].
+  - The page lists `marine_polys.zip` (named seas, "marine areas") [A, landing page]. The `10m-geography-marine-polys` page path returned 404; the S3 file above is used as the source URL.
+- Format: ESRI Shapefile, zipped. Geometry: polygon (ocean and named marine areas).
+- Version: Natural Earth 10m physical, current release. Exact version tag UNVERIFIED.
+- License: "All versions of _Natural Earth_ raster + vector map data found on this website are in the public domain." [A, https://www.naturalearthdata.com/about/terms-of-use/]. "Crediting the authors is unnecessary." [A, same page]. Group `maritime-zones`; license_class `open`; SPDX: `other` (public domain dedication, not a named SPDX id).
+- Attribution: not required. Suggested: "Made with Natural Earth." [A, same page].
+- AIS-join notes:
+  - `ne_10m_geography_marine_polys` gives named seas and gulfs (e.g. "North Sea", "Gulf of Aden"). Use it to label a point with a named sea, not for EEZ or port logic.
+  - The 10m ocean polygon is coarse for coastal points (tens of metres of error near coasts). Do not use it to decide "in port" or "at anchorage."
+  - Fine for the coarse "named sea" and "open ocean" labels only.
+- Proposed collection: `maritime-zones/natural-earth-marine-polys` (tier 2).
+- Open questions: none blocking. Confirm the exact file that carries named marine areas (`marine_polys.zip` vs `ne_10m_geography_marine_polys.zip`) before the build.
+
+## NASA OBPG distance to coast (dist2coast)
+
+- Publisher: NASA Ocean Biology Processing Group (OBPG). Mirrored by PacIOOS ERDDAP.
+- Landing: https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html [A]
+- Download/API: ERDDAP griddap, for example `https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc` (not tested; UNVERIFIED). NASA's original file source: UNVERIFIED.
+- Format: NetCDF (ERDDAP grid), variable `dist` (distance to nearest coastline, km), dimensions [latitude][longitude].
+- Geometry: raster, 0.01° resolution after bilinear interpolation of a 0.04° base grid. Stated uncertainty: up to 1 km [A, same page].
+- Version: UNVERIFIED. Check the `dataset` page's date stamp before release.
+- License (as stated on the PacIOOS mirror, not on NASA): "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies. Neither the data Contributor, University of Hawaii, PacIOOS, NOAA, State of Hawaii nor the United States Government, nor any of their employees or contractors, makes any warranty..." [A, PacIOOS ERDDAP page, `license` attribute]. Group `coast-bathymetry`, license_class `open` **only if** NASA's own terms agree; otherwise hold. License SPDX: `other`. The earlier lead "free to use and redistribute" is not a formal license.
+- Attribution: NASA Ocean Biology Processing Group (OBPG); cite PacIOOS ERDDAP per their attribute. Exact wording UNVERIFIED.
+- AIS-join notes:
+  - Label: "distance from coast, km". Use as a feature on vessel points (e.g. under 5 km = coastal). Not a land/water test.
+  - 0.01° cells (~1 km) are coarse near ports; combine with the OSM water polygon for the land/water decision.
+  - The grid is global 0-360 or -180..180 depending on the variant; UNVERIFIED for this dataset.
+- Proposed collection: `coast-bathymetry/nasa-dist2coast` (tier 2, raster, license pending).
+- Open questions: confirm NASA's exact terms; whether to mirror (raster is small) or only link.
+
+## GEBCO_2025 Grid (global bathymetry, land and ice elevation)
+
+- Publisher: GEBCO Bathymetric Compilation Group, under the Seabed 2030 project, with the UK NERC and IHO.
+- Landing: https://www.gebco.net/data-products/gridded-bathymetry-data [A]
+- Release page: https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid [A], and release note https://www.gebco.net/news/release-gebco2025-grid [A] (release date 6 Aug 2025 [A]).
+- Downloads:
+  - Official: download app https://download.gebco.net/ [A]; OPeNDAP and CEDA netCDF [A, data products page].
+  - Source Cooperative mirror (cloud-optimized GeoTIFF, produced by the Australian Antarctic Division): `https://data.source.coop/ausantarctic/gebco/GEBCO_2025.tif` (3,263,078,317 bytes, ~3.04 GiB) [A, https://source.coop/ausantarctic/gebco, file listing]. A STAC item `GEBCO_2025.stac-item.json` is in the same product [A].
+  - Sub-ice variant COG on Source Cooperative under giswqs: UNVERIFIED (the search result said it is on `https://source.coop/giswqs/gebco-bathymetry`; the page loads but the file list is not confirmed).
+- Format: GeoTIFF (COG) on Source Cooperative; netCDF on GEBCO/CEDA. Grid: 15 arc-second (≈450 m), EPSG:4326 [A, release note for "15 arc-second interval grid"].
+- Version: GEBCO_2025 (released 6 Aug 2025). GEBCO_2026 also exists [A, data products page, and Source Cooperative listing].
+- License: "The GEBCO Grid is placed in the public domain and may be used free of charge. Use of the GEBCO Grid indicates that the user accepts the conditions of use and disclaimer information." [A, https://www.gebco.net/data-products/gridded-bathymetry-data, "Terms of use"]. Group `coast-bathymetry`; license_class `open`; SPDX: `other`.
+  - **Reconcile:** the search summary for Source Cooperative says "GEBCO Data Licence — free to use with attribution." That wording was not read on the Source Cooperative page and the URL `https://www.gebco.net/data-products/gridded-bathymetry-data/gebco-data-licence` returned 404. Treat the GEBCO site's "public domain" wording as controlling, with the citation below. README on Source Cooperative: not read (UNVERIFIED).
+  - Zenodo record 15741950 is listed as `cc-by-4.0`, but its file is `gebco_2024_sub_ice_cog.tif` (4.49 GB, published 2025-06-26). It is the **2024** grid, not 2025. Do not use it as the 2025 source. Its license is not the GEBCO grid license; treat it as a separate third-party mirror.
+- Attribution / citation: "GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid..." [A]. For 2025, the matching form is "GEBCO Compilation Group (2025), GEBCO 2025 Grid" [R, Source Cooperative search summary]. **Two different DOIs are in circulation** for the 2025 grid. The DOI on the GEBCO 2026 page (10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa) is attested for 2026 only. Confirm the GEBCO_2025 DOI on the 2025 release page before citing (UNVERIFIED).
+- AIS-join notes:
+  - Label: depth in metres (negative below sea level; positive above). Use to tag a point as "shallow (< 20 m, port/anchorage risk)", "deep open water", or "on land". Use the OSM water polygon for the water test; use GEBCO for depth.
+  - Resolution is ~450 m. Shallow-water points near reefs can be wrong; flag as approximate.
+  - The sub-ice variant is only relevant for Greenland and Antarctica; the sea-surface variant is correct for vessel points.
+  - Size: ~3 GB GeoTIFF. Do not inline in a join; sample by point with windowed reads or tile to a PMTiles/COG overview for the browser.
+  - Antimeridian: GEBCO is -180..180; a point at lon 179.9 is valid; test near 180.
+- Proposed collection: `coast-bathymetry/gebco-2025-grid` (tier 1, raster).
+- Open questions:
+  - Confirm the 2025 DOI and whether the Source Cooperative mirror's license note matches the GEBCO site's public domain statement.
+  - Whether to mirror (3 GB) or link to Source Cooperative (already hosts 2024, 2025, and 2026). Recommend link-only with a `source_assets` pointer, unless a COG tiling step is planned.
+
+## GEBCO SCUFN Gazetteer of Undersea Feature Names
+
+- Publisher: GEBCO Sub-Committee on Undersea Feature Names (SCUFN), hosted via IHO DCDB and NOAA NCEI.
+- Landing: https://www.gebco.net/data-products/undersea-feature-names [A]
+- Access: ArcGIS REST, OGC WFS; spreadsheet and shapefile download via the IHO DCDB viewer [A, same page]. Item: https://noaa.maps.arcgis.com/home/item.html?id=f09d579c68b84c5184fef1ac69ea7b24 [R].
+- Format: shapefile, spreadsheet, WFS/REST. Geometry: point (feature position) [R].
+- Version: the 2026-11-17 update is referenced on the ArcGIS Hub item [R, search summary]. UNVERIFIED.
+- License: **UNVERIFIED.** The GEBCO page gives a required citation: "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net" [A]. No license statement was found on the GEBCO or NCEI pages. A WHG mirror lists CC BY 4.0, but that describes the WHG copy, not the IHO release.
+- AIS-join notes: points only, and feature names are for seafloor features (ridges, seamounts). Low join value for vessel points. Could label a point as "within X km of a named seamount," but that is not a maritime-operations need.
+- Decision: **deferred** (listed in `assessed_sources`). Revisit when the license is confirmed.
+
+## GFW distance from port (raster)
+
+- Publisher: Global Fishing Watch.
+- Landing: https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1 [A, page loads; data text not extracted]. Portal: https://data-portal.globalfishingwatch.org/ [R].
+- Download route: log in to the GFW data download portal and select the dataset [R, GFW FAQ, search summary]. BigQuery source table: `pipe_static.distance_from_port_20201105` [R, World Bank reproducibility package, search summary]. Not a public raster URL found.
+- Format: raster per the lead; BigQuery table in the GFW source. UNVERIFIED which format the portal serves.
+- Version: 2020-11-05 table name suggests a 2020 snapshot. UNVERIFIED.
+- License: the GFW site-wide terms state "non-commercial use only in accordance with the Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license" [R, https://globalfishingwatch.org/faqs/... vessel identity page, as summarized]. This dataset's specific license: **UNVERIFIED**. A third-party ArcGIS listing of a GFW fishing layer shows CC BY-NC-SA 4.0, which conflicts. Group `ports`; license_class `noncommercial`.
+- AIS-join notes:
+  - Label: km from nearest port. Good for "near port" features when the port list is incomplete.
+  - Derived alternative: distance to World Port Index points (public domain, see the other-candidates dossier) computed in this repo. Prefer that to avoid a noncommercial dependency.
+- Proposed collection: `ports/gfw-distance-from-port` (tier 2, raster). Hold until the portal's license is read.
+- Open questions:
+  - Read the GFW data download portal's terms for this specific dataset.
+  - Whether a distance-to-port derived collection (in group `derived`, built from WPI and OSM ports) is better than mirroring GFW.
+
+## Cross-cutting notes for the join
+
+- Order of checks per AIS point: (1) OSM water test; (2) if land, distance to coast (NASA or OSM coastline); (3) if water, GEBCO depth; (4) named sea (Natural Earth); (5) distance to port (derived or GFW).
+- Store every polygon collection as GeoParquet with a bbox column and a spatial index; subdivide the OSM ocean polygons if join time exceeds the target.
+- Keep ODbL-derived outputs in `share-alike` class. A derived join result that includes OSM geometry inherits ODbL.
+
+## Summary table
+
+| Source | Group | Tier | Geometry | License | Status |
+|---|---|---|---|---|---|
+| OSM water polygons | coast-bathymetry (share-alike) | 1 | polygon | ODbL [A] | build |
+| OSM coastlines | coast-bathymetry (share-alike) | 2 | line | ODbL [A, page] | build if needed |
+| Natural Earth marine polys | maritime-zones (open) | 2 | polygon | public domain [A] | build |
+| NASA dist2coast | coast-bathymetry (open, provisional) | 2 | raster | UNVERIFIED (PacIOOS attr only) | hold until NASA terms |
+| GEBCO 2025 grid | coast-bathymetry (open) | 1 | raster | public domain [A] | build or link |
+| GEBCO SCUFN gazetteer | coast-bathymetry (open, unverified) | 3 | point | UNVERIFIED | deferred |
+| GFW distance from port | ports (noncommercial) | 2 | raster | CC BY-NC 4.0 (site, [R]) | hold; derive instead |
