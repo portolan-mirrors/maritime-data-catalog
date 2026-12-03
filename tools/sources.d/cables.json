@@ -1,0 +1,295 @@
+{
+ "collections": [
+  {
+   "id": "telegeography-cables",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 2,
+   "join_role": "label point near submarine telecom cable (schematic route)",
+   "geometry": "line",
+   "source_cache": "telegeography-cables",
+   "source_name": "TeleGeography Submarine Cable Map - cables",
+   "source_page": "https://www.submarinecablemap.com/",
+   "license": "CC-BY-NC-SA-3.0",
+   "license_title": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported",
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+   "license_note": "Stated in forks of the (now 404) official GitHub README; no license text on the live site or API. Confirm with TeleGeography before publishing. ShareAlike applies to derivatives.",
+   "attribution": "Submarine Cable Map data (c) TeleGeography, submarinecablemap.com, CC BY-NC-SA 3.0",
+   "citation": "TeleGeography. Submarine Cable Map. https://www.submarinecablemap.com/",
+   "release": "2026-11-18 (API Last-Modified)",
+   "providers": [
+    {
+     "name": "TeleGeography",
+     "description": "Publisher of the Submarine Cable Map",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.submarinecablemap.com/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "cable-geo",
+     "href": "https://www.submarinecablemap.com/api/v3/cable/cable-geo.json",
+     "type": "application/geo+json",
+     "title": "Cable routes (735 MultiLineString features)"
+    },
+    {
+     "key": "cable-index",
+     "href": "https://www.submarinecablemap.com/api/v3/cable/all.json",
+     "type": "application/json",
+     "title": "Cable id/name index; per-cable detail at /api/v3/cable/<id>.json"
+    }
+   ],
+   "license_class": "noncommercial"
+  },
+  {
+   "id": "telegeography-landing-points",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 2,
+   "join_role": "label point near cable landing point",
+   "geometry": "point",
+   "source_cache": "telegeography-landing-points",
+   "source_name": "TeleGeography Submarine Cable Map - landing points",
+   "source_page": "https://www.submarinecablemap.com/",
+   "license": "CC-BY-NC-SA-3.0",
+   "license_title": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported",
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+   "license_note": "As for telegeography-cables.",
+   "attribution": "Submarine Cable Map data (c) TeleGeography, submarinecablemap.com, CC BY-NC-SA 3.0",
+   "citation": "TeleGeography. Submarine Cable Map. https://www.submarinecablemap.com/",
+   "release": "2026-11-18 (API Last-Modified)",
+   "providers": [
+    {
+     "name": "TeleGeography",
+     "description": "Publisher of the Submarine Cable Map",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.submarinecablemap.com/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "landing-point-geo",
+     "href": "https://www.submarinecablemap.com/api/v3/landing-point/landing-point-geo.json",
+     "type": "application/geo+json",
+     "title": "Landing points (1,929 Point features)"
+    }
+   ],
+   "license_class": "noncommercial"
+  },
+  {
+   "id": "noaa-submarine-cables-us",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 1,
+   "join_role": "label point near charted submarine cable in US waters",
+   "geometry": "line",
+   "source_cache": "noaa-submarine-cables-us",
+   "source_name": "NOAA OCM Submarine Cables (MarineCadastre)",
+   "source_page": "https://www.fisheries.noaa.gov/inport/item/66190",
+   "license": "other",
+   "license_title": "US Government work, public domain (17 U.S.C. 105)",
+   "license_url": "https://www.marinecadastre.gov/about/disclaimer.html",
+   "license_note": "No formal license on the InPort record; hub states the information is public domain in the US. Data use constraint: 'For coastal and ocean planning.' Some inputs (NASCA) may carry third-party rights (UNVERIFIED).",
+   "attribution": "NOAA Office for Coastal Management (OCM), Submarine Cables, MarineCadastre.gov",
+   "citation": "NOAA Office for Coastal Management. Submarine Cables. InPort 66190.",
+   "release": "data through 2024-09-30; file 2025-02-19",
+   "providers": [
+    {
+     "name": "NOAA Office for Coastal Management",
+     "description": "Compiler and publisher",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://marinecadastre.gov/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "shapefile",
+     "href": "https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip",
+     "type": "application/zip",
+     "title": "Shapefile zip (8.0 MB)"
+    },
+    {
+     "key": "featureserver",
+     "href": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer",
+     "type": "application/json",
+     "title": "ArcGIS FeatureServer"
+    }
+   ],
+   "license_class": "open"
+  },
+  {
+   "id": "emodnet-telecom-cables",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 2,
+   "join_role": "label point near telecom cable (actual routes, Europe)",
+   "geometry": "line",
+   "source_cache": "emodnet-telecom-cables",
+   "source_name": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes",
+   "source_page": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "license": "CC-BY-4.0",
+   "license_title": "Creative Commons Attribution 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_note": "Record text: 'Creative Commons CC-BY 4.0'; 'The data originator is Cogea Srl.' Partial national coverage.",
+   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (BSH, Shom, CICA, IOI-MOC, UK OGA), CC BY 4.0",
+   "citation": "EMODnet Human Activities. Cables, Telecommunication, Actual Routes. Cogea Srl.",
+   "release": "revised 2026-11-02",
+   "providers": [
+    {
+     "name": "Cogea Srl for EMODnet Human Activities",
+     "description": "Aggregator",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://emodnet.ec.europa.eu/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "wfs",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs",
+     "type": "application/xml",
+     "title": "WFS; layers emodnet:bshcontiscables, cicacables, shomcables, sigcables, maltacables, ukfibrecables"
+    }
+   ],
+   "license_class": "open"
+  },
+  {
+   "id": "emodnet-power-cables",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 2,
+   "join_role": "label point near power cable (actual routes, Europe)",
+   "geometry": "line",
+   "source_cache": "emodnet-power-cables",
+   "source_name": "EMODnet Human Activities, Cables, Power, Actual Routes",
+   "source_page": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc",
+   "license": "CC-BY-4.0",
+   "license_title": "Creative Commons Attribution 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_note": "Same record text as telecom cables; providers BSH, Shom, NVE.",
+   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (BSH, Shom, NVE), CC BY 4.0",
+   "citation": "EMODnet Human Activities. Cables, Power, Actual Routes. Cogea Srl.",
+   "release": "revised 2026-11-02",
+   "providers": [
+    {
+     "name": "Cogea Srl for EMODnet Human Activities",
+     "description": "Aggregator",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://emodnet.ec.europa.eu/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "wfs",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs",
+     "type": "application/xml",
+     "title": "WFS; layers emodnet:pcablesbshcontis, pcablesshom, pcablesnve"
+    }
+   ],
+   "license_class": "open"
+  },
+  {
+   "id": "osm-submarine-cables",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 2,
+   "join_role": "label point near OSM-mapped submarine cable / landing station (low confidence)",
+   "geometry": "line",
+   "source_cache": "osm-submarine-cables",
+   "source_name": "OpenStreetMap submarine cables and landing stations",
+   "source_page": "https://wiki.openstreetmap.org/wiki/Tag:telecom%3Dcable_landing_station",
+   "license": "ODbL-1.0",
+   "license_title": "Open Database License 1.0",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_note": "Filter: communication=line|power=cable with location=underwater; seamark:type=cable_submarine; telecom=cable_landing_station (61 features). Keep in openstreetmap group.",
+   "attribution": "(c) OpenStreetMap contributors",
+   "citation": "OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+   "release": "extract date at build time",
+   "providers": [
+    {
+     "name": "OpenStreetMap contributors",
+     "description": "Crowd-sourced map data",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.openstreetmap.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "planet",
+     "href": "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf",
+     "type": "application/octet-stream",
+     "title": "Planet PBF (large; use a regional extract or Overpass)"
+    }
+   ],
+   "license_class": "share-alike"
+  },
+  {
+   "id": "osm-cable-areas",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 3,
+   "join_role": "label point inside charted cable area (no-anchoring zone)",
+   "geometry": "polygon",
+   "source_cache": "osm-submarine-cables",
+   "source_name": "OSM seamark:type=cable_area",
+   "source_page": "https://wiki.openstreetmap.org/wiki/Key:seamark:type",
+   "license": "ODbL-1.0",
+   "license_title": "Open Database License 1.0",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_note": "Only 137 features globally (taginfo 2026-12-03).",
+   "attribution": "(c) OpenStreetMap contributors",
+   "citation": "OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+   "release": "extract date at build time",
+   "providers": [
+    {
+     "name": "OpenStreetMap contributors",
+     "description": "Crowd-sourced map data",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.openstreetmap.org/"
+    }
+   ],
+   "source_assets": [],
+   "license_class": "share-alike"
+  }
+ ],
+ "assessed_sources": [
+  {
+   "name": "NOAA Charted Submarine Cables (InPort 57238)",
+   "url": "https://www.fisheries.noaa.gov/inport/item/57238",
+   "verdict": "rejected",
+   "reason": "Derived from 2010 ENCs; superseded by the OCM Submarine Cables product."
+  },
+  {
+   "name": "EMODnet telecommunication cables (schematic routes)",
+   "url": "https://data.europa.eu/data/datasets/emodnet_human_activities_cables_schematic",
+   "verdict": "rejected",
+   "reason": "Stylised paths, not real routes; TeleGeography covers the same cables globally."
+  },
+  {
+   "name": "lintaojlu/submarine_cable_information (GitHub crawl of TeleGeography)",
+   "url": "https://github.com/lintaojlu/submarine_cable_information",
+   "verdict": "rejected",
+   "reason": "Third-party crawl of TeleGeography data; use the producer API instead."
+  }
+ ]
+}

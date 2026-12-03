@@ -1,0 +1,308 @@
+{
+ "collections": [
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "nga-asam",
+   "tier": 1,
+   "join_role": "label point near reported piracy/hostile-act incident (historical)",
+   "geometry": "point",
+   "license_class": "open",
+   "source_cache": "nga-asam",
+   "source_name": "NGA Anti-Shipping Activity Messages (ASAM)",
+   "source_page": "https://msi.nga.mil/Piracy",
+   "license": "other",
+   "license_title": "US Government work, public domain",
+   "license_url": "https://www.usa.gov/government-works",
+   "license_note": "Public-domain status from secondary sources; not confirmed on a producer page (msi.nga.mil unreachable). Archive reported frozen; endpoint /api/publications/asam reported retired. Descriptions may name crew/vessels.",
+   "attribution": "Source: National Geospatial-Intelligence Agency, Anti-Shipping Activity Messages",
+   "citation": "NGA. Anti-Shipping Activity Messages (ASAM) database. https://msi.nga.mil/Piracy",
+   "release": "UNVERIFIED (frozen archive; date range unknown)",
+   "providers": [
+    {
+     "name": "National Geospatial-Intelligence Agency",
+     "description": "Publisher of ASAM",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://msi.nga.mil/Piracy"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "piracy-page",
+     "href": "https://msi.nga.mil/Piracy",
+     "type": "text/html",
+     "title": "ASAM landing page; shapefile zip ASAM_shp.zip served via /api/media (URL unconfirmed)"
+    },
+    {
+     "key": "old-api",
+     "href": "https://msi.nga.mil/api/publications/asam?output=json",
+     "type": "application/json",
+     "title": "Retired JSON API (expected 404)"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "nga-asam-subregions",
+   "tier": 2,
+   "join_role": "label point with ASAM subregion",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "nga-asam",
+   "source_name": "ASAM subregion polygons (via hrbrmstr/asam)",
+   "source_page": "https://github.com/hrbrmstr/asam",
+   "license": "other",
+   "license_title": "Derived from NGA public-domain polygons; repo license unclear (README MIT badge, GitHub 'Other')",
+   "license_url": "https://github.com/hrbrmstr/asam",
+   "license_note": "Confirm polygons match NGA's official subregions; prefer NGA's own copy if the shapefile zip includes them.",
+   "attribution": "National Geospatial-Intelligence Agency; via hrbrmstr/asam",
+   "citation": "hrbrmstr. asam R package. https://github.com/hrbrmstr/asam",
+   "release": "2019-11-04 (last push)",
+   "providers": [
+    {
+     "name": "National Geospatial-Intelligence Agency",
+     "description": "Original ASAM subregions",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://msi.nga.mil/Piracy"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "subregions",
+     "href": "https://raw.githubusercontent.com/hrbrmstr/asam/master/subregions.geojson",
+     "type": "application/geo+json",
+     "title": "ASAM subregions GeoJSON"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "imb-piracy-reports",
+   "tier": 3,
+   "join_role": "none (metadata-only pointer to IMB piracy reports)",
+   "geometry": "none",
+   "license_class": "link-only",
+   "source_cache": "imb-piracy-reports",
+   "source_name": "ICC IMB Piracy Reporting Centre",
+   "source_page": "https://icc-ccs.org/piracy-reporting-centre/",
+   "license": "other",
+   "license_title": "No license; rights reserved (UNVERIFIED)",
+   "license_url": "https://icc-ccs.org/",
+   "license_note": "Terms page not read this session. No API or download known. Alternatives: nga-asam, ReCAAP.",
+   "attribution": "ICC International Maritime Bureau",
+   "citation": "ICC IMB Piracy Reporting Centre. https://icc-ccs.org/piracy-reporting-centre/",
+   "release": "live",
+   "providers": [
+    {
+     "name": "ICC International Maritime Bureau",
+     "description": "Piracy Reporting Centre",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://icc-ccs.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "live-map",
+     "href": "https://icc-ccs.org/piracy-reporting-centre/live-piracy-map/",
+     "type": "text/html",
+     "title": "Live piracy map"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "recaap-incidents",
+   "tier": 3,
+   "join_role": "none (metadata-only pointer to ReCAAP incident reports)",
+   "geometry": "none",
+   "license_class": "link-only",
+   "source_cache": "recaap-incidents",
+   "source_name": "ReCAAP ISC incident reports",
+   "source_page": "https://www.recaap.org/reports",
+   "license": "other",
+   "license_title": "All rights reserved",
+   "license_url": "https://www.recaap.org/terms",
+   "license_note": "Terms: 'Any rights not expressly granted herein are reserved.' No API or dataset; PDFs only.",
+   "attribution": "ReCAAP Information Sharing Centre",
+   "citation": "ReCAAP ISC. Incident reports. https://www.recaap.org/reports",
+   "release": "weekly (latest seen 24-30 Nov 2026)",
+   "providers": [
+    {
+     "name": "ReCAAP Information Sharing Centre",
+     "description": "Asia piracy and armed robbery reporting",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.recaap.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "reports",
+     "href": "https://www.recaap.org/reports",
+     "type": "text/html",
+     "title": "Weekly/monthly/annual reports (PDF)"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "jwc-listed-areas-digitized",
+   "tier": 2,
+   "join_role": "label point inside JWC hull war/piracy listed area",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "jwc-listed-areas",
+   "source_name": "JWC Listed Areas circulars (hand-digitized)",
+   "source_page": "https://www.lmalloyds.com/LMA/Underwriting/Marine/Joint_War_Committee/LMA/Underwriting/Marine/Joint_War_Committee.aspx",
+   "license": "other",
+   "license_title": "Derived from published coordinates; circular copyright not stated",
+   "license_url": "https://www.lmalloyds.com/",
+   "license_note": "Circular text gives vertex coordinates (JWLA-033 read). Hand-digitized derivative, not official, not for underwriting. Legal position UNVERIFIED; consider asking LMA. Country entries should reference Marine Regions territorial seas.",
+   "attribution": "Digitized from Joint War Committee Listed Areas circular (LMA/IUA); not official",
+   "citation": "Joint War Committee. Listed Areas JWLA-033 (3 Mar 2026), JWLA-035 (16 Sep 2026).",
+   "release": "JWLA-035 2026-09-16 (re-pull before build)",
+   "providers": [
+    {
+     "name": "Joint War Committee (LMA/IUA)",
+     "description": "Publisher of Listed Areas circulars",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.lmalloyds.com/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "jwla-033",
+     "href": "https://www.skuld.com/493346/contentassets/ff2fb147fe834e62bd931883ebe2a2d5/jwc-listed-areas---hull-war-piracy-terrorism-and-related-perils---3-march-26.pdf",
+     "type": "application/pdf",
+     "title": "JWLA-033, 3 March 2026 (Skuld copy)"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "mdat-gog-vra-approx",
+   "tier": 3,
+   "join_role": "label point inside approximate MDAT-GoG voluntary reporting area",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "mdat-gog-vra",
+   "source_name": "MDAT-GoG VRA (rounded coordinates, hand-digitized)",
+   "source_page": "https://www.register-iri.com/wp-content/uploads/MG-2-11-14.pdf",
+   "license": "other",
+   "license_title": "Derived from published coordinates; no license stated",
+   "license_url": "https://www.register-iri.com/wp-content/uploads/MG-2-11-14.pdf",
+   "license_note": "Five vertices rounded to whole degrees; authoritative chart UKHO Q6114. Mark approximate.",
+   "attribution": "Digitized from MDAT-GoG VRA coordinates as published in RMI Marine Guideline MG 2-11-14; approximate",
+   "citation": "Republic of the Marshall Islands. Marine Guideline MG 2-11-14 (Jan 2023).",
+   "release": "2023-01",
+   "providers": [
+    {
+     "name": "MDAT-GoG (French and UK navies)",
+     "description": "VRA operator",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://gog-mdat.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "guideline",
+     "href": "https://www.register-iri.com/wp-content/uploads/MG-2-11-14.pdf",
+     "type": "application/pdf",
+     "title": "RMI MG 2-11-14 with VRA coordinates"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "ukmto-vra-approx",
+   "tier": 3,
+   "join_role": "label point inside approximate UKMTO voluntary reporting area",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "ukmto-vra",
+   "source_name": "UKMTO VRA (approximate, from text description)",
+   "source_page": "https://www.ukmto.org/-/media/ukmto/products/20260911-ukmto_vra_overview.pdf",
+   "license": "other",
+   "license_title": "Derived from a published text description; no license stated",
+   "license_url": "https://www.ukmto.org/",
+   "license_note": "Official definition is on UKHO chart Q6099; no coordinates confirmed. UKMTO PDF returned 403. Build only as a labelled approximation.",
+   "attribution": "Approximate, after UKMTO Voluntary Reporting Area description",
+   "citation": "UKMTO. VRA overview. https://www.ukmto.org/",
+   "release": "2026-09-11 (PDF date, unread)",
+   "providers": [
+    {
+     "name": "UK Maritime Trade Operations",
+     "description": "VRA operator",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.ukmto.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "vra-overview",
+     "href": "https://www.ukmto.org/-/media/ukmto/products/20260911-ukmto_vra_overview.pdf",
+     "type": "application/pdf",
+     "title": "UKMTO VRA overview (403 to scripted fetch)"
+    }
+   ]
+  }
+ ],
+ "assessed_sources": [
+  {
+   "name": "IMO GISIS piracy and armed robbery module",
+   "url": "https://gisis.imo.org/",
+   "verdict": "rejected",
+   "reason": "Login-gated."
+  },
+  {
+   "name": "MSCHOA / BMP5 High Risk Area",
+   "url": "https://www.maritimeglobalsecurity.org/media/1038/bmp5-high_res.pdf",
+   "verdict": "deferred",
+   "reason": "HRA defined on UKHO chart Q6099, not by coordinates; only fragmentary 2019 coordinates in press."
+  },
+  {
+   "name": "Kaggle ASAM copy (mirfanazam)",
+   "url": "https://www.kaggle.com/datasets/mirfanazam/anti-shipping-activity",
+   "verdict": "deferred",
+   "reason": "Fallback only; license and date range unread. Prefer NGA zip."
+  },
+  {
+   "name": "Georeferenced dataset of maritime piracy in the Gulf of Guinea 2010-2021",
+   "url": "https://www.nature.com/articles/s41597-023-02706-x",
+   "verdict": "deferred",
+   "reason": "Scientific Data paper dataset (595 attacks); data license not read."
+  },
+  {
+   "name": "MDAT-GoG incident data",
+   "url": "https://gog-mdat.org/",
+   "verdict": "rejected",
+   "reason": "No public download found; site TLS error on fetch."
+  }
+ ]
+}
