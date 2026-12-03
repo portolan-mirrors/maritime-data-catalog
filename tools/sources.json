@@ -1,0 +1,73 @@
+{
+  "_comment": "The catalog registry: the groups (subcatalogs), the featured collections, and the per-source facts the generated metadata states. Every per-source fact (providers, license, license_class, attribution, citation, source page) lives here or in tools/sources.d/ and nowhere else. 'built': true means a builder exists at tools/collections/build_<id>.py and the collection is published.",
+  "_collections_comment": "The collection entries live one file per theme under tools/sources.d/, so builders written in parallel never edit the same file. marcommon.registry() merges them into this file's 'collections' list at read time, which is why this list is empty: adding an entry here as well would duplicate it. Add a new collection to the tools/sources.d/ file for its theme.",
+  "_groups_comment": "Subcatalogs are split by theme, not by license, because a reader navigates by theme ('I need ports'). Licenses are made prominent instead: every collection carries a 'license_class' (open, share-alike, noncommercial, link-only), the root and group READMEs carry a Licenses table generated from it, and every collection carries a 'license:<class>' STAC keyword. See AGENTS.md 'Catalog shape' and 'Licenses: prominent, not structural'.",
+  "_featured_comment": "The collections the root catalog points a new reader at, in order. make_catalog.py links each one as a 'related' link on the root catalog, names it in the root description, and lists it in the 'Which collection do I want?' table of the root README. 'when' states the reason to pick it over the other. An id that is not built yet is skipped, so an entry can be added before its builder exists. The first entry's published path is derived/maritime-zones-lookup; it is built last, after the collections it reads.",
+  "featured": [
+    {
+      "id": "maritime-zones-lookup",
+      "when": "one flat, subdivided polygon table of every maritime zone the catalog knows of, with zone_id, zone_kind, name and sovereign, for the common question: which zone is this vessel position in? It is a convenience over the source collections, never a replacement, and it holds no non-commercial input, so anyone can use it."
+    },
+    {
+      "id": "marineregions-eez",
+      "when": "the exclusive economic zones as their producer publishes them, with every attribute of the source. Use this, not the lookup, when you need the EEZ attributes themselves or need to cite the producer's own version."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "maritime-zones",
+      "title": "Maritime zones",
+      "source_page": "https://www.marineregions.org/downloads.php",
+      "description": "Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, IHO sea areas, MARPOL emission control areas, Longhurst provinces and marine ecoregions. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are mostly open, with two non-commercial exceptions (the IHO sea areas and the Longhurst provinces) that must stay out of any derived layer meant for general use."
+    },
+    {
+      "slug": "protected-areas",
+      "title": "Marine protected areas",
+      "source_page": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
+      "description": "Where fishing, anchoring or transit is restricted for conservation: marine protected areas, Ramsar wetlands, UNESCO marine World Heritage sites and the regional inventories. The best-known global set, the [World Database on Protected Areas](https://www.protectedplanet.net/), forbids redistribution, so it is here as a `link-only` collection: the metadata and a link to the producer's own download, and a pointer to the open alternatives in this group. Read each collection's license line before you use it; this is the group where the terms vary most."
+    },
+    {
+      "slug": "ports",
+      "title": "Ports, harbours and anchorages",
+      "source_page": "https://msi.nga.mil/Publications/WPI",
+      "description": "Where a vessel stops: port and harbour points and polygons, designated anchorage areas, and named anchorages derived from vessel behaviour. A port call in an AIS track is a position inside one of these, so the shapes matter as much as the names. The public-domain [NGA World Port Index](https://msi.nga.mil/Publications/WPI) is the global spine; OpenStreetMap adds harbour geometry under the share-alike ODbL, and the Global Fishing Watch anchorages are non-commercial."
+    },
+    {
+      "slug": "infrastructure",
+      "title": "Offshore infrastructure",
+      "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+      "description": "The fixed things in the water: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and wrecks and obstructions. A vessel loitering near one of these is a different event from a vessel loitering in open water. Coverage is regional for the authoritative sources (EMODnet for Europe, BOEM for the Gulf of Mexico, NOAA for US waters); the global cable map is non-commercial, and OpenStreetMap fills gaps under the ODbL."
+    },
+    {
+      "slug": "shipping-traffic",
+      "title": "Shipping traffic",
+      "source_page": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+      "description": "Where ships actually go, and where they are told to go: traffic density rasters, designated fairways and shipping lanes, traffic separation schemes, and the chokepoints the world's trade passes through. Use the density rasters as a prior on a sparse AIS feed, and the fairways and separation schemes to tell a vessel following the rules from one that is not."
+    },
+    {
+      "slug": "maritime-security",
+      "title": "Maritime security",
+      "source_page": "https://msi.nga.mil/Piracy",
+      "description": "Piracy and armed-robbery incidents, and the areas the industry lists as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the one open global incident set with coordinates; the other reporting centres publish reports but forbid redistribution of the underlying data, so they are `link-only` here. The risk-area polygons are published as prose and chart coordinates, not as data, so the collections that carry them are explicitly approximations and say in their README how they were digitised."
+    },
+    {
+      "slug": "fisheries",
+      "title": "Fishing areas",
+      "source_page": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+      "description": "The reporting and management grids fisheries data is published against: FAO major fishing areas, the competence areas of the regional fishery bodies, and the CCAMLR statistical areas for the Southern Ocean. Every fisheries statistic is reported by one of these areas, so this is the group that lets a vessel track be compared with a catch or effort figure."
+    },
+    {
+      "slug": "coast-bathymetry",
+      "title": "Coast and bathymetry",
+      "source_page": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid",
+      "description": "Where the water is and how deep it gets: water and land polygons, coastlines, distance to the nearest shore, and the global bathymetric grid. Distance to shore and depth are the two covariates almost every vessel analysis wants, and the land and water polygons are what tells a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike; the grids are open."
+    },
+    {
+      "slug": "derived",
+      "title": "Derived: products built here",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "description": "Products this catalog computes from the others: the flat `maritime-zones-lookup` table that answers 'which zone is this position in' in one join, and the distance rasters. Each collection lists every input and its license, and carries the most restrictive class of its inputs. Non-commercial inputs are kept out of `maritime-zones-lookup` on purpose, so the featured layer stays usable by anyone."
+    }
+  ],
+  "collections": []
+}
