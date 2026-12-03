@@ -3,13 +3,13 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "fisheries/fao-major-fishing-areas",
   "title": "FAO major fishing areas",
-  "description": "The grid every capture-fishery statistic is reported against: FAO's 370 Major Fishing Areas for Statistical Purposes, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries \"arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies\", drawn so that they \"coincide with the areas of competence of other fishery commissions when existing\" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of at most 256 vertices for fast point-in-polygon joins. For the North-East Atlantic, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) subdivide Area 27 much further than FAO does.",
+  "description": "The grid every capture-fishery statistic is reported against: FAO's Major Fishing Areas for Statistical Purposes as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries \"arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies\", drawn so that they \"coincide with the areas of competence of other fishery commissions when existing\" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).",
   "license": "CC-BY-4.0",
   "keywords": [
     "fisheries",
@@ -63,15 +63,19 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:44:54Z",
+  "updated": "2026-12-03T22:58:43Z",
   "assets": {
     "data": {
-      "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",
-      "type": "application/zip",
-      "title": "FAO_AREAS_ERASE shapefile (WFS)",
+      "href": "./fao-major-fishing-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FAO major fishing areas, GeoParquet (polygons, all five levels)",
       "roles": [
-        "source"
-      ]
+        "data"
+      ],
+      "file:size": 15376033,
+      "file:checksum": "1220500229247f27714b4eb957699248c95f905b215db9e6a921110c7e13cdcfde90",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 370
     },
     "pmtiles": {
       "href": "./fao-major-fishing-areas.pmtiles",
@@ -142,7 +146,15 @@
       "file:size": 1050,
       "file:checksum": "122029d70c63fa3d9654ab4929ad15aee3eb0bf2b4808670b664f89bffcfc6124fc0"
     },
-    "data-nocoastline": {
+    "source-shapefile": {
+      "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",
+      "type": "application/zip",
+      "title": "FAO_AREAS_ERASE shapefile (WFS), the download this collection is built from",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-nocoastline": {
       "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_NOCOASTLINE&outputFormat=application/json",
       "type": "application/geo+json",
       "title": "FAO_AREAS_NOCOASTLINE GeoJSON (WFS)",
@@ -194,7 +206,7 @@
       "href": "./fao-major-fishing-areas-subdivided.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "FAO major fishing areas, subdivided for point-in-polygon joins",
-      "description": "The same areas, cut into parts of at most 256 vertices each along the longer side of each part's bounding box, so a point-in-polygon join reads few bytes per probe. 29,950 rows, mean 89.4 vertices. Columns: `fao_id`, `fao_code`, `area_level`, `area_level_rank`, `status`, `name_en`, `ocean`, `area_code`, `subarea_code`, `division_code`, `subdivision_code`, `subunit_code`, `is_leaf` (all as in the main file), `part_index` (0-based part number within the area) and `geometry` + `bbox`. Aggregate by `fao_code` to get back one row per area. The un-subdivided file stays the default asset.",
+      "description": "The same areas, cut along the longer side of each part's bounding box until a part holds at most 256 vertices, so a point-in-polygon join reads few bytes per probe. 29,950 rows, mean 89.4 vertices and 305 at most (one sliver part stops at the recursion limit above 256). Columns: `fao_id`, `fao_code`, `area_level`, `area_level_rank`, `status`, `name_en`, `ocean`, `area_code`, `subarea_code`, `division_code`, `subdivision_code`, `subunit_code`, `is_leaf` (all as in the main file), `part_index` (0-based part number within the area) and `geometry` + `bbox`. Aggregate by `fao_code` to get back one row per area. The un-subdivided file stays the default asset.",
       "roles": [
         "data"
       ],
@@ -352,7 +364,7 @@
     {
       "name": "subocean",
       "type": "string",
-      "description": "Source column `SUBOCEAN`. [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) defines it only as \"Subocean\" and lists no values, so **the meaning is not published**. Held as text; the values that occur are `1`, `2`, `3`, `4`, `9`, `5`, `10`, `6`, `7`, `8`, `11`. Each major area carries exactly one value, and each value sits inside one `ocean`. Read `subocean_label` to see what each one groups, and do not build logic on an assumed meaning."
+      "description": "Source column `SUBOCEAN`. [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) defines it only as \"Subocean\" and lists no values, so **the meaning is not published**. Held as text; the values that occur are `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`. Each major area carries exactly one value, and each value sits inside one `ocean`. Read `subocean_label` to see what each one groups, and do not build logic on an assumed meaning."
     },
     {
       "name": "subocean_label",
@@ -392,7 +404,7 @@
     {
       "name": "vertex_count",
       "type": "int64",
-      "description": "Derived. `ST_NPoints` of the geometry, from 189,075 down to a few dozen, mean 6757. 299 rows hold more than 256 vertices, which is why the `fao-major-fishing-areas-subdivided.parquet` companion asset exists."
+      "description": "Derived. `ST_NPoints` of the geometry, from 189,075 down to a few dozen, mean 6,757. 299 rows hold more than 256 vertices, which is why the `fao-major-fishing-areas-subdivided.parquet` companion asset exists."
     },
     {
       "name": "geometry",

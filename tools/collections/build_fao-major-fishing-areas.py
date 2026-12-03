@@ -325,6 +325,7 @@ def facts(sub: dict) -> dict:
     f["draft"] = rows(f"SELECT fao_code, area_level, name_en FROM '{p}' WHERE status = 'draft' "
                       "ORDER BY fao_code")
     f["leaf"] = rows(f"SELECT count(*) FROM '{p}' WHERE is_leaf")[0][0]
+    f["area27"] = rows(f"SELECT count(*) FROM '{p}' WHERE area_code = '27'")[0][0]
     f["name_null"] = rows(f"SELECT count(*) FROM '{p}' WHERE name_en IS NULL")[0][0]
     f["name_null_codes"] = [r[0] for r in rows(f"SELECT fao_code FROM '{p}' "
                                                "WHERE name_en IS NULL ORDER BY 1")]
@@ -364,8 +365,8 @@ def levels_table(f) -> str:
 
 def description(f) -> str:
     return (
-        f"The grid every capture-fishery statistic is reported against: FAO's "
-        f"{f['n']:,} Major Fishing Areas for Statistical Purposes, marine areas only, in "
+        f"The grid every capture-fishery statistic is reported against: FAO's Major Fishing "
+        f"Areas for Statistical Purposes as {f['n']:,} polygons, marine areas only, in "
         f"five nested levels from the {f['level_counts']['MAJOR']} major areas down to "
         f"{f['level_counts']['SUBUNIT']} sub-units. FAO's record calls the boundaries "
         "\"arbitrary areas, the boundaries of which were determined in consultation with "
@@ -377,10 +378,12 @@ def description(f) -> str:
         "with its FAO area code and name, and to compare a track against a reported catch "
         f"or effort figure. The levels overlap by design, so one position matches up to five "
         f"rows; the [agent guide](AGENTS.md) shows how to pick one. A companion "
-        f"`{SUBDIV.name}` holds the same areas cut into parts of at most {MAX_VERTICES} "
-        "vertices for fast point-in-polygon joins. For the North-East Atlantic, "
-        f"[ICES statistical areas and rectangles]({ICES_README}) subdivide Area 27 much "
-        "further than FAO does."
+        f"`{SUBDIV.name}` holds the same areas cut into parts of about {MAX_VERTICES} "
+        "vertices for fast point-in-polygon joins. Inside Area 27, "
+        f"[ICES statistical areas and rectangles]({ICES_README}) add the 0.5 by 1 degree "
+        "statistical rectangle grid European catch returns use, which FAO does not publish, "
+        f"and a non-overlapping partition of the same codes ({f['area27']:,} of these "
+        "rows sit inside Area 27)."
     )
 
 
@@ -521,7 +524,7 @@ vertices each)
 - **The levels overlap.** A point matches up to one row per level
   ({f['n']:,} rows for {f['level_counts']['MAJOR']} major areas). Always state the level you
   want: `WHERE area_level = 'MAJOR'`, or `WHERE is_leaf`, or take `max(area_level_rank)`.
-- `{f['status_counts'].get('draft', 0)}` rows are `status = 'draft'` and are not endorsed by
+- {f['status_counts'].get('draft', 0)} rows have `status = 'draft'` and are not endorsed by
   CWP. Add `AND status = 'endorsed'` when the result feeds a statistic.
 - `name_en` is null on {f['name_null']:,} rows. Use `coalesce(name_en, fao_code)` for a label.
 - `subocean` is an integer FAO does not define. `subocean_label` is this catalog's derived
@@ -600,9 +603,9 @@ What each undefined `subocean` value groups:
 ```sql
 SELECT subocean, ocean, subocean_label,
        string_agg(DISTINCT area_code, ', ' ORDER BY area_code) AS major_areas,
-       count(*) AS rows
+       count(*) AS n
 FROM read_parquet('{url}')
-GROUP BY ALL
+GROUP BY subocean, ocean, subocean_label
 ORDER BY ocean, CAST(subocean AS INTEGER);
 ```
 
@@ -616,8 +619,9 @@ first and GDAL does not apply that axis order here), runs `ST_MakeValid`, decode
 derives `subocean_label`, `is_leaf`, `area_level_rank` and `vertex_count`, then runs
 `gpio sort hilbert --add-bbox --geoparquet-version 2.0 --compression zstd`. The subdivided
 companion is cut with `tools/collections/fisheries_subdivide.py`, which splits each polygon
-along the longer side of its bounding box until every part holds at most {MAX_VERTICES}
-vertices. Tiles:
+along the longer side of its bounding box until a part holds at most {MAX_VERTICES} vertices
+or 24 splits have run. One sliver part reaches that split limit with
+{sub['max_vertices']:,} vertices; every other part is at or under {MAX_VERTICES}. Tiles:
 
 ```
 {tiles['command']}
@@ -636,7 +640,8 @@ def columns(f) -> list[dict]:
     status = ", ".join(f"`{k}` ({STATUS_DESC[k]}, {f['status_counts'].get(k, 0):,} rows)"
                        for k in STATUS_DESC)
     oceans = ", ".join(f"`{k}` ({v:,} rows)" for k, v in f["ocean_counts"].items())
-    subocean_values = ", ".join(f"`{l.split()[1]}`" for l in f["subocean_labels"])
+    subocean_values = ", ".join(
+        f"`{v}`" for v in sorted({int(l.split()[1]) for l in f["subocean_labels"]}))
     cat = f"[FAO's feature catalogue for the layer]({FEATURE_CATALOGUE})"
     return [
         {"name": "fao_id", "type": "string", "description":
@@ -747,9 +752,10 @@ def columns(f) -> list[dict]:
 
 
 SUBDIV_COL_NOTE = (
-    "The same areas, cut into parts of at most {mv} vertices each along the longer side of "
-    "each part's bounding box, so a point-in-polygon join reads few bytes per probe. "
-    "{rows:,} rows, mean {mean:.1f} vertices. Columns: "
+    "The same areas, cut along the longer side of each part's bounding box until a part holds "
+    "at most {mv} vertices, so a point-in-polygon join reads few bytes per probe. "
+    "{rows:,} rows, mean {mean:.1f} vertices and {max:,} at most (one sliver part stops at "
+    "the recursion limit above {mv}). Columns: "
     "`fao_id`, `fao_code`, `area_level`, `area_level_rank`, `status`, `name_en`, `ocean`, "
     "`area_code`, `subarea_code`, `division_code`, `subdivision_code`, `subunit_code`, "
     "`is_leaf` (all as in the main file), `part_index` (0-based part number within the area) "
@@ -779,7 +785,8 @@ def main() -> int:
             "type": "application/vnd.apache.parquet",
             "title": "FAO major fishing areas, subdivided for point-in-polygon joins",
             "description": SUBDIV_COL_NOTE.format(mv=MAX_VERTICES, rows=sub["rows"],
-                                                  mean=sub["mean_vertices"]),
+                                                  mean=sub["mean_vertices"],
+                                                  max=sub["max_vertices"]),
             "roles": ["data"],
             "file:size": SUBDIV.stat().st_size,
             "file:checksum": checksum(SUBDIV),

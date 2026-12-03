@@ -50,7 +50,7 @@ Areas per level and subarea:
 ```sql
 SELECT subarea, area_level, count(*) AS n, round(sum(area_km2)) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/ices-statistical-areas/ices-statistical-areas.parquet')
-GROUP BY ALL
+GROUP BY subarea, area_level
 ORDER BY CAST(subarea AS INTEGER), area_level;
 ```
 
@@ -60,11 +60,11 @@ the join the collection exists for:
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, lon, lat) AS (
-  VALUES (227123456, 3.0, 54.5),     -- southern North Sea
+  VALUES (227123456, 3.5, 54.5),     -- southern North Sea
          (265123456, 18.5, 56.5),    -- Baltic, east of Gotland
          (235123456, -5.5, 50.0),    -- western Channel
          (257123456, 15.0, 69.5),    -- Norwegian Sea
-         (251123456, -20.0, 64.5)    -- Icelandic waters
+         (251123456, -24.5, 64.0)    -- Icelandic waters
 )
 SELECT v.mmsi, a.area_full, a.area_27, a.area_level, r.ices_name
 FROM vessels v
@@ -81,7 +81,7 @@ makes it cheap:
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, lon, lat) AS (
-  VALUES (227123456, 3.0, 54.5),
+  VALUES (227123456, 3.5, 54.5),
          (265123456, 18.5, 56.5),
          (235123456, -5.5, 50.0)
 )

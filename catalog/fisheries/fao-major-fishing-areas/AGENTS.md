@@ -26,7 +26,7 @@ vertices each)
 - **The levels overlap.** A point matches up to one row per level
   (370 rows for 19 major areas). Always state the level you
   want: `WHERE area_level = 'MAJOR'`, or `WHERE is_leaf`, or take `max(area_level_rank)`.
-- `17` rows are `status = 'draft'` and are not endorsed by
+- 17 rows have `status = 'draft'` and are not endorsed by
   CWP. Add `AND status = 'endorsed'` when the result feeds a statistic.
 - `name_en` is null on 5 rows. Use `coalesce(name_en, fao_code)` for a label.
 - `subocean` is an integer FAO does not define. `subocean_label` is this catalog's derived
@@ -54,7 +54,7 @@ exists for. `WHERE area_level = 'MAJOR'` keeps it to one row per position:
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, lon, lat) AS (
-  VALUES (227123456, 3.0, 54.5),     -- southern North Sea
+  VALUES (227123456, 3.5, 54.5),     -- southern North Sea
          (412345678, 122.5, 31.0),   -- East China Sea
          (431234567, 145.0, 40.0),   -- off Honshu
          (701234567, -58.0, -45.0),  -- Patagonian shelf
@@ -75,7 +75,7 @@ prunes most of the file:
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH vessels(mmsi, lon, lat) AS (
-  VALUES (227123456, 3.0, 54.5),
+  VALUES (227123456, 3.5, 54.5),
          (265123456, 18.5, 56.5),
          (235123456, -5.5, 50.0)
 )
@@ -96,7 +96,7 @@ Every level that contains one position, coarsest first:
 INSTALL spatial; LOAD spatial;
 SELECT fao_code, area_level, area_level_desc, status, name_en
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas.parquet')
-WHERE ST_Contains(geometry, ST_Point(3.0, 54.5))
+WHERE ST_Contains(geometry, ST_Point(3.5, 54.5))
 ORDER BY area_level_rank;
 ```
 
@@ -105,9 +105,9 @@ What each undefined `subocean` value groups:
 ```sql
 SELECT subocean, ocean, subocean_label,
        string_agg(DISTINCT area_code, ', ' ORDER BY area_code) AS major_areas,
-       count(*) AS rows
+       count(*) AS n
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas.parquet')
-GROUP BY ALL
+GROUP BY subocean, ocean, subocean_label
 ORDER BY ocean, CAST(subocean AS INTEGER);
 ```
 
@@ -121,8 +121,9 @@ first and GDAL does not apply that axis order here), runs `ST_MakeValid`, decode
 derives `subocean_label`, `is_leaf`, `area_level_rank` and `vertex_count`, then runs
 `gpio sort hilbert --add-bbox --geoparquet-version 2.0 --compression zstd`. The subdivided
 companion is cut with `tools/collections/fisheries_subdivide.py`, which splits each polygon
-along the longer side of its bounding box until every part holds at most 256
-vertices. Tiles:
+along the longer side of its bounding box until a part holds at most 256 vertices
+or 24 splits have run. One sliver part reaches that split limit with
+305 vertices; every other part is at or under 256. Tiles:
 
 ```
 tylertoo tiles fao-major-fishing-areas.parquet fao-major-fishing-areas.pmtiles --layer-name fao-major-fishing-areas --max-zoom 8 --name "FAO major fishing areas" --description "FAO Major Fishing Areas for Statistical Purposes: 370 polygons across five nested levels, marine areas only" --attribution "(c) FAO" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --feature-order area_level_rank:asc --include-property fao_id --include-property fao_code --include-property area_level --include-property area_level_desc --include-property area_level_rank --include-property status --include-property status_desc --include-property name_en --include-property ocean --include-property subocean --include-property subocean_label --include-property area_code --include-property subarea_code --include-property division_code --include-property is_leaf

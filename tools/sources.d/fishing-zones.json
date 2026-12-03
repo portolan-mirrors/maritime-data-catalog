@@ -33,13 +33,13 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-shapefile",
           "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",
           "type": "application/zip",
-          "title": "FAO_AREAS_ERASE shapefile (WFS)"
+          "title": "FAO_AREAS_ERASE shapefile (WFS), the download this collection is built from"
         },
         {
-          "key": "data-nocoastline",
+          "key": "source-nocoastline",
           "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_NOCOASTLINE&outputFormat=application/json",
           "type": "application/geo+json",
           "title": "FAO_AREAS_NOCOASTLINE GeoJSON (WFS)"
@@ -183,8 +183,8 @@
       "source_page": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
       "license": "other",
       "license_title": "ICES Data Policy (not an SPDX licence)",
-      "license_url": "https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
-      "license_note": "The GeoNetwork record states only, verbatim: \"Data is available under the terms of the ICES Data Policy.\" That is not an SPDX licence, so `license` stays `other`. The policy itself is now partly read (2026-12-03): the ICES Data Policy page at https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx states \"All public data are under the Creative Commons (CC BY 4.0) licence\" and lists the exclusions from public access as RDBES/RDB/InterCatch commercial catch data, VMS and logbook data, some NGO-sourced biodiversity data, and the Vulnerable Marine Ecosystems portal. Statistical areas are in none of those categories, so CC BY 4.0 is the reading taken here, and no clause restricting redistribution of data was found. The ICES Spatial Facility terms (https://gis.ices.dk/sf/index.html) add the user obligations, verbatim: \"ICES Spatial datasets are freely available for download\"; \"Data sources must be duly acknowledged\"; \"Correct and appropriate data interpretation is solely the responsibility of data users\"; \"Data Users must not expressly or otherwise imply ICES substantiation of their work, results, conclusions and/or recommendations\"; minimum citation \"ICES Spatial Facility, ICES, Copenhagen.\" STILL PROVISIONAL: the full policy document behind doi:10.17895/ices.pub.8883 could not be retrieved (the figshare landing page returns HTTP 403), so the clause-by-clause text is unread. CONFIRM with accessions@ices.dk before upload. Fallback if the answer restricts mirroring: EMODnet serves `emodnet:icesareas` under CC BY 4.0 on its Human Activities WFS; build from there and keep the ICES record as the citation.",
+      "license_url": "https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+      "license_note": "The GeoNetwork record states only, verbatim: \"Data is available under the terms of the ICES Data Policy.\" That is not an SPDX licence, so `license` stays `other`. The policy itself is now partly read (2026-12-03): the [ICES Data Policy page](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx) states \"All public data are under the Creative Commons (CC BY 4.0) licence\" and lists the exclusions from public access as RDBES/RDB/InterCatch commercial catch data, VMS and logbook data, some NGO-sourced biodiversity data, and the Vulnerable Marine Ecosystems portal. Statistical areas are in none of those categories, so CC BY 4.0 is the reading taken here, and no clause restricting redistribution of data was found. Note that the policy page must be fetched from the `www` host; the bare `ices.dk` host returns the ICES homepage. The [ICES Spatial Facility terms](https://gis.ices.dk/sf/index.html) add the user obligations, verbatim: \"ICES Spatial datasets are freely available for download\"; \"Data sources must be duly acknowledged\"; \"Correct and appropriate data interpretation is solely the responsibility of data users\"; \"Data Users must not expressly or otherwise imply ICES substantiation of their work, results, conclusions and/or recommendations\"; minimum citation \"ICES Spatial Facility, ICES, Copenhagen.\" STILL PROVISIONAL: the full policy document behind [doi:10.17895/ices.pub.8883](https://doi.org/10.17895/ices.pub.8883) could not be retrieved (the figshare landing page returns HTTP 403), so the clause-by-clause text is unread. CONFIRM with accessions@ices.dk before upload. Fallback if the answer restricts mirroring: EMODnet serves `emodnet:icesareas` under CC BY 4.0 on its Human Activities WFS; build from there and keep the ICES record as the citation.",
       "attribution": "ICES Spatial Facility, ICES, Copenhagen.",
       "citation": "ICES. ICES Statistical Areas (edition 20051103). ICES Spatial Facility, ICES, Copenhagen. Retrieved <DD Month YYYY> from https://gis.ices.dk/shapefiles/ICES_areas.zip",
       "release": "record edition 20051103; files ICES_Areas_20160601_cut_dense_3857 and StatRec_map_Areas_Full_20170124, both zips Last-Modified 2025-05-05",

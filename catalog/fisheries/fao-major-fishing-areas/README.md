@@ -4,7 +4,7 @@
 
 License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode).
 
-The grid every capture-fishery statistic is reported against: FAO's 370 Major Fishing Areas for Statistical Purposes, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries "arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies", drawn so that they "coincide with the areas of competence of other fishery commissions when existing" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of at most 256 vertices for fast point-in-polygon joins. For the North-East Atlantic, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) subdivide Area 27 much further than FAO does.
+The grid every capture-fishery statistic is reported against: FAO's Major Fishing Areas for Statistical Purposes as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries "arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies", drawn so that they "coincide with the areas of competence of other fishery commissions when existing" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).
 
 Release: FAO edition **2026.1.0** (published 2008-02-15, last revised 2026-02-02, per the
 [GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Layer `fifao:FAO_AREAS_ERASE`, described by FAO as "FAO statistical areas
@@ -32,7 +32,7 @@ fifth level, `SUBUNIT`, which the handbook text does not mention.
 ## The levels overlap
 
 This is the quirk that decides every query. A row at one level covers the same water as its
-parent, so a point matches one row per level. A probe at 3.0 E, 54.5 N returns `27` (MAJOR), `27.4` (SUBAREA), `27.4.b` (DIVISION).
+parent, so a point matches one row per level. A probe at 3.5 E, 54.5 N returns `27` (MAJOR), `27.4` (SUBAREA), `27.4.b` (DIVISION).
 Join on the level you want, or filter to `is_leaf` for the finest area that contains the
 point. The [agent guide](AGENTS.md) carries both recipes.
 
@@ -107,7 +107,7 @@ Only marine areas are here. FAO also publishes 8 major **inland** fishing areas 
   constitutional status of any country, territory or sea area or concerning the delimitation
   of frontiers or boundaries."
 - **Large polygons.** 2,500,190 vertices in total, up to 189,075 on one
-  row, mean 6757; 299 rows hold more than 256. That is
+  row, mean 6,757; 299 rows hold more than 256. That is
   why `fao-major-fishing-areas-subdivided.parquet` exists: 29,950 parts, at most
   305 vertices each, mean 89.4.
 - **Antimeridian.** FAO already splits at 180 degrees: 772 polygon parts and
@@ -143,6 +143,7 @@ according to any new boundary". Raise a correction with FAO through the
 
 | Asset | File | Size |
 |---|---|---|
+| GeoParquet | [`fao-major-fishing-areas.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas.parquet) | 15.4 MB |
 | PMTiles | [`fao-major-fishing-areas.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas.pmtiles) | 16.7 MB |
 | GeoParquet | [`fao-major-fishing-areas-subdivided.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas-subdivided.parquet) | 14.3 MB |
 
@@ -166,7 +167,7 @@ Producer: [FAO Fisheries and Aquaculture Division](https://www.fao.org/fishery/e
 Original source: [FAO Major Fishing Areas for Statistical Purposes (FAO_AREAS_ERASE)](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28).
 Original files:
 
-- [FAO_AREAS_ERASE shapefile (WFS)](https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP)
+- [FAO_AREAS_ERASE shapefile (WFS), the download this collection is built from](https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP)
 - [FAO_AREAS_NOCOASTLINE GeoJSON (WFS)](https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_NOCOASTLINE&outputFormat=application/json)
 - [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs)
 - [FAO GeoNetwork record (edition 2026.1.0, licence, abstract, revision history)](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)
@@ -182,5 +183,5 @@ Attribution: *(c) FAO*
 
 Cite as: *FAO. 2024. FAO Major Fishing Areas for Statistical Purposes. In: FAO Fisheries and Aquaculture Division [online]. Accessed on <DD Month YYYY>. https://www.fao.org/fishery/geonetwork?uuid=ac02a460-da52-11dc-9d70-0017f293bd28 License: CC-BY 4.0*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names, the .dbf read as ISO-8859-1 and converted to UTF-8, the coordinates flipped to (longitude, latitude) because the shapefile's .prj declares latitude as the first axis, and ST_MakeValid on every polygon. No row is dropped and no attribute value is changed. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

@@ -3,8 +3,8 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "fisheries/ices-statistical-areas",
@@ -42,7 +42,7 @@
       "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
     }
   ],
-  "attribution": "International Council for the Exploration of the Sea (ICES)",
+  "attribution": "ICES Spatial Facility, ICES, Copenhagen.",
   "extent": {
     "spatial": {
       "bbox": [
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:45:05Z",
+  "updated": "2026-12-03T22:57:09Z",
   "assets": {
     "data": {
       "href": "./ices-statistical-areas.parquet",
@@ -162,6 +162,38 @@
         "source"
       ]
     },
+    "mapserver": {
+      "href": "https://gis.ices.dk/gis/rest/services/ICES_reference_layers/ICES_Areas/MapServer",
+      "type": "text/html",
+      "title": "ICES Areas MapServer (the live service behind the shapefiles)",
+      "roles": [
+        "source"
+      ]
+    },
+    "statrec-coding": {
+      "href": "https://www.ices.dk/data/maps/Pages/ICES-statistical-rectangles.aspx",
+      "type": "text/html",
+      "title": "ICES statistical rectangles: the rectangle coding system this collection quotes",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-policy": {
+      "href": "https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+      "type": "text/html",
+      "title": "ICES Data Policy (the CC BY 4.0 statement and its exclusions)",
+      "roles": [
+        "source"
+      ]
+    },
+    "spatial-facility-terms": {
+      "href": "https://gis.ices.dk/sf/index.html",
+      "type": "text/html",
+      "title": "ICES Spatial Facility: availability, user obligations and minimum citation",
+      "roles": [
+        "source"
+      ]
+    },
     "emodnet-wfs": {
       "href": "https://ows.emodnet-humanactivities.eu/wfs",
       "type": "application/xml",
@@ -256,7 +288,7 @@
     },
     {
       "rel": "license",
-      "href": "https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+      "href": "https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
       "type": "text/html",
       "title": "ICES Data Policy (not an SPDX licence)"
     },
@@ -364,7 +396,7 @@
     {
       "name": "vertex_count",
       "type": "int64",
-      "description": "Derived. `ST_NPoints` of the geometry, up to 184,295, mean 22107. The source is the 'cut_dense' variant, which carries a dense coastline, which is why the subdivided companion asset exists."
+      "description": "Derived. `ST_NPoints` of the geometry, up to 184,295, mean 22,107. The source is the 'cut_dense' variant, which carries a dense coastline, which is why the subdivided companion asset exists."
     },
     {
       "name": "geometry",
@@ -378,7 +410,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "maritime:source_release": "shapefiles Last-Modified 2025-05-05",
+  "maritime:source_release": "record edition 20051103; files ICES_Areas_20160601_cut_dense_3857 and StatRec_map_Areas_Full_20170124, both zips Last-Modified 2025-05-05",
   "maritime:rectangle_count": 11074,
   "maritime:subdivided_max_vertices": 256
 }

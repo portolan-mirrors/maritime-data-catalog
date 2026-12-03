@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/ices-statistical-areas/collection.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-License: [ICES Data Policy (not an SPDX licence)](https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx).
+License: [ICES Data Policy (not an SPDX licence)](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx).
 
 The grid European fisheries data is actually reported in: ICES's 66 statistical areas, plus the 11,074 statistical rectangles mapped to them. ICES describes the areas as data that "delineates the divisions and subdivisions of FAO Major Fishing area 27", used "as bounding areas for calculation of fish statistics, e.g. catch per unit effort (CPUE) and stock estimates" ([GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb)). This is the collection that makes the North-East Atlantic usable: [FAO's own layer](../fao-major-fishing-areas/README.md) carries Area 27 and its subdivisions, but every ICES stock assessment, logbook entry and catch return is keyed to an ICES division (`27.4.b`) or a statistical rectangle (`37F3`), and the rectangles are a 0.5-degree by 1-degree grid FAO does not publish at all. Unlike the FAO layer the ICES areas do not overlap, so a position matches exactly one area. Three GeoParquet files ship here: the areas, the areas subdivided into parts of at most 256 vertices for fast joins, and the rectangles. The [agent guide](AGENTS.md) carries the joins, including the one that links an ICES `area_full` straight to FAO's `fao_code`.
 
@@ -17,7 +17,7 @@ modified on the server on 2025-05-05.
 
 **Areas file.** One ICES statistical area, at the finest level ICES draws in that place.
 ICES ships no parent rows, so the 66 polygons tile Area 27 once and do not overlap:
-a probe at 3.0 E, 54.5 N returns `27.4.b` (DIVISION). This is the opposite of the FAO layer, where the
+a probe at 3.5 E, 54.5 N returns `27.4.b` (DIVISION). This is the opposite of the FAO layer, where the
 same point matches one row per level.
 
 | `area_level` | Rows |
@@ -57,7 +57,7 @@ beginning with A0 at the western boundary (longitude 44°00'W)", with the letter
 the northern coordinate stated first ([ICES statistical rectangles](https://www.ices.dk/data/maps/Pages/ICES-statistical-rectangles.aspx)). So
 rectangle `37F3` runs 54.0 to 54.5 degrees north and 3.0 to
 4.0 degrees east, and ICES maps it to area `4.b`. The probe point above falls in
-`37F2` (area 4.b).
+`37F3` (area 4.b).
 
 ## Quirks
 
@@ -92,7 +92,7 @@ rectangle `37F3` runs 54.0 to 54.5 degrees north and 3.0 to
   ICES left in the export. They are stable within this release only. Key on `area_full` or
   `ices_name`.
 - **Large polygons.** 1,459,049 vertices across the 66 areas, up to
-  184,295 on one row, mean 22107. That is why
+  184,295 on one row, mean 22,107. That is why
   `ices-statistical-areas-subdivided.parquet` exists: 16,744 parts, at most 256 vertices
   each, mean 93.3. The rectangles need no such file, with
   five vertices each.
@@ -102,7 +102,7 @@ rectangle `37F3` runs 54.0 to 54.5 degrees north and 3.0 to
 
 ## Relationship to the FAO layer
 
-All 66 of the 66 ICES `area_full` codes also occur as a `fao_code` in [fao-major-fishing-areas](../fao-major-fishing-areas/README.md), so the two collections join on that one column. `area_full` is FAO's code spelling (`27.3.d.28.1`) and `area_27` is the same code
+All 66 ICES `area_full` codes also occur as a `fao_code` in [fao-major-fishing-areas](../fao-major-fishing-areas/README.md), so the two collections join on that one column. `area_full` is FAO's code spelling (`27.3.d.28.1`) and `area_27` is the same code
 with the leading `27.` removed, which is the spelling ICES uses in its own advice. Keep both:
 fisheries data in the wild uses either.
 
@@ -160,15 +160,19 @@ Original files:
 
 - [ICES_areas.zip (14,890,688 bytes; verified live 2026-12-03)](https://gis.ices.dk/shapefiles/ICES_areas.zip)
 - [ICES_StatRec_mapto_ICES_Areas.zip (582,956 bytes; verified live 2026-12-03)](https://gis.ices.dk/shapefiles/ICES_StatRec_mapto_ICES_Areas.zip)
+- [ICES Areas MapServer (the live service behind the shapefiles)](https://gis.ices.dk/gis/rest/services/ICES_reference_layers/ICES_Areas/MapServer)
+- [ICES statistical rectangles: the rectangle coding system this collection quotes](https://www.ices.dk/data/maps/Pages/ICES-statistical-rectangles.aspx)
+- [ICES Data Policy (the CC BY 4.0 statement and its exclusions)](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx)
+- [ICES Spatial Facility: availability, user obligations and minimum citation](https://gis.ices.dk/sf/index.html)
 - [EMODnet Human Activities WFS, layer emodnet:icesareas (CC BY 4.0 fallback)](https://ows.emodnet-humanactivities.eu/wfs)
 
-Mirrored release: **shapefiles Last-Modified 2025-05-05**.
+Mirrored release: **record edition 20051103; files ICES_Areas_20160601_cut_dense_3857 and StatRec_map_Areas_Full_20170124, both zips Last-Modified 2025-05-05**.
 
-License: [ICES Data Policy (not an SPDX licence)](https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx). The product page states only that the data is 'available under the terms of the ICES Data Policy', which is not an SPDX licence and whose text was not read. The `open` class is PROVISIONAL - CONFIRM with accessions@ices.dk before upload. A cleaner-licensed fallback exists: EMODnet serves the layer `emodnet:icesareas` under CC BY 4.0, so if the ICES Data Policy turns out to restrict redistribution, build from EMODnet instead and keep the ICES record as the citation.
+License: [ICES Data Policy (not an SPDX licence)](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx). The GeoNetwork record states only, verbatim: "Data is available under the terms of the ICES Data Policy." That is not an SPDX licence, so `license` stays `other`. The policy itself is now partly read (2026-12-03): the [ICES Data Policy page](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx) states "All public data are under the Creative Commons (CC BY 4.0) licence" and lists the exclusions from public access as RDBES/RDB/InterCatch commercial catch data, VMS and logbook data, some NGO-sourced biodiversity data, and the Vulnerable Marine Ecosystems portal. Statistical areas are in none of those categories, so CC BY 4.0 is the reading taken here, and no clause restricting redistribution of data was found. Note that the policy page must be fetched from the `www` host; the bare `ices.dk` host returns the ICES homepage. The [ICES Spatial Facility terms](https://gis.ices.dk/sf/index.html) add the user obligations, verbatim: "ICES Spatial datasets are freely available for download"; "Data sources must be duly acknowledged"; "Correct and appropriate data interpretation is solely the responsibility of data users"; "Data Users must not expressly or otherwise imply ICES substantiation of their work, results, conclusions and/or recommendations"; minimum citation "ICES Spatial Facility, ICES, Copenhagen." STILL PROVISIONAL: the full policy document behind [doi:10.17895/ices.pub.8883](https://doi.org/10.17895/ices.pub.8883) could not be retrieved (the figshare landing page returns HTTP 403), so the clause-by-clause text is unread. CONFIRM with accessions@ices.dk before upload. Fallback if the answer restricts mirroring: EMODnet serves `emodnet:icesareas` under CC BY 4.0 on its Human Activities WFS; build from there and keep the ICES record as the citation.
 
-Attribution: *International Council for the Exploration of the Sea (ICES)*
+Attribution: *ICES Spatial Facility, ICES, Copenhagen.*
 
-Cite as: *ICES. ICES Statistical Areas. https://gis.ices.dk/. Retrieved <date>.*
+Cite as: *ICES. ICES Statistical Areas (edition 20051103). ICES Spatial Facility, ICES, Copenhagen. Retrieved <DD Month YYYY> from https://gis.ices.dk/shapefiles/ICES_areas.zip*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names, reprojection of the areas from EPSG:3857 to OGC:CRS84, and ST_MakeValid on every polygon. No row is dropped and no attribute value is changed. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

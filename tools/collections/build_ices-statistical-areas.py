@@ -52,6 +52,8 @@ RECTS_SHP = "StatRec_map_Areas_Full_20170124.shp"
 RECORD = ("https://gis.ices.dk/geonetwork/srv/api/records/"
           "c784a0a3-752f-4b50-b02f-f225f6c815eb")
 POLICY = "https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx"
+# The bare `ices.dk` host serves the ICES homepage for this path; only the `www` host
+# serves the policy. The GeoNetwork record itself links the bare host.
 SF = "https://gis.ices.dk/sf/index.html"
 STATREC_PAGE = "https://www.ices.dk/data/maps/Pages/ICES-statistical-rectangles.aspx"
 MAPSERVER = ("https://gis.ices.dk/gis/rest/services/ICES_reference_layers/"
@@ -659,7 +661,7 @@ Areas per level and subarea:
 ```sql
 SELECT subarea, area_level, count(*) AS n, round(sum(area_km2)) AS km2
 FROM read_parquet('{url}')
-GROUP BY ALL
+GROUP BY subarea, area_level
 ORDER BY CAST(subarea AS INTEGER), area_level;
 ```
 
@@ -673,7 +675,7 @@ WITH vessels(mmsi, lon, lat) AS (
          (265123456, 18.5, 56.5),    -- Baltic, east of Gotland
          (235123456, -5.5, 50.0),    -- western Channel
          (257123456, 15.0, 69.5),    -- Norwegian Sea
-         (251123456, -20.0, 64.5)    -- Icelandic waters
+         (251123456, -24.5, 64.0)    -- Icelandic waters
 )
 SELECT v.mmsi, a.area_full, a.area_27, a.area_level, r.ices_name
 FROM vessels v

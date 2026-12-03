@@ -14,6 +14,7 @@ read from there by write_collection() and write_readme().
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import gzip
 import hashlib
@@ -343,6 +344,60 @@ RASTER_EXT = "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
 PROJ_EXT = "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
 
 
+def _bundled_proj_data() -> str | None:
+    """rasterio's own PROJ database, when it ships one.
+
+    The rasterio and rio-cogeo wheels bundle a newer PROJ than a conda GDAL
+    install, and a conda environment exports PROJ_DATA pointing at the older
+    database. PROJ then refuses to open it ("DATABASE.LAYOUT.VERSION.MINOR = 5
+    whereas a number >= 6 is expected"), so every rasterio call fails while the
+    GDAL command-line tools, which need the conda database, keep working. The
+    two cannot share one PROJ_DATA, so rasterio gets its own.
+    """
+    try:
+        import rasterio
+    except ImportError:
+        return None
+    path = Path(rasterio.__file__).parent / "proj_data"
+    return str(path) if (path / "proj.db").exists() else None
+
+
+def rasterio_env() -> dict[str, str]:
+    """os.environ with PROJ_DATA pointed at rasterio's bundled PROJ database."""
+    import os
+
+    env = dict(os.environ)
+    bundled = _bundled_proj_data()
+    if bundled:
+        env["PROJ_DATA"] = bundled
+        env.pop("PROJ_LIB", None)
+    return env
+
+
+@contextlib.contextmanager
+def rasterio_proj():
+    """Point this process's PROJ at rasterio's bundled database, then put it back.
+
+    Wrap in-process rasterio work in this; GDAL command-line calls outside it
+    keep the environment's own PROJ_DATA. See _bundled_proj_data.
+    """
+    import os
+
+    bundled = _bundled_proj_data()
+    if not bundled:
+        yield
+        return
+    previous = os.environ.get("PROJ_DATA")
+    os.environ["PROJ_DATA"] = bundled
+    try:
+        yield
+    finally:
+        if previous is None:
+            os.environ.pop("PROJ_DATA", None)
+        else:
+            os.environ["PROJ_DATA"] = previous
+
+
 def have(tool: str) -> bool:
     """True when `tool` is on PATH (or beside the interpreter)."""
     import shutil
@@ -362,15 +417,17 @@ def cog(src: Path, out: Path, *, overwrite: bool = True, extra: list[str] | None
     if out.exists() and not overwrite:
         return "skipped: output exists"
     extra = list(extra or [])
+    env = None
     if have("rio"):
         cmd = [BIN / "rio", "cogeo", "create", src, out, "--cog-profile", "deflate",
                "--overview-resampling", "average", *extra]
+        env = rasterio_env()  # rio needs its own PROJ database; see _bundled_proj_data
     elif have("gdal_translate"):
         cmd = ["gdal_translate", "-of", "COG", "-co", "COMPRESS=DEFLATE",
                "-co", "OVERVIEWS=AUTO", *extra, src, out]
     else:
         raise SystemExit("no COG writer: install rio-cogeo (pip install rio-cogeo) or GDAL")
-    run(cmd)
+    run(cmd, env=env)
     shown = " ".join(str(c) for c in cmd)
     return shown.replace(str(src), src.name).replace(str(out), out.name).replace(str(BIN) + "/", "")
 
@@ -404,24 +461,33 @@ def raster_fields(path: Path) -> dict:
         out["proj:code"] = f"EPSG:{code}" if not str(code).startswith("EPSG:") else str(code)
     elif stac.get("proj:wkt2") or cs.get("wkt"):
         out["proj:wkt2"] = stac.get("proj:wkt2") or cs.get("wkt")
-    bands = stac.get("raster:bands")
-    if not bands:
-        bands = []
-        for b in info.get("bands", []):
-            band: dict[str, Any] = {"data_type": (b.get("type") or "").lower()}
-            for src_key, dst_key in (("noDataValue", "nodata"), ("scale", "scale"),
-                                     ("offset", "offset"), ("unit", "unit")):
-                if b.get(src_key) not in (None, ""):
-                    band[dst_key] = b[src_key]
-            md = b.get("metadata", {}).get("", {})
-            stats = {k: float(md[v]) for k, v in
-                     (("minimum", "STATISTICS_MINIMUM"), ("maximum", "STATISTICS_MAXIMUM"),
-                      ("mean", "STATISTICS_MEAN"), ("stddev", "STATISTICS_STDDEV"))
-                     if v in md}
-            if stats:
-                band["statistics"] = stats
-            bands.append(band)
-    out["raster:bands"] = bands
+    # GDAL's own `stac.raster:bands` is thin and one key behind the extension: it
+    # spells the statistics object `stats`, which raster v1.1 calls `statistics`,
+    # and it omits nodata, unit, scale and offset. Start from the plain `bands[]`,
+    # which has all of them, and let GDAL's block fill any gap.
+    stac_bands = stac.get("raster:bands") or []
+    bands = []
+    for i, b in enumerate(info.get("bands", [])):
+        band: dict[str, Any] = {"data_type": (b.get("type") or "").lower()}
+        for src_key, dst_key in (("noDataValue", "nodata"), ("scale", "scale"),
+                                 ("offset", "offset"), ("unit", "unit")):
+            if b.get(src_key) not in (None, ""):
+                band[dst_key] = b[src_key]
+        md = b.get("metadata", {}).get("", {})
+        stats = {k: float(md[v]) for k, v in
+                 (("minimum", "STATISTICS_MINIMUM"), ("maximum", "STATISTICS_MAXIMUM"),
+                  ("mean", "STATISTICS_MEAN"), ("stddev", "STATISTICS_STDDEV"))
+                 if v in md}
+        extra = dict(stac_bands[i]) if i < len(stac_bands) else {}
+        stats = stats or extra.pop("stats", None) or extra.pop("statistics", None)
+        extra.pop("stats", None)
+        extra.pop("statistics", None)
+        if stats:
+            band["statistics"] = stats
+        for key, value in extra.items():
+            band.setdefault(key, value)
+        bands.append(band)
+    out["raster:bands"] = bands or stac_bands
     return {k: v for k, v in out.items() if v is not None}
 
 
@@ -781,6 +847,10 @@ def write_collection(
             "file:size": thumb.stat().st_size, "file:checksum": checksum(thumb),
         }
     for src in t.get("source_assets", []):
+        if src["key"] in assets:
+            raise SystemExit(
+                f"{t['id']}: registry source_assets key {src['key']!r} collides "
+                f"with a built asset; rename it (e.g. source-<name>)")
         assets[src["key"]] = {
             "href": src["href"], "type": src["type"], "title": src["title"],
             "roles": src.get("roles", ["source"]),
@@ -962,7 +1032,7 @@ Attribution: *{t['attribution']}*
 
 Cite as: *{citation(collection_id)}*
 
-{t.get('changes_note', 'Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.')}
+{t.get('changes_note', 'Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.')}
 The producer does not endorse this mirror.
 """
     (CATALOG / cpath / "README.md").write_text(re.sub(r"\n{3,}", "\n\n", text))
