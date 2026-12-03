@@ -1,0 +1,345 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ports/marinecadastre-anchorage-areas",
+  "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110)",
+  "description": "679 designated anchorage polygons in United States waters, as the US Coast Guard designates them in [33 CFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) and NOAA Office for Coastal Management publishes them on [MarineCadastre.gov](https://marinecadastre.gov/data/). Each row carries the regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the producer's one-word `anchorage_type`, the water body and state, and the date the designation took effect. The join this exists for is \"is this vessel sitting in a designated anchorage, and which one\": an AIS track that stops for hours inside one of these polygons is anchored legally, and the same stop outside one is worth a second look. Covers US waters only (170 named locations from Maine to Guam); some inland lakes are excluded, and MarineCadastre's maintenance frequency for the layer is 'None Planned', so read the vintage note in the [README](README.md) before using it as current law. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48849) · [33 CFR 110 on eCFR](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "license": "other",
+  "keywords": [
+    "anchorages",
+    "anchorage grounds",
+    "special anchorage areas",
+    "33 CFR 110",
+    "US Coast Guard",
+    "MarineCadastre",
+    "United States",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Coast Guard",
+      "description": "Originator (33 CFR 110)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uscg.mil/"
+    },
+    {
+      "name": "NOAA Office for Coastal Management",
+      "description": "MarineCadastre.gov",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://marinecadastre.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadastre.gov, Anchorage Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -159.692364,
+          13.444556,
+          145.614689,
+          60.666667
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1967-12-12T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:47:20Z",
+  "assets": {
+    "data": {
+      "href": "./marinecadastre-anchorage-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US anchorage areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2418490,
+      "file:checksum": "122077fbb4a83b35087d7458ee74b6e295137c59952bb5424ee28cb930b24f92a9a9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 679
+    },
+    "pmtiles": {
+      "href": "./marinecadastre-anchorage-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US anchorage areas, PMTiles (layer: marinecadastre-anchorage-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1232199,
+      "file:checksum": "12201345efbd6b4b38e3b9a5ff3f4404caef308625a8adc6dbacc55f2b18a60cf85a",
+      "pmtiles:layers": [
+        "marinecadastre-anchorage-areas"
+      ]
+    },
+    "style-anchorage-type": {
+      "href": "./styles/anchorage-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "MarineCadastre anchorage type",
+      "description": "Colour by the source `anchorageType`: dark amber special anchorage areas, amber unrestricted, light amber general, red explosives, olive fairway, violet naval, orange commercial. The eight types with fewer than twenty polygons share the grey 'other' swatch, so the legend stays readable.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3762,
+      "file:checksum": "12201b978cbb7db1b7fc168a8449cb791989e71901c44a0ab51c6826b09fa86c8c36"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the anchorage",
+      "description": "Stepped amber by area in square kilometres: under 0.1, 0.1-0.5, 0.5-2, 2-10, 10-50 and over 50. Separates a single-berth special anchorage from an offshore anchorage ground.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3167,
+      "file:checksum": "12203c3463e42c1923c4dd0def7bc2a9a8c55187f917e55cee4edd7e398a63d7b21d"
+    },
+    "style-cfr-subpart": {
+      "href": "./styles/cfr-subpart.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Subpart of 33 CFR 110",
+      "description": "Amber for subpart A special anchorage areas, where vessels under 20 m need no anchor light or sound signal, violet for subpart B anchorage grounds. The legal distinction the type field does not make.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2944,
+      "file:checksum": "122057064f4a6fd9d03c571beaa5c03b54cdcd55e965f83b68faafaded9c6b1ae6c0"
+    },
+    "style-effective-era": {
+      "href": "./styles/effective-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Era the designation took effect",
+      "description": "Stepped amber by the year in `effective_date`: before 1970, 1970-1989, 1990-2004, 2005-2014 and 2015 or later. Rows with no effective date take the darkest step, so read it with the null count in the README.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4823,
+      "file:checksum": "1220b681050710f46c998f2d3a1d446864bab4ff630ed7d74690026e3f0409dbc211"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every polygon in one amber tone: a plain overlay to put under a track or a density raster. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1655,
+      "file:checksum": "1220108a34541cf56efd58bbc552b000419a14139958892b216e09a386045e66d103"
+    },
+    "zip": {
+      "href": "https://marinecadastre.gov/downloads/data/mc/Anchorage.zip",
+      "type": "application/zip",
+      "title": "Anchorage.zip",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ports, harbours and anchorages"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/collection.json",
+      "type": "application/json",
+      "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marinecadastre-anchorage-areas.png",
+      "type": "image/png",
+      "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fisheries.noaa.gov/inport/item/48849",
+      "type": "text/html",
+      "title": "Anchorage Areas (33 CFR 110), MarineCadastre.gov (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "type": "text/html",
+      "title": "US Government work; use constraint \"For coastal and ocean planning.\"; access constraints none"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./marinecadastre-anchorage-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US anchorage areas, PMTiles (layer: marinecadastre-anchorage-areas)",
+      "pmtiles:layers": [
+        "marinecadastre-anchorage-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/collection.json",
+      "type": "text/html",
+      "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 679,
+  "table:columns": [
+    {
+      "name": "anchorage_name",
+      "type": "string",
+      "description": "Source column `anchorageName`. The name the regulation gives the area, for example 'Rockland Harbor' or 'Anchorage A'. Not unique: 'Anchorage A' and 'Special anchorage area A' recur in different harbours, so pair it with `location` or use `code_federal_regulations` as the key. Populated on every row. Field list: [InPort entity AnchorageAreas](https://www.fisheries.noaa.gov/inport/item/48849)."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "Source column `location`. The water body and state the area is in, as MarineCadastre writes it, for example 'Penobscot Bay, ME'. This is the only place the state appears, and the format is free text rather than a code. See the [InPort record](https://www.fisheries.noaa.gov/inport/item/48849)."
+    },
+    {
+      "name": "anchorage_type",
+      "type": "string",
+      "description": "Source column `anchorageType`. MarineCadastre's one-word classification of the anchorage, already in words rather than a code: `special`, `unrestricted`, `general`, `explosives`, `fairway`, `naval`, `commercial`, `temporary`, `restricted`, `small craft`, `quarantine`, `emergency`, `safety zone`, `dead ship` or `security zone`. The producer publishes no code list or definition for these values, so they are passed through unchanged; what legally applies is the regulation in `code_federal_regulations`. Counts per value are in the README."
+    },
+    {
+      "name": "code_federal_regulations",
+      "type": "string",
+      "description": "Source column `codeFederalRegulations`. The citation of the paragraph of 33 CFR part 110 that designates this area, for example `110.4(b)(1)`. This is the authoritative identifier of the designation and the nearest thing the layer has to a stable key. Read the regulation itself at [eCFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110)."
+    },
+    {
+      "name": "cfr_section",
+      "type": "string",
+      "description": "Derived. The section part of `code_federal_regulations` with the paragraph letters stripped, for example `110.4` from `110.4(b)(1)`. One section usually designates several areas, so this groups the polygons that share one regulation."
+    },
+    {
+      "name": "cfr_part",
+      "type": "string",
+      "description": "Derived. The part number from `code_federal_regulations`, as text. Almost always `110`, but 30 polygons cite another part of 33 CFR instead: `166` (shipping safety fairways and fairway anchorages), `165` (regulated navigation areas and limited access areas) and `150` (deepwater ports). Filter on this before treating a row as a part 110 anchorage. Counts are in the README."
+    },
+    {
+      "name": "cfr_subpart",
+      "type": "string",
+      "description": "Derived. Which subpart of 33 CFR 110 the section falls in, from the section number, and null when `cfr_part` is not 110: `A (special anchorage areas)` for sections 110.4 to 110.129c, `B (anchorage grounds)` for 110.130 to 110.255, and `outside subparts` for 110.1, 110.1a and 110.3. The two subparts mean different things in law: 33 CFR 110.1(a) states that in a subpart A special anchorage area 'Vessels of less than 20 meters in length ... are not required to sound signals' and 'are not required to exhibit anchor lights or shapes', while 110.1(b) establishes the subpart B anchorage grounds under 33 U.S.C. 471. The subpart ranges were read from the [eCFR structure for title 33](https://www.ecfr.gov/api/versioner/v1/structure/2026-01-01/title-33.json) at build time."
+    },
+    {
+      "name": "cfr_section_current",
+      "type": "boolean",
+      "description": "Derived. True when `cfr_section` still exists anywhere in title 33 of the CFR as the live eCFR publishes it, checked at build time against the eCFR structure API (the whole title, not just part 110, because of the rows described under `cfr_part`). The shipped data was generated from the CFR of 2022-11-17 and MarineCadastre's maintenance frequency for this layer is 'None Planned', so a false value marks a designation that has since been removed or renumbered, and a true value does not prove the text is unchanged."
+    },
+    {
+      "name": "effective_date",
+      "type": "timestamp",
+      "description": "Source column `effectiveDate`. The date the designation took effect, as published. Null on some rows (count in the README). The earliest value, 1967-12-12, is the date of the Federal Register notice that published part 110 itself (CGFR 67-46, 32 FR 17728, Dec. 12, 1967, cited in [33 CFR 110.1](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110#p-110.1))."
+    },
+    {
+      "name": "effective_year",
+      "type": "int32",
+      "description": "Derived. Calendar year of `effective_date`, as an integer, or null when that is null."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon in square kilometres, from DuckDB `ST_Area_Spheroid` on the WGS84 spheroid (a true geodesic area, not a planar one in square degrees). The geometry is passed through `ST_FlipCoordinates` first, because that function reads its coordinates as (latitude, longitude); see the agent guide."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from DuckDB `ST_Perimeter_Spheroid` on the flipped geometry, for the same reason as `area_km2`."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts in the MultiPolygon, from `ST_NumGeometries`. More than one means the designation covers separated patches of water."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the geometry, from `ST_NPoints`. Useful for judging whether a polygon is a simple regulatory rectangle or a traced shoreline."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude of the polygon centroid in CRS84, rounded to six decimal places. A label or marker position, not a regulatory point; a centroid can fall outside a concave polygon."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same centroid."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84, transformed from the source GeoPackage's EPSG:4269 (NAD83) with DuckDB `ST_Transform` and passed through `ST_MakeValid`. The NAD83 to CRS84 shift is about a metre, well inside the producer's own positional accuracy."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2022-11-17 CFR basis; zip modified 2023-10-26",
+  "maritime:cfr_part": "33 CFR 110",
+  "maritime:cfr_edition": "2022-11-17"
+}

@@ -1,0 +1,364 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/emodnet-oil-gas-installations",
+  "title": "Offshore oil and gas installations in European seas (EMODnet Human Activities)",
+  "description": "1,617 offshore oil and gas installations in European seas, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_OG_OffshoreInstallations_20240216` harmonized by Cogea Srl from national regulators and the OSPAR Commission. One point per installation: fixed and floating platforms, subsea templates and manifolds, terminals and mooring buoys, with `current_status`, `operator`, `primary_production`, water depth and distance to coast. 1,319 rows are Operational. Coverage is European only, over 14 countries, and it is strongest in the North Sea and the Norwegian shelf. Use it to answer whether a vessel position is near an offshore installation, and to label the kind of installation. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9) for the producer's own description and attribute list, and the [agent guide](AGENTS.md) for join keys, caveats and tested queries. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "offshore platforms",
+    "oil and gas",
+    "offshore installations",
+    "subsea",
+    "offshore infrastructure",
+    "EMODnet",
+    "Europe",
+    "OSPAR",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Cogea / EMODnet",
+      "description": "EMODnet Human Activities",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://emodnet.ec.europa.eu/en/human-activities"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "EMODnet Human Activities, Cogea Srl and national sources (OSPAR, NPD, NSTA, TNO, DEA, MISE, CHA, HELCOM, MarineTraffic), CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -11.058547,
+          33.75091,
+          32.7128,
+          72.540575
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-08-14T00:00:00Z",
+          "2024-02-16T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:45:53Z",
+  "assets": {
+    "data": {
+      "href": "./emodnet-oil-gas-installations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "EMODnet offshore oil and gas installations, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 132771,
+      "file:checksum": "1220928f4cf1c2571851b400535efac8b0b43e559f887fa0016f26cf011e1b939f35",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1617
+    },
+    "pmtiles": {
+      "href": "./emodnet-oil-gas-installations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet offshore installations, PMTiles (layer: emodnet-oil-gas-installations)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1874963,
+      "file:checksum": "1220de9107c524b0f3c8046602555c520567803c02262b63ff21a84e5cf89d8b3e1e",
+      "pmtiles:layers": [
+        "emodnet-oil-gas-installations"
+      ]
+    },
+    "style-structure": {
+      "href": "./styles/structure.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Structure class",
+      "description": "Colour by `structure_class`, this catalog's grouping of EMODnet's `category`: rust fixed platform, mid orange platform of unstated kind, light orange floating platform, near-black subsea structure, ochre buoy or mooring, brick red terminal, warm grey other, pale grey not stated. A third of the rows are subsea structures, so the near-black class is the one to look for.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2442,
+      "file:checksum": "1220b1714ff0f0db6c19914bd830c502be90417101f1507029835375471765cbdd1f"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Current status",
+      "description": "Colour by `current_status`: rust Operational, mid orange Under construction, ochre Closed down, near-black Decommissioned, pale grey Removed. The three end-of-life values come from different national vocabularies and are not ranked.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2103,
+      "file:checksum": "12204917927e5d270d806a46a233d43d4dd8fa13698808ed4a1fb7f50b2794661cf2"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Country",
+      "description": "Colour by `country`, for the eight countries with the most installations; every other country is a single grey 'other' branch. Norway and the United Kingdom together hold most of the rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2346,
+      "file:checksum": "1220040f7cff898736bf65136eed2b77c13685ebfc7089d3b9158dd74b81194925cb"
+    },
+    "style-production": {
+      "href": "./styles/production.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Primary production",
+      "description": "Colour by `primary_production`: mid orange Natural Gas, near-black Crude Oil, ochre Condensate. About half the rows publish no product and fall to pale grey, so read the grey as unknown, not as dry.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1899,
+      "file:checksum": "1220f09b1bb893033d8521e1e553434d2f58b4581f1abadd8f6c4107b36be815b1a1"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One rust colour for every installation. Use it as a backdrop under a vessel track or a density raster. It carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1012,
+      "file:checksum": "12209d3f31f57cdbc545af91738156a573c91b785401ebf039efda6984505e5f306e"
+    },
+    "wfs": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:platforms&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
+      "type": "application/geo+json",
+      "title": "WFS layer emodnet:platforms, \"Offshore Installations\", as GeoJSON",
+      "roles": [
+        "source"
+      ],
+      "description": "The exact request this build downloads."
+    },
+    "producer-download": {
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9/attachments/EMODnet_HA_OG_Offshore_Installations_20240216.zip",
+      "type": "application/zip",
+      "title": "EMODnet's own shapefile download (EMODnet_HA_OG_Offshore_Installations_20240216.zip)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wfs-capabilities": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "type": "application/xml",
+      "title": "EMODnet Human Activities WFS GetCapabilities (layer titles and abstracts)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-oil-gas-installations/collection.json",
+      "type": "application/json",
+      "title": "Offshore oil and gas installations in European seas (EMODnet Human Activities)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/emodnet-oil-gas-installations.png",
+      "type": "image/png",
+      "title": "Offshore oil and gas installations in European seas (EMODnet Human Activities) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9",
+      "type": "text/html",
+      "title": "EMODnet Human Activities, Oil and Gas, Offshore Installations (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./emodnet-oil-gas-installations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet offshore installations, PMTiles (layer: emodnet-oil-gas-installations)",
+      "pmtiles:layers": [
+        "emodnet-oil-gas-installations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-oil-gas-installations/collection.json",
+      "type": "text/html",
+      "title": "Offshore oil and gas installations in European seas (EMODnet Human Activities) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1617,
+  "table:columns": [
+    {
+      "name": "installation_id",
+      "type": "string",
+      "description": "Derived. The WFS feature id, `platforms.<n>`. Unique in this release, but EMODnet renumbers features when it rebuilds the layer, so do not use it as a key across releases."
+    },
+    {
+      "name": "platform_id",
+      "type": "string",
+      "description": "Source column `platformid`, the \"ID\" of the [EMODnet metadata record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9), which lists the attributes as \"ID, name, country, location block, operator, production start year, primary production, current status, category and function of the installation, sub-structure and topside weights (tonnes), water depth (metres), distance to coast (metres) and notes\". The id the national source uses, so its form changes by country: `DK35` for Denmark, a UUID fragment for some providers, a well or installation code for others. Not unique and not always present."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `name`. The installation's name as the national source publishes it. Never null in this release, and nearly unique."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "Source column `country`. The country whose shelf holds the installation, in English, as EMODnet spells it. The spelling `Lybia` is the source's own."
+    },
+    {
+      "name": "country_iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code for `country`, from the table in `tools/emodnet_ha.py`. Joins to the AIS flag state and to the other collections in this catalog."
+    },
+    {
+      "name": "current_status",
+      "type": "string",
+      "description": "Source column `current_status`, \"current status\" in the record. Operational, Under construction, Closed down, Decommissioned or Removed. EMODnet does not define the difference between Closed down, Decommissioned and Removed; the three come from different national vocabularies that its harmonization kept. Never null."
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "description": "Source column `category`, the \"category of the installation\" in the record: the structure type. Two vocabularies are mixed, OSPAR-style title case (`Fixed steel`, `Subsea steel`, `Floating steel`, `Gravity-based concrete`, `FPSO`, `FSO`, `SBM`, `Other`) and one provider's upper case (`PLATFORM`, `BUOY`, `TERMINAL`, `MONITOR BUOY`, `OTHER SURFACE`). Null where the source did not state it."
+    },
+    {
+      "name": "structure_class",
+      "type": "string",
+      "description": "Derived. `category` grouped into fixed platform, floating platform, subsea, \"platform, kind not stated\", \"buoy or mooring\", terminal, other and \"not stated\", so one legend can hold it. The full mapping is in [AGENTS.md](AGENTS.md); `category` keeps the producer's own words."
+    },
+    {
+      "name": "function",
+      "type": "string",
+      "description": "Source column `function`, the \"function of the installation\" in the record: what the installation does, for example `Subsea`, `Production`, `Above water production`, `WELLHEAD STEEL`. Free text with hundreds of distinct values, because EMODnet's harmonization did not reduce it to a code list. Null where the source did not state it."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "Source column `operator`. The company that operates the installation, in the national source's own spelling, so one company can appear under several names."
+    },
+    {
+      "name": "location_blocks",
+      "type": "string",
+      "description": "Source column `location_blocks`, \"location block\" in the record: the licence block or quadrant, for example `NO_31/2` or `5504/11`. Prefixed with the country for Norway only. Mostly null."
+    },
+    {
+      "name": "primary_production",
+      "type": "string",
+      "description": "Source column `primary_production`, \"primary production\" in the record: `Natural Gas`, `Crude Oil` or `Condensate`. Null for about half the rows, including every subsea structure whose source gave no product."
+    },
+    {
+      "name": "weight_sub_t",
+      "type": "double",
+      "description": "Source column `weight_sub`, the \"sub-structure weight (tonnes)\" in the record: the mass of the jacket or hull below the topsides, in tonnes. Sparse, and published mainly by the OSPAR sources, which collect it for decommissioning."
+    },
+    {
+      "name": "weight_top_t",
+      "type": "double",
+      "description": "Source column `weight_top`, the \"topside weight (tonnes)\" in the record: the mass of the deck structures in tonnes. Sparse, from the same sources as `weight_sub_t`."
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Derived from source column `valid_from`, which the WFS serves as an 8-digit `YYYYMMDD` string. The date the record became valid, which for most rows is the installation date or the start of production. Many values are the first of January, which is a year stated as a date, not a day. Null where the source gave none."
+    },
+    {
+      "name": "water_depth_m",
+      "type": "double",
+      "description": "Source column `water_depth`, \"water depth (metres)\" in the record: depth at the installation in metres. Never null, but a third of the rows carry 0, which reads as \"not stated\" rather than a depth of zero: filter `water_depth_m > 0` before you use it."
+    },
+    {
+      "name": "coast_dist_m",
+      "type": "double",
+      "description": "Source column `coast_dist`, \"distance to coast (metres)\" in the record. EMODnet computes it against the EEA coastline shapefile, \"using the original data map projections, where available. In the other cases it was used the UTM WGS84 Zone projected coordinate system where data fall in\" ([record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9))."
+    },
+    {
+      "name": "remarks",
+      "type": "string",
+      "description": "Source column `remarks`, the \"notes\" of the record. Free text from the national source, often the well or template type, for example `SINGLE WELL TEMPLATE; OIL PRODUCER`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point (WKB, OGC:CRS84), as the WFS served it in EPSG:4326, passed through `ST_MakeValid`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2024-02-16 revision, dataset EMODnet_HA_OG_OffshoreInstallations_20240216 (annual)",
+  "maritime:source_dataset": "EMODnet_HA_OG_OffshoreInstallations_20240216"
+}

@@ -1,0 +1,80 @@
+{
+  "version": 8,
+  "name": "FAO fishing areas by sub-ocean group",
+  "metadata": {
+    "portolan:collection": "fisheries/fao-major-fishing-areas"
+  },
+  "sources": {
+    "fao-major-fishing-areas": {
+      "type": "vector",
+      "url": "pmtiles://../fao-major-fishing-areas.pmtiles",
+      "attribution": "(c) FAO"
+    }
+  },
+  "layers": [
+    {
+      "id": "subocean",
+      "type": "fill",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "subocean_label"
+          ],
+          "Arctic 1 (areas 18)",
+          "#07332d",
+          "Atlantic 2 (areas 21, 27)",
+          "#0a4f46",
+          "Atlantic 3 (areas 31, 34, 37)",
+          "#0f6d60",
+          "Atlantic 4 (areas 41, 47)",
+          "#128a7a",
+          "Atlantic 9 (areas 48)",
+          "#17a693",
+          "Indian 5 (areas 51, 57)",
+          "#2dbba7",
+          "Indian 10 (areas 58)",
+          "#52c9b8",
+          "Pacific 6 (areas 61, 67)",
+          "#75d6c7",
+          "Pacific 7 (areas 71, 77)",
+          "#95e0d4",
+          "Pacific 8 (areas 81, 87)",
+          "#b4eae1",
+          "Pacific 11 (areas 88)",
+          "#d2f3ee",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "subocean-outline",
+      "type": "line",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "line-color": "#04312c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          4,
+          0.6,
+          9,
+          1.1
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

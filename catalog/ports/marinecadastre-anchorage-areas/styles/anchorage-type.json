@@ -1,0 +1,177 @@
+{
+  "version": 8,
+  "name": "US anchorage areas by MarineCadastre anchorage type",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-anchorage-areas"
+  },
+  "sources": {
+    "marinecadastre-anchorage-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-anchorage-areas.pmtiles",
+      "attribution": "U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadastre.gov, Anchorage Areas (33 CFR 110)"
+    }
+  },
+  "layers": [
+    {
+      "id": "type",
+      "type": "fill",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "anchorage_type"
+          ],
+          "special",
+          "#7a4e0a",
+          "unrestricted",
+          "#c98a1d",
+          "general",
+          "#e8b43f",
+          "explosives",
+          "#a33b0a",
+          "fairway",
+          "#8c6f2a",
+          "naval",
+          "#5d4a86",
+          "commercial",
+          "#d2691e",
+          "#b9b2a4"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "type-outline",
+      "type": "line",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "anchorage_type"
+          ],
+          "special",
+          "#7a4e0a",
+          "unrestricted",
+          "#c98a1d",
+          "general",
+          "#e8b43f",
+          "explosives",
+          "#a33b0a",
+          "fairway",
+          "#8c6f2a",
+          "naval",
+          "#5d4a86",
+          "commercial",
+          "#d2691e",
+          "#b9b2a4"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "type-dot",
+      "type": "circle",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "anchorage_type"
+          ],
+          "special",
+          "#7a4e0a",
+          "unrestricted",
+          "#c98a1d",
+          "general",
+          "#e8b43f",
+          "explosives",
+          "#a33b0a",
+          "fairway",
+          "#8c6f2a",
+          "naval",
+          "#5d4a86",
+          "commercial",
+          "#d2691e",
+          "#b9b2a4"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "anchorage_type"
+          ],
+          "special",
+          "rgba(255,255,255,0.85)",
+          "unrestricted",
+          "rgba(20,20,20,0.6)",
+          "general",
+          "rgba(20,20,20,0.6)",
+          "explosives",
+          "rgba(255,255,255,0.85)",
+          "fairway",
+          "rgba(255,255,255,0.85)",
+          "naval",
+          "rgba(255,255,255,0.85)",
+          "commercial",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

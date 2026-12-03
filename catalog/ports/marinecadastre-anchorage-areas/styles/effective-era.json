@@ -1,0 +1,245 @@
+{
+  "version": 8,
+  "name": "US anchorage areas by the era the designation took effect",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-anchorage-areas"
+  },
+  "sources": {
+    "marinecadastre-anchorage-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-anchorage-areas.pmtiles",
+      "attribution": "U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadastre.gov, Anchorage Areas (33 CFR 110)"
+    }
+  },
+  "layers": [
+    {
+      "id": "era",
+      "type": "fill",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "effective_year"
+          ],
+          "#7a4e0a",
+          1970,
+          "#7a4e0a",
+          1990,
+          "#c98a1d",
+          2005,
+          "#e8b43f",
+          2015,
+          "#ffd27a"
+        ],
+        "fill-opacity": 0.85
+      },
+      "filter": [
+        "has",
+        "effective_year"
+      ]
+    },
+    {
+      "id": "era-outline",
+      "type": "line",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "effective_year"
+          ],
+          "#7a4e0a",
+          1970,
+          "#7a4e0a",
+          1990,
+          "#c98a1d",
+          2005,
+          "#e8b43f",
+          2015,
+          "#ffd27a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "effective_year"
+      ]
+    },
+    {
+      "id": "era-dot",
+      "type": "circle",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "effective_year"
+          ],
+          "#7a4e0a",
+          1970,
+          "#7a4e0a",
+          1990,
+          "#c98a1d",
+          2005,
+          "#e8b43f",
+          2015,
+          "#ffd27a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "effective_year"
+          ],
+          "rgba(255,255,255,0.85)",
+          1970,
+          "rgba(255,255,255,0.85)",
+          1990,
+          "rgba(20,20,20,0.6)",
+          2005,
+          "rgba(20,20,20,0.6)",
+          2015,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "effective_year"
+      ]
+    },
+    {
+      "id": "no-date",
+      "type": "fill",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "fill-color": "#9e9e9e",
+        "fill-opacity": 0.7
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "effective_year"
+        ]
+      ]
+    },
+    {
+      "id": "no-date-outline",
+      "type": "line",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "line-color": "#9e9e9e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "effective_year"
+        ]
+      ]
+    },
+    {
+      "id": "no-date-dot",
+      "type": "circle",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "circle-color": "#9e9e9e",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.7
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "effective_year"
+        ]
+      ]
+    }
+  ]
+}

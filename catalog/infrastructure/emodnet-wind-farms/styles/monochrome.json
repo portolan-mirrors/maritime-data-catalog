@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "EMODnet wind farms",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-wind-farms"
+  },
+  "sources": {
+    "emodnet-wind-farms": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-wind-farms.pmtiles",
+      "attribution": "EMODnet Human Activities, CETMAR (CC BY 4.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "farms",
+      "type": "fill",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "fill-color": "#b2491f",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "farms-outline",
+      "type": "line",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "line-color": "#b2491f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "farms-dot",
+      "type": "circle",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "circle-color": "#b2491f",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.75
+      }
+    }
+  ]
+}

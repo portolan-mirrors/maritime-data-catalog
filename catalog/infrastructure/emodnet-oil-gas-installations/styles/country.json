@@ -1,0 +1,107 @@
+{
+  "version": 8,
+  "name": "EMODnet offshore installations by country",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-oil-gas-installations"
+  },
+  "sources": {
+    "emodnet-oil-gas-installations": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-oil-gas-installations.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national sources (OSPAR, NPD, NSTA, TNO, DEA, MISE, CHA, HELCOM, MarineTraffic), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "circle",
+      "source": "emodnet-oil-gas-installations",
+      "source-layer": "emodnet-oil-gas-installations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "Norway",
+          "#40241a",
+          "United Kingdom",
+          "#8f3a14",
+          "Netherlands",
+          "#cf6b23",
+          "Italy",
+          "#f0a868",
+          "Denmark",
+          "#b8902f",
+          "Croatia",
+          "#7a2f3a",
+          "Ireland",
+          "#5c4033",
+          "Russia",
+          "#d99a6c",
+          "#a8a29b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.6,
+          12,
+          5.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "Norway",
+          "rgba(255,255,255,0.85)",
+          "United Kingdom",
+          "rgba(255,255,255,0.85)",
+          "Netherlands",
+          "rgba(20,20,20,0.6)",
+          "Italy",
+          "rgba(20,20,20,0.6)",
+          "Denmark",
+          "rgba(20,20,20,0.6)",
+          "Croatia",
+          "rgba(255,255,255,0.85)",
+          "Ireland",
+          "rgba(255,255,255,0.85)",
+          "Russia",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

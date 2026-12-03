@@ -1,0 +1,62 @@
+{
+  "version": 8,
+  "name": "FAO fishing areas by CWP status",
+  "metadata": {
+    "portolan:collection": "fisheries/fao-major-fishing-areas"
+  },
+  "sources": {
+    "fao-major-fishing-areas": {
+      "type": "vector",
+      "url": "pmtiles://../fao-major-fishing-areas.pmtiles",
+      "attribution": "(c) FAO"
+    }
+  },
+  "layers": [
+    {
+      "id": "status",
+      "type": "fill",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "endorsed",
+          "#0f7d6e",
+          "draft",
+          "#d98c1f",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "status-outline",
+      "type": "line",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "line-color": "#04312c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          4,
+          0.6,
+          9,
+          1.1
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

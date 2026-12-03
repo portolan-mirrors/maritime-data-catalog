@@ -1,0 +1,156 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "protected-areas/ramsar-sites",
+  "title": "Ramsar Sites Information Service",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/) (RSIS), the Ramsar Convention Secretariat's database of Wetlands of International Importance, which the RSIS search page reports as covering 2,536 sites over 253,360,894 hectares. RSIS offers Centroids, Boundaries and a PDF map per site, plus a link to a stated [data licence](https://www.ramsar.org/licence-information). Neither page could be read on re-check 2026-12-03: `rsis.ramsar.org` returned HTTP 502 and `ramsar.org/licence-information` returned an interactive Cloudflare challenge (HTTP 403/418) to automated fetch, so the licence text still cannot be confirmed from this environment - this collection stays link-only until a human reads the licence page directly.\n\nFor an open substitute that overlaps many coastal and estuarine Ramsar sites, see [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) (MPA polygons, CC BY 4.0 pending confirmation) and [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json) (OpenStreetMap-tagged protected areas, ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "license": "other",
+  "keywords": [
+    "Ramsar",
+    "wetlands",
+    "protected areas",
+    "Wetlands of International Importance",
+    "license:link-only"
+  ],
+  "providers": [
+    {
+      "name": "Ramsar Convention Secretariat",
+      "description": "Maintains the Ramsar Sites Information Service.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://rsis.ramsar.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Ramsar Convention Secretariat (exact wording UNVERIFIED)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:46:19Z",
+  "assets": {
+    "ramsar-rsis-download": {
+      "href": "https://rsis.ramsar.org/ris-search/",
+      "type": "text/html",
+      "title": "RSIS search and export page (Centroids and Boundaries downloads; formats UNVERIFIED; returned HTTP 502 to automated fetch 2026-12-03, unverified whether this is transient)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Marine protected areas"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/ramsar-sites/collection.json",
+      "type": "application/json",
+      "title": "Ramsar Sites Information Service"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ramsar-sites.png",
+      "type": "image/png",
+      "title": "Ramsar Sites Information Service icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://rsis.ramsar.org/ris-search/",
+      "type": "text/html",
+      "title": "Ramsar Sites Information Service (boundaries and centroids) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.ramsar.org/licence-information",
+      "type": "text/html",
+      "title": "Ramsar licence information (text not extracted)"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json",
+      "title": "protected-areas/protectedseas-navigator: the catalog's open MPA polygon layer; many Ramsar coastal/estuarine sites overlap an MPA, so this is the nearest open substitute for a wetland-protection label."
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json",
+      "title": "protected-areas/osm-protected-areas: OpenStreetMap-tagged protected areas (ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors, patchily."
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/ramsar-sites/collection.json",
+      "type": "text/html",
+      "title": "Ramsar Sites Information Service in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "maritime:source_release": "UNVERIFIED (about 2,536 sites per RSIS page)"
+}

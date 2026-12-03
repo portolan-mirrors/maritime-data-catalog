@@ -1,0 +1,178 @@
+{
+  "version": 8,
+  "name": "Gulf of Mexico pipelines by status",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-gom-pipelines"
+  },
+  "sources": {
+    "boem-gom-pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../boem-gom-pipelines.pmtiles",
+      "attribution": "BSEE/BOEM Data Center"
+    },
+    "boem-gom-pipelines-endpoints": {
+      "type": "vector",
+      "url": "pmtiles://../boem-gom-pipelines-endpoints.pmtiles",
+      "attribution": "BSEE/BOEM Data Center"
+    }
+  },
+  "layers": [
+    {
+      "id": "segments",
+      "type": "line",
+      "source": "boem-gom-pipelines",
+      "source-layer": "boem-gom-pipelines",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status_code"
+          ],
+          "ACT",
+          "#b2491f",
+          "ABN",
+          "#9a9a9a",
+          "REM",
+          "#6f6f6f",
+          "OUT",
+          "#c9a227",
+          "PABN",
+          "#d88a5a",
+          "PREM",
+          "#e8a373",
+          "PROP",
+          "#2f8f6f",
+          "A/C",
+          "#b5b5b5",
+          "COMB",
+          "#8e8e8e",
+          "CNCL",
+          "#5e5e5e",
+          "#9a9a9a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          5,
+          0.5,
+          8,
+          0.9,
+          12,
+          1.6,
+          15,
+          2.6
+        ],
+        "line-opacity": 0.9
+      }
+    },
+    {
+      "id": "endpoints",
+      "type": "circle",
+      "source": "boem-gom-pipelines-endpoints",
+      "source-layer": "boem-gom-pipelines-endpoints",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status_code"
+          ],
+          "ACT",
+          "#b2491f",
+          "ABN",
+          "#9a9a9a",
+          "REM",
+          "#6f6f6f",
+          "OUT",
+          "#c9a227",
+          "PABN",
+          "#d88a5a",
+          "PREM",
+          "#e8a373",
+          "PROP",
+          "#2f8f6f",
+          "A/C",
+          "#b5b5b5",
+          "COMB",
+          "#8e8e8e",
+          "CNCL",
+          "#5e5e5e",
+          "#9a9a9a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.8,
+          4,
+          1.3,
+          7,
+          2.0,
+          10,
+          3.2,
+          14,
+          5.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status_code"
+          ],
+          "ACT",
+          "rgba(255,255,255,0.85)",
+          "ABN",
+          "rgba(20,20,20,0.6)",
+          "REM",
+          "rgba(255,255,255,0.85)",
+          "OUT",
+          "rgba(20,20,20,0.6)",
+          "PABN",
+          "rgba(20,20,20,0.6)",
+          "PREM",
+          "rgba(20,20,20,0.6)",
+          "PROP",
+          "rgba(20,20,20,0.6)",
+          "A/C",
+          "rgba(20,20,20,0.6)",
+          "COMB",
+          "rgba(20,20,20,0.6)",
+          "CNCL",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

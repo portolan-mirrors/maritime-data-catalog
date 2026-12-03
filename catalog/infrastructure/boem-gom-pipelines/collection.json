@@ -1,0 +1,362 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/boem-gom-pipelines",
+  "title": "Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)",
+  "description": "15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Pipelines` geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). **Current and historic**: two thirds of the file is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. **Gulf of Mexico only**; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately and they are not here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data \"is not to be used for navigational purposes\". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.",
+  "license": "other",
+  "keywords": [
+    "pipelines",
+    "flowlines",
+    "umbilicals",
+    "offshore infrastructure",
+    "Gulf of Mexico",
+    "Outer Continental Shelf",
+    "BSEE",
+    "BOEM",
+    "United States",
+    "lines",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "BSEE / BOEM",
+      "description": "Data Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.data.boem.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "BSEE/BOEM Data Center",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -97.367147,
+          26.02173,
+          -82.574727,
+          30.375772
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-03-02T00:00:00Z",
+          "2026-04-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:44:23Z",
+  "assets": {
+    "data": {
+      "href": "./boem-gom-pipelines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Gulf of Mexico pipeline segments, GeoParquet (lines)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9555277,
+      "file:checksum": "122098917f8d54e9b428a446aa496663b7974933371c1094b3d50f590652437444a9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 15592
+    },
+    "pmtiles": {
+      "href": "./boem-gom-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Gulf of Mexico pipeline segments, PMTiles (layer: boem-gom-pipelines)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 12502545,
+      "file:checksum": "12209e07876ffeb2885093ba7ae725e3897b1bf10a14eb36d7ce4938dc68c720c1bc",
+      "pmtiles:layers": [
+        "boem-gom-pipelines"
+      ]
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Pipeline status",
+      "description": "Rust for the active segments, greys for the abandoned, removed and combined ones, yellow for out of service, pale rust for proposed abandonment or removal, green for proposed. Lines plus a dot at each segment end: the legend comes from the dots, because the data browser derives none from a line layer.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3530,
+      "file:checksum": "1220740ee19887602e23eee2580dc410fc4eca26ea7546ee227b37020f433002c018"
+    },
+    "style-product": {
+      "href": "./styles/product.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What the line carries",
+      "description": "Colour by product group: dark rust oil, mid rust gas, rust oil and gas together, blue umbilicals and cables, teal water and chemical lines, grey service and other. Grouped from BSEE's 43 product codes, which include power cables and tow routes - not every row is a pipeline. Legend from the endpoint dots.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3163,
+      "file:checksum": "1220c594e8b3e492a19ad7b0f81243776378734792e91cb276dd9dcb7d6885a050e9"
+    },
+    "style-diameter": {
+      "href": "./styles/diameter.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Nominal diameter",
+      "description": "Pale-to-dark rust steps by nominal outside diameter: under 4 inches, 4-7, 8-11, 12-19, 20-29, and 30 inches and over. Line width grows with the same bands. Legend from the endpoint dots.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3053,
+      "file:checksum": "1220775006dc59b29d2ef656c56f7d917c9ccf6f86532832394854c101399db6d740"
+    },
+    "style-approval": {
+      "href": "./styles/approval.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Approved under lease or right-of-way",
+      "description": "Rust where the segment was approved under lease terms, pale rust under a right-of-way, dark rust under a right of use and easement, blue where the approval is a state one. This is the difference between a field flowline and a trunkline, and it is what decides which BSEE table holds the permit. Legend from the endpoint dots.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2742,
+      "file:checksum": "1220b7e2d536712c75161c5144af35933a9e912543a52d76e8930b31bbb166f4531e"
+    },
+    "style-active-only": {
+      "href": "./styles/active-only.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Active segments only",
+      "description": "One rust line and two dots per segment that BSEE records as active, with everything historic hidden. This is the layer to use as an obstruction overlay; the default style shows how much of the file is history.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1830,
+      "file:checksum": "12204b0b0c97fdf7bdbda80ca5e764156aa8671b4e3359f1c4f5cf76ad20223f35d6"
+    },
+    "gdb": {
+      "href": "https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip",
+      "type": "application/zip",
+      "title": "Pipelines.gdb.zip",
+      "roles": [
+        "source"
+      ]
+    },
+    "endpoints": {
+      "href": "./boem-gom-pipelines-endpoints.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Pipeline endpoints, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1293104,
+      "file:checksum": "122088e60a67bfade837c2eb2d9ea692c8139385b01749bde33896164cbfa2123786",
+      "description": "Both ends of every pipeline segment as points, carrying the segment's attributes. The legend-bearing companion to the line file, and the cheaper file to query for 'which pipelines end at this platform'. Columns: `segment_num`, `endpoint_role`, `endpoint_id`, `status_code`, `status_desc`, `prod_code`, `prod_desc`, `prod_group`, `ppl_size_code`, `diameter_in`, `aprv_code`, `aprv_desc`, `operator_name`, `length_km`, `geometry`, `bbox`.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 31184
+    },
+    "endpoints-pmtiles": {
+      "href": "./boem-gom-pipelines-endpoints.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Pipeline endpoints, PMTiles (layer: boem-gom-pipelines-endpoints)",
+      "description": "Tiled endpoints. Every style in this collection draws this layer as circles so the data browser can derive a legend.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4123655,
+      "file:checksum": "1220006227d637c1d3d2a2ad7d796b8e8a79e927af8c10bb761b2f98ecb6269f18a8",
+      "pmtiles:layers": [
+        "boem-gom-pipelines-endpoints"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/boem-gom-pipelines.png",
+      "type": "image/png",
+      "title": "Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.boem.gov/Main/Mapping.aspx",
+      "type": "text/html",
+      "title": "BOEM/BSEE Gulf of Mexico pipelines (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+      "type": "text/html",
+      "title": "US Government work, no proprietary rights"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./boem-gom-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Gulf of Mexico pipeline segments, PMTiles (layer: boem-gom-pipelines)",
+      "pmtiles:layers": [
+        "boem-gom-pipelines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/collection.json",
+      "type": "text/html",
+      "title": "Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 15592,
+  "table:columns": [
+    {
+      "name": "segment_num",
+      "type": "int64",
+      "description": "Source column `SEGMENT_NUM`. \"The number assigned by MMS to each pipeline segment for purpose of internal identification\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Unique in this file, and the key BSEE's [pipeline permit and right-of-way tables](https://www.data.bsee.gov/Main/Pipeline.aspx) use for the same segment."
+    },
+    {
+      "name": "row_number",
+      "type": "string",
+      "description": "Source column `ROW_NUMBER`. \"An identifier assigned to a pipeline approved under Title 30 CFR 250.250\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)) - the right-of-way number. Null for a segment approved under lease terms rather than a right-of-way; see `aprv_code`."
+    },
+    {
+      "name": "status_code",
+      "type": "string",
+      "description": "Source column `STATUS_CODE`: \"An indicator of the current status of the pipeline\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Decoded in `status_desc` from the 15-value code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). `ACT` is the only value that means the segment is in service."
+    },
+    {
+      "name": "status_desc",
+      "type": "string",
+      "description": "Derived. `status_code` decoded from the code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html): `ACT` 'Active', `ABN` 'Abandoned', `REM` 'Removed', `OUT` 'Out of service', `PABN` 'Propose abandonment', `PREM` 'Propose removal', `PROP` 'Proposed', and the combined and relinquished variants."
+    },
+    {
+      "name": "prod_code",
+      "type": "string",
+      "description": "Source column `PROD_CODE`: \"An indicator of the product being transported through a pipeline\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Decoded in `prod_desc` from the 43-value code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html), which also covers umbilicals, power and communications cables and tow routes - not every row is a pipeline."
+    },
+    {
+      "name": "prod_desc",
+      "type": "string",
+      "description": "Derived. `prod_code` decoded from the code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). BSEE truncates several of these definitions at the width of its own column, so a few end mid-word; they are reproduced as published."
+    },
+    {
+      "name": "prod_group",
+      "type": "string",
+      "description": "Derived by this catalog, not by BSEE: `prod_code` bucketed into `oil`, `gas`, `oil and gas`, `umbilical or cable`, `water or chemical`, `service or other`, or `unknown` where the code is null. The full mapping is in [AGENTS.md](AGENTS.md); it exists because 43 product codes make an unreadable legend."
+    },
+    {
+      "name": "ppl_size_code",
+      "type": "string",
+      "description": "Source column `PPL_SIZE_CODE`: \"An indicator of the outside diameter of the pipeline\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Decoded in `ppl_size_desc` from the 64-value code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). A code with two sizes is a taper (`08-06` is 8 5/8\" narrowing to 6 5/8\")."
+    },
+    {
+      "name": "ppl_size_desc",
+      "type": "string",
+      "description": "Derived. `ppl_size_code` decoded from the code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html), in BSEE's own words and fractions (`06` is '6 5/8\"', `02` is '2 1/2\" OR 2 7/8\"')."
+    },
+    {
+      "name": "diameter_in",
+      "type": "double",
+      "description": "Derived. Nominal outside diameter in inches, parsed from `ppl_size_code`: the numeric part of the code, or the larger end where the code names a taper. Use this for banding and sorting; use `ppl_size_desc` when the exact published size matters."
+    },
+    {
+      "name": "aprv_code",
+      "type": "string",
+      "description": "Source column `APRV_CODE`: \"An indicator of whether the pipeline segment was approved under lease terms or right-of-way\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Decoded in `aprv_desc` from the four-value code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html): `L` lease term, `R` right-of-way, `U` right of use and easement, `S` state."
+    },
+    {
+      "name": "aprv_desc",
+      "type": "string",
+      "description": "Derived. `aprv_code` decoded from the code list in [BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)."
+    },
+    {
+      "name": "operator_name",
+      "type": "string",
+      "description": "Source column `SDE_COMPANY_DESG`. \"Concatenated version of the facility operator name for a pipeline. This name appears when the pipeline table is printed onto an ArcView map\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Truncated by BSEE at 30 characters, so some names end mid-word; it is a label, not a company identifier, and the same company can appear under more than one spelling."
+    },
+    {
+      "name": "seg_length_ft",
+      "type": "int64",
+      "description": "Source column `SEG_LENGTH`, in feet. \"The length, in feet, of the Federal portion of the pipeline segment. The measurement is taken from the beginning of the pipeline segment and ends at the seaward extent of the coastal State's territorial sea\" ([BSEE's Pipelines metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). For a segment that runs into state waters this is shorter than the drawn line."
+    },
+    {
+      "name": "length_km",
+      "type": "double",
+      "description": "Derived. Geodesic length of the drawn geometry in kilometres, computed with pyproj's `Geod(ellps='WGS84')` on the CRS84 coordinates. Compare it with `seg_length_ft` to see where BSEE's federal-portion measurement stops short of the drawn line."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Source column `Shape`, a single-part MultiLineString. Reprojected from BSEE's NAD27 (EPSG:4267) to OGC:CRS84 and passed through `ST_MakeValid`. Stored as the Parquet-native GEOMETRY logical type (GeoParquet 2.0)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax), so a 1.x reader can prune row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "file modified 2026-12-01",
+  "maritime:coverage": "Gulf of Mexico federal Outer Continental Shelf",
+  "maritime:companion_point_layer": "boem-gom-pipelines-endpoints"
+}

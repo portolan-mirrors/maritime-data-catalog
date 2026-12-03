@@ -1,0 +1,427 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/boem-gom-platforms",
+  "title": "Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM)",
+  "description": "7,317 point locations of oil and gas structures on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Platforms` geodatabase: 1,520 that BSEE has not recorded as removed and 5,797 that it has, in 6,399 complexes. Each row carries the structure's complex and structure number, its name, install and removal dates, and - joined from BSEE's own [Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures) table - its structure type (fixed leg, caisson, spar, tension-leg, semi-submersible, FPSO, subsea manifold and the rest of a [15-value code list](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)), deck, slot and completion counts, and its OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms separately and they are not in this collection, so empty water off California means 'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and \"NOT an OFFICIAL record\", and says the data \"is not to be used for navigational purposes\". Reprojected from NAD27 to CRS84, a shift of 1-30 m. US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
+  "license": "other",
+  "keywords": [
+    "offshore platforms",
+    "oil and gas",
+    "infrastructure",
+    "Gulf of Mexico",
+    "Outer Continental Shelf",
+    "BSEE",
+    "BOEM",
+    "United States",
+    "points",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "BSEE / BOEM",
+      "description": "Data Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.data.boem.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "BSEE/BOEM Data Center",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -97.113531,
+          26.036049,
+          -87.655769,
+          30.195171
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1942-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:36:54Z",
+  "assets": {
+    "data": {
+      "href": "./boem-gom-platforms.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Gulf of Mexico platforms, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 489914,
+      "file:checksum": "1220ba1d796ac755f80ba69f09230c8d90d97270fcc96996d372c0078e46c7bbe6b2",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 7317
+    },
+    "pmtiles": {
+      "href": "./boem-gom-platforms.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Gulf of Mexico platforms, PMTiles (layer: boem-gom-platforms)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2162570,
+      "file:checksum": "1220060f80ed37b6da9e8e65f3c377c07510a476d20b4032f54f547f77c3ada38431",
+      "pmtiles:layers": [
+        "boem-gom-platforms"
+      ]
+    },
+    "style-structure-type": {
+      "href": "./styles/structure-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Structure type",
+      "description": "Colour is BSEE's structure type: rust for fixed-leg platforms and well protectors, pale rust for caissons, blues for subsea equipment (underwater completions, manifolds, templates, anchors), yellows for the floating production systems (spar, tension-leg), purple for semi-submersibles and FPSOs. Grey where BSEE's Platform Structures file has no matching record.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2436,
+      "file:checksum": "1220b0b2ca8b8d6b7a499a05f4a6cacf39b807eebcc9c66209dd887fbbaf1dcc2a3f"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Standing or removed",
+      "description": "Rust where BSEE has recorded no removal date, grey where it has. Two thirds of the file is history: a removed structure is no longer an obstruction.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1618,
+      "file:checksum": "122009276307f0b7fb6f297e5b113c67858b0ff17ac206f0f6f975e3edd2677f6697"
+    },
+    "style-install-era": {
+      "href": "./styles/install-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Decade installed",
+      "description": "Pale-to-dark rust steps by the decade of `install_date`: before 1960, then each decade to the 2020s. The Gulf's build-out moved from the shelf to deep water over those decades, so this reads as a map of that move.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2035,
+      "file:checksum": "1220d9626347606815b1fb8478eca183abc5a533902833cab60f0de982ccd63349c5"
+    },
+    "style-complex-size": {
+      "href": "./styles/complex-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Structures in the complex",
+      "description": "Pale-to-dark rust steps by how many structures share this `complex_id_num`: a lone structure, 2, 3-4, 5-8, or 9 and more. The large complexes are the multi-structure production hubs.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1770,
+      "file:checksum": "122041ab6d990176bffd0c264c9c5f9d79e97defd338978a63288d841b66f3f11b1b"
+    },
+    "style-major-structure": {
+      "href": "./styles/major-structure.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Major structure",
+      "description": "Dark rust where BSEE flags the structure as major (at least 6 completions, or more than 2 pieces of production equipment), pale rust where it does not, grey where the flag is missing.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1622,
+      "file:checksum": "1220b2bbee949fd65ec5709ac2cf8c20d4a412b814193b87f07fa9041752371140d6"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every structure, one colour",
+      "description": "A single rust dot per structure, standing or removed, for use as a reference layer under other data. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 861,
+      "file:checksum": "1220ea6b73ba2b60739ed40b44325cf701e63b5cd1620ab47e99134ca46f8677825e"
+    },
+    "gdb": {
+      "href": "https://www.data.boem.gov/Mapping/Files/Platforms.gdb.zip",
+      "type": "application/zip",
+      "title": "Platforms.gdb.zip",
+      "roles": [
+        "source"
+      ]
+    },
+    "metadata": {
+      "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+      "type": "text/html",
+      "title": "Metadata",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/collection.json",
+      "type": "application/json",
+      "title": "Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/boem-gom-platforms.png",
+      "type": "image/png",
+      "title": "Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.boem.gov/Main/Mapping.aspx",
+      "type": "text/html",
+      "title": "BOEM/BSEE Gulf of Mexico platforms (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+      "type": "text/html",
+      "title": "US Government work, no proprietary rights"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./boem-gom-platforms.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Gulf of Mexico platforms, PMTiles (layer: boem-gom-platforms)",
+      "pmtiles:layers": [
+        "boem-gom-platforms"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/collection.json",
+      "type": "text/html",
+      "title": "Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 7317,
+  "table:columns": [
+    {
+      "name": "complex_id_num",
+      "type": "int64",
+      "description": "Source column `COMPLEX_ID_NUM` of BSEE's Platforms geodatabase. \"The unique identifier assigned to a single man-made structure or a group of structures connected by a walkway\" ([BSEE's Platforms metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)). Not unique here: a complex can hold several structures, so the row key is `complex_id_num` + `structure_number`."
+    },
+    {
+      "name": "structure_number",
+      "type": "int64",
+      "description": "Source column `STRUCTURE_NUMBER`. \"A unique number assigned to a specific structure within a complex\" ([BSEE's Platforms metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)); BSEE documents the range as 1 to 99."
+    },
+    {
+      "name": "structure_id",
+      "type": "string",
+      "description": "Derived. `complex_id_num` and `structure_number` joined with a hyphen (for example `10321-1`), as a single stable key for joins and for URLs. Unique in this file."
+    },
+    {
+      "name": "structure_name",
+      "type": "string",
+      "description": "Source column `STRUCTURE_NAME`. \"The name of the structure assigned by the owner\" ([BSEE's Platforms metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)). Often just a letter or a number ('A', '11'), so it is not a useful key on its own."
+    },
+    {
+      "name": "install_date",
+      "type": "timestamp",
+      "description": "Source column `INSTALL_DATE`. \"The date that a platform, pipeline, or piece of safety equipment (eqmt) was installed on the Outer Continental Shelf (OCS)\" ([BSEE's Platforms metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)). BSEE's domain runs from 1947-01-01; day precision, and many values are the first of a month or of a year, which suggests the day is sometimes approximate."
+    },
+    {
+      "name": "removal_date",
+      "type": "timestamp",
+      "description": "Source column `REMOVAL_DATE`. \"The date a structure, pipeline, or piece of safety equipment was removed from the Outer Continental Shelf (OCS)\" ([BSEE's Platforms metadata](https://www.data.boem.gov/Mapping/Files/platform_meta.html)). Null for a structure BSEE has not recorded as removed, which is what `status` reads."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Derived. `standing` where `removal_date` is null, `removed` where it is set. BSEE publishes no status column in the mapping file; a removal date is the only published signal, and it is a record of the removal having been reported, not an inspection."
+    },
+    {
+      "name": "install_year",
+      "type": "int32",
+      "description": "Derived. Calendar year of `install_date`, for banding by era."
+    },
+    {
+      "name": "removal_year",
+      "type": "int32",
+      "description": "Derived. Calendar year of `removal_date`, null while standing."
+    },
+    {
+      "name": "structures_in_complex",
+      "type": "int32",
+      "description": "Derived. Number of rows in this file that share this `complex_id_num`: 1 for a lone structure, more for a complex of structures connected by walkways."
+    },
+    {
+      "name": "structure_type_code",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Structure Type Code`: \"An indicator of the type of structure\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). Decoded in `structure_type_desc`; the code list is published at [Field Values for Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)."
+    },
+    {
+      "name": "structure_type_desc",
+      "type": "string",
+      "description": "Derived. `structure_type_code` decoded from BSEE's published code list (https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields): for example `FIXED` 'Fixed Leg Platform', `CAIS` 'Caisson', `SPAR` 'SPAR Platform - floating production system', `UCOMP` 'Underwater completion or subsea caisson'."
+    },
+    {
+      "name": "major_structure_flag",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Major Structure Flag`, `Y` or `N`: \"An indicator of whether a platform contains at least 6 completions or contains more than 2 pieces of production equipment\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "deck_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Deck Count`: \"The number of decks a location contains\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). BSEE's domain is 0 to 9."
+    },
+    {
+      "name": "slot_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Slot Count`: \"The number of the drilling slots that the location was designed to handle\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "slot_drill_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Slot Drill Count`: \"The total number of drilling slots that have been used at the location\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "slant_slot_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Slant Slot Count`: \"The number of slant drilling slots the facility was designed to handle\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). BSEE's domain is 0 to 20."
+    },
+    {
+      "name": "satellite_completion_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Satellite Completion Count`: \"The number of satellite completions that have their production processed at this location\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "underwater_completion_count",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Underwater Completion Count`: \"The number of underwater completions that have their production processed at this location\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). BSEE's domain is 0 to 10."
+    },
+    {
+      "name": "area_code",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Area Code`, a two-letter OCS protraction area such as `GC` (Green Canyon) or `EI` (Eugene Island Area): \"The indicator of the region and district responsible for an inspection\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). Decoded in `area_name`; 71 values are published at [Field Values for Platform Structures](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields)."
+    },
+    {
+      "name": "area_name",
+      "type": "string",
+      "description": "Derived. `area_code` decoded from BSEE's published area-code list (https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields). The published text carries the OCS district number after the area name, as BSEE writes it (for example 'MATAGORDA ISLAND AREA 42')."
+    },
+    {
+      "name": "block_number",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Block Number`: \"Identifies a subdivision of an Official Protraction Diagram\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). `area_code` plus `block_number` is the OCS block address a BSEE or BOEM document uses to name a location, so keep both as text: block numbers are not arithmetic."
+    },
+    {
+      "name": "ew_dep_code",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `East West Departure Code`, `E` or `W`: \"An indicator the facility location was measured from either the east (E) or the west (W) block boundary line\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "ns_dep_code",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `North South Departure Code`, `N` or `S`: \"The indicator the facility location was measured from either the north (N) or south (S) block boundary line\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "surface_ew_distance_ft",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Surface East West Distance`, in feet: \"The distance from the facility to the east or west block boundary line\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)), measured from the boundary named by `ew_dep_code`. BSEE's domain is 1 to 16,500 ft."
+    },
+    {
+      "name": "surface_ns_distance_ft",
+      "type": "int32",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Surface North South Distance`, in feet: \"The distance from the facility to either the north or south block boundary line\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)), measured from the boundary named by `ns_dep_code`. BSEE's domain is 1 to 16,500 ft."
+    },
+    {
+      "name": "authority_type",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Authority Type`: \"The type of permit authority which was applied against a particular platform structure\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)), for example `OCS LEASE`."
+    },
+    {
+      "name": "authority_number",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Authority Number`: \"The unique identifier which was applied against a particular platform structure\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)) - the lease or right-of-way number, for example `G04138`. Joins to BOEM's lease files."
+    },
+    {
+      "name": "authority_status",
+      "type": "string",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Authority Status`: \"The status which was applied against a particular platform structure\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures)). This is the status of the lease or permit, not of the structure: a `TERMIN` (terminated) lease can carry a standing structure."
+    },
+    {
+      "name": "last_revision_date",
+      "type": "timestamp",
+      "description": "Joined from BSEE's [Platform Structures ASCII dump](https://www.data.bsee.gov/Platform/Files/platstrufixed.zip) on `complex_id_num` + `structure_number`; null where that file has no matching structure. Source column `Last Revision Date`: \"Date an element domain or any of the related data was last updated as applied to platform records\" ([BSEE's Platform Structures field definitions](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures))."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Source column `Shape`, a point. Reprojected from BSEE's NAD27 (EPSG:4267) to OGC:CRS84 and passed through `ST_MakeValid`. Stored as the Parquet-native GEOMETRY logical type (GeoParquet 2.0)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax), so a 1.x reader can prune row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "monthly; file modified 2026-12-01",
+  "maritime:coverage": "Gulf of Mexico federal Outer Continental Shelf"
+}

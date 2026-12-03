@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "FAO fishing areas, plain overlay",
+  "metadata": {
+    "portolan:collection": "fisheries/fao-major-fishing-areas"
+  },
+  "sources": {
+    "fao-major-fishing-areas": {
+      "type": "vector",
+      "url": "pmtiles://../fao-major-fishing-areas.pmtiles",
+      "attribution": "(c) FAO"
+    }
+  },
+  "layers": [
+    {
+      "id": "mono",
+      "type": "fill",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "fill-color": "#128a7a",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "mono-outline",
+      "type": "line",
+      "source": "fao-major-fishing-areas",
+      "source-layer": "fao-major-fishing-areas",
+      "paint": {
+        "line-color": "#04312c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          4,
+          0.6,
+          9,
+          1.1
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

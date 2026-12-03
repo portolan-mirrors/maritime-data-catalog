@@ -1,0 +1,158 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "maritime-security/recaap-incidents",
+  "title": "ReCAAP ISC piracy and armed robbery incident reports",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [ReCAAP Information Sharing Centre](https://www.recaap.org/) (ReCAAP ISC), the intergovernmental body that reports piracy and armed robbery incidents against ships in Asia under the Regional Cooperation Agreement on Combating Piracy and Armed Robbery against Ships in Asia. ReCAAP ISC publishes weekly, monthly, quarterly, half-yearly, annual and special [reports](https://www.recaap.org/reports) as PDFs, with no API or structured dataset. Its [terms](https://www.recaap.org/terms) state: \"Any rights not expressly granted herein are reserved.\" No public license over report content was found, so this catalog carries no geometry, no row count and no `table:columns`.\n\nFor the catalog's own open, public-domain piracy and maritime-crime point layer, see [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json) (NGA Anti-Shipping Activity Messages), built separately. For the global counterpart to this Asia-focused pointer, see [maritime-security/imb-piracy-reports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json), the ICC IMB Piracy Reporting Centre, also link-only. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "license": "other",
+  "keywords": [
+    "piracy",
+    "armed robbery",
+    "maritime security",
+    "ReCAAP",
+    "Asia",
+    "incident reports",
+    "license:link-only"
+  ],
+  "providers": [
+    {
+      "name": "ReCAAP Information Sharing Centre",
+      "description": "Asia piracy and armed robbery reporting",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.recaap.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "ReCAAP Information Sharing Centre",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:46:19Z",
+  "assets": {
+    "reports": {
+      "href": "https://www.recaap.org/reports",
+      "type": "text/html",
+      "title": "Weekly/monthly/annual reports (PDF)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime security"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json",
+      "type": "application/json",
+      "title": "ReCAAP ISC piracy and armed robbery incident reports"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/recaap-incidents.png",
+      "type": "image/png",
+      "title": "ReCAAP ISC piracy and armed robbery incident reports icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.recaap.org/reports",
+      "type": "text/html",
+      "title": "ReCAAP ISC incident reports (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.recaap.org/terms",
+      "type": "text/html",
+      "title": "All rights reserved"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json",
+      "title": "maritime-security/nga-asam: NGA Anti-Shipping Activity Messages, the catalog's open, public-domain piracy and maritime-crime point layer (built separately; join vessel points to it directly)."
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json",
+      "title": "maritime-security/imb-piracy-reports: the global counterpart to this regional pointer, also link-only."
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json",
+      "type": "text/html",
+      "title": "ReCAAP ISC piracy and armed robbery incident reports in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "maritime:source_release": "weekly (latest seen 24-30 Nov 2026)"
+}

@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "name": "Gulf of Mexico platforms by complex size",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-gom-platforms"
+  },
+  "sources": {
+    "boem-gom-platforms": {
+      "type": "vector",
+      "url": "pmtiles://../boem-gom-platforms.pmtiles",
+      "attribution": "BSEE/BOEM Data Center"
+    }
+  },
+  "layers": [
+    {
+      "id": "complex",
+      "type": "circle",
+      "source": "boem-gom-platforms",
+      "source-layer": "boem-gom-platforms",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "structures_in_complex"
+          ],
+          "#e8a373",
+          2,
+          "#d88a5a",
+          3,
+          "#c76332",
+          5,
+          "#9a3f17",
+          9,
+          "#5a2208"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          4,
+          1.8,
+          7,
+          2.6,
+          10,
+          4.0,
+          14,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "structures_in_complex"
+          ],
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(20,20,20,0.6)",
+          3,
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(255,255,255,0.85)",
+          9,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

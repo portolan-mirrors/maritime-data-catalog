@@ -1,0 +1,418 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "fisheries/fao-major-fishing-areas",
+  "title": "FAO major fishing areas",
+  "description": "The grid every capture-fishery statistic is reported against: FAO's 370 Major Fishing Areas for Statistical Purposes, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries \"arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies\", drawn so that they \"coincide with the areas of competence of other fishery commissions when existing\" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of at most 256 vertices for fast point-in-polygon joins. For the North-East Atlantic, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) subdivide Area 27 much further than FAO does.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "fisheries",
+    "fishing areas",
+    "FAO",
+    "statistical areas",
+    "CWP",
+    "catch statistics",
+    "maritime",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "FAO Fisheries and Aquaculture Division",
+      "description": "Producer of FAO fishing area layers",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fao.org/fishery/en/area"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "(c) FAO",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.582764,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2008-02-15T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:44:54Z",
+  "assets": {
+    "data": {
+      "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",
+      "type": "application/zip",
+      "title": "FAO_AREAS_ERASE shapefile (WFS)",
+      "roles": [
+        "source"
+      ]
+    },
+    "pmtiles": {
+      "href": "./fao-major-fishing-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAO major fishing areas, PMTiles (layer: fao-major-fishing-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 16744826,
+      "file:checksum": "12201be0e7d99bfc412ec308ebaf773f971c4c6b13a92ee631d49623f2eb77616f45",
+      "pmtiles:layers": [
+        "fao-major-fishing-areas"
+      ]
+    },
+    "style-ocean": {
+      "href": "./styles/ocean.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ocean",
+      "description": "Fill by FAO's `OCEAN` column: dark teal Atlantic, mid teal Pacific, light teal Indian, pale teal Arctic. The five levels nest, so a major area, its subarea and its division stack on the same water; the finer level draws on top.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1318,
+      "file:checksum": "1220fd6cf7ac143f86a4f0c8246ce07a53352fa500e4dc4334401f29b7e26a0bc948"
+    },
+    "style-level": {
+      "href": "./styles/level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Statistical level",
+      "description": "Fill by FAO's `F_LEVEL` column, darkest for a major area and palest for a sub-unit. Use it to see how far FAO has subdivided each ocean: Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly stop at the major level.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1381,
+      "file:checksum": "12200b178e93a5bed27e31338f6699991d731afea99f54e0452556e1a999bb500894"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Endorsed or draft",
+      "description": "Teal where FAO's `F_STATUS` is `endorsed` (endorsed by the Coordinating Working Party on Fishery Statistics), amber where it is `draft`. The draft polygons are boundaries FAO publishes but CWP has not endorsed, so do not report statistics against them.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1242,
+      "file:checksum": "12202ee70def815799e68e74a3608c89688c585813a31871040365f2e889aee5147e"
+    },
+    "style-subocean": {
+      "href": "./styles/subocean.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sub-ocean group",
+      "description": "Fill by a derived label that pairs FAO's undefined `SUBOCEAN` integer with the major-area codes that carry it, for example 'Atlantic 2 (areas 21, 27)'. FAO documents the column only as 'Subocean', so the label is this catalog's reading of the data, not FAO's definition.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1816,
+      "file:checksum": "1220ef67b23c88d39f2d3417cd366b03864cf0aa8cf821bc3f7151902fcd7d2c3f4d"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One teal fill at low opacity with a thin outline, for use as a reference overlay under another layer. A constant colour carries no legend in the data browser.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1050,
+      "file:checksum": "122029d70c63fa3d9654ab4929ad15aee3eb0bf2b4808670b664f89bffcfc6124fc0"
+    },
+    "data-nocoastline": {
+      "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_NOCOASTLINE&outputFormat=application/json",
+      "type": "application/geo+json",
+      "title": "FAO_AREAS_NOCOASTLINE GeoJSON (WFS)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wfs": {
+      "href": "https://www.fao.org/fishery/geoserver/wfs",
+      "type": "application/xml",
+      "title": "FAO Fisheries GeoServer WFS",
+      "roles": [
+        "source"
+      ]
+    },
+    "metadata": {
+      "href": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+      "type": "text/html",
+      "title": "FAO GeoNetwork record (edition 2026.1.0, licence, abstract, revision history)",
+      "roles": [
+        "source"
+      ]
+    },
+    "feature-catalogue": {
+      "href": "https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd",
+      "type": "application/xml",
+      "title": "FAO feature catalogue for the layer (the column definitions this collection quotes)",
+      "roles": [
+        "source"
+      ]
+    },
+    "cwp-handbook": {
+      "href": "https://www.fao.org/cwp-on-fishery-statistics/handbook/general-concepts/main-water-areas",
+      "type": "text/html",
+      "title": "CWP Handbook: main water areas (the 19 marine areas and the level hierarchy)",
+      "roles": [
+        "source"
+      ]
+    },
+    "db-terms": {
+      "href": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/",
+      "type": "text/html",
+      "title": "FAO Statistical Database Terms of Use (also in force alongside CC BY 4.0)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./fao-major-fishing-areas-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FAO major fishing areas, subdivided for point-in-polygon joins",
+      "description": "The same areas, cut into parts of at most 256 vertices each along the longer side of each part's bounding box, so a point-in-polygon join reads few bytes per probe. 29,950 rows, mean 89.4 vertices. Columns: `fao_id`, `fao_code`, `area_level`, `area_level_rank`, `status`, `name_en`, `ocean`, `area_code`, `subarea_code`, `division_code`, `subdivision_code`, `subunit_code`, `is_leaf` (all as in the main file), `part_index` (0-based part number within the area) and `geometry` + `bbox`. Aggregate by `fao_code` to get back one row per area. The un-subdivided file stays the default asset.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 14290115,
+      "file:checksum": "1220ad6726b546df2f87d0fde4ceb9c7ef6cf0b1d169de4c1ab96bdf2a41074a1d29",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 29950
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Fishing areas"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/collection.json",
+      "type": "application/json",
+      "title": "FAO major fishing areas"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/fao-major-fishing-areas.png",
+      "type": "image/png",
+      "title": "FAO major fishing areas icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
+      "type": "text/html",
+      "title": "FAO Major Fishing Areas for Statistical Purposes (FAO_AREAS_ERASE) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fao-major-fishing-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAO major fishing areas, PMTiles (layer: fao-major-fishing-areas)",
+      "pmtiles:layers": [
+        "fao-major-fishing-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/collection.json",
+      "type": "text/html",
+      "title": "FAO major fishing areas in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 370,
+  "table:columns": [
+    {
+      "name": "fao_id",
+      "type": "string",
+      "description": "Source column `ID`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Area ID\". The literal `fao:` followed by `fao_code`, for example `fao:27.4.b`. Unique across all 370 rows. Use `fao_code` for joins to fisheries statistics; this column exists so a row can be traced back to the FAO service."
+    },
+    {
+      "name": "fao_code",
+      "type": "string",
+      "description": "Source column `F_CODE`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Area\". FAO's own area code: a two-digit major area, then one dot-separated component per level, for example `27`, `27.4`, `27.4.b`, `27.3.d.28.1`. Unique here, and the key fisheries catch and effort statistics are reported against ([CWP Handbook](https://www.fao.org/cwp-on-fishery-statistics/handbook/general-concepts/main-water-areas)). For major area 27 the code is identical to `area_full` in the [ICES statistical areas](../ices-statistical-areas/README.md) collection."
+    },
+    {
+      "name": "area_level",
+      "type": "string",
+      "description": "Source column `F_LEVEL`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Area level\". Which level of the hierarchy the row sits at: `MAJOR` (Major areas, 19 rows), `SUBAREA` (Subareas, 89 rows), `DIVISION` (Divisions, 165 rows), `SUBDIVISION` (Sub-divisions, 91 rows), `SUBUNIT` (Sub-units, 6 rows). The levels nest and overlap, so one position matches up to five rows."
+    },
+    {
+      "name": "area_level_desc",
+      "type": "string",
+      "description": "Derived. FAO's own label for `area_level`, taken from the listed values in [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd): `MAJOR` to \"Major areas\", `SUBAREA` to \"Subareas\", `DIVISION` to \"Divisions\", `SUBDIVISION` to \"Sub-divisions\", `SUBUNIT` to \"Sub-units\"."
+    },
+    {
+      "name": "area_level_rank",
+      "type": "int32",
+      "description": "Derived. 1 for `MAJOR`, 2 `SUBAREA`, 3 `DIVISION`, 4 `SUBDIVISION`, 5 `SUBUNIT`, so the hierarchy sorts without a CASE expression. The tiles are ordered by it so that a finer polygon draws over the coarser one it sits inside."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Source column `F_STATUS`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Area status (endorsed by CWP, or draft)\", with the listed values Draft and Endorsed. In the data: `endorsed` (Endorsed by CWP, 353 rows), `draft` (Draft, 17 rows). CWP is the Coordinating Working Party on Fishery Statistics. Statistics are not reported against a draft boundary, so filter it out when the result feeds a statistic."
+    },
+    {
+      "name": "status_desc",
+      "type": "string",
+      "description": "Derived. FAO's listed label for `status`: `endorsed` to \"Endorsed by CWP\", `draft` to \"Draft\"."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `F_NAME`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Area name\". Equal to `name_en` on 365 rows and different on 0; null on 5."
+    },
+    {
+      "name": "name_en",
+      "type": "string",
+      "description": "Source column `NAME_EN`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"English name\". At major-area level it is FAO's published area name, for example \"Atlantic, Northeast\" for 27. Below that it is sometimes a sea or bank name (\"Gulf of Riga (Unit 27.3.d.28.1)\") and sometimes the area name plus the code (\"Atlantic, Northwest / 21.1.A\"). Null on 5 rows, so use `coalesce(name_en, fao_code)` for a label."
+    },
+    {
+      "name": "name_fr",
+      "type": "string",
+      "description": "Source column `NAME_FR`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"French name\". Null on 32 rows. The source encoding is ISO-8859-1 and this build converts it to UTF-8."
+    },
+    {
+      "name": "name_es",
+      "type": "string",
+      "description": "Source column `NAME_ES`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Spanish name\". Null on 32 rows. The source encoding is ISO-8859-1 and this build converts it to UTF-8."
+    },
+    {
+      "name": "ocean",
+      "type": "string",
+      "description": "Source column `OCEAN`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Ocean\", whose listed values are Arctic, Atlantic, Indian and Pacific. In the data: `Atlantic` (259 rows), `Pacific` (75 rows), `Indian` (35 rows), `Arctic` (1 rows). FAO's area names place Southern Ocean waters in the Atlantic, Indian and Pacific (areas 48, 58 and 88), so there is no Southern or Antarctic value."
+    },
+    {
+      "name": "subocean",
+      "type": "string",
+      "description": "Source column `SUBOCEAN`. [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) defines it only as \"Subocean\" and lists no values, so **the meaning is not published**. Held as text; the values that occur are `1`, `2`, `3`, `4`, `9`, `5`, `10`, `6`, `7`, `8`, `11`. Each major area carries exactly one value, and each value sits inside one `ocean`. Read `subocean_label` to see what each one groups, and do not build logic on an assumed meaning."
+    },
+    {
+      "name": "subocean_label",
+      "type": "string",
+      "description": "Derived by this catalog, not published by FAO. `ocean`, then the `subocean` value, then the major-area codes that carry it, for example `Atlantic 2 (areas 21, 27)`. It makes the undefined integer legible and drives one map style. The query that builds it is in [AGENTS.md](AGENTS.md)."
+    },
+    {
+      "name": "area_code",
+      "type": "string",
+      "description": "Source column `F_AREA`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Major area code\". The two-digit major area the row belongs to, filled on every row whatever its level, so this is the column to group on. The 19 values are the marine major areas listed in the [README](README.md)."
+    },
+    {
+      "name": "subarea_code",
+      "type": "string",
+      "description": "Source column `F_SUBAREA`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Subarea code\", for example `27.4`. Null on the 19 major-area rows, which have no subarea. Use it instead of parsing `fao_code`."
+    },
+    {
+      "name": "division_code",
+      "type": "string",
+      "description": "Source column `F_DIVISION`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Division code\", for example `27.4.b`. Null on rows above division level."
+    },
+    {
+      "name": "subdivision_code",
+      "type": "string",
+      "description": "Source column `F_SUBDIVIS`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Sub-division code\", for example `27.3.d.28`. Null on rows above sub-division level."
+    },
+    {
+      "name": "subunit_code",
+      "type": "string",
+      "description": "Source column `F_SUBUNIT`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Subunit code\", for example `27.3.d.28.1`. Filled on the 6 sub-unit rows and null elsewhere. The CWP Handbook's hierarchy stops at sub-division and does not describe this level."
+    },
+    {
+      "name": "is_leaf",
+      "type": "boolean",
+      "description": "Derived. True on the 283 rows no other row's `fao_code` extends, so the finest FAO area at that place. Join on it to get one row per position instead of one per level."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int64",
+      "description": "Derived. `ST_NPoints` of the geometry, from 189,075 down to a few dozen, mean 6757. 299 rows hold more than 256 vertices, which is why the `fao-major-fishing-areas-subdivided.parquet` companion asset exists."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon or MultiPolygon (WKB, OGC:CRS84, longitude -180 to 180). Built from the shapefile coordinates with the axis order corrected (the `.prj` declares latitude first) and passed through `ST_MakeValid`. FAO already splits the Pacific and Arctic areas at the antimeridian, so no part spans the dateline. The polygons are erased at an intermediate-resolution coastline aligned to the UN Geospatial country boundaries, so they stop short of the shore."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in degrees, written by `gpio sort hilbert --add-bbox`. Filter on it before calling `ST_Contains` to skip most row groups."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2026.1.0 (published 2008-02-15, last revised 2026-02-02)",
+  "maritime:levels": [
+    "MAJOR",
+    "SUBAREA",
+    "DIVISION",
+    "SUBDIVISION",
+    "SUBUNIT"
+  ],
+  "maritime:subdivided_max_vertices": 256
+}

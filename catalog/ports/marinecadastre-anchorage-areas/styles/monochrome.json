@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "US anchorage areas, single colour",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-anchorage-areas"
+  },
+  "sources": {
+    "marinecadastre-anchorage-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-anchorage-areas.pmtiles",
+      "attribution": "U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadastre.gov, Anchorage Areas (33 CFR 110)"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "fill-color": "#c98a1d",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "line-color": "#c98a1d",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "marinecadastre-anchorage-areas",
+      "source-layer": "marinecadastre-anchorage-areas",
+      "paint": {
+        "circle-color": "#c98a1d",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.75
+      }
+    }
+  ]
+}

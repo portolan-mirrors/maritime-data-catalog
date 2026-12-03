@@ -1,0 +1,121 @@
+{
+  "version": 8,
+  "name": "Gulf of Mexico platforms by structure type",
+  "metadata": {
+    "portolan:collection": "infrastructure/boem-gom-platforms"
+  },
+  "sources": {
+    "boem-gom-platforms": {
+      "type": "vector",
+      "url": "pmtiles://../boem-gom-platforms.pmtiles",
+      "attribution": "BSEE/BOEM Data Center"
+    }
+  },
+  "layers": [
+    {
+      "id": "type",
+      "type": "circle",
+      "source": "boem-gom-platforms",
+      "source-layer": "boem-gom-platforms",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "structure_type_code"
+          ],
+          "FIXED",
+          "#b2491f",
+          "CAIS",
+          "#e8a373",
+          "WP",
+          "#7a3312",
+          "SSTMP",
+          "#9fc0cc",
+          "SPAR",
+          "#f0c23c",
+          "TLP",
+          "#d4a017",
+          "MTLP",
+          "#a8761a",
+          "SEMI",
+          "#8e4b8a",
+          "FPSO",
+          "#5e2a6b",
+          "CT",
+          "#c0392b",
+          "MOPU",
+          "#6f7c3f",
+          "#9a9a9a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          4,
+          1.8,
+          7,
+          2.6,
+          10,
+          4.0,
+          14,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "structure_type_code"
+          ],
+          "FIXED",
+          "rgba(255,255,255,0.85)",
+          "CAIS",
+          "rgba(20,20,20,0.6)",
+          "WP",
+          "rgba(255,255,255,0.85)",
+          "SSTMP",
+          "rgba(20,20,20,0.6)",
+          "SPAR",
+          "rgba(20,20,20,0.6)",
+          "TLP",
+          "rgba(20,20,20,0.6)",
+          "MTLP",
+          "rgba(20,20,20,0.6)",
+          "SEMI",
+          "rgba(255,255,255,0.85)",
+          "FPSO",
+          "rgba(255,255,255,0.85)",
+          "CT",
+          "rgba(255,255,255,0.85)",
+          "MOPU",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

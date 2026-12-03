@@ -1,0 +1,289 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/noaa-submarine-cables-us",
+  "title": "NOAA submarine cables (US waters)",
+  "description": "NOAA Office for Coastal Management's charted submarine cable corridors in US waters: 2,816 polygons compiled from NOAA Electronic Navigational Charts, FCC filings, Notices to Mariners, the North American Submarine Cable Association (NASCA), USACE and BOEM records, covering data through 2024-09-30. Each polygon is the charted corridor around a cable, not a line following its exact route; most rows carry no owner, cable system or status text. Use it to flag a US-waters vessel position near a charted cable corridor (a commercial-safe, public-domain US alternative to the globally broader but non-commercial TeleGeography cable map). Read [AGENTS.md](AGENTS.md) for the join recipe and for a correction to this product's documented geometry type.",
+  "license": "other",
+  "keywords": [
+    "submarine cables",
+    "telecom cables",
+    "power cables",
+    "NOAA",
+    "MarineCadastre",
+    "offshore infrastructure",
+    "public domain",
+    "United States",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NOAA Office for Coastal Management",
+      "description": "Compiler and publisher",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://marinecadastre.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NOAA Office for Coastal Management (OCM), Submarine Cables, MarineCadastre.gov",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          11.838674,
+          180.0,
+          71.795736
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          "2024-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:47:13Z",
+  "assets": {
+    "data": {
+      "href": "./noaa-submarine-cables-us.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "NOAA submarine cables, GeoParquet (MultiPolygon)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9270128,
+      "file:checksum": "1220fa6d4caa6fcab8d56abc409c14f8517ceb431f8c5048639ae48036ad998404be",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2816
+    },
+    "pmtiles": {
+      "href": "./noaa-submarine-cables-us.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NOAA submarine cables, PMTiles (layer: noaa-submarine-cables-us)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2643336,
+      "file:checksum": "1220e4e1f68fc05868e8eacfc184ea3e4d1fb2492058a0dd5d798176bdc3192fdc4f",
+      "pmtiles:layers": [
+        "noaa-submarine-cables-us"
+      ]
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region (region)",
+      "description": "Rust-family fill by the source `region` column: East Coast, West Coast, Gulf of America (NOAA's current label for the Gulf of Mexico), Great Lakes, Pacific Northwest, Pacific Islands and Caribbean. Always populated.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1984,
+      "file:checksum": "12208d03fe6d626e13976258c153b1c3f09fda839351348114ab612b80a84f8411cf"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operational status (status)",
+      "description": "Rust-family fill by `status`: in service, out of service, abandoned, under construction; pale tan where NOAA states no status, which is most rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1702,
+      "file:checksum": "12209fccf003c688b06579e71d1c8d0abe7fd803b73a8dbcb387d3a92b4cec3e997d"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every charted cable corridor (monochrome)",
+      "description": "Every polygon in one rust colour: a plain coverage layer for 'is there a charted submarine cable corridor here', with no classification.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1107,
+      "file:checksum": "1220d0aac5df6fb19cdd5768c8297db38f38b2637e4b6607c16082d49001387e6945"
+    },
+    "shapefile": {
+      "href": "https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip",
+      "type": "application/zip",
+      "title": "Shapefile zip (8.0 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "featureserver": {
+      "href": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer",
+      "type": "application/json",
+      "title": "ArcGIS FeatureServer",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./noaa-submarine-cables-us-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "NOAA submarine cables, subdivided GeoParquet (point-in-polygon joins; objectid repeats)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9446682,
+      "file:checksum": "12203b24a7d811304b3f43ceca3ef860938887270779426a730aca50fef22644bc93",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 6243
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/collection.json",
+      "type": "application/json",
+      "title": "NOAA submarine cables (US waters)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/noaa-submarine-cables-us.png",
+      "type": "image/png",
+      "title": "NOAA submarine cables (US waters) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fisheries.noaa.gov/inport/item/66190",
+      "type": "text/html",
+      "title": "NOAA OCM Submarine Cables (MarineCadastre) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "type": "text/html",
+      "title": "US Government work, public domain (17 U.S.C. 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./noaa-submarine-cables-us.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NOAA submarine cables, PMTiles (layer: noaa-submarine-cables-us)",
+      "pmtiles:layers": [
+        "noaa-submarine-cables-us"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/collection.json",
+      "type": "text/html",
+      "title": "NOAA submarine cables (US waters) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 2816,
+  "table:columns": [
+    {
+      "name": "objectid",
+      "type": "int64",
+      "description": "Source column `OBJECTID` (the GeoPackage's feature id column; NOAA's own InPort record does not name a separate stable cable id). Used here as this collection's row key."
+    },
+    {
+      "name": "short_name",
+      "type": "string",
+      "description": "Source column `shortName`. A short label for the cable system, populated on only 332 of 2,816 rows; most records carry no short name."
+    },
+    {
+      "name": "cable_system",
+      "type": "string",
+      "description": "Source column `cableSystem`. The cable system's name, populated on only 385 of 2,816 rows."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "Source column `owner`. The cable's operator or owner, populated on only 368 of 2,816 rows (118 distinct values where given); the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Telxius` (10)."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Source column `status`. The cable's operational status, one of `In Service`, `Out of Service`, `Abandoned`, `Under Construction` where stated, and null on 2,411 of 2,816 rows ([InPort record](https://www.fisheries.noaa.gov/inport/item/66190) does not give a reason most records are unstated)."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Source column `region`. The maritime region the cable sits in, always populated: one of `East Coast`, `West Coast`, `Gulf of America`, `Great Lakes`, `Pacific Northwest`, `Pacific Islands`, `Caribbean`. Note `Gulf of America` is NOAA's current label for what was long called the Gulf of Mexico; this collection keeps the producer's own text unchanged."
+    },
+    {
+      "name": "has_identity",
+      "type": "boolean",
+      "description": "Derived. True where any of `short_name`, `cable_system` or `owner` is populated; false where the row carries only a geometry, `status` and `region`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB, OGC:CRS84) reprojected from the source's NAD83 (EPSG:4269) coordinates with `ST_Transform` to EPSG:4326 (the NAD83-to-WGS84 shift is below this data's own positional accuracy; see docs/research/cables.md), run through `ST_MakeValid`. **This source is polygon geometry, a correction from the registry's stated `line` type** (see the module docstring); each polygon is the charted cable corridor NOAA buffers around a surveyed or reported cable route, not the cable's exact position."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "data through 2024-09-30; file 2025-02-19"
+}

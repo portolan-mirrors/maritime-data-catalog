@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "EMODnet offshore installations by primary production",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-oil-gas-installations"
+  },
+  "sources": {
+    "emodnet-oil-gas-installations": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-oil-gas-installations.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national sources (OSPAR, NPD, NSTA, TNO, DEA, MISE, CHA, HELCOM, MarineTraffic), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "production",
+      "type": "circle",
+      "source": "emodnet-oil-gas-installations",
+      "source-layer": "emodnet-oil-gas-installations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "primary_production"
+          ],
+          "Natural Gas",
+          "#cf6b23",
+          "Crude Oil",
+          "#40241a",
+          "Condensate",
+          "#b8902f",
+          "#c7bfb6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.6,
+          12,
+          5.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "primary_production"
+          ],
+          "Natural Gas",
+          "rgba(20,20,20,0.6)",
+          "Crude Oil",
+          "rgba(255,255,255,0.85)",
+          "Condensate",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

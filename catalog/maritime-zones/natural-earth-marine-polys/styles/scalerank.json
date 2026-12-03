@@ -1,0 +1,100 @@
+{
+  "version": 8,
+  "name": "Natural Earth marine polygons by scalerank",
+  "metadata": {
+    "portolan:collection": "maritime-zones/natural-earth-marine-polys"
+  },
+  "sources": {
+    "natural-earth-marine-polys": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-marine-polys.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "scalerank",
+      "type": "fill",
+      "source": "natural-earth-marine-polys",
+      "source-layer": "natural-earth-marine-polys",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "scalerank"
+          ],
+          "#1a1550",
+          1,
+          "#2e2566",
+          2,
+          "#423080",
+          3,
+          "#5a3fa0",
+          4,
+          "#7555b8",
+          5,
+          "#8a6cc9",
+          6,
+          "#9f83d6",
+          7,
+          "#b299e0",
+          8,
+          "#c3b0ea",
+          9,
+          "#d9ccf2"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "scalerank-outline",
+      "type": "line",
+      "source": "natural-earth-marine-polys",
+      "source-layer": "natural-earth-marine-polys",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "scalerank"
+          ],
+          "#1a1550",
+          1,
+          "#2e2566",
+          2,
+          "#423080",
+          3,
+          "#5a3fa0",
+          4,
+          "#7555b8",
+          5,
+          "#8a6cc9",
+          6,
+          "#9f83d6",
+          7,
+          "#b299e0",
+          8,
+          "#c3b0ea",
+          9,
+          "#d9ccf2"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.6,
+          12,
+          1.2
+        ]
+      }
+    }
+  ]
+}

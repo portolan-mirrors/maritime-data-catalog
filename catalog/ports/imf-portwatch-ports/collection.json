@@ -1,0 +1,157 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "ports/imf-portwatch-ports",
+  "title": "IMF PortWatch ports database",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [IMF PortWatch](https://portwatch.imf.org/) ports database, built with the UN Global Platform. The producer's [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0) held exactly 2,071 port points when queried on 2026-12-03, with columns including port id, port name, country, ISO3, UN/LOCODE, vessel counts by ship type, and top trading industries and import/export shares. The [IMF's copyright and usage terms](https://www.imf.org/en/about/copyright-and-terms), verified 2026-12-03, state: \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way\", and that re-using, publishing or disseminating a substantial amount beyond Fair Use needs permission \"whether for commercial or noncommercial purposes.\" This catalog therefore carries no geometry, no row count and no `table:columns`.\n\nFor the catalog's own open, public-domain global ports point layer, see [ports/nga-world-port-index](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json) (NGA World Port Index, over 3,700 ports). For resolving an AIS Message 5 destination string to a location, see [ports/un-locode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json). See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "license": "other",
+  "keywords": [
+    "ports",
+    "IMF PortWatch",
+    "UN Global Platform",
+    "vessel traffic",
+    "trade",
+    "license:link-only"
+  ],
+  "providers": [
+    {
+      "name": "IMF PortWatch",
+      "description": "With UN Global Platform",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://portwatch.imf.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:46:19Z",
+  "assets": {
+    "featureserver": {
+      "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0",
+      "type": "application/json",
+      "title": "Ports FeatureServer (2,071 points, verified live by query 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ports, harbours and anchorages"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/imf-portwatch-ports/collection.json",
+      "type": "application/json",
+      "title": "IMF PortWatch ports database"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/imf-portwatch-ports.png",
+      "type": "image/png",
+      "title": "IMF PortWatch ports database icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://portwatch.imf.org/",
+      "type": "text/html",
+      "title": "IMF PortWatch ports database (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.imf.org/en/about/copyright-and-terms",
+      "type": "text/html",
+      "title": "IMF Copyright and Usage terms"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json",
+      "title": "ports/nga-world-port-index: the catalog's open, public-domain global ports point layer (NGA World Port Index, over 3,700 ports) - build joins against it instead of this pointer."
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+      "title": "ports/un-locode: UN/LOCODE port and place codes, for resolving an AIS Message 5 destination string to a location."
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/imf-portwatch-ports/collection.json",
+      "type": "text/html",
+      "title": "IMF PortWatch ports database in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "maritime:source_release": "continuously updated"
+}

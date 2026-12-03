@@ -1,0 +1,384 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "fisheries/ices-statistical-areas",
+  "title": "ICES statistical areas and rectangles",
+  "description": "The grid European fisheries data is actually reported in: ICES's 66 statistical areas, plus the 11,074 statistical rectangles mapped to them. ICES describes the areas as data that \"delineates the divisions and subdivisions of FAO Major Fishing area 27\", used \"as bounding areas for calculation of fish statistics, e.g. catch per unit effort (CPUE) and stock estimates\" ([GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb)). This is the collection that makes the North-East Atlantic usable: [FAO's own layer](../fao-major-fishing-areas/README.md) carries Area 27 and its subdivisions, but every ICES stock assessment, logbook entry and catch return is keyed to an ICES division (`27.4.b`) or a statistical rectangle (`37F3`), and the rectangles are a 0.5-degree by 1-degree grid FAO does not publish at all. Unlike the FAO layer the ICES areas do not overlap, so a position matches exactly one area. Three GeoParquet files ship here: the areas, the areas subdivided into parts of at most 256 vertices for fast joins, and the rectangles. The [agent guide](AGENTS.md) carries the joins, including the one that links an ICES `area_full` straight to FAO's `fao_code`.",
+  "license": "other",
+  "keywords": [
+    "fisheries",
+    "ICES",
+    "statistical areas",
+    "statistical rectangles",
+    "North-East Atlantic",
+    "FAO area 27",
+    "catch statistics",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "International Council for the Exploration of the Sea (ICES)",
+      "description": "Defines and publishes the ICES statistical areas and rectangles.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ices.dk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "International Council for the Exploration of the Sea (ICES)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -44.0,
+          36.0,
+          68.5,
+          89.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2005-11-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:45:05Z",
+  "assets": {
+    "data": {
+      "href": "./ices-statistical-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ICES statistical areas, GeoParquet (polygons, finest level only)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 19707630,
+      "file:checksum": "122052507a96da7fad759672e0f59bfba827415c357a536bc86de4859308af7c5abe",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 66
+    },
+    "pmtiles": {
+      "href": "./ices-statistical-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "ICES statistical areas, PMTiles (layer: ices-statistical-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7488301,
+      "file:checksum": "1220c294ce5c04cd51ceaed28c85e2eb369be6e21f4c097475ebf8e526d06b342819",
+      "pmtiles:layers": [
+        "ices-statistical-areas"
+      ]
+    },
+    "style-level": {
+      "href": "./styles/level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area level",
+      "description": "Fill by the level each ICES area sits at, read from which code components it fills: dark teal for a division (`27.4.a`), mid teal for a subdivision (`27.3.d.24`), pale teal for a unit (`27.3.d.28.1`). ICES publishes only the finest unit in each place, so the polygons do not overlap and every row is a leaf.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1315,
+      "file:checksum": "1220444424bb64c57f2bc58428cbde785889710747e0c4f92cb7d507e43ab61edb16"
+    },
+    "style-subarea": {
+      "href": "./styles/subarea.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "ICES subarea",
+      "description": "Fill by `subarea`, the first code component after 27, which is the level most ICES advice is organised by: 1 and 2 Barents Sea and Norwegian Sea, 3 Skagerrak to Baltic, 4 North Sea, 5 Iceland and Faroes, 6 west of Scotland, 7 Celtic Seas and Channel, 8 Bay of Biscay, 9 Iberian waters, 10 Azores, 12 and 14 the north-west Atlantic and East Greenland. Dark to pale teal in code order.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1625,
+      "file:checksum": "122054b7d206fe62124b74217117c4aca0d163b5f5fc46ca13346cebe54c653bba65"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area size",
+      "description": "Stepped fill on ICES's own `Area_km2` column: under 25,000 square kilometres, then 25,000 to 100,000, 100,000 to 300,000, 300,000 to 800,000, 800,000 to 1,200,000 and above. It separates the small managed Baltic and North Sea units from the ocean-scale offshore divisions, which matters because a join to a big division says much less about a vessel than a join to a small one.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1376,
+      "file:checksum": "1220af94dbcb2d5907172f532499b32c76bd6fd8c3c437bd36db75e6a8cb1f53c7c9"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One teal fill at low opacity with a thin outline, for use as a reference overlay under another layer. A constant colour carries no legend in the data browser.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1080,
+      "file:checksum": "12202af720286cb621e34f3d63cf18fa4626621fd5fc8654105e74928c7fdb56d7bf"
+    },
+    "style-rectangles": {
+      "href": "./styles/rectangles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Statistical rectangles",
+      "description": "The 0.5 by 1 degree statistical rectangles, the grid European logbooks and catch returns use, filled by the ICES subarea each rectangle mostly falls in and grey where the rectangle meets no ICES area at all. This style reads the companion `ices-statistical-rectangles.pmtiles`, not the areas tiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1653,
+      "file:checksum": "1220e09ff23004d4468398adfd54a7e15bc1327698b1a1af8d87d4a9138a40313461"
+    },
+    "areas": {
+      "href": "https://gis.ices.dk/shapefiles/ICES_areas.zip",
+      "type": "application/zip",
+      "title": "ICES_areas.zip (14,890,688 bytes; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    },
+    "rectangles": {
+      "href": "https://gis.ices.dk/shapefiles/ICES_StatRec_mapto_ICES_Areas.zip",
+      "type": "application/zip",
+      "title": "ICES_StatRec_mapto_ICES_Areas.zip (582,956 bytes; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    },
+    "emodnet-wfs": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs",
+      "type": "application/xml",
+      "title": "EMODnet Human Activities WFS, layer emodnet:icesareas (CC BY 4.0 fallback)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./ices-statistical-areas-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ICES statistical areas, subdivided for point-in-polygon joins",
+      "description": "The same 66 areas, cut into parts of at most 256 vertices each along the longer side of each part's bounding box, so a point-in-polygon join over millions of vessel positions reads few bytes per probe. 16,744 rows, at most 256 vertices, mean 93.3. Columns: `area_full`, `area_27`, `major_fa`, `subarea`, `division`, `subdivision`, `unit`, `area_level`, `area_level_rank`, `fao_subarea_code`, `area_km2` (all as in the main file), `part_index` (0-based part number within the area) and `geometry` + `bbox`. Aggregate by `area_full` to get back one row per area. The un-subdivided file stays the default asset.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20625940,
+      "file:checksum": "1220191a976c2fb0d3fea2c445be67113c1b948de3e72e0b73d18aa40d307d0d245d",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 16744
+    },
+    "data-rectangles": {
+      "href": "./ices-statistical-rectangles.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ICES statistical rectangles, GeoParquet (0.5 by 1 degree grid)",
+      "description": "The ICES statistical rectangles, the 0.5 degree by 1 degree grid European logbooks and catch returns are keyed to, each mapped to the ICES areas it overlaps. 11,074 rows. Columns: `ices_name` (ICES's four-character code, `37F3`, unique), `rect_row` and `rect_column` (the two halves of that code), `south`, `west`, `north`, `east` (the cell's bounds in degrees), `centre_lon` and `centre_lat` (ICES's `stat_x` and `stat_y`), `area_km2` (ICES's own integer area), `area_27` (the single ICES area with the largest share of the cell, null on 4,818 rows that meet no ICES area), `area_full` and `fao_subarea_code` and `subarea` (derived from `area_27`), `areas_list` (every area the cell touches), `overlap_pct_list` (the matching percentages, same order), `max_overlap_pct` and `max_overlap_pct_rounded` (the largest share), `area_count` (derived count of areas, up to 3), `rect_id` and `objectid` (ArcGIS row numbers) and `geometry` + `bbox`. The coding system is stated on ICES's statistical rectangles page.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 294746,
+      "file:checksum": "1220189d77803461dd56cfab545f86391e252df31dce042e7597212559ede75aca2e",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 11074
+    },
+    "pmtiles-rectangles": {
+      "href": "./ices-statistical-rectangles.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "ICES statistical rectangles, PMTiles (layer: ices-statistical-rectangles)",
+      "description": "Tiles for the rectangle grid, read by the 'Statistical rectangles' style.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 13676484,
+      "file:checksum": "1220a6ec4078e9637e917eb850068056aaf35736bbd086fb19376ec7ce8006c5b3bc",
+      "pmtiles:layers": [
+        "ices-statistical-rectangles"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Fishing areas"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/ices-statistical-areas/collection.json",
+      "type": "application/json",
+      "title": "ICES statistical areas and rectangles"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ices-statistical-areas.png",
+      "type": "image/png",
+      "title": "ICES statistical areas and rectangles icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
+      "type": "text/html",
+      "title": "ICES Statistical Areas (and statistical rectangles mapped to them) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+      "type": "text/html",
+      "title": "ICES Data Policy (not an SPDX licence)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ices-statistical-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "ICES statistical areas, PMTiles (layer: ices-statistical-areas)",
+      "pmtiles:layers": [
+        "ices-statistical-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/ices-statistical-areas/collection.json",
+      "type": "text/html",
+      "title": "ICES statistical areas and rectangles in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 66,
+  "table:columns": [
+    {
+      "name": "area_full",
+      "type": "string",
+      "description": "Source column `Area_Full`. The full FAO-style area code, for example `27.4.b` or `27.3.d.28.1`: major fishing area 27, then one dot-separated component per level. Unique across all 66 rows and the key to use. It is the same spelling as `fao_code` in [fao-major-fishing-areas](../fao-major-fishing-areas/README.md), so the two collections join on it directly. The [ICES GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb) carries no field descriptions (its feature-catalogue block is empty), so the meaning below is read from the column name, from the record's abstract and from FAO's area-code structure, not from an ICES data dictionary."
+    },
+    {
+      "name": "area_27",
+      "type": "string",
+      "description": "Source column `Area_27`. `area_full` with the leading `27.` removed, for example `4.b`. This is the spelling ICES uses in its own advice and stock summaries, so incoming ICES-keyed data usually carries this form rather than the full code."
+    },
+    {
+      "name": "major_fa",
+      "type": "string",
+      "description": "Source column `Major_FA`. The FAO major fishing area, `27` on every row: ICES areas exist only inside the North-East Atlantic. Kept so the column set matches the FAO collection's `area_code`."
+    },
+    {
+      "name": "subarea",
+      "type": "string",
+      "description": "Source column `SubArea`. The first code component after 27, filled on every row. Values here: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `12`, `14`. This is the grouping most ICES advice and most ICES ecoregion work uses, so it is the column to group on."
+    },
+    {
+      "name": "division",
+      "type": "string",
+      "description": "Source column `Division`. The division letter within the subarea (`a`, `b`, `c`, `d`, ...), filled on every row in this file. Combine with `subarea` for a division code, or read `area_full`, which already has it."
+    },
+    {
+      "name": "subdivision",
+      "type": "string",
+      "description": "Source column `SubDivisio`. The subdivision number within the division, for example `24` in `27.3.d.24`. Null on the 21 rows that stop at division level."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Source column `Unit`. The unit number within the subdivision, for example `1` in `27.3.d.28.1`. Filled on only 4 rows: the two Baltic units in 27.3.d.28 and the two Faroe Plateau units in 27.5.b.1, which split by whether the water is inside the NEAFC Regulatory Area."
+    },
+    {
+      "name": "area_level",
+      "type": "string",
+      "description": "Derived. Which level of the FAO code hierarchy the row is at, read from the deepest of `subarea`, `division`, `subdivision` and `unit` that is filled: `DIVISION` (21 rows), `SUBDIVISION` (41 rows), `UNIT` (4 rows). ICES publishes only the finest unit in each place, so no row is a parent of another and the areas tile Area 27 exactly once."
+    },
+    {
+      "name": "area_level_rank",
+      "type": "int32",
+      "description": "Derived. 1 for `MAJOR`, 2 `SUBAREA`, 3 `DIVISION`, 4 `SUBDIVISION`, 5 `UNIT`, so the hierarchy sorts without a CASE expression, and matching [fao-major-fishing-areas](../fao-major-fishing-areas/README.md)'s column of the same name. Only 3, 4 and 5 occur here."
+    },
+    {
+      "name": "fao_subarea_code",
+      "type": "string",
+      "description": "Derived. `27.` followed by `subarea`, for example `27.4`. It exists so a row joins straight to `subarea_code` in [fao-major-fishing-areas](../fao-major-fishing-areas/README.md) and picks up FAO's subarea name."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Source column `Area_km2`. The area in square kilometres as ICES computed it; ICES does not publish the projection it used. Range 2,281 to 1,547,338, total 14,400,204. Treat it as ICES's own figure, not as a measurement of this collection's geometry, which was reprojected."
+    },
+    {
+      "name": "objectid",
+      "type": "int64",
+      "description": "Source column `OBJECTID`. An ArcGIS row number ICES left in the export. Stable within this release only. Key on `area_full`."
+    },
+    {
+      "name": "objectid_1",
+      "type": "int64",
+      "description": "Source column `OBJECTID_1`. A second ArcGIS row number, left over from an earlier edit of the layer. ICES documents neither column. Key on `area_full`."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int64",
+      "description": "Derived. `ST_NPoints` of the geometry, up to 184,295, mean 22107. The source is the 'cut_dense' variant, which carries a dense coastline, which is why the subdivided companion asset exists."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon or MultiPolygon (WKB, OGC:CRS84, longitude -180 to 180). Reprojected from the source's EPSG:3857 with `ST_Transform(..., always_xy := true)` and passed through `ST_MakeValid`; 13 of the 66 source polygons failed `ST_IsValid` before that step. The polygons follow a dense coastline on their landward edges and straight lat/lon lines offshore. No part crosses the antimeridian."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in degrees, written by `gpio sort hilbert --add-bbox`. Filter on it before calling `ST_Contains` to skip most row groups."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "shapefiles Last-Modified 2025-05-05",
+  "maritime:rectangle_count": 11074,
+  "maritime:subdivided_max_vertices": 256
+}

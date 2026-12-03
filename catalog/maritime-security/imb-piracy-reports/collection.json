@@ -1,0 +1,158 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "maritime-security/imb-piracy-reports",
+  "title": "ICC IMB Piracy Reporting Centre incident reports",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [IMB Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/), run by the ICC International Maritime Bureau since 1992 as a 24-hour, free reporting point for ship masters and a [live piracy map](https://icc-ccs.org/map/) of attempted, boarded, fired-upon, hijacked and suspicious-vessel incidents worldwide. ICC CCS's [terms and conditions](https://icc-ccs.org/terms-conditions/) state: \"This website contains material which is owned by or licensed to us... Reproduction is prohibited other than in accordance with the copyright notice, which forms part of these terms and conditions.\" No separate data license or bulk-download grant for incident records was found, so this catalog treats the map and report content as all rights reserved and carries no geometry, no row count and no `table:columns`.\n\nFor the catalog's own open, public-domain piracy and maritime-crime point layer, see [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json) (NGA Anti-Shipping Activity Messages), built separately. For Asia specifically, see [maritime-security/recaap-incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json), a parallel link-only pointer to the regional ReCAAP ISC reports. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "license": "other",
+  "keywords": [
+    "piracy",
+    "armed robbery",
+    "maritime security",
+    "IMB",
+    "ICC",
+    "incident reports",
+    "license:link-only"
+  ],
+  "providers": [
+    {
+      "name": "ICC International Maritime Bureau",
+      "description": "Piracy Reporting Centre",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://icc-ccs.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "ICC International Maritime Bureau",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:46:19Z",
+  "assets": {
+    "live-map": {
+      "href": "https://icc-ccs.org/map/",
+      "type": "text/html",
+      "title": "Live piracy map (2026)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime security"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json",
+      "type": "application/json",
+      "title": "ICC IMB Piracy Reporting Centre incident reports"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/imb-piracy-reports.png",
+      "type": "image/png",
+      "title": "ICC IMB Piracy Reporting Centre incident reports icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://icc-ccs.org/imb-piracy-reporting-centre-2/",
+      "type": "text/html",
+      "title": "ICC IMB Piracy Reporting Centre (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://icc-ccs.org/terms-conditions/",
+      "type": "text/html",
+      "title": "ICC Commercial Crime Services Terms & Conditions"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json",
+      "title": "maritime-security/nga-asam: NGA Anti-Shipping Activity Messages, the catalog's open, public-domain piracy and maritime-crime point layer (built separately; join vessel points to it directly)."
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json",
+      "title": "maritime-security/recaap-incidents: the regional (Asia) counterpart to this global pointer, also link-only."
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json",
+      "type": "text/html",
+      "title": "ICC IMB Piracy Reporting Centre incident reports in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "maritime:source_release": "live"
+}

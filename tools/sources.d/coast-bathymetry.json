@@ -116,7 +116,7 @@
     {
       "id": "natural-earth-marine-polys",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point with named sea or ocean (coarse)",
       "geometry": "polygon",
@@ -257,7 +257,7 @@
     {
       "id": "gebco-undersea-feature-names",
       "group": "coast-bathymetry",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "name the seafloor feature nearest a vessel point (bank, seamount, trench) - human-readable location context where no zone or port applies",
       "geometry": "point",

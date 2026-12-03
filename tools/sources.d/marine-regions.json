@@ -462,7 +462,7 @@
     {
       "id": "marineregions-iho-sea-areas",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 3,
       "join_role": "none (metadata-only pointer; open sea naming comes from marineregions-eez-iho and natural-earth-marine-polys)",
       "geometry": "none",
@@ -472,9 +472,10 @@
       "license": "CC-BY-NC-SA-4.0",
       "license_title": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_note": "Product-level download form states NC-SA, which differs from the site-wide 'CC-BY since v11' statement. VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. DEMOTED TO link-only 2026-12-03 (docs/research/gap-analysis.md section 4): the NonCommercial term would poison every derived product that read it, and the sea-naming role is already delivered openly by marineregions-eez-iho and natural-earth-marine-polys. This collection carries metadata and a source link only; never download its data into staging/publish/.",
+      "license_note": "Product-level download form states NC-SA, which differs from the site-wide 'CC-BY since v11' statement. Re-checked 2026-12-03: https://www.marineregions.org/downloads.php lists \"IHO Sea Areas Version 3 (2018), Sea Areas Shapefile (102 MB)\" but the static page carries no inline license text next to that entry - the NC-SA statement is shown in a click-through download form/modal that a non-interactive fetch cannot trigger, so this session could not independently re-confirm the exact NC-SA wording, only the dossier's original finding. What was independently reconfirmed 2026-12-03 on https://www.marineregions.org/disclaimer.php: \"We kindly request our users not to make our products available for download elsewhere and to always refer to marineregions.org for the most up-to-date products and services.\" DEMOTED TO link-only 2026-12-03 (docs/research/gap-analysis.md section 4): the NonCommercial term would poison every derived product that read it, and the sea-naming role is already delivered openly by marineregions-eez-iho and natural-earth-marine-polys. This collection carries metadata and a source link only; never download its data into staging/publish/.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
       "citation": "Flanders Marine Institute (2018). IHO Sea Areas, version 3. https://doi.org/10.14284/323",
+      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
       "release": "v3 (2018)",
       "providers": [
         {
@@ -493,6 +494,18 @@
           "href": "https://www.marineregions.org/download_file.php?name=World_Seas_IHO_v3.zip",
           "type": "application/zip",
           "title": "IHO Sea Areas v3 (producer download page; form-gated, not mirrored here)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-iho/collection.json",
+          "title": "maritime-zones/marineregions-eez-iho: EEZ boundaries intersected with IHO sea names, built in this catalog (license class pending its own NC-propagation check - see HANDOFF.md)."
+        },
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/natural-earth-marine-polys/collection.json",
+          "title": "maritime-zones/natural-earth-marine-polys: Natural Earth's public-domain marine polygons with sea names, a fully open alternative for labelling a point's sea."
         }
       ],
       "license_class": "link-only"

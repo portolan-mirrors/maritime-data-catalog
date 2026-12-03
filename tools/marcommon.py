@@ -442,6 +442,87 @@ def cog_asset(path: Path, title: str, *, description: str | None = None,
     return key, a
 
 
+# --- Raster styles -----------------------------------------------------------
+# A COG is not a MapLibre source. MapLibre reads raster tiles, so a style for a
+# raster collection points a `raster` source at a dynamic tiler that serves
+# {z}/{x}/{y} PNGs from the published COG over HTTP range requests. TITILER is
+# the public TiTiler demo (https://developmentseed.org/titiler/), which every
+# reader can use without deploying anything; swap the host for your own TiTiler,
+# rio-tiler service or GDAL-backed tiler and the rest of the URL is unchanged.
+#
+# No legend ever renders for a raster collection. portolan-browser derives a
+# legend only from `fill-color` or `circle-color` with a `match` or `step`
+# expression (see docs/research/styles-plan.md "Legend mechanics"); a `raster`
+# layer carries neither, so every raster style description must say in words
+# what its colours mean.
+TITILER = "https://titiler.xyz"
+
+
+def titiler_tiles(cog_url: str, params: dict[str, Any]) -> str:
+    """A {z}/{x}/{y} PNG tile template for one COG, rendered by TiTiler.
+
+    A `colormap` parameter is a JSON document (TiTiler reads intervals as
+    `[[[min, max], [r, g, b, a]], ...]`), so lists and dicts are serialised as
+    JSON rather than as Python repr.
+    """
+    from urllib.parse import urlencode
+
+    flat = {"url": cog_url}
+    for key, value in params.items():
+        flat[key] = json.dumps(value, separators=(",", ":")) if isinstance(
+            value, (list, dict)) else value
+    return f"{TITILER}/cog/tiles/WebMercatorQuad/{{z}}/{{x}}/{{y}}@1x.png?{urlencode(flat)}"
+
+
+def cog_url(collection_id: str, cog_name: str) -> str:
+    """The public URL of a COG asset in this catalog."""
+    return f"{PUBLIC_BASE}/{coll_path(collection_id)}/{cog_name}"
+
+
+def raster_style_doc(collection_id: str, cog_name: str, name: str, *,
+                     params: dict[str, Any], attribution: str,
+                     opacity: float = 1.0, resampling: str = "nearest",
+                     bounds: list[float] | None = None, maxzoom: int = 12,
+                     source_id: str | None = None) -> dict:
+    """A MapLibre style for one COG, served as raster tiles by TiTiler.
+
+    `params` are TiTiler query parameters (`rescale`, `colormap_name`,
+    `colormap`, `expression`, `algorithm`, `nodata`), so one COG yields as many
+    readings as the data supports. Never produces a legend: see TITILER above.
+    """
+    sid = source_id or coll_path(collection_id).replace("/", "-")
+    src: dict[str, Any] = {
+        "type": "raster",
+        "tiles": [titiler_tiles(cog_url(collection_id, cog_name), params)],
+        "tileSize": 256,
+        "minzoom": 0,
+        "maxzoom": maxzoom,
+        "attribution": attribution,
+    }
+    if bounds:
+        src["bounds"] = [round(v, 6) for v in bounds]
+    return {
+        "version": 8,
+        "name": name,
+        "metadata": {"portolan:collection": coll_path(collection_id),
+                     "portolan:legend": "none (raster layer)"},
+        "sources": {sid: src},
+        "layers": [{
+            "id": f"{sid}-raster",
+            "type": "raster",
+            "source": sid,
+            "paint": {"raster-opacity": opacity, "raster-resampling": resampling},
+        }],
+    }
+
+
+def xyz_link(collection_id: str, cog_name: str, params: dict[str, Any],
+             title: str) -> dict:
+    """A web-map-links `xyz` link for a COG, for a client that wants tiles only."""
+    return {"rel": "xyz", "href": titiler_tiles(cog_url(collection_id, cog_name), params),
+            "type": "image/png", "title": title}
+
+
 # --- Styles ------------------------------------------------------------------
 def _luminance(hex_colour: str) -> float | None:
     if not (isinstance(hex_colour, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", hex_colour)):
@@ -729,10 +810,22 @@ def write_collection(
     if extra_links:
         links.extend(extra_links)
 
+    # The web-map-links extension's schema requires at least one link whose
+    # `rel` is xyz/wms/wmts/tilejson/pmtiles/3d-tiles whenever it is declared
+    # (https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json); only
+    # a `pmtiles_path` collection ever adds such a link (the "pmtiles" rel
+    # above), so declaring the extension on a link-only or otherwise mapless
+    # collection fails validation. Likewise table:columns/table:row_count only
+    # ever apply when there is a data asset to describe.
+    extensions = [PORTOLAN_SCHEMA, FILE_EXT]
+    if data_path is not None or columns:
+        extensions.append(TABLE_EXT)
+    if pmtiles_path is not None:
+        extensions.append(WEB_MAP_LINKS_EXT)
     coll: dict[str, Any] = {
         "type": "Collection",
         "stac_version": "1.1.0",
-        "stac_extensions": [PORTOLAN_SCHEMA, TABLE_EXT, FILE_EXT, WEB_MAP_LINKS_EXT],
+        "stac_extensions": extensions,
         "id": cpath,
         "title": title,
         "description": description,
@@ -803,7 +896,7 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
     a = coll["assets"]
 
     def size(b):
-        return f"{b / 1e6:.1f} MB"
+        return f"{b / 1e9:.2f} GB" if b >= 1e9 else f"{b / 1e6:.1f} MB"
 
     files = []
     for key, v in a.items():
@@ -825,15 +918,22 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
     sources_rows = "\n".join(
         f"- [{s['title']}]({s['href']})" for s in t.get("source_assets", []))
     rows = coll.get("table:row_count")
+    # A raster collection has files but no rows: it is described by `raster:bands`
+    # and `proj:` on the COG asset, not by `table:row_count` and `table:columns`.
+    detail = (f"""Row count: {rows:,} (`table:row_count` in [collection.json](collection.json)).
+Column meanings: `table:columns` in the same file, and the
+[agent guide](AGENTS.md) for join keys, quirks and tested queries."""
+              if rows is not None else
+              """Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.""")
     files_block = f"""## Files
 
 | Asset | File | Size |
 |---|---|---|
 {chr(10).join(files)}
 
-Row count: {rows:,} (`table:row_count` in [collection.json](collection.json)).
-Column meanings: `table:columns` in the same file, and the
-[agent guide](AGENTS.md) for join keys, quirks and tested queries.
+{detail}
 """ if files else """## Files
 
 None. This collection carries no data assets; see the license notice above and the

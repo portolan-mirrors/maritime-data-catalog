@@ -3,7 +3,7 @@
     {
       "id": "wdpa-marine",
       "group": "protected-areas",
-      "built": false,
+      "built": true,
       "tier": 3,
       "license_class": "link-only",
       "join_role": "label point inside a WDPA marine protected area (link-only; needs UNEP-WCMC permission)",
@@ -14,10 +14,11 @@
       "license": "other",
       "license_title": "UNEP-WCMC and IUCN Protected Planet terms",
       "license_url": "https://www.protectedplanet.net/en/legal",
-      "license_note": "Terms: users 'may not redistribute the WDPCA and GD-PAME Data ... by any means including ... web downloads'; sub-licensing incl. Derivative Works and commercial use need written permission. Metadata-only collection; no data assets.",
+      "license_note": "Verified 2026-12-03 on https://www.protectedplanet.net/en/legal: \"You may not redistribute the WDPCA and GD-PAME Data contained in the WDPCA and GD-PAME in whole or in part by any means\"; \"The WDPCA and GD-PAME Materials may not be sub-licensed in whole or in part including within Derivative Works without the prior written permission of UNEP-WCMC\"; commercial use of the Materials or any work derived from or based upon them also needs UNEP-WCMC's prior written permission. Metadata-only collection; no data assets.",
       "notes": "This is the catalog's single link-only pointer for the global MPA question. MPAtlas (Marine Conservation Institute, https://www.marine-conservation.org/mpatlas/) was dropped as its own entry 2026-12-03 (docs/research/gap-analysis.md section 4): its terms are also non-commercial, no-redistribution, request-form only, so it was a second metadata-only pointer to the same question. It is recorded here as a `related` link instead - name it in this collection's README alongside WDPA, with the open alternatives in this group (protectedseas-navigator, noaa-mpa-inventory, eea-natura2000-marine, osm-protected-areas). MPAtlas remains worth citing for its protection-level assessments, which WDPA does not carry.",
       "attribution": "UNEP-WCMC and IUCN (year), Protected Planet: The World Database on Protected Areas (WDPA). Available at: www.protectedplanet.net",
       "citation": "UNEP-WCMC and IUCN (year), Protected Planet: [component database]. Available at: www.protectedplanet.net",
+      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
       "release": "monthly (UNVERIFIED)",
       "providers": [
         {
@@ -35,7 +36,7 @@
           "key": "source-page",
           "href": "https://www.protectedplanet.net/en/thematic-areas/wdpa",
           "type": "text/html",
-          "title": "Protected Planet WDPA (UNVERIFIED path)"
+          "title": "Protected Planet WDPA thematic area page (confirmed live 2026-12-03; update cadence not stated on the page)"
         },
         {
           "key": "terms",
@@ -49,6 +50,11 @@
           "rel": "related",
           "href": "https://www.marine-conservation.org/mpatlas/",
           "title": "MPAtlas (Marine Conservation Institute): a second global MPA database, with protection-level assessments. Also non-commercial and not redistributable; download by request at https://www.marine-conservation.org/mpatlas/download/, terms at https://www.marine-conservation.org/data-use/"
+        },
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json",
+          "title": "protected-areas/protectedseas-navigator: the catalog's open (CC BY 4.0, pending confirmation) MPA polygon layer with protection-level and fishing-regulation attributes, buildable and joinable where WDPA cannot be mirrored."
         }
       ]
     },

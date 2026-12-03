@@ -1,0 +1,447 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "maritime-zones/natural-earth-marine-polys",
+  "title": "Natural Earth marine polygons (1:10m)",
+  "description": "Natural Earth's named marine areas for small-scale maps: 306 polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) (`ne_10m_geography_marine_polys`, version 5.1.0). Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name in up to 25 languages. Use it for the coarse answer to \"what sea or ocean is this point in\": a label join, not a legal or hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the 9 largest polygons for fast point-in-polygon joins.",
+  "license": "other",
+  "keywords": [
+    "seas",
+    "oceans",
+    "gulfs",
+    "bays",
+    "Natural Earth",
+    "small-scale",
+    "scalerank",
+    "Wikidata",
+    "maritime zones",
+    "public domain",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Natural Earth",
+      "description": "Volunteer-maintained public domain map data.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.naturalearthdata.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Made with Natural Earth.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.192061,
+          179.999897,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:44:23Z",
+  "assets": {
+    "data": {
+      "href": "./natural-earth-marine-polys.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Natural Earth marine polygons, GeoParquet (Polygon/MultiPolygon)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 894572,
+      "file:checksum": "12207395701f2c9e72e6c56e3938d6c7a4c8c8f36378529cb9643e8e28d5c77cdc9a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 306
+    },
+    "pmtiles": {
+      "href": "./natural-earth-marine-polys.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Natural Earth marine polygons, PMTiles (layer: natural-earth-marine-polys)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4760950,
+      "file:checksum": "1220c467911c3a54f8214ab9da16baf2030b3f5cdebd9d4a2668d064defccc6607ff",
+      "pmtiles:layers": [
+        "natural-earth-marine-polys"
+      ]
+    },
+    "style-feature-class": {
+      "href": "./styles/feature-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Feature class (featurecla)",
+      "description": "Indigo-family fill by the source `featurecla` column: darkest for ocean, through sea, gulf, bay, strait, sound, channel, lagoon, fjord, generic, river, reef and inlet. Natural Earth does not define these words.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2356,
+      "file:checksum": "12203ee1257e44db5e7e4b36f773841f3b53bfee3238e642bd923b5572405cdf8c45"
+    },
+    "style-scalerank": {
+      "href": "./styles/scalerank.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Prominence rank (scalerank)",
+      "description": "Dark to pale indigo by Natural Earth's `scalerank`: darkest is rank 0-1 (the oceans and largest seas), palest is rank 9. Natural Earth does not define the rank; it behaves as a prominence order for small-scale maps.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1928,
+      "file:checksum": "1220499616b69377f271277a1f1b94d740b4dddb711ff41cd91910985e976d9d4645"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every named sea area (monochrome)",
+      "description": "Every polygon in one indigo colour: a plain coverage layer for 'is this a named sea area', with no classification.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1090,
+      "file:checksum": "1220610183c49827f389d4bf83d7113f7a43defcd04fc9448e629bb52bf306105396"
+    },
+    "ne_10m_geography_marine_polys": {
+      "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip",
+      "type": "application/zip",
+      "title": "Marine polygons (named seas), 10m (~0.9 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "ne_10m_ocean": {
+      "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip",
+      "type": "application/zip",
+      "title": "Ocean polygon, 10m (~3.2 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./natural-earth-marine-polys-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Natural Earth marine polygons, subdivided GeoParquet (point-in-polygon joins; ne_id repeats)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 913032,
+      "file:checksum": "122015475c3aaf293cf64095bede13cdc57483c9b13b78f3312a27f3b137e9c5dda4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 509
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime zones"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/natural-earth-marine-polys/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth marine polygons (1:10m)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/natural-earth-marine-polys.png",
+      "type": "image/png",
+      "title": "Natural Earth marine polygons (1:10m) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "type": "text/html",
+      "title": "Natural Earth 10m marine and ocean polygons (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "type": "text/html",
+      "title": "Natural Earth Terms of Use (public domain)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./natural-earth-marine-polys.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Natural Earth marine polygons, PMTiles (layer: natural-earth-marine-polys)",
+      "pmtiles:layers": [
+        "natural-earth-marine-polys"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/natural-earth-marine-polys/collection.json",
+      "type": "text/html",
+      "title": "Natural Earth marine polygons (1:10m) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 306,
+  "table:columns": [
+    {
+      "name": "ne_id",
+      "type": "int64",
+      "description": "Source column `ne_id`. Natural Earth's own stable id for the feature. Used here as this collection's key (one value per row, 306 distinct on 306 rows)."
+    },
+    {
+      "name": "featurecla",
+      "type": "string",
+      "description": "Source column `featurecla`. The feature's geographic category, one of 13 values this collection carries unchanged: `sea` (71), `gulf` (61), `bay` (60), `strait` (36), `sound` (21), `channel` (16), `generic` (11), `lagoon` (9), `fjord` (8), `ocean` (7), `river` (3), `reef` (2), `inlet` (1). Natural Earth's [dataset page](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) does not define these words; they are read here as plain English."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `name`. The feature's short cartographic name. Null on 11 of 306 rows; where null, `label` or `namealt` may still carry a name (see Quirks)."
+    },
+    {
+      "name": "namealt",
+      "type": "string",
+      "description": "Source column `namealt`. An alternate name, populated on 7 of 306 rows; Natural Earth does not say how it differs from `name` or `label`."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Source column `label`. The text Natural Earth draws on its own reference maps for this feature, null on 47 rows. The [dataset page](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) does not define how it differs from `name`."
+    },
+    {
+      "name": "name_fr",
+      "type": "string",
+      "description": "Source column `name_fr`. The French name, populated on 295 rows. Predates the `name_xx` language columns added later (see `name_xx` below) and is not one of them."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "description": "Source column `note`. A free-text editorial note from Natural Earth's own data maintainers, populated on 74 of 306 rows (for example, explaining a boundary choice). Not documented further by the producer."
+    },
+    {
+      "name": "changed",
+      "type": "string",
+      "description": "Source column `changed`. Free text naming what last changed about the row, populated on 294 of 306 rows. Not a parseable date; read as a changelog fragment."
+    },
+    {
+      "name": "scalerank",
+      "type": "int32",
+      "description": "Source column `scalerank`. Not documented by Natural Earth on the [dataset page](https://www.naturalearthdata.com/downloads/10m-physical-vectors/); in this layer it holds the integers 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, and (as with Natural Earth's airports and other `scalerank` columns) behaves as a prominence rank in which a smaller number goes with a more major feature (oceans and the largest seas sit at rank 0-2). Rows per value: 0 = 7; 1 = 22; 2 = 32; 3 = 13; 4 = 44; 5 = 72; 6 = 14; 7 = 57; 8 = 35; 9 = 10."
+    },
+    {
+      "name": "min_label",
+      "type": "double",
+      "description": "Source column `min_label`. Not documented by Natural Earth. Tracks `scalerank` closely in this layer, consistent with the usual Natural Earth convention of a minimum map scale (as a zoom-like number) below which the label should stop showing; not confirmed by the producer for this layer."
+    },
+    {
+      "name": "max_label",
+      "type": "double",
+      "description": "Source column `max_label`. Not documented by Natural Earth. Companion to `min_label`; in this layer it is 10.0 (the largest scale in the file) on 232 of 306 rows."
+    },
+    {
+      "name": "wikidataid",
+      "type": "string",
+      "description": "Source column `wikidataid`. The feature's Wikidata item (QID), null on 35 of 306 rows."
+    },
+    {
+      "name": "name_ar",
+      "type": "string",
+      "description": "Source column `name_ar`. The feature's name in the language with code `ar` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_bn",
+      "type": "string",
+      "description": "Source column `name_bn`. The feature's name in the language with code `bn` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_de",
+      "type": "string",
+      "description": "Source column `name_de`. The feature's name in the language with code `de` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_en",
+      "type": "string",
+      "description": "Source column `name_en`. The feature's name in the language with code `en` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_es",
+      "type": "string",
+      "description": "Source column `name_es`. The feature's name in the language with code `es` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_el",
+      "type": "string",
+      "description": "Source column `name_el`. The feature's name in the language with code `el` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_hi",
+      "type": "string",
+      "description": "Source column `name_hi`. The feature's name in the language with code `hi` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_hu",
+      "type": "string",
+      "description": "Source column `name_hu`. The feature's name in the language with code `hu` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_id",
+      "type": "string",
+      "description": "Source column `name_id`. The feature's name in the language with code `id` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_it",
+      "type": "string",
+      "description": "Source column `name_it`. The feature's name in the language with code `it` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_ja",
+      "type": "string",
+      "description": "Source column `name_ja`. The feature's name in the language with code `ja` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_ko",
+      "type": "string",
+      "description": "Source column `name_ko`. The feature's name in the language with code `ko` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_nl",
+      "type": "string",
+      "description": "Source column `name_nl`. The feature's name in the language with code `nl` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_pl",
+      "type": "string",
+      "description": "Source column `name_pl`. The feature's name in the language with code `pl` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_pt",
+      "type": "string",
+      "description": "Source column `name_pt`. The feature's name in the language with code `pt` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_ru",
+      "type": "string",
+      "description": "Source column `name_ru`. The feature's name in the language with code `ru` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {15} of {306} rows."
+    },
+    {
+      "name": "name_sv",
+      "type": "string",
+      "description": "Source column `name_sv`. The feature's name in the language with code `sv` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_tr",
+      "type": "string",
+      "description": "Source column `name_tr`. The feature's name in the language with code `tr` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_vi",
+      "type": "string",
+      "description": "Source column `name_vi`. The feature's name in the language with code `vi` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_zh",
+      "type": "string",
+      "description": "Source column `name_zh`. The feature's name in the language with code `zh` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_fa",
+      "type": "string",
+      "description": "Source column `name_fa`. The feature's name in the language with code `fa` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {12} of {306} rows."
+    },
+    {
+      "name": "name_he",
+      "type": "string",
+      "description": "Source column `name_he`. The feature's name in the language with code `he` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_uk",
+      "type": "string",
+      "description": "Source column `name_uk`. The feature's name in the language with code `uk` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_ur",
+      "type": "string",
+      "description": "Source column `name_ur`. The feature's name in the language with code `ur` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "name_zht",
+      "type": "string",
+      "description": "Source column `name_zht`. The feature's name in the language with code `zht` (ISO 639-1/639-2 style, per Natural Earth's own convention for these columns, used across its cultural and physical layers). Null on {11} of {306} rows."
+    },
+    {
+      "name": "wikidata_url",
+      "type": "string",
+      "description": "Derived. https://www.wikidata.org/wiki/<wikidataid>; null where wikidataid is null."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon or MultiPolygon (WKB, OGC:CRS84) from the shapefile's own coordinates (EPSG:4326, longitude/latitude; no reprojection), run through `ST_MakeValid`. The Arctic Ocean and Southern Ocean rows are circumpolar rings that legitimately touch both -180 and 180 longitude (see Quirks); every other antimeridian-spanning feature in this layer (for example the Bering and Chukchi Seas) is already split into a MultiPolygon by Natural Earth."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "Natural Earth 10m physical, current release (exact version UNVERIFIED)",
+  "maritime_zones:natural_earth_version": "5.1.0"
+}

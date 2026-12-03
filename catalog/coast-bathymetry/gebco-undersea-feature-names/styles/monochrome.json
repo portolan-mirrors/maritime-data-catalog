@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "GEBCO gazetteer (monochrome)",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/gebco-undersea-feature-names"
+  },
+  "sources": {
+    "gebco-undersea-feature-names": {
+      "type": "vector",
+      "url": "pmtiles://../gebco-undersea-feature-names.pmtiles",
+      "attribution": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net"
+    }
+  },
+  "layers": [
+    {
+      "id": "mono",
+      "type": "circle",
+      "source": "gebco-undersea-feature-names",
+      "source-layer": "gebco-undersea-feature-names",
+      "paint": {
+        "circle-color": "#117a9e",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.6,
+          8,
+          4.0,
+          12,
+          6.0
+        ],
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

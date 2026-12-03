@@ -1,0 +1,68 @@
+{
+  "version": 8,
+  "name": "ICES statistical areas by size",
+  "metadata": {
+    "portolan:collection": "fisheries/ices-statistical-areas"
+  },
+  "sources": {
+    "ices-statistical-areas": {
+      "type": "vector",
+      "url": "pmtiles://../ices-statistical-areas.pmtiles",
+      "attribution": "ICES Spatial Facility, ICES, Copenhagen."
+    }
+  },
+  "layers": [
+    {
+      "id": "size",
+      "type": "fill",
+      "source": "ices-statistical-areas",
+      "source-layer": "ices-statistical-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#052f36",
+          25000,
+          "#0f7f8c",
+          100000,
+          "#1794a4",
+          300000,
+          "#52bfcb",
+          800000,
+          "#9adee5",
+          1200000,
+          "#d8f4f6"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "size-outline",
+      "type": "line",
+      "source": "ices-statistical-areas",
+      "source-layer": "ices-statistical-areas",
+      "paint": {
+        "line-color": "#02262c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          4,
+          0.7,
+          9,
+          1.2
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

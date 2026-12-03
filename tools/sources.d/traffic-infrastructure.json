@@ -135,16 +135,17 @@
       "tier": 2,
       "join_role": "label point as inside or near a European offshore wind farm",
       "geometry": "polygon",
-      "source_cache": "sources/emodnet-wind-farms/",
-      "source_name": "EMODnet Human Activities: Wind Farms",
+      "source_cache": "emodnet-wind-farms",
+      "source_name": "EMODnet Human Activities, Energy, Wind Farms",
       "source_page": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Record states Creative Commons CC-BY 4.0 and \"No limitations on public access\". Data originator CETMAR.",
+      "license_note": "Verified 2026-12-03 on the record itself: gmd:otherConstraints reads \"Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/\" and \"This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is CETMAR.\" Access constraint otherRestrictions, no limitation on public access.",
       "attribution": "EMODnet Human Activities, CETMAR (CC BY 4.0)",
       "citation": "EMODnet Human Activities, Energy, Wind Farms (EMODnet_HA_Energy_WindFarms_20260710), CETMAR.",
-      "release": "2026-07 (annual)",
+      "release": "2026-07-10 revision, dataset EMODnet_HA_Energy_WindFarms_20260710 (annual)",
+      "changes_note": "Changes from the source: the two WFS layers (points and polygons) are joined into one GeoParquet 2.0 table with a `geom_kind` column, geometry passes through ST_MakeValid, column names are snake_case, `country_iso3` and `also_in_other_layer` are added, and the ESRI columns `shape_leng` and `shape_area` (perimeter and area in degrees) are dropped. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
       "providers": [
         {
           "name": "CETMAR / EMODnet",
@@ -159,15 +160,29 @@
       "source_assets": [
         {
           "key": "wfs-points",
-          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&outputFormat=application/json",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:windfarms&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
           "type": "application/geo+json",
-          "title": "windfarms (points)"
+          "title": "WFS layer emodnet:windfarms, \"Wind Farms (Points)\", as GeoJSON",
+          "description": "The exact request this build downloads for the point rows."
         },
         {
           "key": "wfs-polygons",
-          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarmspoly&outputFormat=application/json",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:windfarmspoly&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
           "type": "application/geo+json",
-          "title": "windfarmspoly"
+          "title": "WFS layer emodnet:windfarmspoly, \"Wind Farms (Polygons)\", as GeoJSON",
+          "description": "The exact request this build downloads for the polygon rows."
+        },
+        {
+          "key": "producer-download",
+          "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f/attachments/EMODnet_HA_Energy_WindFarms_20260710.zip",
+          "type": "application/zip",
+          "title": "EMODnet's own shapefile download (EMODnet_HA_Energy_WindFarms_20260710.zip)"
+        },
+        {
+          "key": "wfs-capabilities",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS GetCapabilities (layer titles and abstracts)"
         }
       ],
       "license_class": "open"
@@ -179,16 +194,17 @@
       "tier": 2,
       "join_role": "label point as near a European offshore oil and gas installation",
       "geometry": "point",
-      "source_cache": "sources/emodnet-oil-gas-installations/",
-      "source_name": "EMODnet Human Activities: Offshore Installations",
-      "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+      "source_cache": "emodnet-oil-gas-installations",
+      "source_name": "EMODnet Human Activities, Oil and Gas, Offshore Installations",
+      "source_page": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "License of this record not individually read (UNVERIFIED); portal says data are free of restrictions. Wind farms record is CC-BY 4.0.",
-      "attribution": "EMODnet Human Activities, Cogea",
-      "citation": "EMODnet Human Activities, Offshore Installations, Cogea.",
-      "release": "annual",
+      "license_note": "Verified 2026-12-03 on record ddbe3597-4e3f-4e74-8d31-947c4efef2e9, found by CSW title search: gmd:otherConstraints reads \"Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/\" and \"This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.\" Access constraint otherRestrictions.",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national sources (OSPAR, NPD, NSTA, TNO, DEA, MISE, CHA, HELCOM, MarineTraffic), CC BY 4.0",
+      "citation": "EMODnet Human Activities, Oil and Gas, Offshore Installations (EMODnet_HA_OG_OffshoreInstallations_20240216), Cogea Srl.",
+      "release": "2024-02-16 revision, dataset EMODnet_HA_OG_OffshoreInstallations_20240216 (annual)",
+      "changes_note": "Changes from the source: conversion to GeoParquet 2.0 and PMTiles, geometry through ST_MakeValid, snake_case column names, `country_iso3` and `structure_class` added, `valid_from` parsed from the source's YYYYMMDD string into a date, and the two attributes `production_start` and `valid_to` left out because the WFS serves them empty in every row. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
       "providers": [
         {
           "name": "Cogea / EMODnet",
@@ -203,9 +219,22 @@
       "source_assets": [
         {
           "key": "wfs",
-          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:platforms&outputFormat=application/json",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:platforms&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
           "type": "application/geo+json",
-          "title": "platforms"
+          "title": "WFS layer emodnet:platforms, \"Offshore Installations\", as GeoJSON",
+          "description": "The exact request this build downloads."
+        },
+        {
+          "key": "producer-download",
+          "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9/attachments/EMODnet_HA_OG_Offshore_Installations_20240216.zip",
+          "type": "application/zip",
+          "title": "EMODnet's own shapefile download (EMODnet_HA_OG_Offshore_Installations_20240216.zip)"
+        },
+        {
+          "key": "wfs-capabilities",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS GetCapabilities (layer titles and abstracts)"
         }
       ],
       "license_class": "open"
@@ -366,7 +395,7 @@
     {
       "id": "gem-offshore-wind-and-fields-link",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 3,
       "join_role": "none here: use sibling catalog collections wind and oil-gas-extraction",
       "geometry": "none",
@@ -376,9 +405,10 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Do not copy. Link to sibling catalog collections renewables-and-other-power/wind and oil-and-gas/oil-gas-extraction (both CC-BY-4.0).",
+      "license_note": "Do not copy. Link to sibling catalog collections renewables-and-other-power/wind and oil-and-gas/oil-gas-extraction (both CC-BY-4.0). Verified live 2026-12-03 at both source.coop collection pages below.",
       "attribution": "Global Energy Monitor (CC BY 4.0)",
-      "citation": "Global Energy Monitor, Global Wind Power Tracker, February 2026 release; Global Oil and Gas Extraction Tracker, March 2026 release.",
+      "citation": "Global Energy Monitor, Global Wind Power Tracker, February 2026 release (33,248 phases at 27,010 project locations in 165 countries and areas, per source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind); Global Oil and Gas Extraction Tracker, March 2026 release (7,673 fields in 95 countries and areas, 972 mapped field outlines, per .../oil-and-gas/oil-gas-extraction).",
+      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
       "release": "Feb 2026 / Mar 2026",
       "providers": [
         {
@@ -394,16 +424,32 @@
       "source_assets": [
         {
           "key": "sibling-wind",
-          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind",
           "type": "text/html",
-          "title": "Sibling catalog on Source Cooperative"
+          "title": "Sibling catalog: Global Wind Power Tracker collection page (confirmed live 2026-12-03)"
+        },
+        {
+          "key": "sibling-oil-gas",
+          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction",
+          "type": "text/html",
+          "title": "Sibling catalog: Global Oil and Gas Extraction Tracker collection page (confirmed live 2026-12-03)"
         }
       ],
       "links": [
         {
           "rel": "related",
           "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
-          "title": "portolan-mirrors/global-energy-monitor-catalog"
+          "title": "portolan-mirrors/global-energy-monitor-catalog (source repository)"
+        },
+        {
+          "rel": "related",
+          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind",
+          "title": "renewables-and-other-power/wind: Global Wind Power Tracker, Feb 2026 release, CC BY 4.0 - the actual offshore wind data, built and published in the sibling catalog, not here."
+        },
+        {
+          "rel": "related",
+          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction",
+          "title": "oil-and-gas/oil-gas-extraction: Global Oil and Gas Extraction Tracker, March 2026 release, CC BY 4.0 - the actual offshore/onshore field data, built and published in the sibling catalog, not here."
         }
       ],
       "license_class": "link-only"
@@ -411,7 +457,7 @@
     {
       "id": "imf-portwatch-chokepoints",
       "group": "shipping-traffic",
-      "built": false,
+      "built": true,
       "tier": 3,
       "join_role": "none (metadata only)",
       "geometry": "none",
@@ -421,9 +467,10 @@
       "license": "other",
       "license_title": "IMF Copyright and Usage terms",
       "license_url": "https://www.imf.org/en/about/copyright-and-terms",
-      "license_note": "Ports-item wording: \"Permission is required to copy or download IMF Content in any systematic way...\". Chokepoint item not read separately.",
+      "license_note": "Verified 2026-12-03 on https://www.imf.org/en/about/copyright-and-terms (the same terms page governs the whole IMF PortWatch item set, ports and chokepoints alike): \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way\", and \"Re-using, publishing, and disseminating a substantial amount beyond 'Fair Use,' whether for commercial or noncommercial purposes\" also needs permission. The chokepoints FeatureServer's live count, queried 2026-12-03 with returnCountOnly, is exactly 28 features, matching the figure already on file. No open, global, named-chokepoint collection exists elsewhere in this registry to link as a `related` alternative: shipping-traffic/noaa-shipping-fairways-lanes is US-only and shipping-traffic/worldbank-shipping-traffic-density is a traffic-density raster, not named chokepoints, so neither is a real substitute. Note that in README rather than force a weak related link.",
       "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
       "citation": "IMF PortWatch, UN Global Platform.",
+      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
       "release": "weekly",
       "providers": [
         {
@@ -441,7 +488,7 @@
           "key": "featureserver",
           "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0",
           "type": "application/json",
-          "title": "Chokepoints FeatureServer (28 points)"
+          "title": "Chokepoints FeatureServer (28 points, verified live by query 2026-12-03)"
         }
       ],
       "license_class": "link-only"

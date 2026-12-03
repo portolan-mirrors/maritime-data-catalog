@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Natural Earth marine polygons (monochrome)",
+  "metadata": {
+    "portolan:collection": "maritime-zones/natural-earth-marine-polys"
+  },
+  "sources": {
+    "natural-earth-marine-polys": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-marine-polys.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "mono",
+      "type": "fill",
+      "source": "natural-earth-marine-polys",
+      "source-layer": "natural-earth-marine-polys",
+      "paint": {
+        "fill-color": "#423080",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "mono-outline",
+      "type": "line",
+      "source": "natural-earth-marine-polys",
+      "source-layer": "natural-earth-marine-polys",
+      "paint": {
+        "line-color": "#423080",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.6,
+          12,
+          1.2
+        ]
+      }
+    }
+  ]
+}

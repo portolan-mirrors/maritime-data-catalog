@@ -1,0 +1,272 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coast-bathymetry/gebco-undersea-feature-names",
+  "title": "GEBCO undersea feature names (SCUFN gazetteer)",
+  "description": "The IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN): 2,645 named seafloor features (seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the IHO Data Centre for Digital Bathymetry (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, not point-in-polygon) when no maritime zone, port or protected area applies. Read the [AGENTS.md](AGENTS.md) guide for the nearest-feature recipe.",
+  "license": "other",
+  "keywords": [
+    "undersea features",
+    "seamounts",
+    "gazetteer",
+    "SCUFN",
+    "GEBCO",
+    "bathymetry",
+    "seafloor",
+    "nomenclature",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "IHO-IOC GEBCO Sub-Committee on Undersea Feature Names (SCUFN)",
+      "description": "Maintains the gazetteer of standardized undersea feature names.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.gebco.net/data-products/undersea-feature-names"
+    },
+    {
+      "name": "IHO Data Centre for Digital Bathymetry (NOAA NCEI)",
+      "description": "Hosts the gazetteer as an ArcGIS feature service.",
+      "roles": [
+        "host"
+      ],
+      "url": "https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.999,
+          -77.83333,
+          179.833333,
+          87.905
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T00:00:00Z",
+          "2026-12-03T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:35:06Z",
+  "assets": {
+    "data": {
+      "href": "./gebco-undersea-feature-names.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GEBCO undersea feature names, GeoParquet (MultiPoint)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 92451,
+      "file:checksum": "122056a26fed96a4c330334daf5b9d5138ac991b95af2053e6b1fe99a345b814b222",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2645
+    },
+    "pmtiles": {
+      "href": "./gebco-undersea-feature-names.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GEBCO undersea feature names, PMTiles (layer: gebco-undersea-feature-names)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1890720,
+      "file:checksum": "1220fe2aefe432ad5b69660f230cc1f05067663acc40365f9eb04ef294a5e580212d",
+      "pmtiles:layers": [
+        "gebco-undersea-feature-names"
+      ]
+    },
+    "style-feature-class": {
+      "href": "./styles/feature-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Feature type (generic term)",
+      "description": "Cyan-family points by `feature_class`, the dataset's own `TYPE` text normalised for plural and spacing variants: dark teal for the 7 most common classes (seamount, bank, canyon, basin, knoll, guyot, ridge, measured at build time), pale grey for the other 39 rarer classes (trench, caldera, mud volcano and more). GEBCO calls `TYPE` a 'generic feature type' and points to IHO Publication B-6 for the standard vocabulary; this collection keeps the producer's own text rather than remapping it.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2150,
+      "file:checksum": "1220a8088e68ebcb1faf6a0d32bffbdd8f0635776589270ab0a37f9e956b84ece078"
+    },
+    "style-multi-point": {
+      "href": "./styles/multi-point.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single-point vs multi-point features",
+      "description": "Teal points are named features mapped with a single charted position. Orange points are named features whose FeatureServer geometry carries more than one point (most often a seamount or knoll chain mapped with several peaks under one name).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1686,
+      "file:checksum": "12208ad699583ddfe499e0b3db28ce2c57b17a77b9c46775a1b72d9242cb472d7494"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every named feature (monochrome)",
+      "description": "Every row in one cyan colour: a plain locator layer for 'is there a named seafloor feature here', with no classification.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 931,
+      "file:checksum": "12208d44f7ef58a1cc4e27a8c40cbbcefe1ff124dd4ade819855120b456c8a769b0d"
+    },
+    "featureserver": {
+      "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/ArcGIS/rest/services/Undersea_Features/FeatureServer",
+      "type": "application/json",
+      "title": "Undersea Features FeatureServer (2,645 features; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-undersea-feature-names/collection.json",
+      "type": "application/json",
+      "title": "GEBCO undersea feature names (SCUFN gazetteer)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gebco-undersea-feature-names.png",
+      "type": "image/png",
+      "title": "GEBCO undersea feature names (SCUFN gazetteer) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gebco.net/data-products/undersea-feature-names",
+      "type": "text/html",
+      "title": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.gebco.net/data-products/undersea-feature-names",
+      "type": "text/html",
+      "title": "No formal license; citation required (same caveat as gebco-2025-grid)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./gebco-undersea-feature-names.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GEBCO undersea feature names, PMTiles (layer: gebco-undersea-feature-names)",
+      "pmtiles:layers": [
+        "gebco-undersea-feature-names"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-undersea-feature-names/collection.json",
+      "type": "text/html",
+      "title": "GEBCO undersea feature names (SCUFN gazetteer) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 2645,
+  "table:columns": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `NAME`. The SCUFN-ratified name of the undersea feature, as given by the [IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) FeatureServer (field alias \"Name\")."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "Source column `TYPE` (field alias \"Type\"). The feature's generic term as entered in the gazetteer, free text with 59 distinct values in this snapshot (13 of them are plural or spacing variants of another value in the column). The [dataset page](https://www.gebco.net/data-products/undersea-feature-names) calls this a \"generic feature type\" and points to IHO Publication B-6, Standardization of Undersea Feature Names, for the standardised vocabulary, but does not publish that vocabulary on the page itself, so this collection keeps the producer's raw text rather than mapping it to B-6."
+    },
+    {
+      "name": "feature_id",
+      "type": "int64",
+      "description": "Source column `FEATURE_ID`, the FeatureServer's own numeric id for the feature. Not documented further by the service; used here as this collection's row key (2,645 distinct values on 2,645 rows)."
+    },
+    {
+      "name": "feature_class",
+      "type": "string",
+      "description": "Derived from `type`: lowercased, with the plural or spacing variants `seamounts`→`seamount`, `hills`→`hill`, `knolls`→`knoll`, `shoals`→`shoal`, `banks`→`bank`, `canyons`→`canyon`, `guyots`→`guyot`, `ridges`→`ridge`, `reefs`→`reef`, `deeps`→`deep`, `pingos`→`pingo`, `mounds`→`mound`, `seachannel`→`sea channel` folded onto the singular/single form already used elsewhere in the column (for example `seamounts` becomes `seamount`). No other normalisation: this is not a decode against a published code list (see `type`). 48 distinct values remain."
+    },
+    {
+      "name": "point_count",
+      "type": "int32",
+      "description": "Derived. The number of vertices in the row's `geometry` (DuckDB spatial `ST_NPoints`). The FeatureServer layer's geometry type is Multipoint: 2,562 of 2,645 rows (96.9%) carry exactly one point, and the rest carry 2 to 12 points mapping one named feature (most often a seamount or knoll chain) to several charted peaks or low points."
+    },
+    {
+      "name": "is_multi_point",
+      "type": "boolean",
+      "description": "Derived. True where `point_count` > 1."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPoint (WKB, OGC:CRS84) copied from the FeatureServer's own coordinates (the service reports spatial reference EPSG:4326, longitude/latitude; no reprojection applied), run through `ST_MakeValid`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "continuously maintained by SCUFN; use retrieval date"
+}

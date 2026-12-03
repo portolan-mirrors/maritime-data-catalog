@@ -1,0 +1,103 @@
+{
+  "version": 8,
+  "name": "GEBCO gazetteer by feature class",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/gebco-undersea-feature-names"
+  },
+  "sources": {
+    "gebco-undersea-feature-names": {
+      "type": "vector",
+      "url": "pmtiles://../gebco-undersea-feature-names.pmtiles",
+      "attribution": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net"
+    }
+  },
+  "layers": [
+    {
+      "id": "feature-class",
+      "type": "circle",
+      "source": "gebco-undersea-feature-names",
+      "source-layer": "gebco-undersea-feature-names",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "feature_class"
+          ],
+          "seamount",
+          "#083a52",
+          "bank",
+          "#0b5a7a",
+          "canyon",
+          "#117a9e",
+          "basin",
+          "#1c9bb8",
+          "knoll",
+          "#4fb8c9",
+          "guyot",
+          "#7fd1d8",
+          "ridge",
+          "#b3e6e4",
+          "#c9d6d8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.6,
+          8,
+          4.0,
+          12,
+          6.0
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "feature_class"
+          ],
+          "seamount",
+          "rgba(255,255,255,0.85)",
+          "bank",
+          "rgba(255,255,255,0.85)",
+          "canyon",
+          "rgba(255,255,255,0.85)",
+          "basin",
+          "rgba(20,20,20,0.6)",
+          "knoll",
+          "rgba(20,20,20,0.6)",
+          "guyot",
+          "rgba(20,20,20,0.6)",
+          "ridge",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

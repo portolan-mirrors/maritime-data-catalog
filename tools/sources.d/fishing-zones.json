@@ -3,7 +3,7 @@
     {
       "id": "fao-major-fishing-areas",
       "group": "fisheries",
-      "built": false,
+      "built": true,
       "tier": 1,
       "license_class": "open",
       "join_role": "label point with FAO fishing area code and name (all levels)",
@@ -14,10 +14,12 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
-      "license_note": "FAO record: made available under CC BY 4.0; use also subject to the FAO Statistical Database Terms of Use; FAO boundary disclaimer applies. 370 features: MAJOR 19, SUBAREA 89 (15 draft), DIVISION 165 (2 draft), SUBDIVISION 91, SUBUNIT 6.",
+      "license_note": "VERIFIED 2026-12-03 from the record's ISO 19139 XML. The record's own words: \"Creative Commons Attribution 4.0 International\"; \"This work is made available under the Creative Commons Attribution-4.0 International license (CC BY 4.0; https://creativecommons.org/licenses/by/4.0/legalcode.en). By using this database, you agree to be bound by the terms of this license and the FAO Statistical Database Terms of Use (https://www.fao.org/contact-us/terms/db-terms-of-use/en/)\". The record also carries a mandatory citation (see `citation`) and FAO's boundary disclaimer. Built 2026-12-03 from 370 features: MAJOR 19, SUBAREA 89 (15 draft), DIVISION 165 (2 draft), SUBDIVISION 91, SUBUNIT 6 - all confirmed against the data.",
       "attribution": "(c) FAO",
-      "citation": "FAO. 2024. FAO Major Fishing Areas for Statistical Purposes. In: FAO Fisheries and Aquaculture Division [online]. Accessed on <date>. https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
-      "release": "2026.1.0 (revised 2026-02-02)",
+      "citation": "FAO. 2024. FAO Major Fishing Areas for Statistical Purposes. In: FAO Fisheries and Aquaculture Division [online]. Accessed on <DD Month YYYY>. https://www.fao.org/fishery/geonetwork?uuid=ac02a460-da52-11dc-9d70-0017f293bd28 License: CC-BY 4.0",
+      "release": "2026.1.0 (published 2008-02-15, last revised 2026-02-02)",
+      "changes_note": "Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names, the .dbf read as ISO-8859-1 and converted to UTF-8, the coordinates flipped to (longitude, latitude) because the shapefile's .prj declares latitude as the first axis, and ST_MakeValid on every polygon. No row is dropped and no attribute value is changed. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
+      "notes": "Built 2026-12-03 from the WFS SHAPE-ZIP export of fifao:FAO_AREAS_ERASE. Two source quirks the builder handles and the registry should record. 1) The shapefile .prj declares latitude as the first axis and GDAL does not apply that axis order through DuckDB st_read, so the coordinates arrive as (latitude, longitude) and the builder flips them. 2) The .dbf is ISO-8859-1 (its .cst says so) and the NAME_FR and NAME_ES columns carry accented characters, so the read needs ENCODING=ISO-8859-1 or DuckDB fails with an invalid-unicode error. Column meanings are NOT in the GeoNetwork record itself: they live in the separate feature-catalogue record `ac02a460-da52-11dc-9d70-0017f293bd28_dsd`, fetched over CSW with outputSchema=http://www.isotc211.org/2005/gfc (see the `feature-catalogue` source asset). That record attests F_STATUS as \"Area status (endorsed by CWP,or draft)\" and the F_LEVEL labels, and defines SUBOCEAN only as \"Subocean\" with no code list - so SUBOCEAN stays undecoded and the collection says so. FAO already splits the Pacific and Arctic areas at the antimeridian: 772 polygon parts, none spanning more than 180 degrees of longitude.",
       "providers": [
         {
           "name": "FAO Fisheries and Aquaculture Division",
@@ -52,7 +54,25 @@
           "key": "metadata",
           "href": "https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28",
           "type": "text/html",
-          "title": "FAO GeoNetwork record"
+          "title": "FAO GeoNetwork record (edition 2026.1.0, licence, abstract, revision history)"
+        },
+        {
+          "key": "feature-catalogue",
+          "href": "https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd",
+          "type": "application/xml",
+          "title": "FAO feature catalogue for the layer (the column definitions this collection quotes)"
+        },
+        {
+          "key": "cwp-handbook",
+          "href": "https://www.fao.org/cwp-on-fishery-statistics/handbook/general-concepts/main-water-areas",
+          "type": "text/html",
+          "title": "CWP Handbook: main water areas (the 19 marine areas and the level hierarchy)"
+        },
+        {
+          "key": "db-terms",
+          "href": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/",
+          "type": "text/html",
+          "title": "FAO Statistical Database Terms of Use (also in force alongside CC BY 4.0)"
         }
       ]
     },
@@ -153,22 +173,23 @@
     {
       "id": "ices-statistical-areas",
       "group": "fisheries",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "label a point with its ICES division and subdivision, and with its statistical rectangle - the units European catch and effort data are reported in",
       "geometry": "polygon",
-      "source_cache": "sources/ices/ICES_areas.zip",
+      "source_cache": "ices",
       "source_name": "ICES Statistical Areas (and statistical rectangles mapped to them)",
       "source_page": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
       "license": "other",
       "license_title": "ICES Data Policy (not an SPDX licence)",
       "license_url": "https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
-      "license_note": "The product page states only that the data is 'available under the terms of the ICES Data Policy', which is not an SPDX licence and whose text was not read. The `open` class is PROVISIONAL - CONFIRM with accessions@ices.dk before upload. A cleaner-licensed fallback exists: EMODnet serves the layer `emodnet:icesareas` under CC BY 4.0, so if the ICES Data Policy turns out to restrict redistribution, build from EMODnet instead and keep the ICES record as the citation.",
-      "attribution": "International Council for the Exploration of the Sea (ICES)",
-      "citation": "ICES. ICES Statistical Areas. https://gis.ices.dk/. Retrieved <date>.",
-      "release": "shapefiles Last-Modified 2025-05-05",
-      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 3, where it is called the biggest hole in the fisheries group: FAO Major Area 27 (the whole North-East Atlantic) is one undivided polygon in fisheries/fao-major-fishing-areas, while every European fishery statistic is reported by ICES division and rectangle. Pair the two so Area 27 becomes subdividable. VERIFIED LIVE 2026-12-03: ICES_areas.zip HTTP 200, 14,890,688 bytes, Last-Modified 2025-05-05; ICES_StatRec_mapto_ICES_Areas.zip HTTP 200, 582,956 bytes, Last-Modified 2025-05-05. EPSG:4326 shapefiles, OGC services also offered. The download URLs and sizes are verified; the licence classification is NOT.",
+      "license_note": "The GeoNetwork record states only, verbatim: \"Data is available under the terms of the ICES Data Policy.\" That is not an SPDX licence, so `license` stays `other`. The policy itself is now partly read (2026-12-03): the ICES Data Policy page at https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx states \"All public data are under the Creative Commons (CC BY 4.0) licence\" and lists the exclusions from public access as RDBES/RDB/InterCatch commercial catch data, VMS and logbook data, some NGO-sourced biodiversity data, and the Vulnerable Marine Ecosystems portal. Statistical areas are in none of those categories, so CC BY 4.0 is the reading taken here, and no clause restricting redistribution of data was found. The ICES Spatial Facility terms (https://gis.ices.dk/sf/index.html) add the user obligations, verbatim: \"ICES Spatial datasets are freely available for download\"; \"Data sources must be duly acknowledged\"; \"Correct and appropriate data interpretation is solely the responsibility of data users\"; \"Data Users must not expressly or otherwise imply ICES substantiation of their work, results, conclusions and/or recommendations\"; minimum citation \"ICES Spatial Facility, ICES, Copenhagen.\" STILL PROVISIONAL: the full policy document behind doi:10.17895/ices.pub.8883 could not be retrieved (the figshare landing page returns HTTP 403), so the clause-by-clause text is unread. CONFIRM with accessions@ices.dk before upload. Fallback if the answer restricts mirroring: EMODnet serves `emodnet:icesareas` under CC BY 4.0 on its Human Activities WFS; build from there and keep the ICES record as the citation.",
+      "attribution": "ICES Spatial Facility, ICES, Copenhagen.",
+      "citation": "ICES. ICES Statistical Areas (edition 20051103). ICES Spatial Facility, ICES, Copenhagen. Retrieved <DD Month YYYY> from https://gis.ices.dk/shapefiles/ICES_areas.zip",
+      "release": "record edition 20051103; files ICES_Areas_20160601_cut_dense_3857 and StatRec_map_Areas_Full_20170124, both zips Last-Modified 2025-05-05",
+      "changes_note": "Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names, reprojection of the areas from EPSG:3857 to OGC:CRS84, and ST_MakeValid on every polygon. No row is dropped and no attribute value is changed. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 3, where it is called the biggest hole in the fisheries group: every European fishery statistic is reported by ICES division and rectangle, and the rectangles are a grid FAO does not publish at all. BUILT 2026-12-03. Three registry claims corrected against the real files. 1) NOT EPSG:4326: the areas shapefile is EPSG:3857 (its file name says so and its .prj confirms it), even though the GeoNetwork record declares EPSG:4326; the builder reprojects to CRS84. The rectangles shapefile really is EPSG:4326. 2) The gap-analysis premise that FAO leaves Area 27 undivided is wrong: fisheries/fao-major-fishing-areas carries 98 rows inside Area 27 (1 major, 12 subareas, 38 divisions, 43 subdivisions, 4 sub-units), and all 66 ICES area codes also occur there as `fao_code`. What ICES adds is the 11,074-cell rectangle grid, which FAO does not publish, and a non-overlapping partition at the finest level. 3) The areas file holds only the finest unit in each place, with no parent rows: 66 polygons, 21 at division level, 41 at subdivision, 4 at unit. 13 of the 66 fail ST_IsValid before ST_MakeValid. Download URLs and sizes verified live again at build time: ICES_areas.zip 14,890,688 bytes, ICES_StatRec_mapto_ICES_Areas.zip 582,956 bytes, both Last-Modified Mon, 05 May 2025. Each zip also carries a DISCLAIMER_GIS.txt that this build did not read.",
       "providers": [
         {
           "name": "International Council for the Exploration of the Sea (ICES)",
@@ -189,6 +210,30 @@
           "href": "https://gis.ices.dk/shapefiles/ICES_StatRec_mapto_ICES_Areas.zip",
           "type": "application/zip",
           "title": "ICES_StatRec_mapto_ICES_Areas.zip (582,956 bytes; verified live 2026-12-03)"
+        },
+        {
+          "key": "mapserver",
+          "href": "https://gis.ices.dk/gis/rest/services/ICES_reference_layers/ICES_Areas/MapServer",
+          "type": "text/html",
+          "title": "ICES Areas MapServer (the live service behind the shapefiles)"
+        },
+        {
+          "key": "statrec-coding",
+          "href": "https://www.ices.dk/data/maps/Pages/ICES-statistical-rectangles.aspx",
+          "type": "text/html",
+          "title": "ICES statistical rectangles: the rectangle coding system this collection quotes"
+        },
+        {
+          "key": "data-policy",
+          "href": "https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+          "type": "text/html",
+          "title": "ICES Data Policy (the CC BY 4.0 statement and its exclusions)"
+        },
+        {
+          "key": "spatial-facility-terms",
+          "href": "https://gis.ices.dk/sf/index.html",
+          "type": "text/html",
+          "title": "ICES Spatial Facility: availability, user obligations and minimum citation"
         },
         {
           "key": "emodnet-wfs",
@@ -252,7 +297,7 @@
       "name": "ICES Statistical Areas",
       "url": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
       "verdict": "accepted",
-      "reason": "Reversed 2026-12-03 and accepted as fisheries/ices-statistical-areas (tier 2) per docs/research/gap-analysis.md section 1 item 3. The first pass dismissed it as 'already covered by the FAO layer', but the FAO layer's Area 27 is one undivided polygon covering the whole North-East Atlantic, which is exactly where European catch and effort data is reported by ICES division and rectangle. Download URLs and sizes verified live; the ICES Data Policy still needs confirming with accessions@ices.dk."
+      "reason": "Reversed 2026-12-03 and accepted as fisheries/ices-statistical-areas (tier 2) per docs/research/gap-analysis.md section 1 item 3. The first pass dismissed it as 'already covered by the FAO layer', but the FAO layer's Area 27 is one undivided polygon covering the whole North-East Atlantic, which is exactly where European catch and effort data is reported by ICES division and rectangle. Download URLs and sizes verified live. Built 2026-12-03. The ICES Data Policy page was read on the same day and states that all public ICES data is CC BY 4.0, which supports the `open` class; the full policy document is still unread and accessions@ices.dk still needs to confirm redistribution in writing."
     },
     {
       "name": "ICES statistical rectangles",

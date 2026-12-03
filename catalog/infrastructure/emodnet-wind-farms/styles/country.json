@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "EMODnet wind farms by country",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-wind-farms"
+  },
+  "sources": {
+    "emodnet-wind-farms": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-wind-farms.pmtiles",
+      "attribution": "EMODnet Human Activities, CETMAR (CC BY 4.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "fill",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "United Kingdom",
+          "#6e2a0f",
+          "Italy",
+          "#a33a0f",
+          "Spain",
+          "#d4541c",
+          "Germany",
+          "#ee8b3e",
+          "Sweden",
+          "#f3bb8a",
+          "Denmark",
+          "#8c5a2b",
+          "Ireland",
+          "#b8902f",
+          "Netherlands",
+          "#5c4033",
+          "#a8a29b"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "country-outline",
+      "type": "line",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "United Kingdom",
+          "#6e2a0f",
+          "Italy",
+          "#a33a0f",
+          "Spain",
+          "#d4541c",
+          "Germany",
+          "#ee8b3e",
+          "Sweden",
+          "#f3bb8a",
+          "Denmark",
+          "#8c5a2b",
+          "Ireland",
+          "#b8902f",
+          "Netherlands",
+          "#5c4033",
+          "#a8a29b"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "country-dot",
+      "type": "circle",
+      "source": "emodnet-wind-farms",
+      "source-layer": "emodnet-wind-farms",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "United Kingdom",
+          "#6e2a0f",
+          "Italy",
+          "#a33a0f",
+          "Spain",
+          "#d4541c",
+          "Germany",
+          "#ee8b3e",
+          "Sweden",
+          "#f3bb8a",
+          "Denmark",
+          "#8c5a2b",
+          "Ireland",
+          "#b8902f",
+          "Netherlands",
+          "#5c4033",
+          "#a8a29b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "United Kingdom",
+          "rgba(255,255,255,0.85)",
+          "Italy",
+          "rgba(255,255,255,0.85)",
+          "Spain",
+          "rgba(20,20,20,0.6)",
+          "Germany",
+          "rgba(20,20,20,0.6)",
+          "Sweden",
+          "rgba(20,20,20,0.6)",
+          "Denmark",
+          "rgba(255,255,255,0.85)",
+          "Ireland",
+          "rgba(20,20,20,0.6)",
+          "Netherlands",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

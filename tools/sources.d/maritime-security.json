@@ -85,7 +85,7 @@
   },
   {
    "group": "maritime-security",
-   "built": false,
+   "built": true,
    "id": "imb-piracy-reports",
    "tier": 3,
    "join_role": "none (metadata-only pointer to IMB piracy reports)",
@@ -93,14 +93,15 @@
    "license_class": "link-only",
    "source_cache": "imb-piracy-reports",
    "source_name": "ICC IMB Piracy Reporting Centre",
-   "source_page": "https://icc-ccs.org/piracy-reporting-centre/",
+   "source_page": "https://icc-ccs.org/imb-piracy-reporting-centre-2/",
    "license": "other",
-   "license_title": "No license; rights reserved (UNVERIFIED)",
-   "license_url": "https://icc-ccs.org/",
-   "license_note": "Terms page not read this session. No API or download known. Alternatives: nga-asam, ReCAAP.",
+   "license_title": "ICC Commercial Crime Services Terms & Conditions",
+   "license_url": "https://icc-ccs.org/terms-conditions/",
+   "license_note": "Verified 2026-12-03: the old source_page (icc-ccs.org/piracy-reporting-centre/) now 404s; corrected to icc-ccs.org/imb-piracy-reporting-centre-2/, with the live map at icc-ccs.org/map/. Terms & conditions state: \"This website contains material which is owned by or licensed to us... Reproduction is prohibited other than in accordance with the copyright notice, which forms part of these terms and conditions.\" The terms separately permit hyperlinking to the site without prior written consent. No redistribution grant for the map or report data was found; treated as all-rights-reserved. Alternatives: nga-asam, ReCAAP.",
    "notes": "KEPT as its own entry, reviewed 2026-12-03. docs/research/gap-analysis.md section 4 suggested collapsing this and recaap-incidents into one pointer; the decision is to keep both. They are distinct producers with distinct reporting areas and distinct terms - the IMB Piracy Reporting Centre (ICC, global) and ReCAAP ISC (Asia) - and a reader looking for one should find it under its own name. A link-only entry is metadata and two links, so the cost of keeping both is close to nothing.",
    "attribution": "ICC International Maritime Bureau",
-   "citation": "ICC IMB Piracy Reporting Centre. https://icc-ccs.org/piracy-reporting-centre/",
+   "citation": "ICC IMB Piracy Reporting Centre. https://icc-ccs.org/imb-piracy-reporting-centre-2/",
+   "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
    "release": "live",
    "providers": [
     {
@@ -116,15 +117,27 @@
    "source_assets": [
     {
      "key": "live-map",
-     "href": "https://icc-ccs.org/piracy-reporting-centre/live-piracy-map/",
+     "href": "https://icc-ccs.org/map/",
      "type": "text/html",
-     "title": "Live piracy map"
+     "title": "Live piracy map (2026)"
+    }
+   ],
+   "links": [
+    {
+     "rel": "related",
+     "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json",
+     "title": "maritime-security/nga-asam: NGA Anti-Shipping Activity Messages, the catalog's open, public-domain piracy and maritime-crime point layer (built separately; join vessel points to it directly)."
+    },
+    {
+     "rel": "related",
+     "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json",
+     "title": "maritime-security/recaap-incidents: the regional (Asia) counterpart to this global pointer, also link-only."
     }
    ]
   },
   {
    "group": "maritime-security",
-   "built": false,
+   "built": true,
    "id": "recaap-incidents",
    "tier": 3,
    "join_role": "none (metadata-only pointer to ReCAAP incident reports)",
@@ -136,10 +149,11 @@
    "license": "other",
    "license_title": "All rights reserved",
    "license_url": "https://www.recaap.org/terms",
-   "license_note": "Terms: 'Any rights not expressly granted herein are reserved.' No API or dataset; PDFs only.",
+   "license_note": "Verified 2026-12-03: both source_page and license_url load live. Terms quote: \"Any rights not expressly granted herein are reserved.\" The terms also reserve a broad license over anything a visitor submits to the site, but grant no license to the public over ReCAAP's own report content. No API or dataset; PDFs only (weekly through annual, plus special reports; archive runs 2006-2026, latest seen 24-30 Nov 2026).",
    "notes": "KEPT as its own entry, reviewed 2026-12-03. docs/research/gap-analysis.md section 4 suggested collapsing this and imb-piracy-reports into one pointer; the decision is to keep both, because they are distinct producers with distinct reporting areas and terms - ReCAAP ISC covers Asia under an intergovernmental agreement, the IMB Piracy Reporting Centre is global and run by the ICC - and a link-only entry costs almost nothing.",
    "attribution": "ReCAAP Information Sharing Centre",
    "citation": "ReCAAP ISC. Incident reports. https://www.recaap.org/reports",
+   "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
    "release": "weekly (latest seen 24-30 Nov 2026)",
    "providers": [
     {
@@ -158,6 +172,18 @@
      "href": "https://www.recaap.org/reports",
      "type": "text/html",
      "title": "Weekly/monthly/annual reports (PDF)"
+    }
+   ],
+   "links": [
+    {
+     "rel": "related",
+     "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json",
+     "title": "maritime-security/nga-asam: NGA Anti-Shipping Activity Messages, the catalog's open, public-domain piracy and maritime-crime point layer (built separately; join vessel points to it directly)."
+    },
+    {
+     "rel": "related",
+     "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json",
+     "title": "maritime-security/imb-piracy-reports: the global counterpart to this regional pointer, also link-only."
     }
    ]
   },

@@ -1,0 +1,82 @@
+{
+  "version": 8,
+  "name": "ICES statistical areas by subarea",
+  "metadata": {
+    "portolan:collection": "fisheries/ices-statistical-areas"
+  },
+  "sources": {
+    "ices-statistical-areas": {
+      "type": "vector",
+      "url": "pmtiles://../ices-statistical-areas.pmtiles",
+      "attribution": "ICES Spatial Facility, ICES, Copenhagen."
+    }
+  },
+  "layers": [
+    {
+      "id": "subarea",
+      "type": "fill",
+      "source": "ices-statistical-areas",
+      "source-layer": "ices-statistical-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "subarea"
+          ],
+          "1",
+          "#052f36",
+          "2",
+          "#07414b",
+          "3",
+          "#0a5460",
+          "4",
+          "#0e6775",
+          "5",
+          "#117c8b",
+          "6",
+          "#1794a4",
+          "7",
+          "#2eabba",
+          "8",
+          "#52bfcb",
+          "9",
+          "#77d0da",
+          "10",
+          "#9adee5",
+          "12",
+          "#bbe9ee",
+          "14",
+          "#d8f4f6",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "subarea-outline",
+      "type": "line",
+      "source": "ices-statistical-areas",
+      "source-layer": "ices-statistical-areas",
+      "paint": {
+        "line-color": "#02262c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          4,
+          0.7,
+          9,
+          1.2
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

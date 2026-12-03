@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "NOAA submarine cables (monochrome)",
+  "metadata": {
+    "portolan:collection": "infrastructure/noaa-submarine-cables-us"
+  },
+  "sources": {
+    "noaa-submarine-cables-us": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-submarine-cables-us.pmtiles",
+      "attribution": "NOAA Office for Coastal Management (OCM), Submarine Cables, MarineCadastre.gov"
+    }
+  },
+  "layers": [
+    {
+      "id": "mono",
+      "type": "fill",
+      "source": "noaa-submarine-cables-us",
+      "source-layer": "noaa-submarine-cables-us",
+      "paint": {
+        "fill-color": "#b2491f",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "mono-outline",
+      "type": "line",
+      "source": "noaa-submarine-cables-us",
+      "source-layer": "noaa-submarine-cables-us",
+      "paint": {
+        "line-color": "#b2491f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.8,
+          12,
+          1.6
+        ]
+      }
+    }
+  ]
+}

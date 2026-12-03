@@ -163,7 +163,7 @@
     {
       "id": "imf-portwatch-ports",
       "group": "ports",
-      "built": false,
+      "built": true,
       "tier": 3,
       "join_role": "none (metadata only); open alternative is world-port-index",
       "geometry": "none",
@@ -173,9 +173,10 @@
       "license": "other",
       "license_title": "IMF Copyright and Usage terms",
       "license_url": "https://www.imf.org/en/about/copyright-and-terms",
-      "license_note": "\"Permission is required to copy or download IMF Content in any systematic way or to re-use, publish, and disseminate a substantial amount beyond 'Fair Use,' whether for commercial or noncommercial purposes.\"",
+      "license_note": "Verified 2026-12-03 on https://www.imf.org/en/about/copyright-and-terms: \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way\", and separately \"Re-using, publishing, and disseminating a substantial amount beyond 'Fair Use,' whether for commercial or noncommercial purposes\" also needs permission. The FeatureServer's live count, queried 2026-12-03 with returnCountOnly, is exactly 2,071 features, matching the figure already on file.",
       "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
       "citation": "IMF PortWatch, UN Global Platform. portwatch.imf.org",
+      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
       "release": "continuously updated",
       "providers": [
         {
@@ -193,7 +194,19 @@
           "key": "featureserver",
           "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0",
           "type": "application/json",
-          "title": "Ports FeatureServer (2,071 points)"
+          "title": "Ports FeatureServer (2,071 points, verified live by query 2026-12-03)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json",
+          "title": "ports/nga-world-port-index: the catalog's open, public-domain global ports point layer (NGA World Port Index, over 3,700 ports) - build joins against it instead of this pointer."
+        },
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+          "title": "ports/un-locode: UN/LOCODE port and place codes, for resolving an AIS Message 5 destination string to a location."
         }
       ],
       "license_class": "link-only"
