@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Maritime boundaries by length",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-eez-boundaries"
+  },
+  "sources": {
+    "marineregions-eez-boundaries": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-eez-boundaries.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "length",
+      "type": "line",
+      "source": "marineregions-eez-boundaries",
+      "source-layer": "marineregions-eez-boundaries",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "length_km"
+          ],
+          "#2a2168",
+          10,
+          "#5b4bb5",
+          50,
+          "#7b78c9",
+          200,
+          "#a79be0",
+          1000,
+          "#d7cff2"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          4,
+          0.9,
+          8,
+          1.6,
+          12,
+          2.6
+        ]
+      }
+    }
+  ]
+}

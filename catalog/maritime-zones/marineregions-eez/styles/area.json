@@ -1,0 +1,153 @@
+{
+  "version": 8,
+  "name": "EEZ by area",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-eez"
+  },
+  "sources": {
+    "marineregions-eez": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-eez.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "area",
+      "type": "fill",
+      "source": "marineregions-eez",
+      "source-layer": "marineregions-eez",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#2e2566",
+          10000,
+          "#3b2f7d",
+          100000,
+          "#5a4bab",
+          500000,
+          "#8e80cf",
+          2000000,
+          "#c2b8ec"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "area-outline",
+      "type": "line",
+      "source": "marineregions-eez",
+      "source-layer": "marineregions-eez",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#2e2566",
+          10000,
+          "#3b2f7d",
+          100000,
+          "#5a4bab",
+          500000,
+          "#8e80cf",
+          2000000,
+          "#c2b8ec"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "marineregions-eez",
+      "source-layer": "marineregions-eez",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#2e2566",
+          10000,
+          "#3b2f7d",
+          100000,
+          "#5a4bab",
+          500000,
+          "#8e80cf",
+          2000000,
+          "#c2b8ec"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "rgba(255,255,255,0.85)",
+          10000,
+          "rgba(255,255,255,0.85)",
+          100000,
+          "rgba(255,255,255,0.85)",
+          500000,
+          "rgba(20,20,20,0.6)",
+          2000000,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

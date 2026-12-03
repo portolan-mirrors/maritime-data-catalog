@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Maritime boundaries by line type",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-eez-boundaries"
+  },
+  "sources": {
+    "marineregions-eez-boundaries": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-eez-boundaries.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "line-type",
+      "type": "line",
+      "source": "marineregions-eez-boundaries",
+      "source-layer": "marineregions-eez-boundaries",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "line_type"
+          ],
+          "Straight baseline",
+          "#2a2168",
+          "Archipelagic baseline",
+          "#3f3193",
+          "Normal baseline (official)",
+          "#5b4bb5",
+          "200 NM",
+          "#128a7a",
+          "12 NM",
+          "#1fb39d",
+          "Treaty",
+          "#1f7a4d",
+          "Court ruling",
+          "#3aa36b",
+          "Joint regime",
+          "#c98a1d",
+          "Unilateral claim (undisputed)",
+          "#8a9b2d",
+          "Median line",
+          "#7b78c9",
+          "Unsettled (maritime)",
+          "#c21f2e",
+          "Unsettled (land)",
+          "#8f1420",
+          "Unsettled median line (maritime)",
+          "#e06a52",
+          "Unsettled median line (land)",
+          "#b24436",
+          "Connection line",
+          "#9a9aa8",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          4,
+          0.9,
+          8,
+          1.6,
+          12,
+          2.6
+        ]
+      }
+    }
+  ]
+}

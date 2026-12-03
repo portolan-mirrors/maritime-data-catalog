@@ -1,0 +1,299 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "maritime-zones/marineregions-high-seas",
+  "title": "High Seas, Marine Regions v2",
+  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe high seas: the water that belongs to no state, as a single global polygon. Version 2 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). VLIZ defines it as “The area of the seas that is not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State.” UNCLOS puts it as “all parts of the sea that are not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State”.\n\n**One row.** `MRGID` 63203, `name` “High Seas”, 222,496,418 km² — about 61.6% of the ocean — held as a MultiPolygon of 21 parts and 503,180 vertices. The parts are the great Pacific-Atlantic-Indian body, an Arctic body, and the enclaves that remain where neighbouring EEZs fail to meet: the Banana Hole in the Norwegian Sea, the Peanut Hole in the Sea of Okhotsk, the Donut Hole in the Bering Sea and a dozen smaller ones. Those enclaves are the interesting part of this collection, and they are invisible in a world view.\n\nFor a vessel position this is the complement of the five national-zone collections, so the cheapest correct test is “did the point match nothing else?” rather than a join against this polygon. Note that VLIZ's EEZ polygons include the inner zones (“Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”), so the EEZ layer alone is enough to decide. Because the row is a single half-million-vertex geometry, a `-subdivided` companion of 4,436 pieces is built beside it, and it is the file to join against. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "maritime zones",
+    "high seas",
+    "areas beyond national jurisdiction",
+    "ABNJ",
+    "UNCLOS",
+    "law of the sea",
+    "BBNJ",
+    "Marine Regions",
+    "VLIZ",
+    "MRGID",
+    "polygons",
+    "global",
+    "data-held",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Flanders Marine Institute (VLIZ)",
+      "description": "Producer of Marine Regions",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.marineregions.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.5625,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-10-10T00:00:00Z",
+          "2024-10-10T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:31:54Z",
+  "assets": {
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "The high seas",
+      "description": "The one feature in deep indigo at moderate opacity, with a thin outline. This collection holds a single global polygon, so no `match` or `step` style is possible and the data browser can derive no legend: there is exactly one class. Read it as “where no state's EEZ reaches”.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1577,
+      "file:checksum": "1220e545800fee3e93e36a53491dc2ce067d2f7e536c8f41882f23dc67eb2389a9f2"
+    },
+    "style-wash": {
+      "href": "./styles/wash.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Low-opacity wash",
+      "description": "The same feature at low opacity and with no outline, for laying under vessel tracks, traffic density or another collection without hiding them. The enclaves surrounded by EEZ — the Banana Hole, the Peanut Hole, the Donut Hole in the Bering Sea — are easiest to pick out in this style. No legend, as above.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 653,
+      "file:checksum": "12202e9634f95b1b055e55bf0b4cb2ad4ad2566786d06c0fc23a1ad25d743c274ae8"
+    },
+    "style-edge": {
+      "href": "./styles/edge.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Edge of national jurisdiction",
+      "description": "Almost no fill and a bright, heavy outline, which turns the collection into a map of the outer limit of every EEZ in the world seen from the other side. Pair it with the EEZ collection's own styles. No legend, as above.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1118,
+      "file:checksum": "1220d1e3a3b57b8466481791c311106343ee8189b0eb82114508849a5261c193458f"
+    },
+    "source-download": {
+      "href": "https://www.marineregions.org/download_file.php?name=World_High_Seas_v2_20241010_gpkg.zip",
+      "type": "application/geopackage+sqlite3",
+      "title": "World High Seas v2 (GeoPackage zip, form-gated page; not fetched by the build)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-wfs": {
+      "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:high_seas&outputFormat=application/json&srsName=EPSG:4326",
+      "type": "application/geo+json",
+      "title": "VLIZ MarineRegions WFS, layer MarineRegions:high_seas (GeoJSON; the build's source)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime zones"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-high-seas/collection.json",
+      "type": "application/json",
+      "title": "High Seas, Marine Regions v2"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marineregions-high-seas.png",
+      "type": "image/png",
+      "title": "High Seas, Marine Regions v2 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.marineregions.org/downloads.php",
+      "type": "text/html",
+      "title": "World High Seas v2 (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.14284/696",
+      "title": "DOI"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-high-seas/collection.json",
+      "type": "text/html",
+      "title": "High Seas, Marine Regions v2 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marineregions.org/disclaimer.php",
+      "type": "text/html",
+      "title": "Marine Regions licence, terms of use and citation (VLIZ disclaimer)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez/collection.json",
+      "type": "application/json",
+      "title": "World EEZ v12"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-territorial-sea-12nm/collection.json",
+      "type": "application/json",
+      "title": "World 12 nm Zone v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-contiguous-zone-24nm/collection.json",
+      "type": "application/json",
+      "title": "World 24 nm Zone v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-internal-waters/collection.json",
+      "type": "application/json",
+      "title": "World Internal Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-archipelagic-waters/collection.json",
+      "type": "application/json",
+      "title": "World Archipelagic Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-boundaries/collection.json",
+      "type": "application/json",
+      "title": "World EEZ v12 boundary polylines"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "mrgid",
+      "type": "int32",
+      "description": "Source column `MRGID`, the Marine Regions Geographic Identifier of the polygon: “Unique, persistent and resolvable identifier used in the Marine Regions gazetteer” ([attribute table](https://marineregions.org/eezattribute.php)). One value in this file, 63203, which resolves at `https://marineregions.org/mrgid/63203`. The join key, and with a single row also the whole table of keys."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `NAME`. The only value in this file is “High Seas”. VLIZ's polygon layers use `GEONAME` for this; the high-seas layer uses `NAME`, and the name is kept as the producer spells it."
+    },
+    {
+      "name": "zone_kind",
+      "type": "string",
+      "description": "Derived, constant `high_seas`. The vocabulary `derived/maritime-zones-lookup` uses, so this row can be unioned with its five sibling collections. Precedence: internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas — a position matching any other zone is not high seas, whatever this polygon says at its edge."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Source column `SOURCE`: the URL VLIZ gives for the method used to build the polygon. The only value in this file is `https://marineregions.org/eezmethodology.php`."
+    },
+    {
+      "name": "area_km2",
+      "type": "int64",
+      "description": "Source column `AREA_KM2`, the area VLIZ publishes, in square kilometres: 222,496,418. Not described in VLIZ's [attribute table](https://marineregions.org/eezattribute.php), and VLIZ does not state the projection used. For scale, this is about 61.6% of the Earth's ocean surface by the commonly cited figure of 361 million km²."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NumGeometries` of the repaired geometry, 21. The high seas are not contiguous: the polygon is one Pacific-Atlantic-Indian body, an Arctic body, and a set of enclaves — the doughnut holes left where EEZs do not meet, such as the Banana Hole and the Peanut Hole — all carried in one row."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NPoints` of the repaired geometry, 503,180, in a single row. This is why the `marineregions-high-seas-subdivided` companion exists: a point-in-polygon probe against this row reads every vertex, and against the companion it reads one 256-vertex piece."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The high-seas polygon, WKB MultiPolygon in OGC:CRS84, as VLIZ served it in EPSG:4326 from the WFS layer `MarineRegions:high_seas`. The source row is **not valid** (`ST_IsValid` is false: ring self-touches at the seams between 21 parts); it is repaired with `ST_MakeValid` and reduced to its polygonal parts, which leaves 503,180 of 503,203 vertices and the same planar area. Longitudes are in -180..180, and no part straddles the antimeridian (the build counted 0); 2 parts do span the full longitude range, because they encircle a pole."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. The GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax). With one global row it covers the world and prunes nothing: use the subdivided companion, whose pieces have useful bounding boxes."
+    }
+  ],
+  "maritime:source_release": "v2 (2024-10-10)",
+  "maritime:source_layer": "MarineRegions:high_seas",
+  "maritime:zone_kind": "high_seas",
+  "maritime:subdivided_pieces": 4436,
+  "maritime:geometry_note": "One row: a MultiPolygon of 21 parts and 503180 vertices. Built from version 11 EEZs, while the sibling zone collections are version 12.",
+  "maritime:data_held": true,
+  "maritime:data_held_note": "Built but not published: VLIZ asks that Marine Regions products not be made downloadable elsewhere, and permission for a derivative has not been requested yet (info@marineregions.org). See the README and docs/HANDOFF.md open decision 1.",
+  "maritime:held_row_count": 1
+}

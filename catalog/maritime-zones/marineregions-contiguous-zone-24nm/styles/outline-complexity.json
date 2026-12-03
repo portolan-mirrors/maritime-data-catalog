@@ -1,0 +1,145 @@
+{
+  "version": 8,
+  "name": "Contiguous zones by outline complexity",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-contiguous-zone-24nm"
+  },
+  "sources": {
+    "marineregions-contiguous-zone-24nm": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-contiguous-zone-24nm.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "vertices",
+      "type": "fill",
+      "source": "marineregions-contiguous-zone-24nm",
+      "source-layer": "marineregions-contiguous-zone-24nm",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#161c40",
+          2000,
+          "#4a63b8",
+          20000,
+          "#8396d8",
+          100000,
+          "#c7d2f1"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "vertices-outline",
+      "type": "line",
+      "source": "marineregions-contiguous-zone-24nm",
+      "source-layer": "marineregions-contiguous-zone-24nm",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#161c40",
+          2000,
+          "#4a63b8",
+          20000,
+          "#8396d8",
+          100000,
+          "#c7d2f1"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "vertices-dot",
+      "type": "circle",
+      "source": "marineregions-contiguous-zone-24nm",
+      "source-layer": "marineregions-contiguous-zone-24nm",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#161c40",
+          2000,
+          "#4a63b8",
+          20000,
+          "#8396d8",
+          100000,
+          "#c7d2f1"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(255,255,255,0.85)",
+          20000,
+          "rgba(20,20,20,0.6)",
+          100000,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

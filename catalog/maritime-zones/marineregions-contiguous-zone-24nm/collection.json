@@ -1,0 +1,386 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "maritime-zones/marineregions-contiguous-zone-24nm",
+  "title": "Contiguous Zones (24 NM), Marine Regions v4",
+  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe 220 contiguous zones of the world, version 4 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). The contiguous zone is the band in which a coastal state may act to prevent and punish infringement of its customs, fiscal, immigration and sanitary laws (UNCLOS article 33), which makes it the zone that matters for smuggling, sanctions and quarantine questions about a vessel position. Keyed on [MRGID](https://marineregions.org/mrgid/).\n\n**Read the geometry carefully: these are rings, not discs.** VLIZ defines the layer as “Area enclosed within the maritime delimitations of a coastal state extending 24 Nautical Miles seawards from the baselines (normal and straight where available) and excluding the 12 nautical miles zone.” The 12 NM territorial sea is cut out, so a position 6 nautical miles from the coast is *not* inside any polygon here; it is in the [territorial sea collection](../marineregions-territorial-sea-12nm/README.md) instead. 212 of the 220 rows have a hole or a concavity large enough to show it. The outer-limit sibling layers do not behave this way, which is the single likeliest source of a wrong answer when these six collections are used together.\n\n220 zones against 230 territorial seas: not every coastal state claims a contiguous zone, and VLIZ draws one only where there is a claim. An absence here is an absence of claim, not an absence of data. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "maritime zones",
+    "contiguous zone",
+    "24 nautical miles",
+    "UNCLOS article 33",
+    "law of the sea",
+    "customs",
+    "immigration",
+    "maritime boundaries",
+    "Marine Regions",
+    "VLIZ",
+    "MRGID",
+    "polygons",
+    "global",
+    "data-held",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Flanders Marine Institute (VLIZ)",
+      "description": "Producer of Marine Regions",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.marineregions.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -56.924999,
+          180.0,
+          84.0737
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2023-10-25T00:00:00Z",
+          "2023-10-25T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:34:34Z",
+  "assets": {
+    "style-sovereign": {
+      "href": "./styles/sovereign.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sovereign state (nine largest, rest grouped)",
+      "description": "One blue step per sovereign state for the nine with the most contiguous-zone area in this file, grey-blue for the rest. The legend comes from the derived `sovereign_group` column because `SOVEREIGN1` has too many values to read; analyse on `sovereign1`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4311,
+      "file:checksum": "1220effc185d0f31a665650bb061bc544920932d7b20a846a665e722b1317d58f642"
+    },
+    "style-territory-class": {
+      "href": "./styles/territory-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sovereign state or dependency",
+      "description": "Dark blue where the zone belongs to a state in its own right, light blue where it belongs to a dependency or overseas territory. Derived by comparing VLIZ's `TERRITORY1` with `SOVEREIGN1`: customs and immigration enforcement in a dependency's contiguous zone is exercised by the sovereign named in `sovereign1`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2929,
+      "file:checksum": "12206883aeb22317d3b23f2d6a256421cab0077732905c015bc89b0d655e0a402c9a"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ring area (km²)",
+      "description": "Four dark-to-light bands on VLIZ's `AREA_KM2`: under 10 000 km², 10 000-99 999, 100 000-499 999, and 500 000 km² and over. Because the zone is drawn as a ring from 12 to 24 NM, the area tracks coastline length, not the size of any state's waters.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2934,
+      "file:checksum": "1220dfd54d3dc7a2421094cb7d9bfcea51072395ca5718803c19551d33d22d30872e"
+    },
+    "style-outline-complexity": {
+      "href": "./styles/outline-complexity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline complexity (vertices per zone)",
+      "description": "Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, 20 000-99 999, and 100 000 or more. A ring has an inner and an outer edge, so these polygons carry roughly twice the detail of a solid zone of the same width, which is why the subdivided companion exists.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2964,
+      "file:checksum": "12204fab38df85b869275e3556a9556925ba73ae534c575b2c75d40be9fe7d3688d8"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "Every contiguous zone in one low-opacity blue with a crisp outline, for use as a backdrop under vessel tracks. The ring shape is clearest in this style. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1681,
+      "file:checksum": "1220b16234609867fadf2048b07aa2f47c78db3cd1595692ade437e0d04ecfc545f9"
+    },
+    "source-download": {
+      "href": "https://www.marineregions.org/download_file.php?name=World_24NM_v4_20231025_gpkg.zip",
+      "type": "application/geopackage+sqlite3",
+      "title": "World 24 nm Zone v4 (GeoPackage zip, form-gated page; not fetched by the build)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-wfs": {
+      "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_24nm&outputFormat=application/json&srsName=EPSG:4326",
+      "type": "application/geo+json",
+      "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_24nm (GeoJSON; the build's source)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime zones"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-contiguous-zone-24nm/collection.json",
+      "type": "application/json",
+      "title": "Contiguous Zones (24 NM), Marine Regions v4"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marineregions-contiguous-zone-24nm.png",
+      "type": "image/png",
+      "title": "Contiguous Zones (24 NM), Marine Regions v4 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.marineregions.org/downloads.php",
+      "type": "text/html",
+      "title": "World 24 nm Zone v4 (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.14284/630",
+      "title": "DOI"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-contiguous-zone-24nm/collection.json",
+      "type": "text/html",
+      "title": "Contiguous Zones (24 NM), Marine Regions v4 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marineregions.org/disclaimer.php",
+      "type": "text/html",
+      "title": "Marine Regions licence, terms of use and citation (VLIZ disclaimer)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez/collection.json",
+      "type": "application/json",
+      "title": "World EEZ v12"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-territorial-sea-12nm/collection.json",
+      "type": "application/json",
+      "title": "World 12 nm Zone v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-internal-waters/collection.json",
+      "type": "application/json",
+      "title": "World Internal Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-archipelagic-waters/collection.json",
+      "type": "application/json",
+      "title": "World Archipelagic Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-boundaries/collection.json",
+      "type": "application/json",
+      "title": "World EEZ v12 boundary polylines"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "mrgid",
+      "type": "int32",
+      "description": "Source column `MRGID` (identical to `MRGID_EEZ` in this layer on 0 of 220 rows). VLIZ's [attribute table](https://marineregions.org/eezattribute.php) calls it the “Marine Regions Geographic Identifier of the polygon feature. Unique, persistent and resolvable identifier used in the Marine Regions gazetteer.” It is the join key of this collection and it resolves: `https://marineregions.org/mrgid/<mrgid>`. Unique and never null here (checked at build time)."
+    },
+    {
+      "name": "geoname",
+      "type": "string",
+      "description": "Source column `GEONAME`, “Name of the polygon feature” ([attribute table](https://marineregions.org/eezattribute.php)), for example “Russian 24 NM”. Never null."
+    },
+    {
+      "name": "zone_kind",
+      "type": "string",
+      "description": "Derived, constant `contiguous_zone`. The vocabulary `derived/maritime-zones-lookup` uses, so this collection can be unioned with its siblings without re-deriving it. Precedence when several match a position: internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas."
+    },
+    {
+      "name": "pol_type",
+      "type": "string",
+      "description": "Source column `POL_TYPE`, “Type of polygon area” ([attribute table](https://marineregions.org/eezattribute.php)). Values in this file: `24NM` 220."
+    },
+    {
+      "name": "territory1",
+      "type": "string",
+      "description": "Source column `TERRITORY1`: “Specific land area which directly relates to the polygon. For example: for EEZs bordering a country, the territory is the country. For EEZs surrounding an island, the territory is the island itself (e.g. Portuguese Exclusive Economic Zone (Madeira))” ([attribute table](https://marineregions.org/eezattribute.php))."
+    },
+    {
+      "name": "iso_ter1",
+      "type": "string",
+      "description": "Source column `ISO_TER1`, “ISO3 code for the territory” ([attribute table](https://marineregions.org/eezattribute.php)). Null on 14 rows, where the territory has no ISO 3166-1 alpha-3 code of its own (disputed or jointly claimed areas, and some uninhabited features)."
+    },
+    {
+      "name": "mrgid_ter1",
+      "type": "int32",
+      "description": "Source column `MRGID_TER1`, “MRGID for the territory”. Resolves at `https://marineregions.org/mrgid/<mrgid>`."
+    },
+    {
+      "name": "un_ter1",
+      "type": "int32",
+      "description": "Source column `UN_TER1`, “UN code (M49 Country code) for the territory” ([attribute table](https://marineregions.org/eezattribute.php)). The code list is [UN M49](https://unstats.un.org/unsd/methodology/m49/). VLIZ serves it as a float over WFS; stored here as an integer. Null on 14 rows."
+    },
+    {
+      "name": "sovereign1",
+      "type": "string",
+      "description": "Source column `SOVEREIGN1`: “State that has jurisdiction over the territory. For example: for Madeira this is Portugal” ([attribute table](https://marineregions.org/eezattribute.php))."
+    },
+    {
+      "name": "iso_sov1",
+      "type": "string",
+      "description": "Source column `ISO_SOV1`, “ISO3 code for the sovereign” ([attribute table](https://marineregions.org/eezattribute.php)). Null on 0 rows."
+    },
+    {
+      "name": "mrgid_sov1",
+      "type": "int32",
+      "description": "Source column `MRGID_SOV1`, “MRGID for the sovereign”."
+    },
+    {
+      "name": "un_sov1",
+      "type": "int32",
+      "description": "Source column `UN_SOV1`, “UN code (M49 Country code) for the sovereign”. Null on 0 rows."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Derived by this catalog: a copy of `iso_ter1` under the name every collection in this catalog uses for the territory's ISO 3166-1 alpha-3 code (AGENTS.md “Built for the join”), so this table joins to the others and to an AIS flag state without the reader learning VLIZ's column names. Same nulls as `iso_ter1`."
+    },
+    {
+      "name": "sovereign_iso3",
+      "type": "string",
+      "description": "Derived by this catalog: a copy of `iso_sov1`, the sovereign state's ISO 3166-1 alpha-3 code, under the catalog-wide name."
+    },
+    {
+      "name": "territory_class",
+      "type": "string",
+      "description": "Derived by this catalog: `sovereign state` where `territory1` equals `sovereign1`, `dependency or territory` otherwise. A two-class reading of the same fact VLIZ encodes by repeating the name, and the column a map style can colour on. Counts: `sovereign state` 148, `dependency or territory` 72."
+    },
+    {
+      "name": "sovereign_group",
+      "type": "string",
+      "description": "Derived by this catalog, for map legends only: `sovereign1` for the 9 sovereigns with the largest total `area_km2` in this file, `Other` for the rest. `sovereign1` itself has 149 distinct values here, which would give an unreadable legend (docs/research/styles-plan.md “Legend mechanics”). Never use it for analysis; use `sovereign1` or `sovereign_iso3`."
+    },
+    {
+      "name": "mrgid_eez",
+      "type": "int32",
+      "description": "Source column `MRGID_EEZ`: the MRGID of the EEZ this zone belongs to. Populated on 220 of 220 rows and distinct from this row's `mrgid`, so it is a genuine foreign key: join it to `maritime-zones/marineregions-eez.mrgid` for the sovereign context without a second spatial join."
+    },
+    {
+      "name": "area_km2",
+      "type": "int64",
+      "description": "Source column `AREA_KM2`, the area VLIZ publishes for the polygon, in square kilometres. It is **not** described in VLIZ's [attribute table](https://marineregions.org/eezattribute.php), and VLIZ does not state the projection it was measured on. Measured independently here on a cylindrical equal-area projection, the two differ by 0.002% on the median row and 0.02% at the 90th percentile, with a worst row at 2.0%, so the published figure is sound for most rows and worth re-measuring if a particular one matters. Whole square kilometres, so a small polygon can round to 0. Range in this file: 14 to 740,917 km², median 13,273."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NPoints` of the repaired geometry. 3,895,741 vertices in all, median 2,831, largest row 1,336,097. It is why the `marineregions-contiguous-zone-24nm-subdivided` companion exists: a point-in-polygon join against a quarter-million-vertex outline reads the whole outline, and against the companion it reads one 256-vertex piece."
+    },
+    {
+      "name": "x_1",
+      "type": "double",
+      "description": "Source column `X_1`, undocumented in VLIZ's [attribute table](https://marineregions.org/eezattribute.php). Checked at build time: on 61 of 220 rows the point (`x_1`, `y_1`) lies inside this row's own geometry, so it behaves as a label or representative point. Longitude in decimal degrees, CRS84."
+    },
+    {
+      "name": "y_1",
+      "type": "double",
+      "description": "Source column `Y_1`. Latitude of the same point, decimal degrees, CRS84."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The zone polygon, WKB MultiPolygon in OGC:CRS84, as VLIZ served it in EPSG:4326 from the WFS layer `MarineRegions:eez_24nm`. Repaired with `ST_MakeValid` (6 of 220 rows needed it) and reduced to its polygonal parts; longitudes are in -180..180 and no part straddles the antimeridian (0 found at build time)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. The GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax), written by [gpio](https://github.com/developmentseed/geoparquet-io) so a reader can prune row groups with a 1.x-era bbox filter as well as from the GeoParquet 2.0 column statistics."
+    }
+  ],
+  "maritime:source_release": "v4 (2023-10-25)",
+  "maritime:source_layer": "MarineRegions:eez_24nm",
+  "maritime:zone_kind": "contiguous_zone",
+  "maritime:subdivided_pieces": 27253,
+  "maritime:geometry_note": "Rings: the 12 NM territorial sea is excluded.",
+  "maritime:data_held": true,
+  "maritime:data_held_note": "Built but not published: VLIZ asks that Marine Regions products not be made downloadable elsewhere, and permission for a derivative has not been requested yet (info@marineregions.org). See the README and docs/HANDOFF.md open decision 1.",
+  "maritime:held_row_count": 220
+}

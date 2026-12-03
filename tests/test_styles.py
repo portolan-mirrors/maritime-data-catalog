@@ -15,7 +15,9 @@ Structural checks (version 8, every pmtiles source pointing at one of the
 collection's own tilesets, a source-layer that one of them carries) run
 always. A collection may publish several tilesets: a line collection tiles a
 companion point layer so its styles can carry a legend, and its styles draw
-both. Value checks
+both. A collection with `maritime:data_held` publishes styles but no data or
+pmtiles asset, so this gate reads its tile layer names from the staged PMTiles
+header instead, and both checks still run. Value checks
 need the built data under staging/publish/ and skip when it is absent, as in
 CI. Run locally after every rebuild:
 
@@ -28,6 +30,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import marcommon  # noqa: E402
+
 CATALOG = ROOT / "catalog"
 PUBLISH = ROOT / "staging" / "publish"
 
@@ -72,8 +77,9 @@ def main() -> int:
     for coll_path in sorted(CATALOG.rglob("collection.json")):
         coll = json.loads(coll_path.read_text())
         cid = coll["id"]
-        if "data" not in coll["assets"]:
-            # link-only (or data-held) collection: no data, no tiles, no styles.
+        held = bool(coll.get("maritime:data_held"))
+        if "data" not in coll["assets"] and not held:
+            # link-only collection: no data, no tiles, no styles.
             if any("style" in v.get("roles", []) for v in coll["assets"].values()):
                 errors.append(f"{cid}: has style assets but no data asset")
             continue
@@ -87,9 +93,22 @@ def main() -> int:
         tilesets = {Path(v["href"]).name: v.get("pmtiles:layers", [])
                     for v in coll["assets"].values()
                     if str(v.get("type", "")).endswith("pmtiles")}
+        if held:
+            # A data-held collection (maritime:data_held, see tools/mrcommon.py
+            # HELD_ASSETS) ships styles but no data or pmtiles asset, because the
+            # producer has not yet agreed to redistribution. The files exist under
+            # staging/publish/, so both the structural and the value checks still
+            # run: read the tile layer names from the staged PMTiles header.
+            stage = PUBLISH / cid
+            for pm in sorted(stage.glob("*.pmtiles")):
+                tilesets[pm.name] = sorted(marcommon.pmtiles_layers(pm))
+            data = stage / f"{cid.split('/')[-1]}.parquet"
+            if not tilesets:
+                errors.append(f"{cid}: data_held, but no PMTiles under {stage}")
+        else:
+            data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
         layers = sorted({ly for lys in tilesets.values() for ly in lys})
         pm_names = sorted(tilesets)
-        data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
         style_assets = {k: v for k, v in coll["assets"].items() if "style" in v.get("roles", [])}
         if len(style_assets) < 3:
             errors.append(f"{cid}: only {len(style_assets)} style(s); the catalog floor is 3")

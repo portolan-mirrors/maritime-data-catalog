@@ -1,0 +1,462 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "maritime-zones/marineregions-eez-boundaries",
+  "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12",
+  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe 2,349 maritime boundary lines of the world: the polyline half of version 12 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). Where the [EEZ collection](../marineregions-eez/README.md) gives the areas, this gives the edges, and it says **what kind of edge each one is**: straight baselines, 200 NM outer limits, treaty lines, court rulings, joint-regime lines, median lines VLIZ calculated where no treaty exists, and 80 lines VLIZ marks unsettled because the boundary is contested. VLIZ documents all 15 values of `LINE_TYPE` on its [line types page](https://marineregions.org/eezlinetype.php), and this collection carries that table verbatim in `line_type_desc`.\n\nTwo things make it worth joining to a vessel position. **Distance to a boundary**: how close is this ship to the edge of the zone it is in, which is a different and often more useful question than which zone it is in. **Which edges are disputed**: filter `is_unsettled` and you have the world's contested maritime boundaries as geometry, 80 rows covering 18,013 km of line in the twelve longest alone.\n\nCaveats worth knowing before use. The geometry is lines, so no map style here produces a legend in the data browser. `DOC_DATE` carries a 1899-12-31 placeholder on 2 rows, so `doc_year` is derived with those nulled. `ORIGIN` separates lines VLIZ holds from lines VLIZ computed, which is the closest thing to a precision flag in the data. And the layer publishes no ISO codes, so `iso3` and `sovereign_iso3` are looked up here from the EEZ layer by MRGID. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "maritime zones",
+    "maritime boundaries",
+    "baselines",
+    "median lines",
+    "treaties",
+    "disputed boundaries",
+    "joint regimes",
+    "UNCLOS",
+    "law of the sea",
+    "Marine Regions",
+    "VLIZ",
+    "lines",
+    "global",
+    "data-held",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Flanders Marine Institute (VLIZ)",
+      "description": "Producer of Marine Regions",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.marineregions.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -62.788342,
+          180.0,
+          86.994005
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1932-01-01T00:00:00Z",
+          "2023-10-25T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:32:25Z",
+  "assets": {
+    "style-line-type": {
+      "href": "./styles/line-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of line (LINE_TYPE)",
+      "description": "VLIZ's own 15-value `LINE_TYPE`, grouped by colour family: indigo for the three kinds of baseline, teal for the 12 and 200 NM outer limits, green for treaty and court-ruling boundaries, amber for joint regimes and unilateral claims, violet for median lines VLIZ calculated, red for the four unsettled types, grey for connection lines. The red lines are the contested ones and the point of the style. This collection is lines, and the data browser derives a legend only from a `match` or `step` colour on a fill or circle layer, so **no legend appears for this style**; the colours are documented here instead.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1891,
+      "file:checksum": "12208e59026b1ccbade00f26732353d166c8c9e8df39cb9c99ab61417625f44f4cf5"
+    },
+    "style-line-class": {
+      "href": "./styles/line-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What kind of line it is (grouped)",
+      "description": "The same 15 types collapsed into six classes this catalog derives: baseline, outer limit, agreed boundary, calculated boundary, unsettled, connection. Read it as a provenance map: how much of the world's maritime delimitation is agreed, how much VLIZ computed, and how much is in dispute. A line layer, so no legend appears; the colours are documented here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1397,
+      "file:checksum": "12208db59fb82b45cbaeeacaefce5d136130cbd6293a84c8a93c14ca1655db9a9c27"
+    },
+    "style-origin": {
+      "href": "./styles/origin.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How the line was produced (ORIGIN)",
+      "description": "VLIZ's `ORIGIN`: Database for a line held in the Marine Regions database, Link for one linked from a source document, Median for a line VLIZ calculated as a median, Buffer for one generated by buffering a baseline, External for one taken from an outside dataset. A quality-control read: buffered and calculated lines are VLIZ's own construction, not a state's claim. A line layer, so no legend appears; the colours are documented here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1308,
+      "file:checksum": "1220733e9be19defb743d170a7af3ff085a53bcc4d6bc917787d3347ca22d9dd92bb"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Line length (km)",
+      "description": "Five dark-to-light bands on VLIZ's `LENGTH_KM`: under 10 km, 10-49, 50-199, 200-999, and 1 000 km and over. Most rows are short baseline segments; the long ones are 200 NM outer limits. A line layer, so no legend appears; the colours are documented here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1246,
+      "file:checksum": "1220a0a5ac8de840cb76d115c323333aca47df5a86e92d106d9af12295198a0e88c3"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "Every line in one indigo, thin at low zoom and heavier close in, for use as a boundary graticule under another collection. A line layer, so no legend appears; the colours are documented here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 971,
+      "file:checksum": "122063eaeb94ad00b7d4836d45969c73c429d3c3b031e89185e9217a0bdad52e6bb7"
+    },
+    "source-download": {
+      "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
+      "type": "application/geopackage+sqlite3",
+      "title": "World EEZ v12 boundary polylines (GeoPackage zip, form-gated page; not fetched by the build)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-wfs": {
+      "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_boundaries&outputFormat=application/json&srsName=EPSG:4326",
+      "type": "application/geo+json",
+      "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_boundaries (GeoJSON; the build's source)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime zones"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marineregions-eez-boundaries.png",
+      "type": "image/png",
+      "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.marineregions.org/downloads.php",
+      "type": "text/html",
+      "title": "World EEZ v12 boundary polylines (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.14284/632",
+      "title": "DOI"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-boundaries/collection.json",
+      "type": "text/html",
+      "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marineregions.org/disclaimer.php",
+      "type": "text/html",
+      "title": "Marine Regions licence, terms of use and citation (VLIZ disclaimer)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez/collection.json",
+      "type": "application/json",
+      "title": "World EEZ v12"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-territorial-sea-12nm/collection.json",
+      "type": "application/json",
+      "title": "World 12 nm Zone v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-contiguous-zone-24nm/collection.json",
+      "type": "application/json",
+      "title": "World 24 nm Zone v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-internal-waters/collection.json",
+      "type": "application/json",
+      "title": "World Internal Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-archipelagic-waters/collection.json",
+      "type": "application/json",
+      "title": "World Archipelagic Waters v4"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-high-seas/collection.json",
+      "type": "application/json",
+      "title": "World High Seas v2"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "line_id",
+      "type": "int32",
+      "description": "Source column `LINE_ID`, VLIZ's identifier of the line. Unique and never null in this file (2,349 rows, 2,349 distinct values). It is not an MRGID and does not resolve in the Marine Regions gazetteer: the gazetteer keys the areas, not the lines."
+    },
+    {
+      "name": "line_name",
+      "type": "string",
+      "description": "Source column `LINE_NAME`, VLIZ's name for the line, never null here. Two forms occur: “A - B” for a boundary between two parties, and “X 200 NM” or “X Archipelagic Baseline” for a limit or baseline of one. Example: “Hawaii (United States) 200 NM”."
+    },
+    {
+      "name": "line_type",
+      "type": "string",
+      "description": "Source column `LINE_TYPE`. VLIZ documents all 15 values on its [line types page](https://marineregions.org/eezlinetype.php), and all 15 occur in this file: `Straight baseline` 1,147, `Connection line` 353, `Treaty` 272, `Median line` 215, `200 NM` 146, `Archipelagic baseline` 66, `Unsettled median line (land)` 44, `Court ruling` 25, `Joint regime` 21, `Unilateral claim (undisputed)` 15, `Unsettled (maritime)` 15, `Unsettled median line (maritime)` 11, `Unsettled (land)` 10, `Normal baseline (official)` 8, `12 NM` 1."
+    },
+    {
+      "name": "line_type_desc",
+      "type": "string",
+      "description": "Derived by this catalog: `line_type` decoded through VLIZ's published [line types table](https://marineregions.org/eezlinetype.php), verbatim. For example `Median line` becomes “A line, known as the median line, is calculated as the boundary when boundaries are not defined by a treaty or agreement between coastal states…”. Never null, because every value in `line_type` is in VLIZ's table."
+    },
+    {
+      "name": "line_class",
+      "type": "string",
+      "description": "Derived by this catalog, **not** VLIZ's: the 15 `line_type` values grouped into six — `baseline` 1,221, `connection` 353, `agreed boundary` 333, `calculated boundary` 215, `outer limit` 147, `unsettled` 80. Baselines are where a state measures from, outer limits are the 12 and 200 NM lines, agreed boundaries come from a treaty, a court or a joint-regime agreement, calculated boundaries are VLIZ's median lines, unsettled covers the four `Unsettled*` types, and connection lines bridge gaps. Use it to filter; cite `line_type` when you report."
+    },
+    {
+      "name": "is_unsettled",
+      "type": "boolean",
+      "description": "Derived by this catalog: true for the four `Unsettled*` line types, which VLIZ uses where a boundary “is being contested by its neighbour/contradictory to claims made by its neighbours/unresolved in any other way”, or as the boundary between an overlapping claim and the high seas. True on 80 of 2,349 rows."
+    },
+    {
+      "name": "territory1",
+      "type": "string",
+      "description": "Source column `TERRITORY1`: the territory on one side of the line. Never null here. For a baseline or an outer limit both sides name the same party."
+    },
+    {
+      "name": "sovereign1",
+      "type": "string",
+      "description": "Source column `SOVEREIGN1`: the state with jurisdiction over `territory1`."
+    },
+    {
+      "name": "mrgid_ter1",
+      "type": "int32",
+      "description": "Source column `MRGID_TER1`, the gazetteer id of `territory1`, resolvable at `https://marineregions.org/mrgid/<mrgid>`."
+    },
+    {
+      "name": "mrgid_sov1",
+      "type": "int32",
+      "description": "Source column `MRGID_SOV1`, the gazetteer id of `sovereign1`."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Derived by this catalog. This layer publishes no ISO codes, unlike the polygon layers, so `iso3` is looked up from the EEZ layer's own `ISO_TER1` by matching `MRGID_TER1`. Filled on 2,254 of 2,349 rows; null where the territory is not an EEZ territory in the v12 layer or has no ISO 3166-1 alpha-3 code. The lookup table is built in this builder from `sources/marine-regions/eez.json`."
+    },
+    {
+      "name": "sovereign_iso3",
+      "type": "string",
+      "description": "Derived by this catalog, the same way, from the EEZ layer's `ISO_SOV1` by matching `MRGID_SOV1`. Filled on 2,327 of 2,349 rows."
+    },
+    {
+      "name": "territory2",
+      "type": "string",
+      "description": "Source column `TERRITORY2`: the territory on the other side of the line. Null on 1,463 rows, which are the baselines and outer limits — a line with only one side."
+    },
+    {
+      "name": "sovereign2",
+      "type": "string",
+      "description": "Source column `SOVEREIGN2`: the state on the other side."
+    },
+    {
+      "name": "mrgid_ter2",
+      "type": "int32",
+      "description": "Source column `MRGID_TER2`, the gazetteer id of `territory2`."
+    },
+    {
+      "name": "mrgid_sov2",
+      "type": "int32",
+      "description": "Source column `MRGID_SOV2`, the gazetteer id of `sovereign2`."
+    },
+    {
+      "name": "iso3_2",
+      "type": "string",
+      "description": "Derived by this catalog: the ISO 3166-1 alpha-3 of `territory2`, looked up the same way as `iso3`. Filled on 824 rows."
+    },
+    {
+      "name": "sovereign_iso3_2",
+      "type": "string",
+      "description": "Derived by this catalog: the ISO 3166-1 alpha-3 of `sovereign2`. Filled on 850 rows."
+    },
+    {
+      "name": "mrgid_eez1",
+      "type": "int32",
+      "description": "Source column `MRGID_EEZ1`: the MRGID of the EEZ polygon on one side of the line. Join it to `maritime-zones/marineregions-eez.mrgid`."
+    },
+    {
+      "name": "eez1",
+      "type": "string",
+      "description": "Source column `EEZ1`: the name of that EEZ. Never null here."
+    },
+    {
+      "name": "mrgid_eez2",
+      "type": "int32",
+      "description": "Source column `MRGID_EEZ2`: the MRGID of the EEZ on the other side, where there is one."
+    },
+    {
+      "name": "eez2",
+      "type": "string",
+      "description": "Source column `EEZ2`. Null on 1,468 rows, again the one-sided lines."
+    },
+    {
+      "name": "origin",
+      "type": "string",
+      "description": "Source column `ORIGIN`, undocumented in VLIZ's attribute table. Values in this file: `Database` 1,519, `Link` 373, `Median` 265, `Buffer` 119, `External` 73. Read with the [methodology page](https://marineregions.org/eezmethodology.php): `Median` and `Buffer` lines are VLIZ's own construction (Thiessen-polygon median lines, and 12/24/200 NM buffers of a baseline), `Database` and `Link` lines come from VLIZ's treaty and baseline holdings, and `External` lines are taken from another dataset. Not a precision measure, but the closest thing to one in this layer."
+    },
+    {
+      "name": "doc_date",
+      "type": "date",
+      "description": "Source column `DOC_DATE`: the date of the document the line comes from, a treaty, a baseline declaration or a court judgment. Range in this file 1899-12-31 to 2023-10-09. **2 rows carry 1899-12-31**, which is a placeholder for “no date”, not a real date; filter it out before computing anything from this column."
+    },
+    {
+      "name": "doc_year",
+      "type": "int32",
+      "description": "Derived by this catalog: the year of `doc_date`, null where `doc_date` is the 1899-12-31 placeholder, so a time filter or a style can use it without special cases. Range 1932–2023."
+    },
+    {
+      "name": "source1",
+      "type": "string",
+      "description": "Source column `SOURCE1`: the document or dataset the line came from, in VLIZ's own words — usually a treaty title or a baseline declaration, for example “Treaty between the Government of Australia and the Government of the Republic of Indonesia establishing an exclusive economic zone boundary and certain seabed boundaries, 14 March 1997”. Never null here."
+    },
+    {
+      "name": "url1",
+      "type": "string",
+      "description": "Source column `URL1`: a link to that document, where VLIZ has one."
+    },
+    {
+      "name": "source2",
+      "type": "string",
+      "description": "Source column `SOURCE2`: a second source for the same line. Null on 1,893 rows."
+    },
+    {
+      "name": "url2",
+      "type": "string",
+      "description": "Source column `URL2`: a link to the second source."
+    },
+    {
+      "name": "source3",
+      "type": "string",
+      "description": "Source column `SOURCE3`: a third source. Null on 2,340 rows."
+    },
+    {
+      "name": "url3",
+      "type": "string",
+      "description": "Source column `URL3`: a link to the third source."
+    },
+    {
+      "name": "mrgid_jreg",
+      "type": "int32",
+      "description": "Source column `MRGID_JREG`: the MRGID of the joint-regime area the line delimits, where it delimits one. Filled on 22 rows."
+    },
+    {
+      "name": "joint_reg",
+      "type": "string",
+      "description": "Source column `JOINT_REG`: the name of that joint regime. Filled on 22 rows, 20 distinct names — areas two or more states agreed to administer together rather than divide."
+    },
+    {
+      "name": "length_km",
+      "type": "double",
+      "description": "Source column `LENGTH_KM`, the length VLIZ publishes, in kilometres: 0.0 to 15,673.5, median 34.7, 655,983 in total. Not described in VLIZ's attribute table, and the projection VLIZ measured on is not stated. The figure is not independently verified: DuckDB's `ST_Length_Spheroid` returns NaN on 0 of the 2,338 rows with a non-zero length, and differs from VLIZ by a median 51.3% on the rest, which is a tool limitation rather than a measurement, so measure your own length if it matters. Rows with `length_km` = 0 exist: they are very short connection segments."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NPoints` of the repaired geometry. 880,969 vertices in all, up to 50,662 in one row."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The boundary line, WKB MultiLineString in OGC:CRS84, as VLIZ served it in EPSG:4326 from the WFS layer `MarineRegions:eez_boundaries`. Repaired with `ST_MakeValid` (4 of 2,349 source rows needed it) and reduced to its linear parts. Longitudes are in -180..180 and no part straddles the antimeridian (0 found at build time), though 11 rows have parts on both sides of it."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. The GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax), written by [gpio](https://github.com/developmentseed/geoparquet-io)."
+    }
+  ],
+  "maritime:source_release": "v12 (2023-10-25)",
+  "maritime:source_layer": "MarineRegions:eez_boundaries",
+  "maritime:zone_kind": "eez_boundary",
+  "maritime:subdivided_pieces": 13363,
+  "maritime:geometry_note": "Line geometry: no map style in this collection produces a legend in the data browser.",
+  "maritime:data_held": true,
+  "maritime:data_held_note": "Built but not published: VLIZ asks that Marine Regions products not be made downloadable elsewhere, and permission for a derivative has not been requested yet (info@marineregions.org). See the README and docs/HANDOFF.md open decision 1.",
+  "maritime:held_row_count": 2349
+}

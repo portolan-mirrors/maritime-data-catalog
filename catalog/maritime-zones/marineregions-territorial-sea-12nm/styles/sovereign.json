@@ -1,0 +1,201 @@
+{
+  "version": 8,
+  "name": "Territorial seas by sovereign state",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-territorial-sea-12nm"
+  },
+  "sources": {
+    "marineregions-territorial-sea-12nm": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-territorial-sea-12nm.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "sovereign",
+      "type": "fill",
+      "source": "marineregions-territorial-sea-12nm",
+      "source-layer": "marineregions-territorial-sea-12nm",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Other",
+          "#161f52",
+          "United States",
+          "#22306f",
+          "Russia",
+          "#2d3f8c",
+          "Australia",
+          "#3a51a8",
+          "France",
+          "#4e65bb",
+          "Indonesia",
+          "#6479c9",
+          "Japan",
+          "#7b90d6",
+          "Canada",
+          "#9ab0e8",
+          "Mexico",
+          "#b6c6ef",
+          "New Zealand",
+          "#7e86a8",
+          "#9ab0e8"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "sovereign-outline",
+      "type": "line",
+      "source": "marineregions-territorial-sea-12nm",
+      "source-layer": "marineregions-territorial-sea-12nm",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Other",
+          "#161f52",
+          "United States",
+          "#22306f",
+          "Russia",
+          "#2d3f8c",
+          "Australia",
+          "#3a51a8",
+          "France",
+          "#4e65bb",
+          "Indonesia",
+          "#6479c9",
+          "Japan",
+          "#7b90d6",
+          "Canada",
+          "#9ab0e8",
+          "Mexico",
+          "#b6c6ef",
+          "New Zealand",
+          "#7e86a8",
+          "#9ab0e8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "sovereign-dot",
+      "type": "circle",
+      "source": "marineregions-territorial-sea-12nm",
+      "source-layer": "marineregions-territorial-sea-12nm",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Other",
+          "#161f52",
+          "United States",
+          "#22306f",
+          "Russia",
+          "#2d3f8c",
+          "Australia",
+          "#3a51a8",
+          "France",
+          "#4e65bb",
+          "Indonesia",
+          "#6479c9",
+          "Japan",
+          "#7b90d6",
+          "Canada",
+          "#9ab0e8",
+          "Mexico",
+          "#b6c6ef",
+          "New Zealand",
+          "#7e86a8",
+          "#9ab0e8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Other",
+          "rgba(255,255,255,0.85)",
+          "United States",
+          "rgba(255,255,255,0.85)",
+          "Russia",
+          "rgba(255,255,255,0.85)",
+          "Australia",
+          "rgba(255,255,255,0.85)",
+          "France",
+          "rgba(255,255,255,0.85)",
+          "Indonesia",
+          "rgba(20,20,20,0.6)",
+          "Japan",
+          "rgba(20,20,20,0.6)",
+          "Canada",
+          "rgba(20,20,20,0.6)",
+          "Mexico",
+          "rgba(20,20,20,0.6)",
+          "New Zealand",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

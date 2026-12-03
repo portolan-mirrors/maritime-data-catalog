@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "The high seas",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-high-seas"
+  },
+  "sources": {
+    "marineregions-high-seas": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-high-seas.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "high-seas",
+      "type": "fill",
+      "source": "marineregions-high-seas",
+      "source-layer": "marineregions-high-seas",
+      "paint": {
+        "fill-color": "#322c73",
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "high-seas-outline",
+      "type": "line",
+      "source": "marineregions-high-seas",
+      "source-layer": "marineregions-high-seas",
+      "paint": {
+        "line-color": "#322c73",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "high-seas-dot",
+      "type": "circle",
+      "source": "marineregions-high-seas",
+      "source-layer": "marineregions-high-seas",
+      "paint": {
+        "circle-color": "#322c73",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.55
+      }
+    }
+  ]
+}

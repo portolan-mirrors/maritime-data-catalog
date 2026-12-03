@@ -1,0 +1,201 @@
+{
+  "version": 8,
+  "name": "Archipelagic waters by state",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-archipelagic-waters"
+  },
+  "sources": {
+    "marineregions-archipelagic-waters": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-archipelagic-waters.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "sovereign",
+      "type": "fill",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Indonesia",
+          "#3a1548",
+          "Papua New Guinea",
+          "#4a1f5c",
+          "Philippines",
+          "#5d2a73",
+          "Bahamas",
+          "#7e3a96",
+          "Other",
+          "#9450a8",
+          "Fiji",
+          "#a868b8",
+          "Solomon Islands",
+          "#bb84c9",
+          "Marshall Islands",
+          "#d2a6de",
+          "Maldives",
+          "#e3c6ea",
+          "Vanuatu",
+          "#95829b",
+          "#d2a6de"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "sovereign-outline",
+      "type": "line",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Indonesia",
+          "#3a1548",
+          "Papua New Guinea",
+          "#4a1f5c",
+          "Philippines",
+          "#5d2a73",
+          "Bahamas",
+          "#7e3a96",
+          "Other",
+          "#9450a8",
+          "Fiji",
+          "#a868b8",
+          "Solomon Islands",
+          "#bb84c9",
+          "Marshall Islands",
+          "#d2a6de",
+          "Maldives",
+          "#e3c6ea",
+          "Vanuatu",
+          "#95829b",
+          "#d2a6de"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "sovereign-dot",
+      "type": "circle",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Indonesia",
+          "#3a1548",
+          "Papua New Guinea",
+          "#4a1f5c",
+          "Philippines",
+          "#5d2a73",
+          "Bahamas",
+          "#7e3a96",
+          "Other",
+          "#9450a8",
+          "Fiji",
+          "#a868b8",
+          "Solomon Islands",
+          "#bb84c9",
+          "Marshall Islands",
+          "#d2a6de",
+          "Maldives",
+          "#e3c6ea",
+          "Vanuatu",
+          "#95829b",
+          "#d2a6de"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sovereign_group"
+          ],
+          "Indonesia",
+          "rgba(255,255,255,0.85)",
+          "Papua New Guinea",
+          "rgba(255,255,255,0.85)",
+          "Philippines",
+          "rgba(255,255,255,0.85)",
+          "Bahamas",
+          "rgba(255,255,255,0.85)",
+          "Other",
+          "rgba(255,255,255,0.85)",
+          "Fiji",
+          "rgba(20,20,20,0.6)",
+          "Solomon Islands",
+          "rgba(20,20,20,0.6)",
+          "Marshall Islands",
+          "rgba(20,20,20,0.6)",
+          "Maldives",
+          "rgba(20,20,20,0.6)",
+          "Vanuatu",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

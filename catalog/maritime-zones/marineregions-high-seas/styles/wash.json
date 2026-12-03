@@ -1,0 +1,26 @@
+{
+  "version": 8,
+  "name": "The high seas, low-opacity wash",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-high-seas"
+  },
+  "sources": {
+    "marineregions-high-seas": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-high-seas.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "wash",
+      "type": "fill",
+      "source": "marineregions-high-seas",
+      "source-layer": "marineregions-high-seas",
+      "paint": {
+        "fill-color": "#8f88c9",
+        "fill-opacity": 0.22
+      }
+    }
+  ]
+}

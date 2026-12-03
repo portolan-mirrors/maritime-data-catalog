@@ -3,19 +3,19 @@
     {
       "id": "marineregions-eez",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point with EEZ name and sovereign",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_EEZ_v12_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World EEZ v12",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. https://doi.org/10.14284/632",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Available online at https://www.marineregions.org/. https://doi.org/10.14284/632",
       "release": "v12 (2023-10-25)",
       "providers": [
         {
@@ -30,16 +30,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World EEZ v12 (GeoPackage zip; form-gated page)"
+          "title": "World EEZ v12 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -49,24 +49,27 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez` (285 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-territorial-sea-12nm",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point in territorial sea",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_12NM_v4_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World 12 nm Zone v4",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Territorial Seas (12NM), version 4. https://doi.org/10.14284/633",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Territorial Seas (12NM), version 4. Available online at https://www.marineregions.org/. https://doi.org/10.14284/633",
       "release": "v4 (2023-10-25)",
       "providers": [
         {
@@ -81,16 +84,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_12NM_v4_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World 12 nm Zone v4 (GeoPackage zip; form-gated page)"
+          "title": "World 12 nm Zone v4 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_12nm&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_12nm (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -100,24 +103,27 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez_12nm` (230 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-contiguous-zone-24nm",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point in contiguous zone",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_24NM_v4_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World 24 nm Zone v4",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Contiguous Zones (24NM), version 4. https://doi.org/10.14284/630",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Contiguous Zones (24NM), version 4. Available online at https://www.marineregions.org/. https://doi.org/10.14284/630",
       "release": "v4 (2023-10-25)",
       "providers": [
         {
@@ -132,16 +138,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_24NM_v4_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World 24 nm Zone v4 (GeoPackage zip; form-gated page)"
+          "title": "World 24 nm Zone v4 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_24nm&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_24nm (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -151,24 +157,27 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez_24nm` (220 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-internal-waters",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point in internal waters (inside baselines)",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_Internal_Waters_v4_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World Internal Waters v4",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Internal Waters, version 4. https://doi.org/10.14284/631",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Internal Waters, version 4. Available online at https://www.marineregions.org/. https://doi.org/10.14284/631",
       "release": "v4 (2023-10-25)",
       "providers": [
         {
@@ -183,16 +192,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_Internal_Waters_v4_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World Internal Waters v4 (GeoPackage zip; form-gated page)"
+          "title": "World Internal Waters v4 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_internal_waters&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_internal_waters (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -202,24 +211,27 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez_internal_waters` (113 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-archipelagic-waters",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point in archipelagic waters",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_Archipelagic_Waters_v4_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World Archipelagic Waters v4",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Archipelagic Waters, version 4. https://doi.org/10.14284/629",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Archipelagic Waters, version 4. Available online at https://www.marineregions.org/. https://doi.org/10.14284/629",
       "release": "v4 (2023-10-25)",
       "providers": [
         {
@@ -234,16 +246,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_Archipelagic_Waters_v4_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World Archipelagic Waters v4 (GeoPackage zip; form-gated page)"
+          "title": "World Archipelagic Waters v4 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_archipelagic_waters&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_archipelagic_waters (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -253,24 +265,27 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez_archipelagic_waters` (23 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-high-seas",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as high seas (outside all EEZs)",
       "geometry": "polygon",
-      "source_cache": "marine-regions/World_High_Seas_v2_20241010_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World High Seas v2",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, version 2. https://doi.org/10.14284/696",
+      "citation": "Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, version 2. Available online at https://www.marineregions.org/. https://doi.org/10.14284/696",
       "release": "v2 (2024-10-10)",
       "providers": [
         {
@@ -285,16 +300,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_High_Seas_v2_20241010_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World High Seas v2 (GeoPackage zip; form-gated page)"
+          "title": "World High Seas v2 (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:high_seas&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:high_seas (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -304,7 +319,10 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:high_seas` (1 feature, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-extended-continental-shelf",
@@ -360,19 +378,19 @@
     {
       "id": "marineregions-eez-boundaries",
       "group": "maritime-zones",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "distance to maritime boundary; flag unsettled/joint-regime lines",
       "geometry": "line",
-      "source_cache": "marine-regions/World_EEZ_v12_20231025_gpkg.zip",
+      "source_cache": "marine-regions",
       "source_name": "World EEZ v12 boundary polylines",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Lines are included in the EEZ download and served as WFS layer eez_boundaries (2349 features, 2026-12-03).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). Lines are included in the EEZ download and served as WFS layer eez_boundaries (2349 features, 2026-12-03). Verified on the download form and the disclaimer 2026-12-04. VLIZ adds: 'Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes', and 'The data has no legal value whatsoever.' The build reads the registration-free WFS, whose GetCapabilities AccessConstraints say 'Please contact VLIZ if you want to use a layer'; the download_file.php links are an HTML form (name, organisation, e-mail, country, user category, purpose) and cannot be fetched by a build.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase, version 12. https://doi.org/10.14284/628",
+      "citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Available online at https://www.marineregions.org/. https://doi.org/10.14284/632",
       "release": "v12 (2023-10-25)",
       "providers": [
         {
@@ -387,16 +405,16 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-download",
           "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
           "type": "application/geopackage+sqlite3",
-          "title": "World EEZ v12 boundary polylines (GeoPackage zip; form-gated page)"
+          "title": "World EEZ v12 boundary polylines (GeoPackage zip, form-gated page; not fetched by the build)"
         },
         {
-          "key": "wfs",
-          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_boundaries&outputFormat=application/json",
-          "type": "application/xml",
-          "title": "VLIZ MarineRegions WFS"
+          "key": "source-wfs",
+          "href": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=MarineRegions:eez_boundaries&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "VLIZ MarineRegions WFS, layer MarineRegions:eez_boundaries (GeoJSON; the build's source)"
         }
       ],
       "links": [
@@ -406,7 +424,10 @@
           "title": "DOI"
         }
       ],
-      "license_class": "open"
+      "license_class": "open",
+      "data_held": true,
+      "data_held_note": "DATA HELD, NOT PUBLISHED (2026-12-04). The builder writes the GeoParquet, the *-subdivided companion and the PMTiles into staging/publish/, and collection.json carries no data or pmtiles asset: VLIZ asks that its products not be made downloadable elsewhere and permission for a subdivided, re-keyed derivative has not been requested yet (info@marineregions.org; docs/HANDOFF.md open decision 1). Flip PUBLISH_DATA in tools/mrcommon.py and rebuild once VLIZ answers.",
+      "notes": "Built 2026-12-04 from the WFS layer `MarineRegions:eez_boundaries` (2349 features, numberMatched read at build time), not from the form-gated GeoPackage: the WFS is registration-free and serves the same version in EPSG:4326 with longitudes in -180..180. Version confirmed live in GetCapabilities. Attribute meanings come from VLIZ's data dictionary at https://marineregions.org/eezattribute.php (polygons) and https://marineregions.org/eezlinetype.php (the 15 line types); the dossier recorded the schema as UNVERIFIED and it is now attested. source_cache corrected from a filename to the shared directory sources/marine-regions/, which marcommon.source_dir treats as a directory."
     },
     {
       "id": "marineregions-eez-iho",

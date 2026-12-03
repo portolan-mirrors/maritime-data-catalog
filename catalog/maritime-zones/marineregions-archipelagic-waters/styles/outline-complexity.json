@@ -1,0 +1,145 @@
+{
+  "version": 8,
+  "name": "Archipelagic waters by outline complexity",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-archipelagic-waters"
+  },
+  "sources": {
+    "marineregions-archipelagic-waters": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-archipelagic-waters.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "vertices",
+      "type": "fill",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#2f1039",
+          2000,
+          "#7e3a96",
+          20000,
+          "#ab6ebe",
+          100000,
+          "#dcb8e5"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "vertices-outline",
+      "type": "line",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#2f1039",
+          2000,
+          "#7e3a96",
+          20000,
+          "#ab6ebe",
+          100000,
+          "#dcb8e5"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "vertices-dot",
+      "type": "circle",
+      "source": "marineregions-archipelagic-waters",
+      "source-layer": "marineregions-archipelagic-waters",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "#2f1039",
+          2000,
+          "#7e3a96",
+          20000,
+          "#ab6ebe",
+          100000,
+          "#dcb8e5"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "vertex_count"
+          ],
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(255,255,255,0.85)",
+          20000,
+          "rgba(20,20,20,0.6)",
+          100000,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

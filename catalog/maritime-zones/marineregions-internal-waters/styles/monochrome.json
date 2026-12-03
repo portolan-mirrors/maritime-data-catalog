@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Internal waters, plain overlay",
+  "metadata": {
+    "portolan:collection": "maritime-zones/marineregions-internal-waters"
+  },
+  "sources": {
+    "marineregions-internal-waters": {
+      "type": "vector",
+      "url": "pmtiles://../marineregions-internal-waters.pmtiles",
+      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/"
+    }
+  },
+  "layers": [
+    {
+      "id": "plain",
+      "type": "fill",
+      "source": "marineregions-internal-waters",
+      "source-layer": "marineregions-internal-waters",
+      "paint": {
+        "fill-color": "#6b3f9e",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "plain-outline",
+      "type": "line",
+      "source": "marineregions-internal-waters",
+      "source-layer": "marineregions-internal-waters",
+      "paint": {
+        "line-color": "#6b3f9e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          6,
+          1.0,
+          12,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": "plain-dot",
+      "type": "circle",
+      "source": "marineregions-internal-waters",
+      "source-layer": "marineregions-internal-waters",
+      "paint": {
+        "circle-color": "#6b3f9e",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.35
+      }
+    }
+  ]
+}
