@@ -1,0 +1,132 @@
+{
+  "version": 8,
+  "name": "EMODnet power cables by national provider",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-power-cables"
+  },
+  "sources": {
+    "emodnet-power-cables": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-power-cables.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0"
+    },
+    "emodnet-power-cables-endpoints": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-power-cables-endpoints.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cables",
+      "type": "line",
+      "source": "emodnet-power-cables",
+      "source-layer": "emodnet-power-cables",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "NO NVE",
+          "#cf6b23",
+          "FR SHOM",
+          "#40241a",
+          "DE BSH-CONTIS",
+          "#8f3a14",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          5,
+          1.0,
+          9,
+          1.8,
+          13,
+          2.8
+        ],
+        "line-opacity": 0.9
+      }
+    },
+    {
+      "id": "endpoints",
+      "type": "circle",
+      "source": "emodnet-power-cables-endpoints",
+      "source-layer": "emodnet-power-cables-endpoints",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "NO NVE",
+          "#cf6b23",
+          "FR SHOM",
+          "#40241a",
+          "DE BSH-CONTIS",
+          "#8f3a14",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.2,
+          8,
+          3.2,
+          12,
+          4.8
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "NO NVE",
+          "rgba(20,20,20,0.6)",
+          "FR SHOM",
+          "rgba(255,255,255,0.85)",
+          "DE BSH-CONTIS",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

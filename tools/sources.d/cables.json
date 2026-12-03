@@ -130,7 +130,7 @@
   {
    "id": "emodnet-telecom-cables",
    "group": "infrastructure",
-   "built": false,
+   "built": true,
    "tier": 2,
    "join_role": "label point near telecom cable (actual routes, Europe)",
    "geometry": "line",
@@ -140,10 +140,11 @@
    "license": "CC-BY-4.0",
    "license_title": "Creative Commons Attribution 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_note": "Record text: 'Creative Commons CC-BY 4.0'; 'The data originator is Cogea Srl.' Partial national coverage.",
-   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (BSH, Shom, CICA, IOI-MOC, UK OGA), CC BY 4.0",
-   "citation": "EMODnet Human Activities. Cables, Telecommunication, Actual Routes. Cogea Srl.",
-   "release": "revised 2026-11-02",
+   "license_note": "Verified 2026-12-03 on the record itself: gmd:otherConstraints reads \"Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/\" and \"This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.\" Access constraint otherRestrictions. Coverage is six national providers only, not all of Europe.",
+   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0",
+   "citation": "EMODnet Human Activities. Cables, Telecommunication, Actual Routes (EMODnet_HA_Cables_Telecommunication_20261102). Cogea Srl.",
+   "release": "2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)",
+   "changes_note": "Changes from the source: the six national WFS layers are joined into one GeoParquet 2.0 table whose columns are harmonized across providers, geometry passes through ST_MakeValid, and `status_class`, `length_km`, `n_parts` and `n_vertices` are added. A companion `-endpoints` point table holds the first and last vertex of every route, so a map style can carry a legend that a line layer cannot. Two integer status code lists (Shom, SIGCables) are left undecoded because no code list is published. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
    "providers": [
     {
      "name": "Cogea Srl for EMODnet Human Activities",
@@ -157,10 +158,25 @@
    ],
    "source_assets": [
     {
-     "key": "wfs",
-     "href": "https://ows.emodnet-humanactivities.eu/wfs",
+     "key": "wfs-capabilities",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
      "type": "application/xml",
-     "title": "WFS; layers emodnet:bshcontiscables, cicacables, shomcables, sigcables, maltacables, ukfibrecables"
+     "title": "EMODnet Human Activities WFS GetCapabilities",
+     "description": "Layer titles and abstracts for the six telecom-cable layers emodnet:bshcontiscables, cicacables, shomcables, sigcables, maltacables and ukfibrecables."
+    },
+    {
+     "key": "wfs-shomcables",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
+     "type": "application/geo+json",
+     "title": "WFS layer emodnet:shomcables, \"Telecommunication Cables - FR SHOM\", as GeoJSON",
+     "description": "The largest of the six downloads, and the shape of the request this build sends for every layer."
+    },
+    {
+     "key": "producer-download",
+     "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de/attachments/EMODnet_HA_Cables_Telecommunication_20230628.zip",
+     "type": "application/zip",
+     "title": "EMODnet's own shapefile download (EMODnet_HA_Cables_Telecommunication_20230628.zip)",
+     "description": "The attachment the record links. Its file name carries an older date than the record's dataset identifier EMODnet_HA_Cables_Telecommunication_20261102, so the WFS is the fresher source and is what this build reads."
     }
    ],
    "license_class": "open"
@@ -168,20 +184,21 @@
   {
    "id": "emodnet-power-cables",
    "group": "infrastructure",
-   "built": false,
+   "built": true,
    "tier": 2,
    "join_role": "label point near power cable (actual routes, Europe)",
    "geometry": "line",
    "source_cache": "emodnet-power-cables",
    "source_name": "EMODnet Human Activities, Cables, Power, Actual Routes",
-   "source_page": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc",
+   "source_page": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc",
    "license": "CC-BY-4.0",
    "license_title": "Creative Commons Attribution 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_note": "Same record text as telecom cables; providers BSH, Shom, NVE.",
-   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (BSH, Shom, NVE), CC BY 4.0",
-   "citation": "EMODnet Human Activities. Cables, Power, Actual Routes. Cogea Srl.",
-   "release": "revised 2026-11-02",
+   "license_note": "Verified 2026-12-03 on the record itself: gmd:otherConstraints reads \"Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/\" and \"This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.\" Access constraint otherRestrictions. Coverage is three national providers only, not all of Europe.",
+   "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0",
+   "citation": "EMODnet Human Activities. Cables, Power, Actual Routes (EMODnet_HA_Cables_Power_20261102). Cogea Srl.",
+   "release": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
+   "changes_note": "Changes from the source: the three national WFS layers are joined into one GeoParquet 2.0 table whose columns are harmonized across providers, geometry passes through ST_MakeValid, and `grid_level_desc`, `status_class`, `length_km`, `n_parts` and `n_vertices` are added. NVE's `driftsatta` = 0 becomes a null `commissioned_year`. A companion `-endpoints` point table holds the first and last vertex of every route, so a map style can carry a legend that a line layer cannot. Shom's integer status code is left undecoded because no code list is published. Columns marked *Derived.* are computed by this catalog; every other value is as published.",
    "providers": [
     {
      "name": "Cogea Srl for EMODnet Human Activities",
@@ -195,10 +212,25 @@
    ],
    "source_assets": [
     {
-     "key": "wfs",
-     "href": "https://ows.emodnet-humanactivities.eu/wfs",
+     "key": "wfs-capabilities",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
      "type": "application/xml",
-     "title": "WFS; layers emodnet:pcablesbshcontis, pcablesshom, pcablesnve"
+     "title": "EMODnet Human Activities WFS GetCapabilities",
+     "description": "Layer titles and abstracts for the three power-cable layers emodnet:pcablesbshcontis, pcablesshom and pcablesnve."
+    },
+    {
+     "key": "wfs-pcablesnve",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:pcablesnve&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
+     "type": "application/geo+json",
+     "title": "WFS layer emodnet:pcablesnve, \"Power Cables - NO NVE\", as GeoJSON",
+     "description": "The largest of the three downloads, and the shape of the request this build sends for every layer."
+    },
+    {
+     "key": "producer-download",
+     "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc/attachments/EMODnet_HA_Cables_Power_20230628.zip",
+     "type": "application/zip",
+     "title": "EMODnet's own shapefile download (EMODnet_HA_Cables_Power_20230628.zip)",
+     "description": "The attachment the record links. Its file name carries an older date than the record's dataset identifier EMODnet_HA_Cables_Power_20261102, so the WFS is the fresher source and is what this build reads."
     }
    ],
    "license_class": "open"

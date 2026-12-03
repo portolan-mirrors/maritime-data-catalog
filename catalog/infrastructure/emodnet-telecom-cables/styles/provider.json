@@ -1,0 +1,150 @@
+{
+  "version": 8,
+  "name": "EMODnet telecom cables by national provider",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-telecom-cables"
+  },
+  "sources": {
+    "emodnet-telecom-cables": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    },
+    "emodnet-telecom-cables-endpoints": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables-endpoints.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cables",
+      "type": "line",
+      "source": "emodnet-telecom-cables",
+      "source-layer": "emodnet-telecom-cables",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "FR SHOM",
+          "#40241a",
+          "FR SIGCables",
+          "#dd9459",
+          "UK OGA",
+          "#7a2f3a",
+          "ES CICA",
+          "#cf6b23",
+          "DE BSH-CONTIS",
+          "#8f3a14",
+          "MT IOI-MOC",
+          "#b8902f",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          5,
+          1.0,
+          9,
+          1.8,
+          13,
+          2.8
+        ],
+        "line-opacity": 0.9
+      }
+    },
+    {
+      "id": "endpoints",
+      "type": "circle",
+      "source": "emodnet-telecom-cables-endpoints",
+      "source-layer": "emodnet-telecom-cables-endpoints",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "FR SHOM",
+          "#40241a",
+          "FR SIGCables",
+          "#dd9459",
+          "UK OGA",
+          "#7a2f3a",
+          "ES CICA",
+          "#cf6b23",
+          "DE BSH-CONTIS",
+          "#8f3a14",
+          "MT IOI-MOC",
+          "#b8902f",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.2,
+          8,
+          3.2,
+          12,
+          4.8
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "provider"
+          ],
+          "FR SHOM",
+          "rgba(255,255,255,0.85)",
+          "FR SIGCables",
+          "rgba(20,20,20,0.6)",
+          "UK OGA",
+          "rgba(255,255,255,0.85)",
+          "ES CICA",
+          "rgba(20,20,20,0.6)",
+          "DE BSH-CONTIS",
+          "rgba(255,255,255,0.85)",
+          "MT IOI-MOC",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -49,6 +49,58 @@ Tags: **[A]** attested on producer page, **[R]** researched from another page, *
 - Collections: `infrastructure/emodnet-telecom-cables` (tier 2), `infrastructure/emodnet-power-cables` (tier 2). A schematic-route EMODnet dataset exists (data.europa.eu `emodnet_human_activities_cables_schematic`) **[R]**; skip, TeleGeography is better globally.
 - Open question: the sibling theme agent for wind farms/pipelines may mirror the same WFS; share a downloader.
 
+### Build verification, 2026-12-03 (both collections built)
+
+Both collections are built. The shared downloader is `tools/emodnet_ha.py`, which the wind-farms
+and offshore-installations builders use as well, so the open question above is settled.
+
+- **Layer names and counts confirmed live [A].** Telecom: `bshcontiscables` 28, `cicacables` 29,
+  `shomcables` 603, `sigcables` 60, `maltacables` 6, `ukfibrecables` 30, total 756. Power:
+  `pcablesbshcontis` 89, `pcablesshom` 142, `pcablesnve` 918, total 1,149.
+- **Dataset identifiers [A]**: `EMODnet_HA_Cables_Telecommunication_20261102` and
+  `EMODnet_HA_Cables_Power_20261102`, record `dateStamp` 2026-11-04. The shapefile attachments the
+  records link are still named `..._20230628.zip`, so **the WFS is fresher than the producer's own
+  download** and is what the builds read. Both records' `gmd:otherConstraints` re-read 2026-12-03
+  and confirmed CC BY 4.0, originator Cogea Srl, access constraint `otherRestrictions`.
+- **The power record's canonical host** is `ows.emodnet-humanactivities.eu`, not
+  `emodnet.ec.europa.eu`; the registry `source_page` was corrected.
+- **Per-layer schemas [A]**, all read from real features (the GeoJSON output carries `name` and
+  `location` columns that `DescribeFeatureType` omits):
+  - `bshcontiscables` / `pcablesbshcontis`: `featureid`, `featurespe`, `status`, `featuretyp`,
+    `name_`, `uuid`, `shape_leng`.
+  - `cicacables`: `length`, `name`, `location` only. Its `name` is a Spanish category, not a cable
+    name: "CABLES DE TELEFONO ABANDONADOS" (17) or "OPERATIVOS" (12).
+  - `shomcables` / `pcablesshom`: `catcbl`, `status`, `inspireid` only. No name.
+  - `sigcables`: `name`, `sgc_id`, `status`, `inst_year`, `dism_year`, `length`, `location`.
+  - `maltacables`: `name` only.
+  - `ukfibrecables`: 17 columns including `pipe_name`, `desc_`, `fluid`, `status`, `operator`,
+    `diameter`, dates. `exposed` and `untrenched` are empty on every row.
+  - `pcablesnve`: 19 SOSI columns including `navn`, `eier`, `spenning_k` (kV), `nettnivaa`,
+    `driftsatta`, `lokalid`. Extract date `datauttaks` is 2020-06-16 on every row.
+- **Two status code lists stay undecoded.** Shom publishes `status` = `4` on 330 telecom rows and
+  one power row, and `catcbl` = 0 or 4 (telecom) and 1 (power); SIGCables publishes `status` = 1 or
+  2. IHO S-57 Appendix A defines `STATUS` and `CATCBL` with the same acronyms, but neither provider
+  states that it follows it, and the telecom `catcbl` values do not read sensibly under it
+  (S-57 `CATCBL` 4 is a mooring cable). Both collections group them as
+  "coded, not documented" rather than guess. **This is the main open gap on these two collections.**
+- **The UK telecom layer is not only telecom.** `fluid` is `FIBRE` on all 30 rows, but several
+  `pipe_name` values read "... POWER CABLE ..." or "... UMBILICAL", so the UK rows are platform
+  service cables more than carrier trunk cables.
+- **The French extracts are global.** `shomcables` spans -178.2 to 179.0 degrees of longitude and
+  `sigcables` reaches -64.5 to 57.4, because Shom and Orange include the French overseas
+  territories. No single feature spans more than 180 degrees, so nothing crosses the antimeridian
+  and no splitting was needed, but **both collection bboxes are near-global**, which a thumbnail
+  step must handle.
+- **Line-only, so the legend fix was built.** Each collection also publishes an `-endpoints`
+  GeoParquet and PMTiles pair holding the first and last vertex of every route (1,512 telecom and
+  2,298 power points), and every style draws lines plus those circles so the Portolan browser can
+  derive a legend. The endpoints are route ends, not producer-published landing points, and the
+  docs say so.
+- **No provider publishes a positional accuracy.** `n_vertices` is the only proxy: 270 telecom
+  routes have under 10 vertices, and one UK route has zero length because its two vertices share a
+  coordinate. `source_length` from CICA and SIGCables carries no stated unit and the two scales
+  disagree, so it is kept as text and a geodesic `length_km` is derived instead.
+
 ## OpenStreetMap submarine cables and landing stations
 - ODbL. Taginfo counts on 2026-12-03 **[R]** (taginfo.openstreetmap.org): `communication=line` 15,781 (15,521 ways); `power=cable` 191,492 (mostly land); `seamark:type=cable_submarine` 8,779; `seamark:type=cable_area` 137; `telecom=cable_landing_station` 61. `location=underwater` is the filter for submarine telecom/power.
 - Landing stations: `telecom=cable_landing_station` is a tiny, proposal-level tag (61 features); expect poor coverage.

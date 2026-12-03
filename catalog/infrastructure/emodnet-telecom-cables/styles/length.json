@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "name": "EMODnet telecom cables by route length",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-telecom-cables"
+  },
+  "sources": {
+    "emodnet-telecom-cables": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    },
+    "emodnet-telecom-cables-endpoints": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables-endpoints.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cables",
+      "type": "line",
+      "source": "emodnet-telecom-cables",
+      "source-layer": "emodnet-telecom-cables",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "length_km"
+          ],
+          "#f2d3bb",
+          10,
+          "#e8b98f",
+          50,
+          "#dd9459",
+          200,
+          "#cf6b23",
+          1000,
+          "#a33a0f"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          5,
+          1.0,
+          9,
+          1.8,
+          13,
+          2.8
+        ],
+        "line-opacity": 0.9
+      }
+    },
+    {
+      "id": "endpoints",
+      "type": "circle",
+      "source": "emodnet-telecom-cables-endpoints",
+      "source-layer": "emodnet-telecom-cables-endpoints",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "length_km"
+          ],
+          "#f2d3bb",
+          10,
+          "#e8b98f",
+          50,
+          "#dd9459",
+          200,
+          "#cf6b23",
+          1000,
+          "#a33a0f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.2,
+          8,
+          3.2,
+          12,
+          4.8
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "length_km"
+          ],
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

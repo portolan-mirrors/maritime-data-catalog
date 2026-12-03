@@ -1,0 +1,156 @@
+{
+  "version": 8,
+  "name": "EMODnet telecom cables by status",
+  "metadata": {
+    "portolan:collection": "infrastructure/emodnet-telecom-cables"
+  },
+  "sources": {
+    "emodnet-telecom-cables": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    },
+    "emodnet-telecom-cables-endpoints": {
+      "type": "vector",
+      "url": "pmtiles://../emodnet-telecom-cables-endpoints.pmtiles",
+      "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cables",
+      "type": "line",
+      "source": "emodnet-telecom-cables",
+      "source-layer": "emodnet-telecom-cables",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status_class"
+          ],
+          "coded, not documented",
+          "#5c4033",
+          "not stated",
+          "#d4cdc6",
+          "in use",
+          "#a33a0f",
+          "not in use",
+          "#7d7168",
+          "not yet commissioned",
+          "#b8902f",
+          "unknown",
+          "#bdb6af",
+          "approved",
+          "#dd9459",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          5,
+          1.0,
+          9,
+          1.8,
+          13,
+          2.8
+        ],
+        "line-opacity": 0.9
+      }
+    },
+    {
+      "id": "endpoints",
+      "type": "circle",
+      "source": "emodnet-telecom-cables-endpoints",
+      "source-layer": "emodnet-telecom-cables-endpoints",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status_class"
+          ],
+          "coded, not documented",
+          "#5c4033",
+          "not stated",
+          "#d4cdc6",
+          "in use",
+          "#a33a0f",
+          "not in use",
+          "#7d7168",
+          "not yet commissioned",
+          "#b8902f",
+          "unknown",
+          "#bdb6af",
+          "approved",
+          "#dd9459",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.2,
+          8,
+          3.2,
+          12,
+          4.8
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status_class"
+          ],
+          "coded, not documented",
+          "rgba(255,255,255,0.85)",
+          "not stated",
+          "rgba(20,20,20,0.6)",
+          "in use",
+          "rgba(255,255,255,0.85)",
+          "not in use",
+          "rgba(255,255,255,0.85)",
+          "not yet commissioned",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "approved",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

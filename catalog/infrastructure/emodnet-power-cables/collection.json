@@ -1,0 +1,404 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/emodnet-power-cables",
+  "title": "Subsea power cables in European waters (EMODnet Human Activities)",
+  "description": "1,149 subsea power cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Power_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, so they are the layer for asking whether a vessel is anchoring or trawling over a power cable. Coverage is a union of three national providers and nothing else: NO NVE (918), FR SHOM (142), DE BSH-CONTIS (89). The routes total 8,190 km, and most of them are short Norwegian fjord and island links rather than interconnectors. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Only the Norwegian provider publishes a voltage, an owner and a grid level, and none of the three publishes a positional accuracy. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "submarine cables",
+    "power cables",
+    "interconnectors",
+    "subsea cables",
+    "offshore infrastructure",
+    "EMODnet",
+    "Europe",
+    "actual routes",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Cogea Srl for EMODnet Human Activities",
+      "description": "Aggregator",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://emodnet.ec.europa.eu/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -151.771605,
+          -22.33357,
+          166.472946,
+          71.04264
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-15T00:00:00Z",
+          "2026-11-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:00:40Z",
+  "assets": {
+    "data": {
+      "href": "./emodnet-power-cables.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "EMODnet subsea power cable routes, GeoParquet (lines)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 14999498,
+      "file:checksum": "1220240eb24f4bfe97e8026b88e5b54773709682d234ad53c20b2e49dc6a2e8ee6ef",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1149
+    },
+    "pmtiles": {
+      "href": "./emodnet-power-cables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet subsea power cable routes, PMTiles (layer: emodnet-power-cables)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1623826,
+      "file:checksum": "12206c2ec276cd6a5e57f6141926e8f96e24ea37b40dd658d84d90d440ecaeabd28e",
+      "pmtiles:layers": [
+        "emodnet-power-cables"
+      ]
+    },
+    "style-voltage": {
+      "href": "./styles/voltage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Voltage (kV)",
+      "description": "Light-to-dark rust steps by `voltage_kv`: under 11 kV, 11 to 21, 22 to 65, 66 to 131, 132 to 299, and 300 kV or more. Only the Norwegian provider publishes a voltage, so the German and French rows fall to pale grey. The legend comes from the route endpoints, because a line layer carries none.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2957,
+      "file:checksum": "1220e6c0d3c75cea009bbec8dcfb2e4324e0a0a6301c61bc4344388e7cda183471c9"
+    },
+    "style-grid-level": {
+      "href": "./styles/grid-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Grid level",
+      "description": "Colour by `grid_level_desc`, this catalog's English reading of NVE's `nettnivaa`: near-black transmission grid, rust regional grid, light rust distribution grid. Only the Norwegian rows carry it; every other row falls to pale grey. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2881,
+      "file:checksum": "1220e8f7957634d9b4224041b6016b6e75ad28b70b3adb5bfe7492fc6a9457a8b8bb"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cable status",
+      "description": "Colour by `status_class`, this catalog's grouping of each provider's own status words: rust in use, grey-brown not in use, pale sand planned, light rust approved, mid rust under construction, pale grey unknown, dark brown \"coded, not documented\", pale warm grey not stated. Most rows are not stated, because NVE publishes no status. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3572,
+      "file:checksum": "1220c6cebfeabd76a8fe6417a8d747238d28c7d546682fc9dcc634963ebd56106f10"
+    },
+    "style-provider": {
+      "href": "./styles/provider.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "National provider",
+      "description": "Colour by `provider`: rust BSH-CONTIS for Germany, near-black Shom for France, mid orange NVE for Norway. This is the honest map of the collection's coverage. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2804,
+      "file:checksum": "12206d78e8a674c1cb41fd33a16a3ad17991c09c548af78d72ce61b575a0319b11ff"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Route length",
+      "description": "Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, 100 to 399, and 400 km or more. Most Norwegian rows are short fjord and island links; the long ones are interconnectors. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2836,
+      "file:checksum": "12205fefcc82eee7d05c8fab18be3542bac16719f894d3f922991e018eed019ef139"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One dark rust colour for every cable and endpoint. Use it as a backdrop under a vessel-track or anchoring layer. It carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1700,
+      "file:checksum": "1220888e89dfa8abc02d9cc68d4e17f299add8ddaad79a44704b830e763395532892"
+    },
+    "wfs-capabilities": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "type": "application/xml",
+      "title": "EMODnet Human Activities WFS GetCapabilities",
+      "roles": [
+        "source"
+      ],
+      "description": "Layer titles and abstracts for the three power-cable layers emodnet:pcablesbshcontis, pcablesshom and pcablesnve."
+    },
+    "wfs-pcablesnve": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:pcablesnve&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
+      "type": "application/geo+json",
+      "title": "WFS layer emodnet:pcablesnve, \"Power Cables - NO NVE\", as GeoJSON",
+      "roles": [
+        "source"
+      ],
+      "description": "The largest of the three downloads, and the shape of the request this build sends for every layer."
+    },
+    "producer-download": {
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc/attachments/EMODnet_HA_Cables_Power_20230628.zip",
+      "type": "application/zip",
+      "title": "EMODnet's own shapefile download (EMODnet_HA_Cables_Power_20230628.zip)",
+      "roles": [
+        "source"
+      ],
+      "description": "The attachment the record links. Its file name carries an older date than the record's dataset identifier EMODnet_HA_Cables_Power_20261102, so the WFS is the fresher source and is what this build reads."
+    },
+    "data-endpoints": {
+      "href": "./emodnet-power-cables-endpoints.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Route endpoints, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 107635,
+      "file:checksum": "1220e653433b24aaa8fc3922f0474a7fb848acfd4d093fc519606cc90d97306ed321",
+      "description": "Two points per cable: the first and the last vertex of the published route. Join to the line table on `cable_id`. These are route ends, not producer-published landing points.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2298
+    },
+    "pmtiles-endpoints": {
+      "href": "./emodnet-power-cables-endpoints.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Route endpoints, PMTiles (layer: emodnet-power-cables-endpoints)",
+      "description": "The companion point layer every style in this collection draws, so the map can carry a legend that a line layer cannot.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1240751,
+      "file:checksum": "1220bf50c440276a996f28d1dda280504becdfa807f65493573c23d8113d06cecf7f",
+      "pmtiles:layers": [
+        "emodnet-power-cables-endpoints"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/collection.json",
+      "type": "application/json",
+      "title": "Subsea power cables in European waters (EMODnet Human Activities)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/emodnet-power-cables.png",
+      "type": "image/png",
+      "title": "Subsea power cables in European waters (EMODnet Human Activities) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc",
+      "type": "text/html",
+      "title": "EMODnet Human Activities, Cables, Power, Actual Routes (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./emodnet-power-cables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet subsea power cable routes, PMTiles (layer: emodnet-power-cables)",
+      "pmtiles:layers": [
+        "emodnet-power-cables"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/collection.json",
+      "type": "text/html",
+      "title": "Subsea power cables in European waters (EMODnet Human Activities) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1149,
+  "table:columns": [
+    {
+      "name": "cable_id",
+      "type": "string",
+      "description": "Derived. The WFS feature id, `<layer>.<n>`, for example `pcablesnve.1`. Unique in this release, and the join key to the endpoint table. The providers renumber their features when EMODnet rebuilds the layer, so do not use it as a key across releases."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Derived. The WFS layer the row came from: `emodnet:pcablesbshcontis`, `emodnet:pcablesshom` or `emodnet:pcablesnve`. All three belong to the one dataset `EMODnet_HA_Cables_Power_20261102`."
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "description": "Derived. The provider label from the service's own layer title, so `Power Cables - NO NVE` gives `NO NVE`. It is the unit of coverage and of attribute quality: only NVE publishes voltage, owner and grid level."
+    },
+    {
+      "name": "provider_country_iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code of the provider's country. It is the country of the agency that published the route, not of the water the cable lies in."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column, named differently by provider: `name_` for BSH, `navn` for NVE. The cable's name, which for NVE is usually the two places it links, as in `HUSNES-STORD`. Shom publishes no name at all."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "Source column `eier`, from the NVE layer only: the Norwegian grid company that owns the cable, in upper case, as in `STATNETT SF`. Null for the German and French rows."
+    },
+    {
+      "name": "voltage_kv",
+      "type": "double",
+      "description": "Source column `spenning_k`, from the NVE layer only: the cable's nominal voltage in kilovolts. A value of 0 means NVE stated none, so filter `voltage_kv > 0` before you band or average it. Null for the German and French rows, which publish no voltage."
+    },
+    {
+      "name": "grid_level",
+      "type": "string",
+      "description": "Source column `nettnivaa`, from the NVE layer only: the Norwegian grid level, `Sentralnett`, `Reginalnett` (NVE's own spelling of Regionalnett) or `Distribusjonsnett`. Null for every other provider."
+    },
+    {
+      "name": "grid_level_desc",
+      "type": "string",
+      "description": "Derived. An English reading of `grid_level`: transmission grid, regional grid or distribution grid. The EMODnet output carries no English code list, so this is a translation by this catalog, not a decode of a published one. The mapping is in [AGENTS.md](AGENTS.md)."
+    },
+    {
+      "name": "type_raw",
+      "type": "string",
+      "description": "Source column holding the provider's own cable type, as published and not decoded: BSH `featurespe` (`SingleConductorHVCable`, `Unclassified`, `Unknown`), Shom `catcbl` as text (`1` throughout, an integer code with no code list in the EMODnet output; [IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue) defines an attribute with the same acronym, `CATCBL`, whose value 1 reads as a power line, which fits, but Shom does not state that it follows that catalogue, so this catalog does not decode it). Null for the NVE rows."
+    },
+    {
+      "name": "source_class",
+      "type": "string",
+      "description": "Source column naming the feature class: BSH `featuretyp` (`High_Voltage_Cables`), NVE `objekttype` (`EL_Sjøkabel`, Norwegian for an electrical sea cable). Null for the Shom rows."
+    },
+    {
+      "name": "status_raw",
+      "type": "string",
+      "description": "Source column `status`, as the provider publishes it and not harmonized: BSH `inUse`, `Planned`, `Approved`, `UnderConstruction`, `OutOfUse`, `Unknown`; Shom a bare integer code on one row and null on the rest ([IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue) defines an attribute with the same acronym, `STATUS`, but Shom does not state that it follows it). NVE publishes no status column at all."
+    },
+    {
+      "name": "status_class",
+      "type": "string",
+      "description": "Derived. `status_raw` grouped into one vocabulary: in use, not in use, planned, approved, under construction, unknown, \"coded, not documented\" for a bare integer code, and \"not stated\" where the provider publishes no status. The full mapping is in [AGENTS.md](AGENTS.md). Every NVE row is \"not stated\", so most of the collection is."
+    },
+    {
+      "name": "commissioned_year",
+      "type": "int32",
+      "description": "Derived from source column `driftsatta`, from the NVE layer only: the year the cable entered service. NVE writes 0 where it has no year, and this catalog turns that 0 into null rather than year zero. Null for every other provider."
+    },
+    {
+      "name": "length_km",
+      "type": "double",
+      "description": "Derived. Length of the route in kilometres, measured on the WGS 84 ellipsoid with `pyproj.Geod.geometry_length`. It is the length of the published polyline, so a coarse route reads shorter than the cable really is."
+    },
+    {
+      "name": "n_parts",
+      "type": "int32",
+      "description": "Derived. The number of line parts in the MultiLineString. More than one means the provider published the route in disconnected pieces."
+    },
+    {
+      "name": "n_vertices",
+      "type": "int32",
+      "description": "Derived. The number of coordinates in the route, which is the best available measure of how finely the provider surveyed it. A two-vertex route is a straight line between two points."
+    },
+    {
+      "name": "source_feature_id",
+      "type": "string",
+      "description": "Source column holding the provider's own identifier, as text: BSH `uuid`, Shom `inspireid` (an INSPIRE identifier such as `FR 0000084688 00001`), NVE `lokalid` (a SOSI local identifier). Present on every row in this release."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "MultiLineString (WKB, OGC:CRS84), the cable route as the WFS served it in EPSG:4326, passed through `ST_MakeValid`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
+  "maritime:source_dataset": "EMODnet_HA_Cables_Power_20261102"
+}

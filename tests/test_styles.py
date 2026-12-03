@@ -69,6 +69,11 @@ def main() -> int:
     for coll_path in sorted(CATALOG.rglob("collection.json")):
         coll = json.loads(coll_path.read_text())
         cid = coll["id"]
+        if "data" not in coll["assets"]:
+            # link-only (or data-held) collection: no data, no tiles, no styles.
+            if any("style" in v.get("roles", []) for v in coll["assets"].values()):
+                errors.append(f"{cid}: has style assets but no data asset")
+            continue
         layers = coll["assets"].get("pmtiles", {}).get("pmtiles:layers", [])
         pm_name = Path(coll["assets"].get("pmtiles", {}).get("href", "")).name
         data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name

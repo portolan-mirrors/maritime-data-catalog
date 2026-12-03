@@ -3,7 +3,7 @@
     {
       "id": "boem-gom-platforms",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as near an offshore platform (Gulf of Mexico)",
       "geometry": "point",
@@ -13,11 +13,11 @@
       "license": "other",
       "license_title": "US Government work, no proprietary rights",
       "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
-      "license_note": "\"The data was developed within the U.S. Government and has no proprietary rights attached.\" NAD27 coordinates: reproject. Not for navigation.",
-      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS platforms, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose, so a reader cannot mistake the silence off California for an absence of platforms. Either widen the collection later (and rename it) or keep the limit stated in the description; do not quietly add Pacific records under a `gom` id. See docs/research/gap-analysis.md section 3 item 4.",
+      "license_note": "Verified 2026-12-03 against the FGDC metadata's Access_Constraints, whose wording is: \"The data was developed within the U.S. Government; no proprietary rights may be attached to them nor may they be sold to the U.S. Government as part of any procurement of ADP products or services.\" Use_Constraints add: \"Data is not intended to be used as legal documentation\" and \"Data is not to be used for navigational purposes.\" The geodatabase is NAD27 (EPSG:4267, Clarke 1866), confirmed from the layer SRS; reprojecting to CRS84 moves points 0.7-30.0 m (median 12.9 m, measured at build time).",
+      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS platforms, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose, so a reader cannot mistake the silence off California for an absence of platforms. Either widen the collection later (and rename it) or keep the limit stated in the description; do not quietly add Pacific records under a `gom` id. See docs/research/gap-analysis.md section 3 item 4. SCHEMA, verified 2026-12-03: the mapping geodatabase has only five attribute columns (STRUCTURE_NUMBER, COMPLEX_ID_NUM, STRUCTURE_NAME, INSTALL_DATE, REMOVAL_DATE) - no structure type, no status, no water depth, contrary to the guesses in docs/research/styles-plan.md. Structure type, the major-structure flag, deck/slot/completion counts and the OCS block address are joined from BSEE's Platform Structures ASCII table (7,092 records; 232 of the 7,317 points find no match there, and those same 232 also lack an install date). No water-depth column exists in either file: BSEE publishes water depth only through its Offshore Statistics by Water Depth query, which is not a per-structure file.",
       "attribution": "BSEE/BOEM Data Center",
-      "citation": "BSEE/BOEM. Oil and Gas Platforms, Gulf of America OCS. data.boem.gov",
-      "release": "monthly; file modified 2026-12-01",
+      "citation": "Bureau of Safety and Environmental Enforcement, Office of Technical Data Management, Data Administration Unit. Platforms (Gulf of Mexico OCS). https://www.data.boem.gov/Main/Mapping.aspx, with structure attributes from Platform Structures, https://www.data.bsee.gov/Main/Platform.aspx. Retrieved 2026-12-03.",
+      "release": "monthly; Platforms.gdb.zip modified 2026-12-01 and platstrufixed.zip 2026-12-01, both retrieved 2026-12-03; the FGDC metadata is dated 2026-03-02 with a currentness range of 2026-03-02 to 2026-04-01, so the metadata page lags the data file",
       "providers": [
         {
           "name": "BSEE / BOEM",
@@ -40,7 +40,26 @@
           "key": "metadata",
           "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
           "type": "text/html",
-          "title": "Metadata"
+          "title": "Platforms FGDC metadata (the data dictionary for the geodatabase's five attribute columns)"
+        },
+        {
+          "key": "structures-ascii",
+          "href": "https://www.data.bsee.gov/Platform/Files/platstrufixed.zip",
+          "type": "application/zip",
+          "title": "Platform Structures, fixed-width ASCII (platstrufixed.zip)",
+          "description": "BSEE's Platform Structures table, joined here on complex id and structure number for the structure type, deck, slot and completion counts and OCS block address that the mapping geodatabase omits. The delimited variant, platstrudelimit.zip, returns a 404 page (verified 2026-12-03), so the fixed-width form is used with the published start positions."
+        },
+        {
+          "key": "structures-layout",
+          "href": "https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructures",
+          "type": "text/html",
+          "title": "Field Definitions for Platform Structures (fixed-width layout and attribute definitions)"
+        },
+        {
+          "key": "structures-values",
+          "href": "https://www.data.bsee.gov/Main/HtmlPage.aspx?page=platformStructuresFields",
+          "type": "text/html",
+          "title": "Field Values for Platform Structures (structure-type and OCS area-code lists)"
         }
       ],
       "license_class": "open"
@@ -48,7 +67,7 @@
     {
       "id": "boem-gom-pipelines",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as near an offshore pipeline (Gulf of Mexico)",
       "geometry": "line",
@@ -57,12 +76,12 @@
       "source_page": "https://www.data.boem.gov/Main/Mapping.aspx",
       "license": "other",
       "license_title": "US Government work, no proprietary rights",
-      "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
-      "license_note": "US Government work; NAD27 likely as for platforms (UNVERIFIED for pipelines). Not for navigation.",
-      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS infrastructure, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose; state it in the description rather than letting a reader read empty Pacific waters as no pipelines. See docs/research/gap-analysis.md section 3 item 4.",
+      "license_url": "https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html",
+      "license_note": "Verified 2026-12-03 against the Pipelines FGDC metadata, whose Access_Constraints read: \"The data was developed within the U.S. Government; no proprietary rights may be attached to them nor may they be sold to the U.S. Government as part of any procurement of ADP products or services.\" Use_Constraints add \"Data is not to be used for navigational purposes.\" NAD27 is CONFIRMED for pipelines (EPSG:4267, Clarke 1866, read from the layer SRS); reprojecting to CRS84 moves segment centroids 0.7-30.2 m (median 10.2 m, measured at build time).",
+      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS infrastructure, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose; state it in the description rather than letting a reader read empty Pacific waters as no pipelines. See docs/research/gap-analysis.md section 3 item 4. SCHEMA, verified 2026-12-03: 15,592 single-part MultiLineStrings with SEGMENT_NUM (unique), SEG_LENGTH, STATUS_CODE, PPL_SIZE_CODE, ROW_NUMBER, PROD_CODE, APRV_CODE, SDE_COMPANY_DESG. All four coded columns have full Enumerated_Domain code lists in the FGDC metadata (15, 64, 43 and 4 values), so no *_desc column here is guessed. Only 2,938 segments are ACTIVE; the file is two-thirds historic. PROD_CODE includes umbilicals, power and communications cables and tow routes, so not every row is a pipeline. LINE geometry gets no legend in the browser, so the collection also publishes a derived endpoints point layer (31,184 points, both ends of every segment, same attributes) and every style draws it.",
       "attribution": "BSEE/BOEM Data Center",
-      "citation": "BSEE/BOEM. Pipelines, Gulf of America OCS. data.boem.gov",
-      "release": "file modified 2026-12-01",
+      "citation": "Bureau of Safety and Environmental Enforcement, Office of Technical Data Management, Data Administration Unit. Pipelines (Gulf of Mexico OCS). https://www.data.boem.gov/Main/Mapping.aspx. Retrieved 2026-12-03.",
+      "release": "monthly; Pipelines.gdb.zip modified 2026-12-01, retrieved 2026-12-03. The FGDC metadata is dated 2026-03-02 with a currentness range of 2026-03-02 to 2026-04-01 and a feature count of 15,480; the December file holds 15,592 segments, so the metadata page lags the data file",
       "providers": [
         {
           "name": "BSEE / BOEM",
@@ -80,6 +99,18 @@
           "href": "https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip",
           "type": "application/zip",
           "title": "Pipelines.gdb.zip"
+        },
+        {
+          "key": "metadata",
+          "href": "https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html",
+          "type": "text/html",
+          "title": "Pipelines FGDC metadata (the data dictionary, and the only published code lists for STATUS_CODE, PROD_CODE, PPL_SIZE_CODE and APRV_CODE)"
+        },
+        {
+          "key": "pipeline-tables",
+          "href": "https://www.data.bsee.gov/Main/Pipeline.aspx",
+          "type": "text/html",
+          "title": "BSEE pipeline permits, right-of-way descriptions and locations, keyed by segment number"
         }
       ],
       "license_class": "open"
@@ -131,7 +162,7 @@
     {
       "id": "emodnet-wind-farms",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point as inside or near a European offshore wind farm",
       "geometry": "polygon",
@@ -190,7 +221,7 @@
     {
       "id": "emodnet-oil-gas-installations",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point as near a European offshore oil and gas installation",
       "geometry": "point",
@@ -242,38 +273,95 @@
     {
       "id": "worldbank-shipping-traffic-density",
       "group": "shipping-traffic",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "sample vessel traffic density at a point (shipping lane proxy)",
       "geometry": "raster",
-      "source_cache": "sources/worldbank-shipping-traffic-density/",
+      "source_cache": "worldbank-shipping-traffic-density",
       "source_name": "World Bank Global Shipping Traffic Density",
       "source_page": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Zenodo record 16894236 lists cc-by-4.0. Data 2015 to Feb 2021 (UNVERIFIED).",
-      "notes": "AIS BASIS: 2015 to 2021-02. Label this PROMINENTLY - in the collection title line, the first paragraph of the description and the README, not only in a metadata field. The series ends five years before this catalog is being built, so it carries none of the post-2021 rerouting (Red Sea diversions, Panama Canal drought restrictions): it is a historical baseline, not current traffic, and every derived product that reads it inherits that caveat (see derived/traffic-corridors). For recency in European waters use shipping-traffic/emodnet-vessel-density, which is monthly 2017-2023+; keep this collection for global coverage. See docs/research/gap-analysis.md section 3 item 3.",
-      "attribution": "World Bank; Cerdeiro et al. (IMF, 2020)",
-      "citation": "Cerdeiro, Komaromi, Liu, Saeed (2020). World Seaborne Trade in Real Time. IMF WP 20/57; World Bank Global Shipping Traffic Density.",
-      "release": "v5, 2021-05-03",
+      "license_note": "VERIFIED 2026-12-03 on the World Bank dataset page itself (the dossier recorded it 404 to curl; it serves server-rendered HTML and reads fine): \"This dataset is licensed under Creative Commons Attribution 4.0\", classified Public, \"Users inside and outside the Bank can access this dataset\", the licence link pointing at the World Bank's own list at https://datacatalog.worldbank.org/public-licenses?fragment=cc. The page asks for no specific citation string, so attribution rests on CC BY 4.0 plus the provenance sentence it does give: the data \"was obtained through a partnership with IMF\" and \"The data analysis was supported by the World Bank's ESMAP and PROBLUE programs.\" Zenodo record 16894236 carries the same files under cc-by-4.0 but is a third-party re-upload, not the producer; the World Bank Data Catalog is the upstream used here.",
+      "changes_note": "Changes from the source: each of the six published GeoTIFFs was cropped with gdal_translate -srcwin to the largest whole-pixel window inside -180 to 180 longitude (the producer's grid overhangs the antimeridian by about 0.015 degrees at each end, which would put its own corner coordinates outside the valid longitude range) and written as a Cloud-Optimized GeoTIFF with rio-cogeo (DEFLATE, PREDICTOR=2, BIGTIFF, 512-pixel internal tiles, average-resampled overviews). Nothing was resampled and no pixel value changed. The .ovr pyramid and .aux.xml statistics shipped in each archive were discarded and rebuilt.",
+      "notes": "VERIFIED LIVE 2026-12-03. The download URLs are version-pinned under https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/<resourceId>/, and all six zips plus both readmes fetched cleanly; the registry previously had only the Zenodo re-upload. ATTESTED from the page and from readme.txt: cells are 0.005 by 0.005 degree, \"approximately a 500m x 500m grid at the Equator\"; the value is the \"total number of AIS positions that have been reported by ships in each grid cell\", built from \"hourly AIS positions received between Jan-2015 and Feb-2021\"; positions \"may have been transmitted by both moving and stationary ships within each grid cell, therefore the density is analogous to the general intensity of shipping activity\". Six layers, with vessel types \"aggregated to suit the needs of the WBG Offshore Wind Development Program\", so Oil & Gas is \"just platforms, rigs, and FPSOs\" and tankers sit in Commercial; readme_ddh.txt lists every AIS ship type per grouping and those lists are reproduced in the collection's AGENTS.md. Each GeoTIFF is 72006 x 33998 Int32 with nodata 2147483647 and covers only about 85N to 85S; uncompressed each is 9.82 GB, which is why the archives also ship a 3.29 GB .ovr. AIS BASIS: 2015 to 2021-02. Label this PROMINENTLY - in the collection title line, the first paragraph of the description and the README, not only in a metadata field. The series ends five years before this catalog is being built, so it carries none of the post-2021 rerouting (Red Sea diversions, Panama Canal drought restrictions): it is a historical baseline, not current traffic, and every derived product that reads it inherits that caveat (see derived/traffic-corridors). For recency in European waters use shipping-traffic/emodnet-vessel-density, which is monthly 2017-2023+; keep this collection for global coverage. See docs/research/gap-analysis.md section 3 item 3.",
+      "attribution": "World Bank, Global Shipping Traffic Density (CC BY 4.0); derived from the IMF's World Seaborne Trade Monitoring System (Cerdeiro, Komaromi, Liu and Saeed, 2020)",
+      "citation": "World Bank. Global Shipping Traffic Density, version 5. https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density. Derived from Cerdeiro, D.A., Komaromi, A., Liu, Y. and Saeed, M. (2020), World Seaborne Trade in Real Time, IMF Working Paper. Accessed 2026-12-03.",
+      "release": "v5, files dated 2021-05-03 (dataset metadata last updated 2023-01-18)",
       "providers": [
         {
           "name": "World Bank",
-          "description": "Data Catalog",
+          "description": "Publishes the density layers through its Data Catalog; the analysis was supported by the World Bank's ESMAP and PROBLUE programs.",
           "roles": [
             "producer",
             "licensor"
           ],
           "url": "https://datacatalog.worldbank.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "description": "Source of the AIS analysis: the World Seaborne Trade Monitoring System (Cerdeiro, Komaromi, Liu and Saeed, 2020).",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393"
         }
       ],
       "source_assets": [
         {
-          "key": "zenodo",
+          "key": "wb-global",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045406/shipdensity_global.zip",
+          "type": "application/zip",
+          "title": "Global ship density, all vessel types combined (510 MB zip; the download this collection converts)"
+        },
+        {
+          "key": "wb-commercial",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045405/shipdensity_commercial_.zip",
+          "type": "application/zip",
+          "title": "Ship density, commercial ships (458 MB zip; note the trailing underscore in the producer's file name)"
+        },
+        {
+          "key": "wb-fishing",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045403/ShipDensity_Fishing.zip",
+          "type": "application/zip",
+          "title": "Ship density, fishing vessels (97 MB zip)"
+        },
+        {
+          "key": "wb-passenger",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045404/ShipDensity_Passenger.zip",
+          "type": "application/zip",
+          "title": "Ship density, passenger ships (21.8 MB zip)"
+        },
+        {
+          "key": "wb-oil-gas",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045402/ShipDensity_OilGas.zip",
+          "type": "application/zip",
+          "title": "Ship density, oil and gas: platforms, rigs and FPSOs, not tankers (20.5 MB zip)"
+        },
+        {
+          "key": "wb-leisure",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045401/ShipDensity_Leisure.zip",
+          "type": "application/zip",
+          "title": "Ship density, leisure vessels (28.1 MB zip)"
+        },
+        {
+          "key": "wb-vessel-types",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045407/readme_ddh.txt",
+          "type": "text/plain",
+          "title": "Producer's breakdown of the AIS ship types in each of the six groupings"
+        },
+        {
+          "key": "wb-readme",
+          "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0084213/readme.txt",
+          "type": "text/plain",
+          "title": "Producer's readme: the six layers, the grid, and the meaning of a pixel"
+        },
+        {
+          "key": "zenodo-mirror",
           "href": "https://zenodo.org/records/16894236",
           "type": "text/html",
-          "title": "Zenodo record (shipdensity_global.zip, 535 MB)"
+          "title": "Third-party Zenodo re-upload of the same files (not the producer)"
         }
       ],
       "license_class": "open"
@@ -496,7 +584,7 @@
     {
       "id": "boem-wind-lease-areas",
       "group": "infrastructure",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "is the vessel inside a leased US offshore wind area, and which lessee",
       "geometry": "polygon",
@@ -504,13 +592,13 @@
       "source_name": "BOEM Renewable Energy: wind lease outlines and active wind leases",
       "source_page": "https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data",
       "license": "other",
-      "license_title": "US Government work (public domain)",
-      "license_url": "https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data",
-      "license_note": "US federal work, no proprietary rights, as with the BOEM Gulf of Mexico collections in this group. Not for navigation.",
+      "license_title": "U.S. Government Work (public domain)",
+      "license_url": "https://www.usa.gov/publicdomain/label/1.0/",
+      "license_note": "CORRECTED 2026-12-03: the license is attested, not inferred. The ArcGIS Online item behind the feature service (https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) carries licenseInfo \"https://www.usa.gov/publicdomain/label/1.0/\" - the U.S. Government Works public-domain label - and accessInformation \"Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)\". The registry previously pointed license_url at the GIS data page, which states no terms. Not for navigation.",
       "attribution": "Bureau of Ocean Energy Management (BOEM), Renewable Energy GIS Data",
       "citation": "Bureau of Ocean Energy Management. Renewable Energy GIS Data: Wind Lease Outlines. https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data. Retrieved <date>.",
-      "release": "last file update 2025-02-05",
-      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 5. A real gap: the registry had BOEM Gulf of Mexico platforms and pipelines and EMODnet European wind, and nothing for the US Atlantic wind build-out, where transit and survey traffic is heaviest. Polygons, under 10 MB. Page and service URLs read [R], not GetCapabilities-checked. VERIFIED NEGATIVE: guessed marinecadastre.gov/downloads/data/mc/WindLease*.zip URLs all 404 - use BOEM's own feature services. BOEM's wind 'planning areas' were RESCINDED 2025-07-30, so build only the lease outlines; do not publish planning areas as current.",
+      "release": "built from the live feature service on 2026-12-03 (52 features); the ArcGIS Online item was last modified 2026-04-03 and the newest lease date in the release is 2024-12-16. CORRECTED: the registry's \"last file update 2025-02-05\" is the date BOEM's GIS page gives for the Renewable Energy Leases and Planning Areas *file* downloads, which lag the service; BOEM states no cadence for the service itself",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 5. A real gap: the registry had BOEM Gulf of Mexico platforms and pipelines and EMODnet European wind, and nothing for the US Atlantic wind build-out, where transit and survey traffic is heaviest. Polygons, under 10 MB. VERIFIED NEGATIVE: guessed marinecadastre.gov/downloads/data/mc/WindLease*.zip URLs all 404 - use BOEM's own feature services. BUILT 2026-12-03 from the Wind_Lease_Boundaries__BOEM_ FeatureServer layer 8 ('Offshore Wind Lease Outlines'), both service URLs confirmed present on BOEM's GIS data page and both services live. 52 polygons, 45 lease numbers, 43 distinct lessee strings (44 before stripping a trailing line break BOEM leaves in one COMPANY value); coverage is Atlantic, Pacific (5 lease areas off California) and Gulf of America (1), so this is not an Atlantic-only collection as the gap analysis assumed. One export-cable easement polygon carries 197,057 of the file's 207,496 vertices, so a *-subdivided companion IS needed here (1,326 parts) even though 52 polygons sounded small. CORRECTION to the gap analysis: the claim that BOEM's wind 'planning areas' were \"RESCINDED 2025-07-30\" is not supported by BOEM's pages, which still publish planning-area layers. What is attested: a presidential memorandum of 2025-01-20 invoked OCSLA section 12(a) to withdraw unleased OCS areas from wind leasing indefinitely, and BOEM rescinded 30 CFR 585.150, the 2-yearly renewable energy leasing schedule, by direct final rule published 2025-08-05 and effective 2025-09-04 (https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule), which recites that withdrawal. The build decision is unchanged - lease outlines only, no planning areas - but the stated reason now matches the record.",
       "providers": [
         {
           "name": "Bureau of Ocean Energy Management",
@@ -539,7 +627,19 @@
           "key": "shapefiles",
           "href": "https://www.boem.gov/renewable-energy/boem-renewable-energy-shapefiles",
           "type": "text/html",
-          "title": "BOEM renewable energy shapefiles page"
+          "title": "BOEM renewable energy shapefiles page (file downloads, which lag the feature service)"
+        },
+        {
+          "key": "agol-item",
+          "href": "https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357",
+          "type": "text/html",
+          "title": "Offshore Wind Lease Outlines, ArcGIS Online item (BOEM's own license statement and modification date)"
+        },
+        {
+          "key": "layer-schema",
+          "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json",
+          "type": "application/json",
+          "title": "Layer 8 schema, with the field aliases used as this collection's column documentation"
         }
       ],
       "license_class": "open"

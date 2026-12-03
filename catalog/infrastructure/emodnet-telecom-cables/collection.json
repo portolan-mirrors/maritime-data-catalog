@@ -1,0 +1,393 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/emodnet-telecom-cables",
+  "title": "Subsea telecommunication cables in European waters (EMODnet Human Activities)",
+  "description": "756 subsea telecommunication cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Telecommunication_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, not the schematic great-circle arcs a global cable map draws, so they are the right layer for asking whether a vessel is anchoring or trawling over a cable. Coverage is a union of six national providers and nothing else: FR SHOM (603), FR SIGCables (60), UK OGA (30), ES CICA (29), DE BSH-CONTIS (28), MT IOI-MOC (6). The routes total 246,269 km. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Attribute detail changes by provider, and two providers publish a bare integer status code with no code list, which this mirror leaves undecoded. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "submarine cables",
+    "telecommunication cables",
+    "fibre optic",
+    "subsea cables",
+    "offshore infrastructure",
+    "EMODnet",
+    "Europe",
+    "actual routes",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Cogea Srl for EMODnet Human Activities",
+      "description": "Aggregator",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://emodnet.ec.europa.eu/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -178.212062,
+          -33.824383,
+          178.978333,
+          61.514933
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-15T00:00:00Z",
+          "2026-11-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:00:32Z",
+  "assets": {
+    "data": {
+      "href": "./emodnet-telecom-cables.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "EMODnet telecom cable routes, GeoParquet (lines)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 591156,
+      "file:checksum": "12209df16ae2502666f8d5c8e729e1c56a403904dfa248b4aba120605ba39b1627f7",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 756
+    },
+    "pmtiles": {
+      "href": "./emodnet-telecom-cables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet telecom cable routes, PMTiles (layer: emodnet-telecom-cables)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 15958231,
+      "file:checksum": "12201f238a947eec98c3a6d2956c2ba839df5e2443599892b3d724fc6c0878c67d28",
+      "pmtiles:layers": [
+        "emodnet-telecom-cables"
+      ]
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cable status",
+      "description": "Colour by `status_class`, this catalog's grouping of each provider's own status words: rust in use, grey-brown not in use, light rust approved, ochre not yet commissioned, pale grey unknown, dark brown \"coded, not documented\" where the provider publishes a bare integer, pale warm grey not stated. The legend comes from the route endpoints, because a line layer carries none.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3549,
+      "file:checksum": "12201ab0f9f016a1472314ac2c13c6ff46564a356167d531f6259e84605291528ab9"
+    },
+    "style-provider": {
+      "href": "./styles/provider.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "National provider",
+      "description": "Colour by `provider`, the agency that published the route: BSH-CONTIS for Germany, CICA for Spain, Shom and Orange SIGCables for France, IOI-MOC for Malta, the UK OGA for the United Kingdom. This is the honest map of the collection's coverage. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3351,
+      "file:checksum": "12203a256dab484ba04e7fa6fd63203ebf36e2d6c314a4c494711ba4b59e33804fd2"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Route length",
+      "description": "Light-to-dark rust steps by `length_km`: under 10 km, 10 to 49, 50 to 199, 200 to 999, and 1,000 km or more. Short routes are usually a platform or landfall link, long ones a trunk cable. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2950,
+      "file:checksum": "1220d4dd8201bf7463f9c47854f25b78b73533ca00d65ecbde45e55942bc029c0a7e"
+    },
+    "style-detail": {
+      "href": "./styles/detail.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Survey detail (vertices per route)",
+      "description": "Light-to-dark steps by `n_vertices`, the number of coordinates in the published route: under 10, 10 to 49, 50 to 199, 200 to 999, and 1,000 or more. It is the only measure of positional care any provider offers. A pale route with under 10 vertices is a sketch, not a survey. The legend comes from the route endpoints.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2954,
+      "file:checksum": "12209b19d1f6889fac21cf91f3a00628a7aae079a69f4c048874982364c0c3ddd621"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One rust colour for every cable and endpoint. Use it as a backdrop under a vessel-track or anchoring layer. It carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1808,
+      "file:checksum": "122057415362649499d13e67a32ff6f1c862518d22469c55f04552030594569fb036"
+    },
+    "wfs-capabilities": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "type": "application/xml",
+      "title": "EMODnet Human Activities WFS GetCapabilities",
+      "roles": [
+        "source"
+      ],
+      "description": "Layer titles and abstracts for the six telecom-cable layers emodnet:bshcontiscables, cicacables, shomcables, sigcables, maltacables and ukfibrecables."
+    },
+    "wfs-shomcables": {
+      "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",
+      "type": "application/geo+json",
+      "title": "WFS layer emodnet:shomcables, \"Telecommunication Cables - FR SHOM\", as GeoJSON",
+      "roles": [
+        "source"
+      ],
+      "description": "The largest of the six downloads, and the shape of the request this build sends for every layer."
+    },
+    "producer-download": {
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de/attachments/EMODnet_HA_Cables_Telecommunication_20230628.zip",
+      "type": "application/zip",
+      "title": "EMODnet's own shapefile download (EMODnet_HA_Cables_Telecommunication_20230628.zip)",
+      "roles": [
+        "source"
+      ],
+      "description": "The attachment the record links. Its file name carries an older date than the record's dataset identifier EMODnet_HA_Cables_Telecommunication_20261102, so the WFS is the fresher source and is what this build reads."
+    },
+    "data-endpoints": {
+      "href": "./emodnet-telecom-cables-endpoints.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Route endpoints, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 66627,
+      "file:checksum": "12202de097794e9246c3c31d71d78036deff5bef9e2c65b33dcb1c6c9dd70b31c3a1",
+      "description": "Two points per cable: the first and the last vertex of the published route. Join to the line table on `cable_id`. These are route ends, not producer-published landing points.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1512
+    },
+    "pmtiles-endpoints": {
+      "href": "./emodnet-telecom-cables-endpoints.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Route endpoints, PMTiles (layer: emodnet-telecom-cables-endpoints)",
+      "description": "The companion point layer every style in this collection draws, so the map can carry a legend that a line layer cannot.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 941244,
+      "file:checksum": "12207616ff42ac27cb826a11b5e24beefd6ccc36bc5bd805059a3d4c658d2d99de91",
+      "pmtiles:layers": [
+        "emodnet-telecom-cables-endpoints"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/collection.json",
+      "type": "application/json",
+      "title": "Subsea telecommunication cables in European waters (EMODnet Human Activities)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/emodnet-telecom-cables.png",
+      "type": "image/png",
+      "title": "Subsea telecommunication cables in European waters (EMODnet Human Activities) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de",
+      "type": "text/html",
+      "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./emodnet-telecom-cables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EMODnet telecom cable routes, PMTiles (layer: emodnet-telecom-cables)",
+      "pmtiles:layers": [
+        "emodnet-telecom-cables"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/collection.json",
+      "type": "text/html",
+      "title": "Subsea telecommunication cables in European waters (EMODnet Human Activities) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 756,
+  "table:columns": [
+    {
+      "name": "cable_id",
+      "type": "string",
+      "description": "Derived. The WFS feature id, `<layer>.<n>`, for example `shomcables.1`. Unique in this release. The providers renumber their features when EMODnet rebuilds the layer, so do not use it as a key across releases."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Derived. The WFS layer the row came from, one of `emodnet:bshcontiscables`, `emodnet:cicacables`, `emodnet:shomcables`, `emodnet:sigcables`, `emodnet:maltacables`, `emodnet:ukfibrecables`. All six belong to the one dataset `EMODnet_HA_Cables_Telecommunication_20261102`."
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "description": "Derived. The provider label from the service's own layer title, for example `Telecommunication Cables - DE BSH-CONTIS` gives `DE BSH-CONTIS`. It is the unit of coverage and of attribute quality: each provider publishes a different set of attributes."
+    },
+    {
+      "name": "provider_country_iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code of the provider's country. It is the country of the agency that published the route, not of the water the cable lies in: Shom's extract reaches French overseas territories in the Pacific and the Indian Ocean."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column, named differently by provider: `name_` for BSH, `name` for CICA, SIGCables and Malta, `pipe_name` for the UK. The cable's name where the provider gives one. Shom publishes no name at all. CICA publishes a category instead of a name, the Spanish for \"abandoned telephone cables\" or \"operational telephone cables\"."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Source column `desc_`, from the UK OGA layer only. Free text saying what the cable connects, for example `EIDER PLATFORM TO OTTER TEMPLATE POWER CABLE P1`. Null for every other provider."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "Source column `operator`, from the UK OGA layer only, where it names the field operator rather than a telecom carrier. Null for every other provider."
+    },
+    {
+      "name": "type_raw",
+      "type": "string",
+      "description": "Source column holding the provider's own cable type, as published and not decoded: BSH `featurespe` (`FiberOpticDataCable`, `CoaxDataCable`, `Unknown`), UK `fluid` (`FIBRE`), Shom `catcbl` as text (`0` or `4`, an integer code with no code list in the EMODnet output; [IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue) defines an attribute with the same acronym, `CATCBL`, but neither value reads as a telecom cable under it, so this catalog does not decode it). Null for CICA, SIGCables and Malta."
+    },
+    {
+      "name": "source_class",
+      "type": "string",
+      "description": "Source column `featuretyp`, from the BSH layer only: `Data Cables`. BSH uses it to separate its telecom cables from its power cables, which are a different WFS layer and a different collection here."
+    },
+    {
+      "name": "status_raw",
+      "type": "string",
+      "description": "Source column `status`, as the provider publishes it and not harmonized: BSH `inUse`, `OutOfUse`, `Approved`, `Unknown`; UK `ACTIVE`, `PRECOMMISSION`, `ABANDONED`; Shom and SIGCables bare integer codes with no code list in the EMODnet output ([IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue) defines an attribute with the same acronym, `STATUS`, but neither provider states that it follows it). Null for CICA and Malta, which publish no status."
+    },
+    {
+      "name": "status_class",
+      "type": "string",
+      "description": "Derived. `status_raw` grouped into one vocabulary: in use, not in use, approved, not yet commissioned, unknown, \"coded, not documented\" for the bare integer codes, and \"not stated\" where the provider publishes no status. The full mapping is in [AGENTS.md](AGENTS.md)."
+    },
+    {
+      "name": "install_year",
+      "type": "int32",
+      "description": "Derived. The year the cable was installed, read from SIGCables `inst_year` (a `DD/MM/YYYY` string) and the UK layer's `year`. Null for the four providers that publish no date, so most rows are null."
+    },
+    {
+      "name": "dismantle_year",
+      "type": "int32",
+      "description": "Derived. The year the cable was dismantled, read from SIGCables `dism_year` (a `DD/MM/YYYY` string, blank where the cable is still there) and the UK layer's `end_date`. Null on nearly every row."
+    },
+    {
+      "name": "source_length_raw",
+      "type": "string",
+      "description": "Source column `length`, from CICA and SIGCables only, kept as published text. Neither provider states a unit, and the two sets of values are not on the same scale, so this catalog does not convert it. Use the derived `length_km` instead."
+    },
+    {
+      "name": "length_km",
+      "type": "double",
+      "description": "Derived. Length of the route in kilometres, measured on the WGS 84 ellipsoid with `pyproj.Geod.geometry_length`. It is the length of the published polyline, so a coarse route reads shorter than the cable really is."
+    },
+    {
+      "name": "n_parts",
+      "type": "int32",
+      "description": "Derived. The number of line parts in the MultiLineString. More than one means the provider published the route in disconnected pieces."
+    },
+    {
+      "name": "n_vertices",
+      "type": "int32",
+      "description": "Derived. The number of coordinates in the route. It is the best available measure of how finely a provider surveyed a cable: a two-vertex route is a straight line between two points, not a survey."
+    },
+    {
+      "name": "source_feature_id",
+      "type": "string",
+      "description": "Source column holding the provider's own identifier, as text: BSH `uuid`, Shom `inspireid` (an INSPIRE identifier such as `FR 0000165900 00001`), SIGCables `sgc_id`, UK `id`. Null for CICA and Malta, which publish none."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "MultiLineString (WKB, OGC:CRS84), the cable route as the WFS served it in EPSG:4326, passed through `ST_MakeValid`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)",
+  "maritime:source_dataset": "EMODnet_HA_Cables_Telecommunication_20261102"
+}
