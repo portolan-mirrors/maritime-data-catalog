@@ -1,0 +1,215 @@
+{
+  "collections": [
+    {
+      "id": "nga-world-port-index",
+      "group": "ports",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point with nearest port and distance (in port when within a radius)",
+      "geometry": "point",
+      "source_cache": "sources/wpi/UpdatedPub150.csv",
+      "source_name": "NGA World Port Index (Pub. 150)",
+      "source_page": "https://msi.nga.mil/Publications/WPI",
+      "license": "other",
+      "license_title": "US Government work (public domain); UNVERIFIED on the producer page",
+      "license_url": "https://msi.nga.mil/Publications/WPI",
+      "license_note": "msi.nga.mil unreachable from the research environment. Confirm the distribution statement in a browser before building.",
+      "attribution": "National Geospatial-Intelligence Agency, World Port Index (Pub. 150)",
+      "citation": "National Geospatial-Intelligence Agency. World Port Index, Pub. 150. Retrieved <date>.",
+      "release": "monthly; use retrieval date",
+      "providers": [
+        {
+          "name": "National Geospatial-Intelligence Agency",
+          "description": "Maritime Safety Information",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://msi.nga.mil/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "csv",
+          "href": "https://msi.nga.mil/api/publications/download?type=view&key=16920959/SFH00000/UpdatedPub150.csv",
+          "type": "text/csv",
+          "title": "UpdatedPub150.csv (UNVERIFIED that it resolves)"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "marinecadastre-anchorage-areas",
+      "group": "ports",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as inside a designated US anchorage",
+      "geometry": "polygon",
+      "source_cache": "sources/marinecadastre/Anchorage.zip",
+      "source_name": "Anchorage Areas (33 CFR 110), MarineCadastre.gov",
+      "source_page": "https://www.fisheries.noaa.gov/inport/item/48849",
+      "license": "other",
+      "license_title": "US Government work; use constraint \"For coastal and ocean planning.\"; access constraints none",
+      "license_url": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "license_note": "No formal license; US federal work. Maintenance 'None Planned'; data from eCFR 2022-11-17, published 2023-10.",
+      "attribution": "U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadastre.gov, Anchorage Areas",
+      "citation": "U.S. Coast Guard (2022). Anchorage Areas (CFR 2022, Title 33, Part 110). NOAA Office for Coastal Management, MarineCadastre.gov.",
+      "release": "2022-11-17 CFR basis; zip modified 2023-10-26",
+      "providers": [
+        {
+          "name": "U.S. Coast Guard",
+          "description": "Originator (33 CFR 110)",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.uscg.mil/"
+        },
+        {
+          "name": "NOAA Office for Coastal Management",
+          "description": "MarineCadastre.gov",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://marinecadastre.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "zip",
+          "href": "https://marinecadastre.gov/downloads/data/mc/Anchorage.zip",
+          "type": "application/zip",
+          "title": "Anchorage.zip"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "osm-harbours",
+      "group": "ports",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as inside a port area or mapped anchorage",
+      "geometry": "polygon",
+      "source_cache": "sources/osm/planet-filtered-ports.pbf",
+      "source_name": "OpenStreetMap: industrial=port, harbour=yes, seamark:type=anchorage|harbour",
+      "source_page": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Keep in the openstreetmap group.",
+      "attribution": "(c) OpenStreetMap contributors, ODbL",
+      "citation": "OpenStreetMap contributors. Planet extract <date>.",
+      "release": "planet extract date",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Crowd-mapped data, OSMF",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "planet",
+          "href": "https://planet.openstreetmap.org/pbf/",
+          "type": "application/octet-stream",
+          "title": "Planet PBF"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "gfw-named-anchorages",
+      "group": "ports",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as at a named anchorage (~0.5 km cell) with port label",
+      "geometry": "point",
+      "source_cache": "sources/gfw/named_anchorages_v2.csv",
+      "source_name": "Global Fishing Watch named anchorages v2",
+      "source_page": "https://globalfishingwatch.org/datasets-and-code-anchorages/",
+      "license": "CC-BY-NC-4.0",
+      "license_title": "CC BY-NC 4.0 (UNVERIFIED; secondary source only)",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "license_note": "Free GFW login needed for download. No license text read on GFW pages; confirm before mirroring.",
+      "attribution": "Global Fishing Watch",
+      "citation": "Global Fishing Watch. Named anchorages v2. https://globalfishingwatch.org/datasets-and-code-anchorages/",
+      "release": "UNVERIFIED (2022-12-06 snapshot seen on Kaggle)",
+      "providers": [
+        {
+          "name": "Global Fishing Watch",
+          "description": "Producer",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://globalfishingwatch.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "portal",
+          "href": "https://globalfishingwatch.org/data-download/datasets/public-anchorages:v2",
+          "type": "text/html",
+          "title": "Data Download Portal (login)"
+        }
+      ],
+      "license_class": "noncommercial"
+    },
+    {
+      "id": "imf-portwatch-ports",
+      "group": "ports",
+      "built": false,
+      "tier": 3,
+      "join_role": "none (metadata only); open alternative is world-port-index",
+      "geometry": "none",
+      "source_cache": "",
+      "source_name": "IMF PortWatch ports database",
+      "source_page": "https://portwatch.imf.org/",
+      "license": "other",
+      "license_title": "IMF Copyright and Usage terms",
+      "license_url": "https://www.imf.org/en/about/copyright-and-terms",
+      "license_note": "\"Permission is required to copy or download IMF Content in any systematic way or to re-use, publish, and disseminate a substantial amount beyond 'Fair Use,' whether for commercial or noncommercial purposes.\"",
+      "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
+      "citation": "IMF PortWatch, UN Global Platform. portwatch.imf.org",
+      "release": "continuously updated",
+      "providers": [
+        {
+          "name": "IMF PortWatch",
+          "description": "With UN Global Platform",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://portwatch.imf.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "featureserver",
+          "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0",
+          "type": "application/json",
+          "title": "Ports FeatureServer (2,071 points)"
+        }
+      ],
+      "license_class": "link-only"
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "UN/LOCODE (UNECE)",
+      "url": "https://unlocode.unece.org/",
+      "verdict": "deferred",
+      "reason": "License unclear (site terms forbid redistribution; footer says CC BY 4.0); coordinates are degree-minute text and often empty; WPI and PortWatch already carry LOCODE."
+    },
+    {
+      "name": "WPI mirrors (Kaggle, HDX, GeoDataViewer)",
+      "url": "https://data.humdata.org/dataset/world-port-index",
+      "verdict": "rejected",
+      "reason": "Stale third-party copies of the NGA source."
+    }
+  ]
+}

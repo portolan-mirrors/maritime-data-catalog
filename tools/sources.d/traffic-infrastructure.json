@@ -1,0 +1,461 @@
+{
+  "collections": [
+    {
+      "id": "boem-gom-platforms",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as near an offshore platform (Gulf of Mexico)",
+      "geometry": "point",
+      "source_cache": "sources/boem-gom-platforms/",
+      "source_name": "BOEM/BSEE Gulf of Mexico platforms",
+      "source_page": "https://www.data.boem.gov/Main/Mapping.aspx",
+      "license": "other",
+      "license_title": "US Government work, no proprietary rights",
+      "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+      "license_note": "\"The data was developed within the U.S. Government and has no proprietary rights attached.\" NAD27 coordinates: reproject. Not for navigation.",
+      "attribution": "BSEE/BOEM Data Center",
+      "citation": "BSEE/BOEM. Oil and Gas Platforms, Gulf of America OCS. data.boem.gov",
+      "release": "monthly; file modified 2026-12-01",
+      "providers": [
+        {
+          "name": "BSEE / BOEM",
+          "description": "Data Center",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.data.boem.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "gdb",
+          "href": "https://www.data.boem.gov/Mapping/Files/Platforms.gdb.zip",
+          "type": "application/zip",
+          "title": "Platforms.gdb.zip"
+        },
+        {
+          "key": "metadata",
+          "href": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+          "type": "text/html",
+          "title": "Metadata"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "boem-gom-pipelines",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as near an offshore pipeline (Gulf of Mexico)",
+      "geometry": "line",
+      "source_cache": "sources/boem-gom-pipelines/",
+      "source_name": "BOEM/BSEE Gulf of Mexico pipelines",
+      "source_page": "https://www.data.boem.gov/Main/Mapping.aspx",
+      "license": "other",
+      "license_title": "US Government work, no proprietary rights",
+      "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
+      "license_note": "US Government work; NAD27 likely as for platforms (UNVERIFIED for pipelines). Not for navigation.",
+      "attribution": "BSEE/BOEM Data Center",
+      "citation": "BSEE/BOEM. Pipelines, Gulf of America OCS. data.boem.gov",
+      "release": "file modified 2026-12-01",
+      "providers": [
+        {
+          "name": "BSEE / BOEM",
+          "description": "Data Center",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.data.boem.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "gdb",
+          "href": "https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip",
+          "type": "application/zip",
+          "title": "Pipelines.gdb.zip"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "noaa-shipping-fairways-lanes",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 1,
+      "join_role": "label point as in a US fairway, traffic lane or zone",
+      "geometry": "polygon",
+      "source_cache": "sources/noaa-shipping-fairways-lanes/",
+      "source_name": "NOAA Shipping Fairways, Lanes, and Zones for US waters",
+      "source_page": "https://www.fisheries.noaa.gov/inport/item/39986",
+      "license": "other",
+      "license_title": "US Government work; use constraint: coastal and ocean use planning, not for navigation",
+      "license_url": "https://www.fisheries.noaa.gov/inport/item/39986",
+      "license_note": "No license field in InPort; access constraints none. Zip dated 2020-11-09 vs weekly maintenance in record: compare with REST layers.",
+      "attribution": "NOAA Office of Coast Survey; MarineCadastre.gov",
+      "citation": "NOAA Office of Coast Survey. Shipping Fairways, Lanes, and Zones for US waters.",
+      "release": "zip 2020-11-09; record updated 2026-03-04",
+      "providers": [
+        {
+          "name": "NOAA Office of Coast Survey",
+          "description": "Producer",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://nauticalcharts.noaa.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "zip",
+          "href": "https://encdirect.noaa.gov/theme_layers/data/shipping_lanes/shippinglanes.zip",
+          "type": "application/zip",
+          "title": "shippinglanes.zip"
+        },
+        {
+          "key": "rest",
+          "href": "https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer",
+          "type": "application/json",
+          "title": "ArcGIS REST"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "emodnet-wind-farms",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as inside or near a European offshore wind farm",
+      "geometry": "polygon",
+      "source_cache": "sources/emodnet-wind-farms/",
+      "source_name": "EMODnet Human Activities: Wind Farms",
+      "source_page": "https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Record states Creative Commons CC-BY 4.0 and \"No limitations on public access\". Data originator CETMAR.",
+      "attribution": "EMODnet Human Activities, CETMAR (CC BY 4.0)",
+      "citation": "EMODnet Human Activities, Energy, Wind Farms (EMODnet_HA_Energy_WindFarms_20260710), CETMAR.",
+      "release": "2026-07 (annual)",
+      "providers": [
+        {
+          "name": "CETMAR / EMODnet",
+          "description": "EMODnet Human Activities",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://emodnet.ec.europa.eu/en/human-activities"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wfs-points",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&outputFormat=application/json",
+          "type": "application/geo+json",
+          "title": "windfarms (points)"
+        },
+        {
+          "key": "wfs-polygons",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarmspoly&outputFormat=application/json",
+          "type": "application/geo+json",
+          "title": "windfarmspoly"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "emodnet-oil-gas-installations",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as near a European offshore oil and gas installation",
+      "geometry": "point",
+      "source_cache": "sources/emodnet-oil-gas-installations/",
+      "source_name": "EMODnet Human Activities: Offshore Installations",
+      "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "License of this record not individually read (UNVERIFIED); portal says data are free of restrictions. Wind farms record is CC-BY 4.0.",
+      "attribution": "EMODnet Human Activities, Cogea",
+      "citation": "EMODnet Human Activities, Offshore Installations, Cogea.",
+      "release": "annual",
+      "providers": [
+        {
+          "name": "Cogea / EMODnet",
+          "description": "EMODnet Human Activities",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://emodnet.ec.europa.eu/en/human-activities"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:platforms&outputFormat=application/json",
+          "type": "application/geo+json",
+          "title": "platforms"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "worldbank-shipping-traffic-density",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 2,
+      "join_role": "sample vessel traffic density at a point (shipping lane proxy)",
+      "geometry": "raster",
+      "source_cache": "sources/worldbank-shipping-traffic-density/",
+      "source_name": "World Bank Global Shipping Traffic Density",
+      "source_page": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Zenodo record 16894236 lists cc-by-4.0. Data 2015 to Feb 2021 (UNVERIFIED).",
+      "attribution": "World Bank; Cerdeiro et al. (IMF, 2020)",
+      "citation": "Cerdeiro, Komaromi, Liu, Saeed (2020). World Seaborne Trade in Real Time. IMF WP 20/57; World Bank Global Shipping Traffic Density.",
+      "release": "v5, 2021-05-03",
+      "providers": [
+        {
+          "name": "World Bank",
+          "description": "Data Catalog",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://datacatalog.worldbank.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "zenodo",
+          "href": "https://zenodo.org/records/16894236",
+          "type": "text/html",
+          "title": "Zenodo record (shipdensity_global.zip, 535 MB)"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "osm-offshore-platforms",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as near a mapped offshore platform",
+      "geometry": "point",
+      "source_cache": "sources/osm-offshore-platforms/",
+      "source_name": "OSM man_made=offshore_platform, seamark:type=platform",
+      "source_page": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Keep in openstreetmap group.",
+      "attribution": "(c) OpenStreetMap contributors, ODbL",
+      "citation": "OpenStreetMap contributors. Planet extract <date>.",
+      "release": "planet extract date",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "OSMF",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "planet",
+          "href": "https://planet.openstreetmap.org/pbf/",
+          "type": "application/octet-stream",
+          "title": "Planet PBF"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "osm-traffic-separation",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as in a mapped traffic separation scheme",
+      "geometry": "polygon",
+      "source_cache": "sources/osm-traffic-separation/",
+      "source_name": "OSM seamark:type=separation_zone|lane|line|boundary",
+      "source_page": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Keep in openstreetmap group. Coverage patchy.",
+      "attribution": "(c) OpenStreetMap contributors, ODbL",
+      "citation": "OpenStreetMap contributors. Planet extract <date>.",
+      "release": "planet extract date",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "OSMF",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "planet",
+          "href": "https://planet.openstreetmap.org/pbf/",
+          "type": "application/octet-stream",
+          "title": "Planet PBF"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "gfw-fixed-infrastructure",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "join_role": "label point as near detected offshore oil or wind structure",
+      "geometry": "point",
+      "source_cache": "sources/gfw-fixed-infrastructure/",
+      "source_name": "Global Fishing Watch fixed infrastructure (Paolo et al. 2024)",
+      "source_page": "https://globalfishingwatch.org/platform-update/2024-june-data-download-portal-global-dataset-release-fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2/",
+      "license": "CC-BY-NC-4.0",
+      "license_title": "CC BY-NC 4.0 (UNVERIFIED; OpenEPI mirror only)",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "license_note": "No license on the GFW release page. Read portal terms before mirroring. Check July 2026 SAR status.",
+      "attribution": "Global Fishing Watch",
+      "citation": "Paolo, F.S. et al. (2024). Satellite mapping reveals extensive industrial activity at sea. Nature.",
+      "release": "v1.1; monthly",
+      "providers": [
+        {
+          "name": "Global Fishing Watch",
+          "description": "Producer",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://globalfishingwatch.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "portal",
+          "href": "https://globalfishingwatch.org/data-download/datasets/public-fixed-infrastructure-filtered:latest",
+          "type": "text/html",
+          "title": "Data Download Portal"
+        }
+      ],
+      "license_class": "noncommercial"
+    },
+    {
+      "id": "gem-offshore-wind-and-fields-link",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 3,
+      "join_role": "none here: use sibling catalog collections wind and oil-gas-extraction",
+      "geometry": "none",
+      "source_cache": "sources/gem-offshore-wind-and-fields-link/",
+      "source_name": "GEM trackers (mirrored by sibling catalog)",
+      "source_page": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Do not copy. Link to sibling catalog collections renewables-and-other-power/wind and oil-and-gas/oil-gas-extraction (both CC-BY-4.0).",
+      "attribution": "Global Energy Monitor (CC BY 4.0)",
+      "citation": "Global Energy Monitor, Global Wind Power Tracker, February 2026 release; Global Oil and Gas Extraction Tracker, March 2026 release.",
+      "release": "Feb 2026 / Mar 2026",
+      "providers": [
+        {
+          "name": "Global Energy Monitor",
+          "description": "Producer",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://globalenergymonitor.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "sibling-wind",
+          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+          "type": "text/html",
+          "title": "Sibling catalog on Source Cooperative"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+          "title": "portolan-mirrors/global-energy-monitor-catalog"
+        }
+      ],
+      "license_class": "link-only"
+    },
+    {
+      "id": "imf-portwatch-chokepoints",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 3,
+      "join_role": "none (metadata only)",
+      "geometry": "none",
+      "source_cache": "sources/imf-portwatch-chokepoints/",
+      "source_name": "IMF PortWatch chokepoints",
+      "source_page": "https://portwatch.imf.org/",
+      "license": "other",
+      "license_title": "IMF Copyright and Usage terms",
+      "license_url": "https://www.imf.org/en/about/copyright-and-terms",
+      "license_note": "Ports-item wording: \"Permission is required to copy or download IMF Content in any systematic way...\". Chokepoint item not read separately.",
+      "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
+      "citation": "IMF PortWatch, UN Global Platform.",
+      "release": "weekly",
+      "providers": [
+        {
+          "name": "IMF PortWatch",
+          "description": "With UN Global Platform",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://portwatch.imf.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "featureserver",
+          "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0",
+          "type": "application/json",
+          "title": "Chokepoints FeatureServer (28 points)"
+        }
+      ],
+      "license_class": "link-only"
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "EMODnet vessel density (routedensity_01)",
+      "url": "https://ows.emodnet-humanactivities.eu/wms",
+      "verdict": "rejected",
+      "reason": "Europe only, WMS raster, input data and license unread; World Bank density is global."
+    },
+    {
+      "name": "IMO traffic separation schemes",
+      "url": "https://www.imo.org/",
+      "verdict": "rejected",
+      "reason": "No open global dataset found; OSM seamark tags are the approximation."
+    }
+  ]
+}
