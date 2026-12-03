@@ -9,15 +9,26 @@ with AIS vessel positions and satellite ship detections.
 Planned home: **source.coop/portolan-mirrors/maritime-data-catalog**. Not
 built or published yet; see [docs/HANDOFF.md](docs/HANDOFF.md).
 
-| Subcatalog | What it holds | License |
-|---|---|---|
-| `marineregions/` | EEZ, territorial seas, contiguous zones, internal waters, high seas from [Marine Regions](https://www.marineregions.org/) | CC BY 4.0 |
-| `openstreetmap/` | water polygons, harbours, platforms, cables, protected areas | ODbL |
-| `public-domain/` | NGA World Port Index and piracy reports, NOAA/BOEM MarineCadastre | public domain |
-| `open/` | FAO fishing areas, World Bank shipping density, EMODnet, GEBCO | per source |
-| `noncommercial/` | TeleGeography submarine cables, IHO sea areas | CC BY-NC(-SA) |
-| `link-only/` | WDPA and other sources that forbid redistribution: metadata and links only | n/a |
-| `derived/` | one flat maritime-zones lookup for point-in-polygon joins | inherits inputs |
+| Subcatalog | What it holds |
+|---|---|
+| `maritime-zones/` | EEZ, territorial seas, contiguous zones, internal waters, high seas, sea areas |
+| `protected-areas/` | marine protected areas |
+| `ports/` | ports, harbours, anchorages |
+| `infrastructure/` | offshore platforms, wind farms, oil and gas, submarine cables |
+| `shipping-traffic/` | traffic density, fairways and separation schemes, chokepoints |
+| `maritime-security/` | piracy incidents, high-risk areas |
+| `fisheries/` | FAO fishing areas, RFMO and ICES areas |
+| `coast-bathymetry/` | water and land polygons, distance to shore, bathymetry |
+| `derived/` | one flat maritime-zones lookup for point-in-polygon joins |
+
+## Licenses differ by collection
+
+The sources range from public domain to non-commercial. Some sources forbid
+redistribution: their collections hold metadata and links only, no data.
+Each collection is marked `open`, `share-alike` (ODbL), `noncommercial` or
+`link-only`, and its README opens with the producer's license. Check it
+before you use the data. After the first build, the catalog root lists every
+collection with its license.
 
 ## Layout
 

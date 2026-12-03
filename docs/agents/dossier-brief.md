@@ -23,15 +23,14 @@ format, license text (quote the exact wording + URL), attribution wording, caden
   subdivide large polygons for join speed), proposed collection id(s) and group, open questions.
 - Plain, direct English. No marketing. Keep each dossier under ~250 lines.
 
-## Groups (subcatalogs, split by license; a collection's STAC id is <group>/<id>)
-- marineregions  — VLIZ Marine Regions products (CC BY 4.0; NC-SA ones go to noncommercial)
-- openstreetmap  — OSM-derived (ODbL); never mix ODbL into other groups except derived
-- public-domain  — US Gov works (NGA, NOAA, BOEM, MarineCadastre)
-- open           — CC BY / CC0 / similar from other producers (FAO, World Bank, EMODnet, GEM, GEBCO...)
-- noncommercial  — CC BY-NC / CC BY-NC-SA data we mirror with clear notices (TeleGeography, IHO, GFW)
-- link-only      — terms forbid redistribution: metadata-only collection, source-role links upstream,
-                   no data assets; README names the open alternative
-- derived        — built in this repo from others (e.g. combined region lookup, distance to port)
+## Groups (subcatalogs, split by THEME; a collection's STAC id is <group>/<id>)
+maritime-zones, protected-areas, ports, infrastructure (platforms, wind, oil & gas, cables),
+shipping-traffic (density, lanes, TSS, chokepoints), maritime-security, fisheries,
+coast-bathymetry, derived. The collection id names the source (osm-harbours, nga-world-port-index).
+
+Every collection entry also has "license_class": "open" (PD/CC0/CC BY), "share-alike" (ODbL,
+CC BY-SA), "noncommercial" (any NC), or "link-only" (terms forbid redistribution: metadata only,
+source-role links upstream, no data; README names the open alternative).
 
 ## Registry: tools/sources.d/<theme>.json
 {"collections": [...], "assessed_sources": [...]} — one collection entry per proposed collection:

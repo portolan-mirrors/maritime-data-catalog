@@ -14,7 +14,7 @@ and rename, rather than writing new ones:
 |---|---|---|
 | `tools/aircommon.py` | `tools/marcommon.py` | catalog id, bucket prefix, providers (host), `TILING_DEFAULTS` |
 | `tools/eunat.py`, `tools/style_sheet.py`, `tools/icons.py`, `tools/thumbnail.py` | same names | glyphs and palettes for maritime themes |
-| `tools/make_catalog.py` | same | groups from AGENTS.md; root "Which collection do I want?" table; `link-only` handling |
+| `tools/make_catalog.py` | same | theme groups from AGENTS.md; root "Which collection do I want?" table; root and group **Licenses** tables from `license_class`; `link-only` handling |
 | `tools/publish.py`, `tools/upload_data.py`, `tools/prune_bucket.py`, `tools/check_sync.py` | same | prefix; add `.tif` to the upload allow-list for COGs |
 | `tools/osmcommon.py` | same | maritime tag filters |
 | `tools/build_all.sh` | same | list of builders |

@@ -57,10 +57,10 @@ ProtectedSeas MPAs, OSM protected areas, US MarineCadastre layers
 
 **Tier 3: restricted or hard.**
 
-- `noncommercial/`: TeleGeography cables and landing points
+- `noncommercial` class: TeleGeography cables and landing points
   (CC BY-NC-SA 3.0), IHO sea areas (CC BY-NC-SA 4.0), GFW anchorages and
   offshore infrastructure (CC BY-NC 4.0, login).
-- `link-only/`: WDPA/WDOECM, MPAtlas, IMB Piracy Reporting Centre, IMF
+- `link-only` class: WDPA/WDOECM, MPAtlas, IMB Piracy Reporting Centre, IMF
   PortWatch, ISA contract areas.
 - Hand-digitized: UKMTO/JWC high-risk areas (text and PDF only).
 
@@ -75,10 +75,10 @@ before building any GEM tracker, and link to it instead of copying.
 1. **VLIZ rehosting.** Marine Regions data is CC BY 4.0, but the disclaimer
    (https://www.marineregions.org/disclaimer.php) asks that it not be made
    downloadable elsewhere. Ask info@marineregions.org for permission to
-   mirror. Until then, build the `marineregions/` collections but do not
+   mirror. Until then, build the Marine Regions collections but do not
    upload their data, or publish them as link-only.
-2. **Non-commercial data.** The decision so far: mirror CC BY-NC(-SA) data in
-   `noncommercial/` with clear notices; link-only for no-redistribution
+2. **Non-commercial data.** The decision so far: mirror CC BY-NC(-SA) data, marked
+   `noncommercial` with clear notices; link-only for no-redistribution
    terms. Confirm per source when the GFW and TeleGeography builders are
    written (GFW needs an account and token).
 3. **Piracy and high-risk areas.** ASAM may be gone from the NGA API; IMB

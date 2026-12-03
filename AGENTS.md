@@ -79,33 +79,53 @@ gates. Do not invent new tooling where the sibling has it; copy and rename
 (see the brief). Its `AGENTS.md` sections "Generated files", "Builders" and
 "Publishing" apply here unchanged unless this file says otherwise.
 
-### Catalog shape: subcatalogs by license
+### Catalog shape: subcatalogs by theme, licenses up front
 
-Groups split by license, because the sources range from public domain to
-non-commercial. A collection lives at `catalog/<group>/<id>/` and its STAC
-id is `<group>/<id>`.
+Groups split by **what the data is**, because a reader navigates by theme
+("I need ports"), not by license. A collection lives at
+`catalog/<group>/<id>/` and its STAC id is `<group>/<id>`. The collection id
+names the source (`nga-world-port-index`, `osm-harbours`, `wdpa-marine`), so
+several sources for one theme sit side by side and the reader compares them.
 
-| Group | Holds | License |
-|---|---|---|
-| `marineregions` | VLIZ Marine Regions boundaries (EEZ, 12/24 nm, internal waters, high seas, ECS, ECAs) | CC BY 4.0 |
-| `openstreetmap` | OSM water polygons, harbours, platforms, cables, protected areas, seamarks | ODbL |
-| `public-domain` | US Government works: NGA World Port Index and ASAM, NOAA/BOEM MarineCadastre | public domain |
-| `open` | other open producers: FAO, World Bank, EMODnet, GEBCO, Natural Earth | CC BY or similar, per source |
-| `noncommercial` | data mirrored under NC terms: TeleGeography cables, IHO sea areas, GFW | CC BY-NC(-SA), per source |
-| `link-only` | sources whose terms forbid redistribution: WDPA, MPAtlas, IMB | metadata only, no data |
-| `derived` | built here from the others: region lookup, distance rasters | inherits inputs |
+| Group | Holds |
+|---|---|
+| `maritime-zones` | EEZ, territorial seas, contiguous zones, internal and archipelagic waters, high seas, ECS, IHO sea areas, ECAs, Longhurst, ecoregions |
+| `protected-areas` | MPAs: WDPA (link-only), ProtectedSeas, OSM, regional sets |
+| `ports` | ports, harbours, anchorages, UN/LOCODE |
+| `infrastructure` | offshore platforms, wind farms, oil and gas, submarine cables and landing points, pipelines |
+| `shipping-traffic` | traffic density rasters, fairways, traffic separation schemes, chokepoints |
+| `maritime-security` | piracy and armed robbery incidents, high-risk and listed areas |
+| `fisheries` | FAO fishing areas, RFMO and ICES areas, fishing effort |
+| `coast-bathymetry` | water and land polygons, coastlines, distance to shore, bathymetry, undersea feature names |
+| `derived` | built here from the others: the maritime-zones lookup, distance rasters |
 
-Rules:
+### Licenses: prominent, not structural
 
-- Never mix an ODbL input into a collection outside `openstreetmap/` or
-  `derived/`. Every derived collection states the licenses it inherits, and
-  a derived collection with an NC input is itself NC.
-- `noncommercial/` collections say so in the first line of the
-  description and README, with the producer's exact license wording and URL.
-- `link-only/` collections carry no data assets. They hold the metadata, a
+The sources range from public domain to non-commercial to "do not
+redistribute". Readers must see that before they use a collection, so:
+
+- Every registry entry has a `license_class`: `open` (public domain, CC0,
+  CC BY), `share-alike` (ODbL, CC BY-SA), `noncommercial` (any NC term), or
+  `link-only` (terms forbid redistribution).
+- The root README and description carry a **Licenses** section: what the
+  four classes mean, and a table of every collection with its group,
+  license and class. `tools/make_catalog.py` generates it from the registry.
+  Each group README carries the same table filtered to its collections.
+- A collection's README and description open with a license line in the
+  producer's words, with the URL. `noncommercial` and `link-only`
+  collections put a bold notice first; `share-alike` ones state the
+  share-alike obligation.
+- Add a STAC keyword per class (`license:open`, `license:share-alike`,
+  `license:noncommercial`, `license:link-only`) so a browser or agent can
+  filter on it.
+- `link-only` collections carry no data assets. They hold the metadata, a
   `source`-role link to the producer's download page, the terms that forbid
-  mirroring, and the open alternative in this catalog. Never download their
-  data into `staging/publish/`.
+  mirroring, and a `related` link to the open alternative in this catalog.
+  Never download their data into `staging/publish/`.
+- Derived collections list every input license and take the most
+  restrictive class of their inputs (an ODbL input makes it share-alike,
+  an NC input makes it noncommercial). Keep NC inputs out of
+  `maritime-zones-lookup` so the featured layer stays usable by anyone.
 - Some sources ask that data not be rehosted even where the license allows
   it (VLIZ Marine Regions). Respect the open decision in HANDOFF; do not
   publish such data until the maintainer records the answer there.
