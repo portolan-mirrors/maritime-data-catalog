@@ -1,0 +1,137 @@
+{
+  "version": 8,
+  "name": "NOAA charted wrecks and obstructions by charted depth",
+  "metadata": {
+    "portolan:collection": "infrastructure/noaa-wrecks-obstructions"
+  },
+  "sources": {
+    "noaa-wrecks-obstructions": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-wrecks-obstructions.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, ENC Direct to GIS (US Government work, public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "depth",
+      "type": "circle",
+      "source": "noaa-wrecks-obstructions",
+      "source-layer": "noaa-wrecks-obstructions",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "value_of_sounding_m"
+          ],
+          "#6e2a0f",
+          0,
+          "#8a3614",
+          5,
+          "#b2491f",
+          10,
+          "#d2722f",
+          20,
+          "#e8a373",
+          50,
+          "#f6d5bd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.0,
+          8,
+          3.0,
+          12,
+          4.5,
+          14,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "value_of_sounding_m"
+          ],
+          "rgba(255,255,255,0.85)",
+          0,
+          "rgba(255,255,255,0.85)",
+          5,
+          "rgba(255,255,255,0.85)",
+          10,
+          "rgba(20,20,20,0.6)",
+          20,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "value_of_sounding_m"
+      ]
+    },
+    {
+      "id": "no-depth",
+      "type": "circle",
+      "source": "noaa-wrecks-obstructions",
+      "source-layer": "noaa-wrecks-obstructions",
+      "paint": {
+        "circle-color": "#9aa0a6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.0,
+          8,
+          3.0,
+          12,
+          4.5,
+          14,
+          6.0
+        ],
+        "circle-opacity": 0.85
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "value_of_sounding_m"
+        ]
+      ]
+    }
+  ]
+}

@@ -38,6 +38,12 @@
           "#5d4a86",
           "commercial",
           "#d2691e",
+          "temporary",
+          "#b8956b",
+          "restricted",
+          "#6b3410",
+          "small craft",
+          "#f0d9a0",
           "#b9b2a4"
         ],
         "fill-opacity": 0.85
@@ -69,6 +75,12 @@
           "#5d4a86",
           "commercial",
           "#d2691e",
+          "temporary",
+          "#b8956b",
+          "restricted",
+          "#6b3410",
+          "small craft",
+          "#f0d9a0",
           "#b9b2a4"
         ],
         "line-width": [
@@ -114,6 +126,12 @@
           "#5d4a86",
           "commercial",
           "#d2691e",
+          "temporary",
+          "#b8956b",
+          "restricted",
+          "#6b3410",
+          "small craft",
+          "#f0d9a0",
           "#b9b2a4"
         ],
         "circle-radius": [
@@ -151,6 +169,12 @@
           "naval",
           "rgba(255,255,255,0.85)",
           "commercial",
+          "rgba(20,20,20,0.6)",
+          "temporary",
+          "rgba(20,20,20,0.6)",
+          "restricted",
+          "rgba(255,255,255,0.85)",
+          "small craft",
           "rgba(20,20,20,0.6)",
           "rgba(20,20,20,0.6)"
         ],

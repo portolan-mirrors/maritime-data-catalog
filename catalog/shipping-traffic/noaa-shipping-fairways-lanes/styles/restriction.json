@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "US shipping fairways and lanes by what the zone asks of a vessel",
+  "metadata": {
+    "portolan:collection": "shipping-traffic/noaa-shipping-fairways-lanes"
+  },
+  "sources": {
+    "noaa-shipping-fairways-lanes": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-shipping-fairways-lanes.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, Shipping Fairways, Lanes, and Zones for US waters"
+    }
+  },
+  "layers": [
+    {
+      "id": "restriction",
+      "type": "fill",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "restriction_class"
+          ],
+          "directional traffic lane",
+          "#a62c6b",
+          "traffic separation zone",
+          "#5e1640",
+          "navigate with caution",
+          "#d45a97",
+          "fairway: structures prohibited",
+          "#c74da0",
+          "recommended route",
+          "#e58fc0",
+          "avoid or keep out",
+          "#8c2f3f",
+          "environmentally sensitive",
+          "#2f7f6f",
+          "speed restriction",
+          "#6b4fa0",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "restriction-outline",
+      "type": "line",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "restriction_class"
+          ],
+          "directional traffic lane",
+          "#a62c6b",
+          "traffic separation zone",
+          "#5e1640",
+          "navigate with caution",
+          "#d45a97",
+          "fairway: structures prohibited",
+          "#c74da0",
+          "recommended route",
+          "#e58fc0",
+          "avoid or keep out",
+          "#8c2f3f",
+          "environmentally sensitive",
+          "#2f7f6f",
+          "speed restriction",
+          "#6b4fa0",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "restriction-dot",
+      "type": "circle",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "restriction_class"
+          ],
+          "directional traffic lane",
+          "#a62c6b",
+          "traffic separation zone",
+          "#5e1640",
+          "navigate with caution",
+          "#d45a97",
+          "fairway: structures prohibited",
+          "#c74da0",
+          "recommended route",
+          "#e58fc0",
+          "avoid or keep out",
+          "#8c2f3f",
+          "environmentally sensitive",
+          "#2f7f6f",
+          "speed restriction",
+          "#6b4fa0",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "restriction_class"
+          ],
+          "directional traffic lane",
+          "rgba(255,255,255,0.85)",
+          "traffic separation zone",
+          "rgba(255,255,255,0.85)",
+          "navigate with caution",
+          "rgba(20,20,20,0.6)",
+          "fairway: structures prohibited",
+          "rgba(20,20,20,0.6)",
+          "recommended route",
+          "rgba(20,20,20,0.6)",
+          "avoid or keep out",
+          "rgba(255,255,255,0.85)",
+          "environmentally sensitive",
+          "rgba(255,255,255,0.85)",
+          "speed restriction",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

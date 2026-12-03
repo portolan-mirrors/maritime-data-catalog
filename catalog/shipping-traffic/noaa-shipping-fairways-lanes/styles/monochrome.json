@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "US shipping fairways and lanes, single colour",
+  "metadata": {
+    "portolan:collection": "shipping-traffic/noaa-shipping-fairways-lanes"
+  },
+  "sources": {
+    "noaa-shipping-fairways-lanes": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-shipping-fairways-lanes.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, Shipping Fairways, Lanes, and Zones for US waters"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "fill-color": "#a62c6b",
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "line-color": "#a62c6b",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "circle-color": "#a62c6b",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.7
+      }
+    }
+  ]
+}

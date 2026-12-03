@@ -1,0 +1,524 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "infrastructure/noaa-wrecks-obstructions",
+  "title": "Charted wrecks and obstructions in US waters (NOAA ENC Direct)",
+  "description": "72,445 charted wreck and obstruction points in United States waters, read from NOAA Office of Coast Survey's [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/) service: 17,871 wrecks and 54,574 obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, and the coded ones (category of wreck, water level effect, quality and technique of sounding, vertical datum) are decoded into companion `*_desc` columns from [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf). The point is the hazard flag for a vessel position: a track that slows, stops or diverts beside a charted wreck usually has a reason. **Not for navigation** — use the official ENC. A usage band is a scale range, not an area, so one physical wreck charted at several scales appears once per band: [see the agent guide](AGENTS.md) for the dedupe recipe. [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/70439) · [license and disclaimer](https://nauticalcharts.noaa.gov/data/data-licensing.html).",
+  "license": "CC0-1.0",
+  "keywords": [
+    "wrecks",
+    "obstructions",
+    "hazards to navigation",
+    "ENC",
+    "S-57",
+    "NOAA",
+    "Office of Coast Survey",
+    "United States",
+    "points",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NOAA Office of Coast Survey",
+      "description": "Charts the wrecks and obstructions and serves them through ENC Direct to GIS.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://nauticalcharts.noaa.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NOAA Office of Coast Survey, ENC Direct to GIS",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.945602,
+          -64.780899,
+          179.92819,
+          73.97292
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1907-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:05:45Z",
+  "assets": {
+    "data": {
+      "href": "./noaa-wrecks-obstructions.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Charted wrecks and obstructions, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3064404,
+      "file:checksum": "1220a746817da3f258c594a6fbdac0ef150df2aa79e331c3a51bb3a3344875083516",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 72445
+    },
+    "pmtiles": {
+      "href": "./noaa-wrecks-obstructions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Charted wrecks and obstructions, PMTiles (layer: noaa-wrecks-obstructions)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 18545757,
+      "file:checksum": "1220d936c06933038c57fd8939248d4b987bcb999bbc9fe53b1f6753f0d7362e5b67",
+      "pmtiles:layers": [
+        "noaa-wrecks-obstructions"
+      ]
+    },
+    "style-feature-type": {
+      "href": "./styles/feature-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Wreck or obstruction",
+      "description": "Dark red for wrecks, orange for obstructions: the two ENC object classes this collection holds (S-57 WRECKS and OBSTRN).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1736,
+      "file:checksum": "12205a0549f59865ff05471f168e7e66db35d46333b6e772f70bef6d9336418dbde3"
+    },
+    "style-water-level": {
+      "href": "./styles/water-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Water level effect",
+      "description": "Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, always-dry ones palest. The practical hazard reading — an awash wreck threatens any hull.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2148,
+      "file:checksum": "122090c09e47bebfeaec34b258d5ac0cb8f40bf107e70dac6bfdc011881be08a8b28"
+    },
+    "style-usage-band": {
+      "href": "./styles/usage-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "ENC usage band",
+      "description": "Pale to dark by the chart scale band the feature is charted in, overview through berthing. Shows the scale duplication described in the README.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2122,
+      "file:checksum": "1220256e9dc0f01e016f187796eb6090b33f21d9aaa76e3f6fdb06cf7982f2787fab"
+    },
+    "style-sounding-depth": {
+      "href": "./styles/sounding-depth.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Charted depth over the feature",
+      "description": "Stepped colour by `value_of_sounding_m`: under 0 m (drying), 0-5, 5-10, 10-20, 20-50 and over 50 m. Rows with no charted depth are grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2678,
+      "file:checksum": "122001a5602f62583b9496777d8374ad369b0e348053343024690d4d375b0d6c0f6e"
+    },
+    "style-source-age": {
+      "href": "./styles/source-age.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Age of the charted source",
+      "description": "Stepped colour by `source_year`, the year of the chart or report the feature was charted from: before 1900, 1900-1949, 1950-1979, 1980-1999, 2000-2014 and 2015 or later. Rows with no source year are grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2686,
+      "file:checksum": "12207b027ac050b3296345774088dc3d61017f8755540d6bf908ee762ac3850019c9"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every point in one rust tone, small radius: a plain overlay for use under another layer. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 951,
+      "file:checksum": "1220c28ecb48160584d0a93c8aac46bbede213d37d607072ef6e3a5d041e5a76f877"
+    },
+    "rest": {
+      "href": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect",
+      "type": "text/html",
+      "title": "ENC Direct to GIS ArcGIS REST services (one MapServer per S-57 usage band; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    },
+    "enc-direct": {
+      "href": "https://nauticalcharts.noaa.gov/learn/encdirect/",
+      "type": "text/html",
+      "title": "ENC Direct to GIS, NOAA's guide to the service",
+      "roles": [
+        "source"
+      ]
+    },
+    "inport": {
+      "href": "https://www.fisheries.noaa.gov/inport/item/70439",
+      "type": "text/html",
+      "title": "InPort metadata record 70439, Wrecks and Obstructions",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Offshore infrastructure"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-wrecks-obstructions/collection.json",
+      "type": "application/json",
+      "title": "Charted wrecks and obstructions in US waters (NOAA ENC Direct)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/noaa-wrecks-obstructions.png",
+      "type": "image/png",
+      "title": "Charted wrecks and obstructions in US waters (NOAA ENC Direct) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html",
+      "type": "text/html",
+      "title": "NOAA ENC Direct to GIS, charted wrecks and obstructions (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://nauticalcharts.noaa.gov/data/data-licensing.html",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal Public Domain Dedication, per NOAA Office of Coast Survey data licensing"
+    },
+    {
+      "rel": "about",
+      "href": "https://www.fisheries.noaa.gov/inport/item/70439",
+      "type": "text/html",
+      "title": "InPort metadata record 70439"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf",
+      "type": "application/pdf",
+      "title": "IHO S-57 Appendix A, the object and attribute catalogue the columns are decoded from"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./noaa-wrecks-obstructions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Charted wrecks and obstructions, PMTiles (layer: noaa-wrecks-obstructions)",
+      "pmtiles:layers": [
+        "noaa-wrecks-obstructions"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-wrecks-obstructions/collection.json",
+      "type": "text/html",
+      "title": "Charted wrecks and obstructions in US waters (NOAA ENC Direct) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 72445,
+  "table:columns": [
+    {
+      "name": "enc_feature_id",
+      "type": "string",
+      "description": "Derived. Stable key for a row: `<usage_band>-<feature_type>-<objectid>`, for example `harbour-wreck-76666`. The service's own `OBJECTID` is unique only within one layer of one usage band, so it cannot be the key on its own. Use this column to join, and read the note on duplicates between usage bands in the [agent guide](AGENTS.md)."
+    },
+    {
+      "name": "feature_type",
+      "type": "string",
+      "description": "Derived. `wreck` when the row came from the band's `Wreck_point` layer, `obstruction` when it came from `Obstruction_point`. The two layers carry different attributes, so this says which of `cat_wreck` and `cat_obstruction` can be populated."
+    },
+    {
+      "name": "usage_band",
+      "type": "string",
+      "description": "Derived. The S-57 usage band of the ENC the feature is charted on, from the ENC Direct service it was read from: `overview`, `general`, `coastal`, `approach`, `harbour` or `berthing`. A band is a scale range, not an area: the same physical wreck can be charted in several bands and then appears once per band here."
+    },
+    {
+      "name": "usage_band_number",
+      "type": "int32",
+      "description": "Derived. The usage band as the number S-57 gives it: 1 overview, 2 general, 3 coastal, 4 approach, 5 harbour, 6 berthing. Larger means a larger-scale (more detailed) chart."
+    },
+    {
+      "name": "objectid",
+      "type": "int64",
+      "description": "Source column `OBJECTID`, the ArcGIS object id in the layer the row was read from. Unique within a usage band and feature type only; see `enc_feature_id`."
+    },
+    {
+      "name": "objl",
+      "type": "int32",
+      "description": "Source column `OBJL`, the numeric S-57 object class of the charted feature: 159 for WRECKS, 86 for OBSTRN. Code list: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 1)."
+    },
+    {
+      "name": "objl_desc",
+      "type": "string",
+      "description": "Derived. `objl` decoded to the S-57 object class acronym and name: 86 = OBSTRN (Obstruction); 159 = WRECKS (Wreck)."
+    },
+    {
+      "name": "object_name",
+      "type": "string",
+      "description": "Source column `OBJNAM`, the S-57 attribute of the same name on the charted object. The individual name of the feature, for example a ship's name, where the chart carries one. Mostly empty: see the fill rates in the README. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "cat_wreck",
+      "type": "string",
+      "description": "Source column `CATWRK`, the S-57 attribute of the same name on the charted object. Category of wreck, as the service renders it in words. The service truncates the field at 30 characters, so values arrive clipped; `cat_wreck_desc` carries the full S-57 wording. Null on obstruction rows. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "cat_wreck_desc",
+      "type": "string",
+      "description": "Derived. The full S-57 CATWRK wording matching the clipped `cat_wreck` string, from the code list 1 = non-dangerous wreck, 2 = dangerous wreck, 3 = distributed remains of wreck, 4 = wreck showing mast/masts, 5 = wreck showing any portion of hull or superstructure ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). Matched by prefix; a value the list does not cover is passed through unchanged."
+    },
+    {
+      "name": "cat_obstruction",
+      "type": "string",
+      "description": "Source column `CATOBS`, the S-57 attribute of the same name on the charted object. Category of obstruction, as the service renders it in words (clipped at 25 characters). Null on wreck rows. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "cat_obstruction_desc",
+      "type": "string",
+      "description": "Derived. The full S-57 CATOBS wording matching the clipped `cat_obstruction` string, from the code list 1 = snag / stump, 2 = wellhead, 3 = diffuser, 4 = crib, 5 = fish haven, 6 = foul area, 7 = foul ground, 8 = ice boom, 9 = ground tackle ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). Matched by prefix; unmatched values are passed through unchanged."
+    },
+    {
+      "name": "water_level",
+      "type": "int32",
+      "description": "Source column `WATLEV`, the S-57 attribute of the same name on the charted object. Water level effect: the relationship of the feature to the water surface. Integer S-57 code; decoded in `water_level_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "water_level_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `watlev`, decoded from the S-57 code list 1 = partly submerged at high water, 2 = always dry, 3 = always under water/submerged, 4 = covers and uncovers, 5 = awash, 6 = subject to inundation or flooding ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). This is the single most useful hazard field: `always under water/submerged` is a hazard only to a deep-draft hull, `awash` and `partly submerged at high water` are hazards to any hull."
+    },
+    {
+      "name": "value_of_sounding_m",
+      "type": "double",
+      "description": "Source column `VALSOU`, the S-57 attribute of the same name on the charted object. Value of sounding: the charted depth over the feature, in metres, reduced to the vertical datum in `vertical_datum`. Null where the chart gives no depth. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "quality_of_sounding",
+      "type": "string",
+      "description": "Source column `QUASOU`, the S-57 attribute of the same name on the charted object. Quality of sounding measurement, as a comma-separated list of S-57 codes (the attribute is a list type, so a feature can carry several). Decoded in `quality_of_sounding_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "quality_of_sounding_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `quasou`, decoded from the S-57 code list 1 = depth known, 2 = depth unknown, 3 = doubtful sounding, 4 = unreliable sounding, 5 = no bottom found at value shown, 6 = least depth known, 7 = least depth unknown, safe clearance at value shown, 8 = value reported (not surveyed), 9 = value reported (not confirmed), 10 = maintained depth, 11 = not regularly maintained ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). Several codes are joined with '; '. Read this before trusting `value_of_sounding_m`: `depth unknown` and `doubtful sounding` are common."
+    },
+    {
+      "name": "technique_of_sounding",
+      "type": "string",
+      "description": "Source column `TECSOU`, the S-57 attribute of the same name on the charted object. Technique of sounding measurement, as a comma-separated list of S-57 codes. Decoded in `technique_of_sounding_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "technique_of_sounding_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `tecsou`, decoded from the S-57 code list 1 = found by echo-sounder, 2 = found by side scan sonar, 3 = found by multi-beam, 4 = found by diver, 5 = found by lead-line, 6 = swept by wire-drag, 7 = found by laser, 8 = swept by vertical acoustic system, 9 = found by electromagnetic sensor, 10 = photogrammetry, 11 = satellite imagery, 12 = found by levelling, 13 = swept by side-scan sonar, 14 = computer generated ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). How the depth over the feature was found or swept. Several codes are joined with '; '."
+    },
+    {
+      "name": "exposition_of_sounding",
+      "type": "int32",
+      "description": "Source column `EXPSOU`, the S-57 attribute of the same name on the charted object. Exposition of sounding: whether the sounding is within, shoaler than or deeper than the surrounding depth area. Decoded in `exposition_of_sounding_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "exposition_of_sounding_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `expsou`, decoded from the S-57 code list 1 = within the range of depth of the surrounding depth area, 2 = shoaler than range of depth of the surrounding depth area, 3 = deeper than range of depth of the surrounding depth area ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). "
+    },
+    {
+      "name": "sounding_accuracy_m",
+      "type": "double",
+      "description": "Source column `SOUACC`, the S-57 attribute of the same name on the charted object. Sounding accuracy: the best estimate of the accuracy of the depth in `value_of_sounding_m`, in metres. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "vertical_accuracy_m",
+      "type": "double",
+      "description": "Source column `VERACC`, the S-57 attribute of the same name on the charted object. Vertical accuracy: the best estimate of the accuracy of a vertical measurement, in metres. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "vertical_datum",
+      "type": "int32",
+      "description": "Source column `VERDAT`, the S-57 attribute of the same name on the charted object. Vertical datum the sounding is reduced to, as an S-57 code. Decoded in `vertical_datum_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "vertical_datum_desc",
+      "type": "string",
+      "description": "Derived. `vertical_datum` decoded from the 30-value S-57 VERDAT code list ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)); for US charts the common values are 12 = Mean lower low water and 25 = International Great Lakes Datum 1985."
+    },
+    {
+      "name": "vertical_length_m",
+      "type": "double",
+      "description": "Source column `VERLEN`, the S-57 attribute of the same name on the charted object. Vertical length: the length of the vertical extent of the feature, in metres. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "height_m",
+      "type": "double",
+      "description": "Source column `HEIGHT`, the S-57 attribute of the same name on the charted object. Height above the vertical datum, in metres, for a part of the feature that stands above water. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "radar_conspicuous",
+      "type": "int32",
+      "description": "Source column `CONRAD`, the S-57 attribute of the same name on the charted object. Whether the feature returns a usable radar echo. Decoded in `radar_conspicuous_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "radar_conspicuous_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `conrad`, decoded from the S-57 code list 1 = radar conspicuous, 2 = not radar conspicuous, 3 = radar conspicuous (has radar reflector) ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). "
+    },
+    {
+      "name": "visually_conspicuous",
+      "type": "int32",
+      "description": "Source column `CONVIS`, the S-57 attribute of the same name on the charted object. Whether the feature is visually conspicuous. Decoded in `visually_conspicuous_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "visually_conspicuous_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `convis`, decoded from the S-57 code list 1 = visual conspicuous, 2 = not visual conspicuous ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). "
+    },
+    {
+      "name": "condition",
+      "type": "int32",
+      "description": "Source column `CONDTN`, the S-57 attribute of the same name on the charted object. Condition of the feature (obstruction layers only). Decoded in `condition_desc`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "condition_desc",
+      "type": "string",
+      "description": "Derived. Plain-language meaning of `condtn`, decoded from the S-57 code list 1 = under construction, 2 = ruined, 3 = under reclamation, 4 = wingless, 5 = planned construction ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)). "
+    },
+    {
+      "name": "nature_of_surface",
+      "type": "string",
+      "description": "Source column `NATSUR`, the S-57 attribute of the same name on the charted object. Nature of surface: the predominant material of the sea bed at the feature (obstruction layers only), as the service renders it. Left as published: it is a list attribute whose values arrive already in words. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "nature_qualifying_terms",
+      "type": "string",
+      "description": "Source column `NATQUA`, the S-57 attribute of the same name on the charted object. Nature of surface qualifying terms, for example 'fine' or 'broken' (obstruction layers only). Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "nature_of_construction",
+      "type": "string",
+      "description": "Source column `NATCON`, the S-57 attribute of the same name on the charted object. Nature of construction: the material a man-made obstruction is built of (obstruction layers only). Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "product",
+      "type": "string",
+      "description": "Source column `PRODCT`, the S-57 attribute of the same name on the charted object. Product: what a feature such as a wellhead or diffuser carries (obstruction layers only). Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "information",
+      "type": "string",
+      "description": "Source column `INFORM`, the S-57 attribute of the same name on the charted object. Free text the cartographer attached to the feature. Often the wreck's name, a survey reference or a warning. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "source_date",
+      "type": "string",
+      "description": "Source column `SORDAT`, the S-57 attribute of the same name on the charted object. Source date: the production date of the source the feature was charted from, as the 8- or 6-digit S-57 date string the service returns (`YYYYMMDD` or `YYYYMM`), not a parsed date. Use `source_year` to filter by age. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "source_year",
+      "type": "int32",
+      "description": "Derived. The first four digits of `source_date` as an integer, or null when `source_date` is empty or does not start with a plausible year. This is the age of the *charted information*, not of the wreck."
+    },
+    {
+      "name": "source_indication",
+      "type": "string",
+      "description": "Source column `SORIND`, the S-57 attribute of the same name on the charted object. Source indication: the S-57 citation of the source document, in the form `country,authority,source type,source id`, for example `US,US,graph,Chart 16446` (from a chart) or `US,US,reprt,L-1218/15` (from a report). Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "source_kind",
+      "type": "string",
+      "description": "Derived. The third comma-separated field of `source_indication`, which S-57 calls the source type: `graph` (a graphical source such as a chart), `reprt` (a report), `survy` (a survey), and so on. Null when `source_indication` is empty or has fewer than three fields."
+    },
+    {
+      "name": "scale_minimum",
+      "type": "int64",
+      "description": "Source column `SCAMIN`, the S-57 attribute of the same name on the charted object. Scale minimum: the smallest scale (largest denominator) at which the feature should be drawn. Null means 'always draw'. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "enc_cell",
+      "type": "string",
+      "description": "Source column `DSNM`, the S-57 attribute of the same name on the charted object. Data set name: the ENC cell the feature is charted on, for example `US5A1KFV.000`. The third character is the usage band digit, so it agrees with `usage_band_number`. Attribute definition: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 2); NOAA's own guide to the service is [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) as the ENC Direct service returned it with `outSR=4326`, passed through `ST_MakeValid`. Positions are charted positions and can be approximate; see the README."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "read from the live ENC Direct service on 2026-12-03 (the service tracks the NOAA ENC suite, which is updated weekly; it publishes no dataset version)",
+  "maritime:usage_bands": [
+    "overview",
+    "general",
+    "coastal",
+    "approach",
+    "harbour",
+    "berthing"
+  ]
+}

@@ -42,12 +42,13 @@
     {
       "id": "marinecadastre-anchorage-areas",
       "group": "ports",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as inside a designated US anchorage",
       "geometry": "polygon",
       "source_cache": "sources/marinecadastre/Anchorage.zip",
       "source_name": "Anchorage Areas (33 CFR 110), MarineCadastre.gov",
+      "notes": "Built 2026-12-03. VERIFIED: zip HTTP 200, 1,971,766 bytes, Last-Modified 2023-10-26. One GeoPackage, layer Anchorage, geometry column 'spatial', EPSG:4269, 679 polygon rows, all valid, none crossing the antimeridian. 30 rows cite a 33 CFR part other than 110 (166 x28 fairway anchorages, 165 x1, 150 x1). Checked against the live eCFR structure for title 33: every cited section still exists, so cfr_section_current is true on every row that has a citation.",
       "source_page": "https://www.fisheries.noaa.gov/inport/item/48849",
       "license": "other",
       "license_title": "US Government work; use constraint \"For coastal and ocean planning.\"; access constraints none",
@@ -79,7 +80,7 @@
           "key": "zip",
           "href": "https://marinecadastre.gov/downloads/data/mc/Anchorage.zip",
           "type": "application/zip",
-          "title": "Anchorage.zip"
+          "title": "Anchorage.zip (1,971,766 bytes; Last-Modified 2023-10-26; verified 2026-12-03)"
         }
       ],
       "license_class": "open"
@@ -268,10 +269,11 @@
     {
       "id": "marinecadastre-pilot-boarding-areas",
       "group": "ports",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "pilot boarding places explain the near-port stop and slow-down signature in AIS tracks; also where a port call effectively begins",
       "geometry": "polygon",
+      "geometry_note": "CORRECTED 2026-12-03: polygons only. The zip holds one GeoPackage with a single layer, PilotBoardingArea, of 168 POLYGON rows. The earlier note that it carries points and polygons is wrong.",
       "source_cache": "sources/marinecadastre/PilotBoardingArea.zip",
       "source_name": "Pilot Boarding Areas, MarineCadastre.gov",
       "source_page": "https://catalog.data.gov/dataset/pilot-boarding-areas",
@@ -282,7 +284,7 @@
       "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas",
       "citation": "NOAA Office for Coastal Management. Pilot Boarding Areas. MarineCadastre.gov. Retrieved <date>.",
       "release": "zip Last-Modified 2026-07-06",
-      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 7. VERIFIED LIVE 2026-12-03: HTTP 200, 2,440,426 bytes, Last-Modified 2026-07-06 - the freshest MarineCadastre layer touched in that pass. Points and polygons, 2.4 MB. US waters only.",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 7. VERIFIED LIVE 2026-12-03: HTTP 200, 2,440,426 bytes, Last-Modified 2026-07-06 - the freshest MarineCadastre layer touched in that pass. US waters only. Built 2026-12-03: layer PilotBoardingArea, geometry column 'spatial', EPSG:4269, 168 polygons (not points plus polygons). The layer carries only two useful source columns, stationName and description; 159 distinct station names, 7 of them repeated. The position is written in the free-text description, so distance, bearing and the cited DMS position are parsed out of it. No InPort record id was found for this layer; none is cited.",
       "providers": [
         {
           "name": "NOAA Office for Coastal Management",

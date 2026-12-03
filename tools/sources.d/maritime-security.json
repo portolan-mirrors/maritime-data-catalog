@@ -305,7 +305,7 @@
   },
   {
    "group": "maritime-security",
-   "built": false,
+   "built": true,
    "id": "marinecadastre-danger-zones-restricted-areas",
    "tier": 1,
    "join_role": "is the vessel inside a military danger zone or restricted area (firing range, naval restricted water) - the best 'why is this vessel behaving oddly' context layer in US waters",
@@ -321,7 +321,7 @@
    "attribution": "U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal Management, MarineCadastre.gov",
    "citation": "NOAA Office for Coastal Management. Danger Zones and Restricted Areas. MarineCadastre.gov. Retrieved <date>.",
    "release": "zip Last-Modified 2022-10-27",
-   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 6, where it ranks sixth of nineteen candidates. VERIFIED LIVE 2026-12-03: HTTP 200, 1,243,035 bytes, Last-Modified 2022-10-27. Polygons, 1.2 MB. Tier 1 for the US specifically: nothing else in the registry covered restricted or military areas ANYWHERE before this pass. Its companions are maritime-security/emodnet-military-and-munitions-areas (Europe) and maritime-security/osm-restricted-areas (global, patchy); say in the README that this one is US waters only.",
+   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 6, where it ranks sixth of nineteen candidates. VERIFIED LIVE 2026-12-03: HTTP 200, 1,243,035 bytes, Last-Modified 2022-10-27. Polygons, 1.2 MB. Tier 1 for the US specifically: nothing else in the registry covered restricted or military areas ANYWHERE before this pass. Its companions are maritime-security/emodnet-military-and-munitions-areas (Europe) and maritime-security/osm-restricted-areas (global, patchy); say in the README that this one is US waters only. Built 2026-12-03: layer DangerZoneRestrictedArea, geometry column 'Shape', EPSG:4269, 422 polygons, all valid, none crossing the antimeridian. 9 boundaryType values; only 'Danger Zone' and 'Restricted Area' are defined in 33 CFR 334.2. 400 rows cite a CFR section and every cited section still exists in the live eCFR title 33. Link rot in the producer's own boundarySourceURL: every gpo.gov/fdsys path now redirects to govinfo.gov and govinfo answers a varying subset of those PDFs with a 502, so the builder measures the dead count at build time instead of recording a fixed number.",
    "providers": [
     {
      "name": "U.S. Army Corps of Engineers",

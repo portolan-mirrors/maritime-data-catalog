@@ -63,8 +63,10 @@ JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catal
 ORDER BY a.mmsi, p.area_km2;
 ```
 
-Anchorages whose regulation has since been removed from the CFR:
+Anchorages whose regulation has since been removed from title 33 of the CFR. In this release the
+answer is none, so the query returns no rows — which is the point of running it:
 
+<!-- empty-ok -->
 ```sql
 SELECT cfr_section, count(*) AS polygons, any_value(location) AS example_location
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/marinecadastre-anchorage-areas.parquet')

@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "US shipping fairways and lanes by S-57 object class",
+  "metadata": {
+    "portolan:collection": "shipping-traffic/noaa-shipping-fairways-lanes"
+  },
+  "sources": {
+    "noaa-shipping-fairways-lanes": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-shipping-fairways-lanes.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, Shipping Fairways, Lanes, and Zones for US waters"
+    }
+  },
+  "layers": [
+    {
+      "id": "class",
+      "type": "fill",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "objl_acronym"
+          ],
+          "TSSLPT",
+          "#a62c6b",
+          "TSEZNE",
+          "#5e1640",
+          "PRCARE",
+          "#d45a97",
+          "RESARE",
+          "#8c2f3f",
+          "FAIRWY",
+          "#c74da0",
+          "TWRTPT",
+          "#e58fc0",
+          "DWRTPT",
+          "#7a3b8f",
+          "RECTRC",
+          "#f0b6d6",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "class-outline",
+      "type": "line",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "objl_acronym"
+          ],
+          "TSSLPT",
+          "#a62c6b",
+          "TSEZNE",
+          "#5e1640",
+          "PRCARE",
+          "#d45a97",
+          "RESARE",
+          "#8c2f3f",
+          "FAIRWY",
+          "#c74da0",
+          "TWRTPT",
+          "#e58fc0",
+          "DWRTPT",
+          "#7a3b8f",
+          "RECTRC",
+          "#f0b6d6",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "class-dot",
+      "type": "circle",
+      "source": "noaa-shipping-fairways-lanes",
+      "source-layer": "noaa-shipping-fairways-lanes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "objl_acronym"
+          ],
+          "TSSLPT",
+          "#a62c6b",
+          "TSEZNE",
+          "#5e1640",
+          "PRCARE",
+          "#d45a97",
+          "RESARE",
+          "#8c2f3f",
+          "FAIRWY",
+          "#c74da0",
+          "TWRTPT",
+          "#e58fc0",
+          "DWRTPT",
+          "#7a3b8f",
+          "RECTRC",
+          "#f0b6d6",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "objl_acronym"
+          ],
+          "TSSLPT",
+          "rgba(255,255,255,0.85)",
+          "TSEZNE",
+          "rgba(255,255,255,0.85)",
+          "PRCARE",
+          "rgba(20,20,20,0.6)",
+          "RESARE",
+          "rgba(255,255,255,0.85)",
+          "FAIRWY",
+          "rgba(20,20,20,0.6)",
+          "TWRTPT",
+          "rgba(20,20,20,0.6)",
+          "DWRTPT",
+          "rgba(255,255,255,0.85)",
+          "RECTRC",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

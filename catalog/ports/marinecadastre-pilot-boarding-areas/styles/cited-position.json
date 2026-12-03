@@ -1,0 +1,137 @@
+{
+  "version": 8,
+  "name": "US pilot boarding areas by whether the description quotes a position",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-pilot-boarding-areas"
+  },
+  "sources": {
+    "marinecadastre-pilot-boarding-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-pilot-boarding-areas.pmtiles",
+      "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas"
+    }
+  },
+  "layers": [
+    {
+      "id": "cited",
+      "type": "fill",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "has_cited_position"
+          ],
+          true,
+          "#9c6f12",
+          false,
+          "#e9c98a",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "cited-outline",
+      "type": "line",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "has_cited_position"
+          ],
+          true,
+          "#9c6f12",
+          false,
+          "#e9c98a",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "cited-dot",
+      "type": "circle",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "has_cited_position"
+          ],
+          true,
+          "#9c6f12",
+          false,
+          "#e9c98a",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "has_cited_position"
+          ],
+          true,
+          "rgba(20,20,20,0.6)",
+          false,
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

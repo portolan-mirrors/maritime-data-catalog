@@ -202,7 +202,8 @@ def build_tiles() -> dict:
 # at the seven that carry the data and everything else falls through to the "other" colour.
 TYPE_COLORS = [("special", "#7a4e0a"), ("unrestricted", "#c98a1d"), ("general", "#e8b43f"),
                ("explosives", "#a33b0a"), ("fairway", "#8c6f2a"), ("naval", "#5d4a86"),
-               ("commercial", "#d2691e")]
+               ("commercial", "#d2691e"), ("temporary", "#b8956b"), ("restricted", "#6b3410"),
+               ("small craft", "#f0d9a0")]
 AREA_BANDS = [(0.1, "#ffe9b8"), (0.5, "#ffd27a"), (2, "#e8b43f"), (10, "#c98a1d"),
               (50, "#7a4e0a")]
 DECADE_BANDS = [(1970, "#7a4e0a"), (1990, "#c98a1d"), (2005, "#e8b43f"), (2015, "#ffd27a")]
@@ -501,8 +502,10 @@ JOIN read_parquet('{url}') p
 ORDER BY a.mmsi, p.area_km2;
 ```
 
-Anchorages whose regulation has since been removed from the CFR:
+Anchorages whose regulation has since been removed from title 33 of the CFR. In this release the
+answer is none, so the query returns no rows — which is the point of running it:
 
+<!-- empty-ok -->
 ```sql
 SELECT cfr_section, count(*) AS polygons, any_value(location) AS example_location
 FROM read_parquet('{url}')

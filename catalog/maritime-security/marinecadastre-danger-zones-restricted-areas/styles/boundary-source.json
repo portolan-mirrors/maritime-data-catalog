@@ -1,0 +1,153 @@
+{
+  "version": 8,
+  "name": "US danger zones and restricted areas by what the boundary was digitised from",
+  "metadata": {
+    "portolan:collection": "maritime-security/marinecadastre-danger-zones-restricted-areas"
+  },
+  "sources": {
+    "marinecadastre-danger-zones-restricted-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-danger-zones-restricted-areas.pmtiles",
+      "attribution": "U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal Management, MarineCadastre.gov"
+    }
+  },
+  "layers": [
+    {
+      "id": "source",
+      "type": "fill",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "boundary_source"
+          ],
+          "U.S. Code of Federal Regulations",
+          "#7a0f17",
+          "Raster Navigational Charts",
+          "#e4572e",
+          "Federal Register",
+          "#c21f2e",
+          "National Geodetic Survey",
+          "#9a8fa8",
+          "#9e9e9e"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "source-outline",
+      "type": "line",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "boundary_source"
+          ],
+          "U.S. Code of Federal Regulations",
+          "#7a0f17",
+          "Raster Navigational Charts",
+          "#e4572e",
+          "Federal Register",
+          "#c21f2e",
+          "National Geodetic Survey",
+          "#9a8fa8",
+          "#9e9e9e"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "source-dot",
+      "type": "circle",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "boundary_source"
+          ],
+          "U.S. Code of Federal Regulations",
+          "#7a0f17",
+          "Raster Navigational Charts",
+          "#e4572e",
+          "Federal Register",
+          "#c21f2e",
+          "National Geodetic Survey",
+          "#9a8fa8",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "boundary_source"
+          ],
+          "U.S. Code of Federal Regulations",
+          "rgba(255,255,255,0.85)",
+          "Raster Navigational Charts",
+          "rgba(20,20,20,0.6)",
+          "Federal Register",
+          "rgba(255,255,255,0.85)",
+          "National Geodetic Survey",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

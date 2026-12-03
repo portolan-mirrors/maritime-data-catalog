@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "US pilot boarding areas, single colour",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-pilot-boarding-areas"
+  },
+  "sources": {
+    "marinecadastre-pilot-boarding-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-pilot-boarding-areas.pmtiles",
+      "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "fill-color": "#d99b2b",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "line-color": "#d99b2b",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "circle-color": "#d99b2b",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.75
+      }
+    }
+  ]
+}

@@ -38,11 +38,11 @@ By the producer's `anchorage_type`:
 | temporary | 19 | 123.8 | 1.003 |
 | restricted | 13 | 73.0 | 0.475 |
 | small craft | 6 | 0.9 | 0.139 |
-| (null) | 4 | 1.2 | 0.177 |
-| emergency | 4 | 62.5 | 7.198 |
 | quarantine | 4 | 13.5 | 3.73 |
-| security zone | 1 | 0.7 | 0.657 |
+| emergency | 4 | 62.5 | 7.198 |
+| (null) | 4 | 1.2 | 0.177 |
 | dead ship | 1 | 0.4 | 0.419 |
+| security zone | 1 | 0.7 | 0.657 |
 | safety zone | 1 | 27.4 | 27.444 |
 
 The producer publishes no definition for these words. What does have a legal definition is the
@@ -173,7 +173,7 @@ Producer: [U.S. Coast Guard](https://www.uscg.mil/).
 Original source: [Anchorage Areas (33 CFR 110), MarineCadastre.gov](https://www.fisheries.noaa.gov/inport/item/48849).
 Original files:
 
-- [Anchorage.zip](https://marinecadastre.gov/downloads/data/mc/Anchorage.zip)
+- [Anchorage.zip (1,971,766 bytes; Last-Modified 2023-10-26; verified 2026-12-03)](https://marinecadastre.gov/downloads/data/mc/Anchorage.zip)
 
 Mirrored release: **2022-11-17 CFR basis; zip modified 2023-10-26**.
 
@@ -183,5 +183,5 @@ Attribution: *U.S. Coast Guard; NOAA Office for Coastal Management, MarineCadast
 
 Cite as: *U.S. Coast Guard (2022). Anchorage Areas (CFR 2022, Title 33, Part 110). NOAA Office for Coastal Management, MarineCadastre.gov.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

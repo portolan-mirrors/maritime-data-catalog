@@ -1,0 +1,348 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "shipping-traffic/noaa-shipping-fairways-lanes",
+  "title": "Shipping fairways, lanes and zones in US waters (NOAA)",
+  "description": "332 polygons of the regulated and recommended traffic structure of United States waters, from NOAA Office of Coast Survey's [Shipping Fairways, Lanes, and Zones](https://www.fisheries.noaa.gov/inport/item/39986) layer: traffic separation scheme lanes and separation zones, shipping safety fairways, precautionary areas, recommended routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction zones, and particularly sensitive sea areas. This is the only open traffic-separation dataset in the catalog with chart-grade geometry, and the reason a vessel track bends where the sea looks empty. Each row carries NOAA's `theme_layer`, the S-57 object class decoded from the chart ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)), and the chart note that holds the actual rule. US waters only, and the global companion `shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was last modified 2020-11-09 while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) claims weekly maintenance, so read the vintage note in the README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. Not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/39986) · [ArcGIS REST service](https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer) · [license and use constraints](https://www.fisheries.noaa.gov/inport/item/39986).",
+  "license": "other",
+  "keywords": [
+    "traffic separation schemes",
+    "shipping fairways",
+    "precautionary areas",
+    "areas to be avoided",
+    "speed restrictions",
+    "right whales",
+    "S-57",
+    "NOAA",
+    "Office of Coast Survey",
+    "United States",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NOAA Office of Coast Survey",
+      "description": "Producer",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://nauticalcharts.noaa.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NOAA Office of Coast Survey; MarineCadastre.gov",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          9.356176,
+          180.0,
+          66.566622
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-11-09T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:59:49Z",
+  "assets": {
+    "data": {
+      "href": "./noaa-shipping-fairways-lanes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US shipping fairways, lanes and zones, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1969102,
+      "file:checksum": "1220c664578bdda359edf87cc0112a916a9afa6a5ab7a7d1e3b98d1d0bd0155438c1",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 332
+    },
+    "pmtiles": {
+      "href": "./noaa-shipping-fairways-lanes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US shipping fairways, lanes and zones, PMTiles (layer: noaa-shipping-fairways-lanes)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6039538,
+      "file:checksum": "1220109f5f700192d4f6fb0f26b32ad6499b1a53a10f16e030a65cde2e07872d0f82",
+      "pmtiles:layers": [
+        "noaa-shipping-fairways-lanes"
+      ]
+    },
+    "style-theme-layer": {
+      "href": "./styles/theme-layer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "NOAA theme layer",
+      "description": "Colour by the producer's own `theme_layer`: magenta traffic lanes, dark magenta separation zones, pink precautionary areas, fuchsia fairways, pale pink recommended routes, dark red areas to be avoided, violet right-whale speed restrictions, teal particularly sensitive sea areas. Eight categories, every one present in the data.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4506,
+      "file:checksum": "122022c206c0072b6947b5547db2d302532033b03829797a99aaecd27a8430fd978f"
+    },
+    "style-restriction": {
+      "href": "./styles/restriction.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What the zone asks of a vessel",
+      "description": "The same eight categories relabelled by the obligation they carry — keep out, slow down, navigate with caution, follow the lane — rather than by the chart layer they came from. Use this one when reading the map as rules.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4394,
+      "file:checksum": "12205fbd1b0a365154d5709835a44346b6882dabd1bb8cb2f46ed8f762f062aa1a44"
+    },
+    "style-s57-class": {
+      "href": "./styles/s57-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "S-57 object class",
+      "description": "Colour by the chart object class (`TSSLPT`, `TSEZNE`, `PRCARE`, `RESARE`, `FAIRWY`, `TWRTPT`, `DWRTPT`, `RECTRC`). Coarser than the theme layer, because one RESARE covers areas to be avoided, speed restrictions and sensitive sea areas, but it is the vocabulary the ENC itself uses.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3835,
+      "file:checksum": "1220e29296f216b99f95d7ef42993efcf76fcd309f4d14b2bec1ff3a624a6238f409"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the zone",
+      "description": "Stepped magenta by area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates the short lane segments from the ocean-scale areas to be avoided.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3166,
+      "file:checksum": "12208374dd5a6bd386337b99b442436c44bb42c12ba32f98876725dbc10e3300c919"
+    },
+    "style-imo-cited": {
+      "href": "./styles/imo-cited.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Chart note cites IMO",
+      "description": "Magenta where the chart note or the feature name mentions IMO — an adopted routeing measure or a circular — pale where it does not. A false value means the note is silent, not that the measure is purely domestic.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2736,
+      "file:checksum": "12206383df58cac6467efe830c0d4db9ecb8455769bca34ecbd3ea46ddb1f717169d"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every polygon in one magenta tone: a plain overlay to put under a track or a traffic-density raster. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1634,
+      "file:checksum": "122008108ee5a8175a5116cfec4a88c14d94e3c0d79fae3a7387108e0cfc6be458d0"
+    },
+    "zip": {
+      "href": "https://encdirect.noaa.gov/theme_layers/data/shipping_lanes/shippinglanes.zip",
+      "type": "application/zip",
+      "title": "shippinglanes.zip",
+      "roles": [
+        "source"
+      ]
+    },
+    "rest": {
+      "href": "https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer",
+      "type": "application/json",
+      "title": "ArcGIS REST",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shipping traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/noaa-shipping-fairways-lanes/collection.json",
+      "type": "application/json",
+      "title": "Shipping fairways, lanes and zones in US waters (NOAA)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/noaa-shipping-fairways-lanes.png",
+      "type": "image/png",
+      "title": "Shipping fairways, lanes and zones in US waters (NOAA) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fisheries.noaa.gov/inport/item/39986",
+      "type": "text/html",
+      "title": "NOAA Shipping Fairways, Lanes, and Zones for US waters (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fisheries.noaa.gov/inport/item/39986",
+      "type": "text/html",
+      "title": "US Government work; use constraint: coastal and ocean use planning, not for navigation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./noaa-shipping-fairways-lanes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US shipping fairways, lanes and zones, PMTiles (layer: noaa-shipping-fairways-lanes)",
+      "pmtiles:layers": [
+        "noaa-shipping-fairways-lanes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/noaa-shipping-fairways-lanes/collection.json",
+      "type": "text/html",
+      "title": "Shipping fairways, lanes and zones in US waters (NOAA) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 332,
+  "table:columns": [
+    {
+      "name": "theme_layer",
+      "type": "string",
+      "description": "Source column `THEMELAYER`. NOAA's own name for the kind of zone, and the most useful single classification in the layer: `Traffic Separation Schemes/Traffic Lanes`, `Traffic Separation Schemes`, `Precautionary Areas`, `Area to be Avoided`, `Shipping Fairways Lanes and Zones`, `Speed Restrictions/Right Whales`, `Recommended Routes` or `Particularly Sensitive Sea Area`. Populated on every row; counts in the README. NOAA defines each of these in the abstract of its [InPort record](https://www.fisheries.noaa.gov/inport/item/39986)."
+    },
+    {
+      "name": "restriction_class",
+      "type": "string",
+      "description": "Derived. The eight theme layers grouped into what each one asks of a vessel: `directional traffic lane`, `traffic separation zone`, `navigate with caution`, `fairway: structures prohibited`, `recommended route`, `avoid or keep out`, `environmentally sensitive`, `speed restriction`. This grouping is this catalog's, built from the definitions NOAA gives in its abstract; `theme_layer` carries the producer's own word unchanged."
+    },
+    {
+      "name": "objl",
+      "type": "int32",
+      "description": "Source column `OBJL` (as text in the shapefile, parsed to an integer here). The numeric S-57 object class of the charted feature. Eight values occur: 41 DWRTPT, 51 FAIRWY, 96 PRCARE, 109 RECTRC, 112 RESARE, 148 TSSLPT, 150 TSEZNE, 152 TWRTPT. Code list: [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf) (chapter 1)."
+    },
+    {
+      "name": "objl_acronym",
+      "type": "string",
+      "description": "Derived. The six-letter S-57 acronym for `objl`, for example `TSSLPT`. This is the token used in ENC files and in [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf), so it is what to search for in the standard."
+    },
+    {
+      "name": "objl_desc",
+      "type": "string",
+      "description": "Derived. The S-57 object class name for `objl`, for example 'Traffic Separation Scheme lane part'. Note that one class covers several theme layers: `112 RESARE` (restricted area) is used for areas to be avoided, right-whale speed restrictions and particularly sensitive sea areas alike, which is why `theme_layer` is the better column to group on."
+    },
+    {
+      "name": "object_name",
+      "type": "string",
+      "description": "Source column `OBJNAM`. The name of the feature where the chart carries one, for example 'Atka Area to be Avoided'. Mostly empty — the fill rate is in the README — because a traffic lane is not usually named."
+    },
+    {
+      "name": "information",
+      "type": "string",
+      "description": "Source column `INFORM`. The chart note attached to the feature, which is where the actual rule lives: 'All ships 400 gross tonnage and upwards solely in transit should avoid the area', or a bare citation such as 'MSC IMO SN.1/Circ. 263'. Populated on under half the rows; read it before acting on a polygon."
+    },
+    {
+      "name": "cites_imo",
+      "type": "boolean",
+      "description": "Derived. True when `information` or `object_name` mentions IMO, which marks the features whose rule comes from an IMO instrument (an adopted routeing measure or circular) rather than from US regulation alone. A false value does not mean the feature is not IMO-adopted; it means the note does not say so."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon in square kilometres, from DuckDB `ST_Area_Spheroid` on the WGS84 spheroid (a true geodesic area, not a planar one in square degrees). The geometry is passed through `ST_FlipCoordinates` first, because that function reads its coordinates as (latitude, longitude); see the agent guide."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from DuckDB `ST_Perimeter_Spheroid` on the flipped geometry, for the same reason as `area_km2`."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts in the MultiPolygon, from `ST_NumGeometries`. More than one means the designation covers separated patches of water."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the geometry, from `ST_NPoints`. Useful for judging whether a polygon is a simple regulatory rectangle or a traced shoreline."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude of the polygon centroid in CRS84, rounded to six decimal places. A label or marker position, not a regulatory point; a centroid can fall outside a concave polygon."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same centroid."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon (WKB) in OGC:CRS84. The source shapefile declares WGS 84 in its `.prj`, so no reprojection is applied; `ST_MakeValid` is."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "zip 2020-11-09; record updated 2026-03-04"
+}

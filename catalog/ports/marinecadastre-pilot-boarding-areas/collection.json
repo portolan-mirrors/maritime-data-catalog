@@ -1,0 +1,316 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ports/marinecadastre-pilot-boarding-areas",
+  "title": "Pilot boarding areas in US waters (MarineCadastre)",
+  "description": "168 pilot boarding areas in United States waters — the patches of water where a pilot transfers to or from a ship — published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/) for 159 named pilot stations. Each row carries the station name and the source document's own words for where the boarding happens; this catalog parses the distance, the true bearing and the quoted position out of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. For AIS work these polygons explain a signature that otherwise looks like trouble: a deep-draft vessel slowing to a near-stop a few miles off the coast, then getting under way again, is usually embarking a pilot, and a port call effectively begins here rather than at the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [dataset page on data.gov](https://catalog.data.gov/dataset/pilot-boarding-areas) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "license": "other",
+  "keywords": [
+    "pilot boarding areas",
+    "pilotage",
+    "pilots",
+    "MarineCadastre",
+    "NOAA Office for Coastal Management",
+    "United States",
+    "ports",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NOAA Office for Coastal Management",
+      "description": "MarineCadastre.gov",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://marinecadastre.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -178.08009,
+          13.439454,
+          177.621793,
+          71.341632
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-06T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:10:47Z",
+  "assets": {
+    "data": {
+      "href": "./marinecadastre-pilot-boarding-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US pilot boarding areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3083821,
+      "file:checksum": "12209b6493ccd71a1e54f0d312389de3b25591af75b0a4d4d1db6026ec0656b6be52",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 168
+    },
+    "pmtiles": {
+      "href": "./marinecadastre-pilot-boarding-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US pilot boarding areas, PMTiles (layer: marinecadastre-pilot-boarding-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 510499,
+      "file:checksum": "122055a824b39a37c8d3e5594ba91a804fca2b5d983536922922660668ba5ee6fbd6",
+      "pmtiles:layers": [
+        "marinecadastre-pilot-boarding-areas"
+      ]
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the boarding area",
+      "description": "Stepped amber by area in square kilometres: under 0.5, 0.5-2, 2-8, 8-30, 30-100 and over 100. Size is the clearest signal in a layer with only two source attributes, and it separates a tight boarding circle from an offshore boarding ground.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3032,
+      "file:checksum": "1220bc36f918bb4e040ece1958ea10348b4021603798f02183128d0d080673b9d955"
+    },
+    "style-description-kind": {
+      "href": "./styles/description-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How the description defines it",
+      "description": "Dark amber where the source text gives a distance and a true bearing from a named feature, mid amber where it gives a distance only, pale amber where it only says 'north of' or 'in the vicinity of'. A map of how exactly the boarding place is specified.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3165,
+      "file:checksum": "1220ce1d2eeca79c52a3e4cde9ee6e8a30512e8d6b5b3d931ad954f0affd3fe3b0bc"
+    },
+    "style-offset-distance": {
+      "href": "./styles/offset-distance.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offset distance in the description",
+      "description": "Stepped amber by the distance in nautical miles the description puts between the boarding place and its reference feature: under 1, 1-2, 2-4, 4-8 and over 8 nm. Areas whose description gives no distance are grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4883,
+      "file:checksum": "122062cad9acd9dd9b4f98e3c46a673800418aa65388cbfe65ca94d9db6ebc7eab62"
+    },
+    "style-cited-position": {
+      "href": "./styles/cited-position.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Description quotes a position",
+      "description": "Darker amber where the description quotes a latitude and longitude in degrees and minutes, pale where it names a feature without coordinates. The darker polygons are the ones a reader can check against the source text.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2834,
+      "file:checksum": "12207432850dfe4aec5123023dc0a3078f0b728c6f6a05f3a904c968e5f9fbd77771"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every polygon in one amber tone: a plain overlay to put under a track. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1679,
+      "file:checksum": "122050951beee34dd9e94943be4e33910db444f60ec4105f146252f0d5e46aa31438"
+    },
+    "zip": {
+      "href": "https://marinecadastre.gov/downloads/data/mc/PilotBoardingArea.zip",
+      "type": "application/zip",
+      "title": "PilotBoardingArea.zip (2,440,426 bytes; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ports, harbours and anchorages"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-pilot-boarding-areas/collection.json",
+      "type": "application/json",
+      "title": "Pilot boarding areas in US waters (MarineCadastre)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marinecadastre-pilot-boarding-areas.png",
+      "type": "image/png",
+      "title": "Pilot boarding areas in US waters (MarineCadastre) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://catalog.data.gov/dataset/pilot-boarding-areas",
+      "type": "text/html",
+      "title": "Pilot Boarding Areas, MarineCadastre.gov (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "type": "text/html",
+      "title": "US Government work (public domain)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./marinecadastre-pilot-boarding-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US pilot boarding areas, PMTiles (layer: marinecadastre-pilot-boarding-areas)",
+      "pmtiles:layers": [
+        "marinecadastre-pilot-boarding-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-pilot-boarding-areas/collection.json",
+      "type": "text/html",
+      "title": "Pilot boarding areas in US waters (MarineCadastre) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 168,
+  "table:columns": [
+    {
+      "name": "station_name",
+      "type": "string",
+      "description": "Source column `stationName`. The pilot station or place the boarding area belongs to, for example 'Adak Island' or 'Long Beach'. Populated on every row but **not unique**: seven names carry more than one polygon (Saint Thomas Island has four), because a station can have several boarding places for different approaches or vessel sizes. See the [dataset page](https://catalog.data.gov/dataset/pilot-boarding-areas)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Source column `description`. The free-text definition of where the pilot boards, in the words of the source document, for example '2.0 nm 092° true from Gannet Rocks Light 51°52\\'N,176°33\\'W' or 'North of Cape Henry Light'. This is the authoritative statement; the polygon is a digitisation of it. Populated on every row. Some values contain a literal newline. The three columns below are parsed out of it by this catalog."
+    },
+    {
+      "name": "description_kind",
+      "type": "string",
+      "description": "Derived. How precisely the description pins the boarding place, from the shape of the text: `distance and bearing` when it begins with a distance in nautical miles *and* carries a 'NNN° true' bearing, `distance only` when it begins with a distance but gives no bearing, and `relative to a feature` when it does neither ('North of Cape Henry Light'). Counts in the README."
+    },
+    {
+      "name": "offset_distance_nm",
+      "type": "double",
+      "description": "Derived. The leading distance in nautical miles from the description, for example 2.0 from '2.0 nm 092° true from Gannet Rocks Light'. Null when the description does not begin with a distance. It is the offset of the boarding place from the reference feature named in the text, not a size of the polygon."
+    },
+    {
+      "name": "offset_bearing_deg",
+      "type": "int32",
+      "description": "Derived. The true bearing in degrees from the description, for example 92 from '092° true'. Null when the description gives no bearing. 33 CFR 110.1(c) states that 'All bearings in the part are referred to true meridian'; these descriptions say 'true' explicitly."
+    },
+    {
+      "name": "has_cited_position",
+      "type": "boolean",
+      "description": "Derived. True when the description quotes a position in degrees and minutes (a substring like `51°52'N`), which is the strongest form of the definition. A reader checking the polygon against the source text should start with these rows."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon in square kilometres, from DuckDB `ST_Area_Spheroid` on the WGS84 spheroid (a true geodesic area, not a planar one in square degrees). The geometry is passed through `ST_FlipCoordinates` first, because that function reads its coordinates as (latitude, longitude); see the agent guide."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from DuckDB `ST_Perimeter_Spheroid` on the flipped geometry, for the same reason as `area_km2`."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts in the MultiPolygon, from `ST_NumGeometries`. More than one means the designation covers separated patches of water."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the geometry, from `ST_NPoints`. Useful for judging whether a polygon is a simple regulatory rectangle or a traced shoreline."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude of the polygon centroid in CRS84, rounded to six decimal places. A label or marker position, not a regulatory point; a centroid can fall outside a concave polygon."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same centroid."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84, transformed from the source GeoPackage's EPSG:4269 (NAD83) with DuckDB `ST_Transform` and passed through `ST_MakeValid`. The NAD83 to CRS84 shift is about a metre, well inside the producer's own positional accuracy."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "zip Last-Modified 2026-07-06"
+}

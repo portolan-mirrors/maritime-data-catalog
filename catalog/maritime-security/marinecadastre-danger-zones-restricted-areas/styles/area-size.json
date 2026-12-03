@@ -1,0 +1,161 @@
+{
+  "version": 8,
+  "name": "US danger zones and restricted areas by area",
+  "metadata": {
+    "portolan:collection": "maritime-security/marinecadastre-danger-zones-restricted-areas"
+  },
+  "sources": {
+    "marinecadastre-danger-zones-restricted-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-danger-zones-restricted-areas.pmtiles",
+      "attribution": "U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal Management, MarineCadastre.gov"
+    }
+  },
+  "layers": [
+    {
+      "id": "area",
+      "type": "fill",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fff2f3",
+          1,
+          "#fde0e2",
+          10,
+          "#f28b8f",
+          100,
+          "#d94f5c",
+          1000,
+          "#c21f2e",
+          5000,
+          "#7a0f17"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "area-outline",
+      "type": "line",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fff2f3",
+          1,
+          "#fde0e2",
+          10,
+          "#f28b8f",
+          100,
+          "#d94f5c",
+          1000,
+          "#c21f2e",
+          5000,
+          "#7a0f17"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "marinecadastre-danger-zones-restricted-areas",
+      "source-layer": "marinecadastre-danger-zones-restricted-areas",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fff2f3",
+          1,
+          "#fde0e2",
+          10,
+          "#f28b8f",
+          100,
+          "#d94f5c",
+          1000,
+          "#c21f2e",
+          5000,
+          "#7a0f17"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)",
+          5000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

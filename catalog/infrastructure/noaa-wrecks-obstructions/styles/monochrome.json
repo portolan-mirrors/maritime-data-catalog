@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "NOAA charted wrecks and obstructions, single colour",
+  "metadata": {
+    "portolan:collection": "infrastructure/noaa-wrecks-obstructions"
+  },
+  "sources": {
+    "noaa-wrecks-obstructions": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-wrecks-obstructions.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, ENC Direct to GIS (US Government work, public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "circle",
+      "source": "noaa-wrecks-obstructions",
+      "source-layer": "noaa-wrecks-obstructions",
+      "paint": {
+        "circle-color": "#b2491f",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.0,
+          6,
+          1.8,
+          12,
+          3.0,
+          14,
+          4.0
+        ],
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

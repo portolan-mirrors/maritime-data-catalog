@@ -135,22 +135,43 @@ def verify_code_lists() -> str:
 
 
 # --- Download ------------------------------------------------------------------------
-def layer_count(service: str, layer: int) -> int:
-    url = f"{REST}/{service}/MapServer/{layer}/query?where=1%3D1&returnCountOnly=true&f=json"
-    p = download(url, TMP / f"count_{service}_{layer}.json", force=True)
-    return json.loads(p.read_text())["count"]
+def layer_ids(service: str, layer: int) -> tuple[str, int]:
+    """(object-id field name, feature count) for one layer.
+
+    The object-id field is NOT called `OBJECTID` in every band: the approach and overview
+    services call it `APPROACH.OBSTRN_POINT.FID` and the like, and passing the wrong name to
+    `orderByFields` makes the service answer HTTP 200 with
+    `{"error":{"code":400,"message":"Invalid or missing input parameters."}}`. Ordering is not
+    optional either: ArcGIS leaves `resultOffset` paging undefined without it, so pages could
+    overlap or skip. Hence one `returnIdsOnly` call per layer, which gives both facts at once.
+    """
+    url = (f"{REST}/{service}/MapServer/{layer}/query?where=1%3D1&returnIdsOnly=true&f=json")
+    p = download(url, TMP / f"ids_{service}_{layer}.json", force=True)
+    d = json.loads(p.read_text())
+    return d["objectIdFieldName"], len(d.get("objectIds") or [])
+
+
+def _check_page(path: Path) -> Path:
+    """A page that is an ArcGIS error document is deleted and the build stops."""
+    head = path.read_bytes()[:400]
+    if b'"error"' in head and b'"features"' not in head:
+        path.unlink()
+        raise SystemExit(f"{ID}: {path.name} came back as an ArcGIS error document "
+                         f"(deleted so a re-run refetches it): {head[:200]!r}")
+    return path
 
 
 def fetch_layer(band: str, kind: str, service: str, layer: int, *, force: bool) -> list[Path]:
-    n = layer_count(service, layer)
+    oid, n = layer_ids(service, layer)
     files = []
     for i, off in enumerate(range(0, n, PAGE)):
         q = urllib.parse.urlencode({
             "where": "1=1", "outFields": "*", "f": "geojson", "outSR": "4326",
-            "orderByFields": "OBJECTID", "resultOffset": off, "resultRecordCount": PAGE})
-        files.append(download(f"{REST}/{service}/MapServer/{layer}/query?{q}",
-                              source_dir(ID) / f"{band}_{kind}_{i:03d}.geojson", force=force))
-    log(f"{band} {kind}: {n:,} features in {len(files)} page(s)")
+            "orderByFields": oid, "resultOffset": off, "resultRecordCount": PAGE})
+        files.append(_check_page(download(
+            f"{REST}/{service}/MapServer/{layer}/query?{q}",
+            source_dir(ID) / f"{band}_{kind}_{i:03d}.geojson", force=force)))
+    log(f"{band} {kind}: {n:,} features in {len(files)} page(s), object id field {oid}")
     return files
 
 
@@ -160,6 +181,19 @@ def fetch_all(*, force: bool) -> dict[tuple[str, str], list[Path]]:
         out[(band, "obstruction")] = fetch_layer(band, "obstruction", service, obstr, force=force)
         out[(band, "wreck")] = fetch_layer(band, "wreck", service, wreck, force=force)
     return out
+
+
+def oid_column(path: Path) -> str:
+    """The object-id column name in one downloaded page, from its own schema."""
+    import duckdb
+    con = duckdb.connect()
+    con.execute("LOAD spatial;")
+    cols = [r[0] for r in con.execute(
+        f"DESCRIBE SELECT * FROM st_read('{path.as_posix()}')").fetchall()]
+    for c in cols:
+        if c == "OBJECTID" or c.upper().endswith(".FID") or c.upper() == "FID":
+            return c
+    raise SystemExit(f"{ID}: no object-id column in {path.name}; columns are {cols}")
 
 
 # --- Columns ---------------------------------------------------------------------------
@@ -385,19 +419,19 @@ def build_parquet(files: dict) -> None:
         whens = " ".join(f"WHEN {k} THEN '{v}'" for k, v in S57_LISTS[acronym].items())
         return f"CASE CAST({col} AS INTEGER) {whens} ELSE NULL END"
 
-    parts = []
+    # One SELECT per downloaded page, unioned by name. The object-id column is renamed to a
+    # single spelling first, because the service names it differently per usage band.
+    selects = []
     for (band, kind), paths in sorted(files.items()):
         if not paths:
             continue
-        lst = ", ".join(f"'{p.as_posix()}'" for p in paths)
-        parts.append(f"""
-          SELECT '{band}' AS usage_band, {BAND_NUMBER[band]} AS usage_band_number,
-                 '{kind}' AS feature_type, * FROM st_read_many_or_one([{lst}])""")
-    # st_read does not take a list in every build; read each file and union instead.
-    union = "\nUNION ALL BY NAME\n".join(
-        f"SELECT '{band}' AS usage_band, {BAND_NUMBER[band]} AS usage_band_number, "
-        f"'{kind}' AS feature_type, * FROM st_read('{p.as_posix()}')"
-        for (band, kind), paths in sorted(files.items()) for p in paths)
+        oid = oid_column(paths[0])
+        for p in paths:
+            selects.append(
+                f"SELECT '{band}' AS usage_band, {BAND_NUMBER[band]} AS usage_band_number, "
+                f"'{kind}' AS feature_type, \"{oid}\" AS \"OBJECTID\", "
+                f"* EXCLUDE (\"{oid}\") FROM st_read('{p.as_posix()}')")
+    union = "\nUNION ALL BY NAME\n".join(selects)
     con.execute(f"CREATE TABLE raw AS SELECT * FROM ({union})")
     n = con.execute("SELECT count(*) FROM raw").fetchone()[0]
     log(f"read {n:,} features from {sum(len(v) for v in files.values())} pages")
@@ -423,6 +457,9 @@ def build_parquet(files: dict) -> None:
                ST_AsWKB(ST_MakeValid(ST_FlipCoordinates(ST_FlipCoordinates(geom)))) AS geometry
         FROM raw)
         TO '{unsorted}' (FORMAT parquet, COMPRESSION zstd)""")
+    # Default row-group size. 8,192 would give nine row groups and let gpio judge spatial order
+    # (it wants at least eight), but it also trips gpio's own 10,000-200,000 rows-per-group
+    # recommendation. A clean spec check wins over a judged order on a 72k-row file.
     log("gpio check: " + gpio_sort(unsorted, PARQUET))
     unsorted.unlink()
     documented = [c for c, _, _ in COLUMNS]
@@ -545,6 +582,8 @@ def facts() -> dict:
     f["positions"] = q(f"""SELECT count(*) FROM (SELECT DISTINCT round(ST_X(geometry), 5),
                            round(ST_Y(geometry), 5), feature_type FROM '{p}')""")[0][0]
     f["watlev_colors"] = _watlev_colors([r[0] for r in f["watlev"] if r[0] != "(null)"])
+    f["far"] = q(f"""SELECT count(*) FILTER (WHERE bbox.ymin < 15),
+                            count(*) FILTER (WHERE bbox.xmin > 0) FROM '{p}'""")[0]
     f["deep_us"] = q(f"""SELECT count(*) FROM '{p}'
                          WHERE bbox.xmin BETWEEN -180 AND -50 OR bbox.xmin > 100""")[0][0]
     f["code_check"] = verify_code_lists()
@@ -628,9 +667,19 @@ Rounded to five decimal places of longitude and latitude, the {f['n']:,} rows si
 {f['positions']:,} distinct positions, and {f['dupe_pos']:,} of those positions carry rows from
 more than one band. The [agent guide](AGENTS.md) has a tested one-row-per-position query.
 
-Coverage is United States waters and US-charted foreign waters (NOAA charts a few approaches
-outside US waters, so a handful of rows fall well outside the US EEZ). The bounding box is
-{f['bbox'][0]:.3f}, {f['bbox'][1]:.3f} to {f['bbox'][2]:.3f}, {f['bbox'][3]:.3f}.
+Coverage is everything NOAA charts, which is wider than "US waters". The bounding box is
+{f['bbox'][0]:.3f}, {f['bbox'][1]:.3f} to {f['bbox'][2]:.3f}, {f['bbox'][3]:.3f}, and both
+extremes are real data rather than bad coordinates:
+
+- {f['far'][0]:,} rows are south of 15°N, almost all of them American Samoa (ENC cells
+  `US4AS1LH`, `US5SP30M`).
+- {f['far'][1]:,} rows are east of the prime meridian, in Guam, the Northern Marianas and the
+  freely associated states.
+- The southernmost row, at {f['bbox'][1]:.2f}°, is the wreck of the *Bahia Paraiso* off Anvers
+  Island, Antarctica, charted on `US5AN01M`. NOAA charts the Antarctic Peninsula, so this is a
+  genuine row.
+
+Check the extent before you clip to a US bounding box: a naive filter drops the territories.
 
 ## Position and depth quality: read this before you trust a point
 
@@ -746,22 +795,25 @@ Do not treat `objectid` as persistent across releases.
 ## Recipes (run against this release)
 
 Vessel points near a charted wreck or obstruction — the hazard flag this collection exists for.
-A point layer needs a buffer, so this uses a 200 m great-circle distance:
+A point layer needs a buffer, so this one takes everything within 2 km. Note the argument order:
+`ST_DWithin_Spheroid` and `ST_Distance_Sphere` read coordinates as **(latitude, longitude)**, so
+the AIS point is built `ST_Point(lat, lon)` and the published geometry is flipped.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 WITH ais(mmsi, lon, lat) AS (
-  VALUES (366123456, -75.1680, 36.9300),   -- Chesapeake Bay approach
-         (311000123, -118.2500, 33.7200),  -- San Pedro Bay
-         (538001234, -157.8700, 21.3000)   -- Honolulu approach
+  VALUES (366123456, -75.7600, 37.0100),   -- off Chincoteague, VA
+         (311000123, -118.1900, 33.7150),  -- Long Beach outer harbour
+         (538001234, -157.9950, 21.3550)   -- Pearl Harbor entrance
 )
 SELECT a.mmsi,
        w.enc_feature_id, w.feature_type, w.cat_wreck_desc, w.water_level_desc,
        w.value_of_sounding_m,
-       round(ST_Distance_Sphere(ST_Point(a.lon, a.lat), w.geometry)) AS metres
+       round(ST_Distance_Sphere(ST_Point(a.lat, a.lon),
+                                ST_FlipCoordinates(w.geometry))) AS metres
 FROM ais a
 JOIN read_parquet('{url}') w
-  ON ST_DWithin_Spheroid(ST_Point(a.lon, a.lat), w.geometry, 2000)
+  ON ST_DWithin_Spheroid(ST_Point(a.lat, a.lon), ST_FlipCoordinates(w.geometry), 2000)
 ORDER BY a.mmsi, metres
 LIMIT 10;
 ```
@@ -769,6 +821,7 @@ LIMIT 10;
 One row per physical feature: keep the largest-scale (highest-numbered) band at each position.
 
 ```sql
+INSTALL spatial; LOAD spatial;
 SELECT enc_feature_id, usage_band, feature_type, water_level_desc, value_of_sounding_m
 FROM (
   SELECT *, row_number() OVER (

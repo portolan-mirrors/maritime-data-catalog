@@ -1,0 +1,153 @@
+{
+  "version": 8,
+  "name": "US pilot boarding areas by area",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-pilot-boarding-areas"
+  },
+  "sources": {
+    "marinecadastre-pilot-boarding-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-pilot-boarding-areas.pmtiles",
+      "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas"
+    }
+  },
+  "layers": [
+    {
+      "id": "area",
+      "type": "fill",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fffaf0",
+          0.5,
+          "#fff1cc",
+          2,
+          "#ffd27a",
+          8,
+          "#d99b2b",
+          30,
+          "#5e3a06"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "area-outline",
+      "type": "line",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fffaf0",
+          0.5,
+          "#fff1cc",
+          2,
+          "#ffd27a",
+          8,
+          "#d99b2b",
+          30,
+          "#5e3a06"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#fffaf0",
+          0.5,
+          "#fff1cc",
+          2,
+          "#ffd27a",
+          8,
+          "#d99b2b",
+          30,
+          "#5e3a06"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "rgba(20,20,20,0.6)",
+          0.5,
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(20,20,20,0.6)",
+          8,
+          "rgba(20,20,20,0.6)",
+          30,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": 8,
+  "name": "US pilot boarding areas by how the description defines them",
+  "metadata": {
+    "portolan:collection": "ports/marinecadastre-pilot-boarding-areas"
+  },
+  "sources": {
+    "marinecadastre-pilot-boarding-areas": {
+      "type": "vector",
+      "url": "pmtiles://../marinecadastre-pilot-boarding-areas.pmtiles",
+      "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas"
+    }
+  },
+  "layers": [
+    {
+      "id": "kind",
+      "type": "fill",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "description_kind"
+          ],
+          "distance and bearing",
+          "#7a4e0a",
+          "distance only",
+          "#d99b2b",
+          "relative to a feature",
+          "#ffd27a",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "kind-outline",
+      "type": "line",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "description_kind"
+          ],
+          "distance and bearing",
+          "#7a4e0a",
+          "distance only",
+          "#d99b2b",
+          "relative to a feature",
+          "#ffd27a",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "kind-dot",
+      "type": "circle",
+      "source": "marinecadastre-pilot-boarding-areas",
+      "source-layer": "marinecadastre-pilot-boarding-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "description_kind"
+          ],
+          "distance and bearing",
+          "#7a4e0a",
+          "distance only",
+          "#d99b2b",
+          "relative to a feature",
+          "#ffd27a",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "description_kind"
+          ],
+          "distance and bearing",
+          "rgba(255,255,255,0.85)",
+          "distance only",
+          "rgba(20,20,20,0.6)",
+          "relative to a feature",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

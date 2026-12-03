@@ -1,0 +1,393 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "maritime-security/marinecadastre-danger-zones-restricted-areas",
+  "title": "Danger zones and restricted areas in US waters (33 CFR 334)",
+  "description": "422 military danger zones and restricted areas in United States waters, designated by the US Army Corps of Engineers under [33 CFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) and published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/). [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2) defines the two main types: a danger zone is \"A defined water area (or areas) used for target practice, bombing, rocket firing or other especially hazardous operations, normally for the armed forces\", and a restricted area is \"A defined water area for the purpose of prohibiting or limiting public access to the area\". Each row carries the regulation, the agency the water is reserved for, the office that controls entry, the metes-and-bounds text, and what the outline was digitised from. For AIS work this is the best \"why is this vessel behaving oddly\" layer in US waters: a track that detours around nothing, or a vessel loitering where no port or anchorage explains it, is often beside a live range. **US waters only** — the companions are `maritime-security/emodnet-military-and-munitions-areas` for Europe and `maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and the layer has no planned maintenance, so read the vintage note in the README before relying on it. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48876) · [MarineCadastre data registry](https://marinecadastre.gov/data/) · [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "license": "other",
+  "keywords": [
+    "danger zones",
+    "restricted areas",
+    "military areas",
+    "firing ranges",
+    "33 CFR 334",
+    "US Army Corps of Engineers",
+    "MarineCadastre",
+    "United States",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Army Corps of Engineers",
+      "description": "Originator (33 CFR 334 danger zones and restricted areas)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.usace.army.mil/"
+    },
+    {
+      "name": "NOAA Office for Coastal Management",
+      "description": "MarineCadastre.gov",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://marinecadastre.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal Management, MarineCadastre.gov",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -176.629138,
+          5.365101,
+          171.085009,
+          65.625516
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2004-06-09T00:00:00Z",
+          "2022-07-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T22:55:53Z",
+  "assets": {
+    "data": {
+      "href": "./marinecadastre-danger-zones-restricted-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US danger zones and restricted areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1420111,
+      "file:checksum": "1220ad4dc0ce2154aef6f2313f89c9df9cbcafd73d7e0291bd53e8f066b065e266ae",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 422
+    },
+    "pmtiles": {
+      "href": "./marinecadastre-danger-zones-restricted-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US danger zones and restricted areas, PMTiles (layer: marinecadastre-danger-zones-restricted-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2321444,
+      "file:checksum": "1220e9ff305739164dc691d5893c3ad6b05e928e37b28d852b2b7fa35ca20002f27e",
+      "pmtiles:layers": [
+        "marinecadastre-danger-zones-restricted-areas"
+      ]
+    },
+    "style-boundary-type": {
+      "href": "./styles/boundary-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of area",
+      "description": "Colour by `boundary_type`: crimson danger zones (target practice, bombing, rocket firing), dark crimson restricted areas (access prohibited or limited), and the seven smaller chart-note types in distinct reds and purples. The two main types are the ones 33 CFR 334.2 defines.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4520,
+      "file:checksum": "1220d1f37880997dba76bc4d8c6142576b15a7e18aef2fa506705c136b59fb2e63a7"
+    },
+    "style-agency": {
+      "href": "./styles/agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Agency the area is reserved for",
+      "description": "Colour by the first agency in `agency_of_use`: Navy, Air Force, Marine Corps, Army, Coast Guard (blue, because it is not a combat range) and NASA. Areas with no agency recorded are grey. Answers 'whose range is this'.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5632,
+      "file:checksum": "1220361d33b8fb7b22937770cae9882e1de69750e5fc6cc5d9cc8cea4b406a60ff26"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the zone",
+      "description": "Stepped crimson by area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-5,000 and over 5,000. A few offshore operating areas are thousands of square kilometres and dominate the total; most are small.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3332,
+      "file:checksum": "1220791d5afcbd994492489d5fb00749134a5036b380f6570b4eecd0b29eb92aa936"
+    },
+    "style-boundary-source": {
+      "href": "./styles/boundary-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What the boundary came from",
+      "description": "Dark crimson where the boundary was digitised from the Code of Federal Regulations, orange where it was traced from a raster navigational chart note, crimson from the Federal Register, grey from a National Geodetic Survey source. A map of how much to trust each outline.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3627,
+      "file:checksum": "1220019317c357a5f4da88402f4c0a5d6facd421860ebd4be5ed568ea02de6cebc78"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every polygon in one crimson tone: a plain overlay to put under a track or another layer. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1804,
+      "file:checksum": "12208f73694d5193a336d9185857ee6bffed4422acfbd62092a2a7e07a5baedd8b3b"
+    },
+    "zip": {
+      "href": "https://marinecadastre.gov/downloads/data/mc/DangerZoneRestrictedArea.zip",
+      "type": "application/zip",
+      "title": "DangerZoneRestrictedArea.zip (1,243,035 bytes; verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    },
+    "inport": {
+      "href": "https://www.fisheries.noaa.gov/inport/item/48876",
+      "type": "text/html",
+      "title": "InPort metadata record 48876",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Maritime security"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/marinecadastre-danger-zones-restricted-areas/collection.json",
+      "type": "application/json",
+      "title": "Danger zones and restricted areas in US waters (33 CFR 334)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/marinecadastre-danger-zones-restricted-areas.png",
+      "type": "image/png",
+      "title": "Danger zones and restricted areas in US waters (33 CFR 334) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fisheries.noaa.gov/inport/item/48876",
+      "type": "text/html",
+      "title": "Danger Zones and Restricted Areas, MarineCadastre.gov (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "type": "text/html",
+      "title": "US Government work (public domain)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./marinecadastre-danger-zones-restricted-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US danger zones and restricted areas, PMTiles (layer: marinecadastre-danger-zones-restricted-areas)",
+      "pmtiles:layers": [
+        "marinecadastre-danger-zones-restricted-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/marinecadastre-danger-zones-restricted-areas/collection.json",
+      "type": "text/html",
+      "title": "Danger zones and restricted areas in US waters (33 CFR 334) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 422,
+  "table:columns": [
+    {
+      "name": "boundary_name",
+      "type": "string",
+      "description": "Source column `boundaryName`. The name of the area as the regulation or the chart note gives it, for example 'Gulf of Maine off Seal Island - naval aircraft operating area'. Populated on every row; not unique. Field list: [InPort entity DangerZonesAndRestrictedAreas](https://www.fisheries.noaa.gov/inport/item/48876)."
+    },
+    {
+      "name": "boundary_type",
+      "type": "string",
+      "description": "Source column `boundaryType`. What kind of area this is: `Restricted Area`, `Danger Zone`, `Danger Area`, `Prohibited Area`, `Restricted Airspace`, `Torpedo Testing Area`, `Test Area`, `Naval Operations Area` or `Missile Testing Area`. The first two are defined in law at [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2); the rest are MarineCadastre's own words for features it took from chart notes. Counts per value are in the README."
+    },
+    {
+      "name": "boundary_type_definition",
+      "type": "string",
+      "description": "Derived. For the two values 33 CFR 334.2 defines, the definition verbatim from [that section](https://www.ecfr.gov/current/title-33/section-334.2); null for the other seven values, which the regulation does not define. This is a decode of a coded column in the sense AGENTS.md asks for: the code list is the CFR."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Source column `state`. Two-letter US state or territory postal abbreviation the area lies off, for example `VA`. 29 distinct values. Null where the area is not attributed to one state; see the README."
+    },
+    {
+      "name": "boundary_identifier",
+      "type": "string",
+      "description": "Source column `boundaryIdentifier`. The citation of the regulation that creates the area, for example `334.10(a)`, or — for the areas digitised from chart notes rather than from regulation — a chart reference such as `See RNC 11490 (Note B)` or an FAA airspace designator such as `R-6604A`. Populated on every row and the nearest thing to a key. Read the regulation at [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334)."
+    },
+    {
+      "name": "cfr_part",
+      "type": "string",
+      "description": "Derived. The CFR part from `boundary_identifier`, as text, or null when the identifier is not a CFR citation. Almost always `334`; one row cites part `167` (offshore traffic separation schemes)."
+    },
+    {
+      "name": "cfr_section",
+      "type": "string",
+      "description": "Derived. The section part of a CFR citation with the paragraph letters stripped, for example `334.10` from `334.10(a)`. Null for the chart-note and airspace identifiers. One section can designate several areas, so this groups them."
+    },
+    {
+      "name": "cfr_section_current",
+      "type": "boolean",
+      "description": "Derived. True when `cfr_section` still exists anywhere in title 33 of the CFR as the live eCFR publishes it, checked at build time against the [eCFR structure API](https://www.ecfr.gov/api/versioner/v1/structure/2026-01-01/title-33.json); null where the row has no CFR citation. The shipped data is from 2022 and the layer has no planned maintenance, so this is the one automatic currency check available. True means the section number survives, not that its text or its boundary is unchanged."
+    },
+    {
+      "name": "instance_code",
+      "type": "string",
+      "description": "Source column `instanceCode`. The Federal Register history of the regulation, in the CFR's own citation style, for example '24 FR 7379, Sept. 12, 1959. Redesignated at 50 FR 42696, Oct. 22, 1985'. Free text, as published. This is the paper trail: the last date in it is when the regulation was last touched, which can be far more recent than the area itself."
+    },
+    {
+      "name": "agency_of_use",
+      "type": "string",
+      "description": "Source column `agencyOfUse`. The agency the area is reserved for, as published, for example 'U.S. Navy' or 'U.S. Army, U.S. Air Force'. Several agencies are comma-separated in one string. Null on some rows. 14 distinct values; counts in the README."
+    },
+    {
+      "name": "agency_primary",
+      "type": "string",
+      "description": "Derived. The first agency named in `agency_of_use`, so a single-valued column exists to group and style by. 'U.S. Army, U.S. Air Force' becomes 'U.S. Army'. Null where `agency_of_use` is null."
+    },
+    {
+      "name": "effective_date",
+      "type": "timestamp",
+      "description": "Source column `effectiveDate`. The date of the edition of the source the boundary was taken from, as published — not the date the area was established. Populated on every row; the values cluster on CFR annual-edition dates such as 2013-07-01."
+    },
+    {
+      "name": "effective_year",
+      "type": "int32",
+      "description": "Derived. Calendar year of `effective_date`, as an integer."
+    },
+    {
+      "name": "boundary_description",
+      "type": "string",
+      "description": "Source column `boundaryDescription`. The regulation's own metes-and-bounds description of the area, for example 'A circular area with a radius of 1.5 nautical miles...'. This is the authoritative definition and the polygon is a digitisation of it. Populated on every row and up to 2,688 characters long; some values carry typographic quotation marks straight from the CFR text."
+    },
+    {
+      "name": "boundary_source",
+      "type": "string",
+      "description": "Source column `boundarySource`. Where the boundary was digitised from: `U.S. Code of Federal Regulations`, `Raster Navigational Charts`, `Federal Register` or `National Geodetic Survey`. The CFR rows are the authoritative ones; the RNC rows are traced from a chart note and are weaker evidence."
+    },
+    {
+      "name": "boundary_source_url",
+      "type": "string",
+      "description": "Source column `boundarySourceURL`. The link the producer recorded for that source. Eleven distinct values, most of them `gpo.gov/fdsys` PDF links that have since broken: see the link-rot count in the README, which is measured at build time."
+    },
+    {
+      "name": "contact",
+      "type": "string",
+      "description": "Source column `contact`. The office that controls access to the area, as the regulation names it, for example 'Commandant, First Naval District'. 179 distinct values. This is who a mariner asks about entry, and it is the most operationally useful column in the layer."
+    },
+    {
+      "name": "native_datum",
+      "type": "string",
+      "description": "Source column `nativeDatum`. The datum or projection the coordinates were originally given in before MarineCadastre put them in NAD83: `NAD83` on most rows, but also `NAD27`, `WGS84`, `Guam 1963` and several UTM zones. A row digitised from NAD27 coordinates can be tens to hundreds of metres off its true NAD83 position if the shift was not applied; the producer does not say whether it was. Counts in the README."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon in square kilometres, from DuckDB `ST_Area_Spheroid` on the WGS84 spheroid (a true geodesic area, not a planar one in square degrees). The geometry is passed through `ST_FlipCoordinates` first, because that function reads its coordinates as (latitude, longitude); see the agent guide."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from DuckDB `ST_Perimeter_Spheroid` on the flipped geometry, for the same reason as `area_km2`."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts in the MultiPolygon, from `ST_NumGeometries`. More than one means the designation covers separated patches of water."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the geometry, from `ST_NPoints`. Useful for judging whether a polygon is a simple regulatory rectangle or a traced shoreline."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude of the polygon centroid in CRS84, rounded to six decimal places. A label or marker position, not a regulatory point; a centroid can fall outside a concave polygon."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same centroid."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84, transformed from the source GeoPackage's EPSG:4269 (NAD83) with DuckDB `ST_Transform` and passed through `ST_MakeValid`. The NAD83 to CRS84 shift is about a metre, well inside the producer's own positional accuracy."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "zip Last-Modified 2022-10-27",
+  "maritime:cfr_part": "33 CFR 334"
+}

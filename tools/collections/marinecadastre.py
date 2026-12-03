@@ -1,4 +1,4 @@
-"""Shared steps for the MarineCadastre.gov GeoPackage collections.
+"""Shared steps for the US federal zipped-vector collections (MarineCadastre and ENC Direct).
 
 Three collections in this catalog come from the same place in the same shape: NOAA Office for
 Coastal Management publishes a single-layer GeoPackage in a zip under
@@ -14,6 +14,10 @@ derived size and representative-point columns, and the polygon tile and fact hel
 source-specific (columns, decoding, styles, prose) stays in the per-collection builder.
 
 Verified 2026-12-03: all three zips return HTTP 200 and each holds exactly one `.gpkg`.
+
+`shipping-traffic/noaa-shipping-fairways-lanes` reuses the same steps from a different host and a
+different format — a zipped shapefile already in EPSG:4326 from NOAA ENC Direct — through
+`fetch_zip(..., suffix=".shp")` and `build_parquet(..., src_crs=None)`.
 """
 from __future__ import annotations
 
@@ -33,27 +37,40 @@ DISCLAIMER = "https://www.marinecadastre.gov/about/disclaimer.html"
 MC_DATA = "https://marinecadastre.gov/data/"
 
 
-def fetch_gpkg(cid: str, zip_name: str, *, force: bool = False) -> Path:
-    """Download <zip_name> from the MarineCadastre download path and return the .gpkg inside it."""
+def fetch_zip(cid: str, zip_name: str, *, suffix: str = ".gpkg", force: bool = False,
+              asset_key: str = "zip") -> Path:
+    """Download the registry's `zip` asset, extract it, and return the one file ending in suffix.
+
+    The whole archive is extracted (a shapefile needs its .dbf, .shx and .prj siblings) into a
+    directory of its own beside the zip, which keeps the untrusted archive contents away from the
+    builder's own files.
+    """
     t = mc.entry(cid)
-    url = next(a["href"] for a in t["source_assets"] if a["key"] == "zip")
+    url = next(a["href"] for a in t["source_assets"] if a["key"] == asset_key)
     assert url.endswith(zip_name), f"{cid}: registry zip href {url} does not end in {zip_name}"
     zpath = mc.source_dir(cid) / zip_name
     mc.download(url, zpath, force=force)
     out = zpath.with_suffix(".d")
     out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zpath) as z:
-        names = [n for n in z.namelist() if n.lower().endswith(".gpkg")]
+        names = [n for n in z.namelist() if n.lower().endswith(suffix)]
         if len(names) != 1:
-            raise SystemExit(f"{cid}: expected one .gpkg in {zip_name}, found {names}")
-        z.extract(names[0], out)
+            raise SystemExit(f"{cid}: expected one {suffix} in {zip_name}, found {names}")
+        z.extractall(out)
     return out / names[0]
 
 
+def fetch_gpkg(cid: str, zip_name: str, *, force: bool = False) -> Path:
+    """Download <zip_name> from the MarineCadastre download path and return the .gpkg inside it."""
+    return fetch_zip(cid, zip_name, suffix=".gpkg", force=force)
+
+
 # --- Derived geometry columns, in SQL -------------------------------------------------
-def geom_sql(geom_col: str) -> str:
-    """The published geometry: NAD83 to CRS84, then ST_MakeValid."""
-    return (f'ST_MakeValid(ST_Transform("{geom_col}", \'{SRC_CRS}\', \'{DST_CRS}\', '
+def geom_sql(geom_col: str, src_crs: str | None = SRC_CRS) -> str:
+    """The published geometry: src_crs to CRS84 (skipped when src_crs is None), then ST_MakeValid."""
+    if src_crs is None:
+        return f'ST_MakeValid("{geom_col}")'
+    return (f'ST_MakeValid(ST_Transform("{geom_col}", \'{src_crs}\', \'{DST_CRS}\', '
             f"always_xy := true))")
 
 
@@ -97,7 +114,7 @@ DERIVED_COLUMNS = [
 
 def build_parquet(cid: str, gpkg: Path, *, layer: str, geom_col: str,
                   select: dict[str, str], columns: list[tuple[str, str, str]],
-                  parquet: Path) -> dict:
+                  parquet: Path, src_crs: str | None = SRC_CRS) -> dict:
     """Read one GeoPackage layer, apply `select`, add the derived columns, write GeoParquet 2.0.
 
     `select` maps output column name to a SQL expression over the source columns; a column named
@@ -110,7 +127,7 @@ def build_parquet(cid: str, gpkg: Path, *, layer: str, geom_col: str,
     tmp = mc.tmp_dir(cid)
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
-    g = geom_sql(geom_col)
+    g = geom_sql(geom_col, src_crs)
     con.execute(f"CREATE TABLE src AS SELECT *, {g} AS _geom "
                 f"FROM ST_Read('{gpkg.as_posix()}', layer = '{layer}')")
     n = con.execute("SELECT count(*) FROM src").fetchone()[0]

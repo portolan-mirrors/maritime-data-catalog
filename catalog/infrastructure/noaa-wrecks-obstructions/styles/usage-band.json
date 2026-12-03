@@ -1,0 +1,101 @@
+{
+  "version": 8,
+  "name": "NOAA charted wrecks and obstructions by ENC usage band",
+  "metadata": {
+    "portolan:collection": "infrastructure/noaa-wrecks-obstructions"
+  },
+  "sources": {
+    "noaa-wrecks-obstructions": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-wrecks-obstructions.pmtiles",
+      "attribution": "NOAA Office of Coast Survey, ENC Direct to GIS (US Government work, public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "usage-band",
+      "type": "circle",
+      "source": "noaa-wrecks-obstructions",
+      "source-layer": "noaa-wrecks-obstructions",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "usage_band"
+          ],
+          "overview",
+          "#f6d5bd",
+          "general",
+          "#e8a373",
+          "coastal",
+          "#d2722f",
+          "approach",
+          "#b2491f",
+          "harbour",
+          "#8a3614",
+          "berthing",
+          "#5a220c",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          4,
+          2.0,
+          8,
+          3.0,
+          12,
+          4.5,
+          14,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "usage_band"
+          ],
+          "overview",
+          "rgba(20,20,20,0.6)",
+          "general",
+          "rgba(20,20,20,0.6)",
+          "coastal",
+          "rgba(20,20,20,0.6)",
+          "approach",
+          "rgba(255,255,255,0.85)",
+          "harbour",
+          "rgba(255,255,255,0.85)",
+          "berthing",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
