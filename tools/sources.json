@@ -18,7 +18,7 @@
       "slug": "maritime-zones",
       "title": "Maritime zones",
       "source_page": "https://www.marineregions.org/downloads.php",
-      "description": "Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, IHO sea areas, MARPOL emission control areas, Longhurst provinces and marine ecoregions. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are mostly open, with two non-commercial exceptions (the IHO sea areas and the Longhurst provinces) that must stay out of any derived layer meant for general use."
+      "description": "Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, MARPOL emission control areas, named seas and the regional sea convention areas. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are open, with one exception: the IHO sea areas are non-commercial, so they are carried as a `link-only` pointer and the open sea naming comes from the EEZ-IHO intersect and the Natural Earth marine polygons instead."
     },
     {
       "slug": "protected-areas",
@@ -66,7 +66,7 @@
       "slug": "derived",
       "title": "Derived: products built here",
       "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
-      "description": "Products this catalog computes from the others: the flat `maritime-zones-lookup` table that answers 'which zone is this position in' in one join, and the distance rasters. Each collection lists every input and its license, and carries the most restrictive class of its inputs. Non-commercial inputs are kept out of `maritime-zones-lookup` on purpose, so the featured layer stays usable by anyone."
+      "description": "Products this catalog computes from the others: the flat `maritime-zones-lookup` table that answers 'which zone is this position in' in one join, the multi-band distance raster, polygonized depth bands and shipping corridors, a port-approach partition that tells at-berth from at-anchor from inbound, one deduplicated table of offshore structures, the sensitive and risk-area layers, an H3 context grid, and the MMSI flag-state lookup. Each collection lists every input and its license, and carries the most restrictive class of its inputs. Non-commercial inputs are kept out of `maritime-zones-lookup` on purpose, so the featured layer stays usable by anyone. The design for the whole group is in [docs/research/derived-collections.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md)."
     }
   ],
   "collections": []

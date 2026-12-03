@@ -14,6 +14,7 @@
       "license_title": "US Government work, no proprietary rights",
       "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
       "license_note": "\"The data was developed within the U.S. Government and has no proprietary rights attached.\" NAD27 coordinates: reproject. Not for navigation.",
+      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS platforms, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose, so a reader cannot mistake the silence off California for an absence of platforms. Either widen the collection later (and rename it) or keep the limit stated in the description; do not quietly add Pacific records under a `gom` id. See docs/research/gap-analysis.md section 3 item 4.",
       "attribution": "BSEE/BOEM Data Center",
       "citation": "BSEE/BOEM. Oil and Gas Platforms, Gulf of America OCS. data.boem.gov",
       "release": "monthly; file modified 2026-12-01",
@@ -58,6 +59,7 @@
       "license_title": "US Government work, no proprietary rights",
       "license_url": "https://www.data.boem.gov/Mapping/Files/platform_meta.html",
       "license_note": "US Government work; NAD27 likely as for platforms (UNVERIFIED for pipelines). Not for navigation.",
+      "notes": "SCOPE, deliberate: BOEM also publishes Pacific OCS infrastructure, which this collection does NOT include. The id names the Gulf of Mexico limit on purpose; state it in the description rather than letting a reader read empty Pacific waters as no pipelines. See docs/research/gap-analysis.md section 3 item 4.",
       "attribution": "BSEE/BOEM Data Center",
       "citation": "BSEE/BOEM. Pipelines, Gulf of America OCS. data.boem.gov",
       "release": "file modified 2026-12-01",
@@ -222,6 +224,7 @@
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_note": "Zenodo record 16894236 lists cc-by-4.0. Data 2015 to Feb 2021 (UNVERIFIED).",
+      "notes": "AIS BASIS: 2015 to 2021-02. Label this PROMINENTLY - in the collection title line, the first paragraph of the description and the README, not only in a metadata field. The series ends five years before this catalog is being built, so it carries none of the post-2021 rerouting (Red Sea diversions, Panama Canal drought restrictions): it is a historical baseline, not current traffic, and every derived product that reads it inherits that caveat (see derived/traffic-corridors). For recency in European waters use shipping-traffic/emodnet-vessel-density, which is monthly 2017-2023+; keep this collection for global coverage. See docs/research/gap-analysis.md section 3 item 3.",
       "attribution": "World Bank; Cerdeiro et al. (IMF, 2020)",
       "citation": "Cerdeiro, Komaromi, Liu, Saeed (2020). World Seaborne Trade in Real Time. IMF WP 20/57; World Bank Global Shipping Traffic Density.",
       "release": "v5, 2021-05-03",
@@ -442,14 +445,151 @@
         }
       ],
       "license_class": "link-only"
+    },
+    {
+      "id": "boem-wind-lease-areas",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 1,
+      "join_role": "is the vessel inside a leased US offshore wind area, and which lessee",
+      "geometry": "polygon",
+      "source_cache": "sources/boem-wind-lease-areas/",
+      "source_name": "BOEM Renewable Energy: wind lease outlines and active wind leases",
+      "source_page": "https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data",
+      "license": "other",
+      "license_title": "US Government work (public domain)",
+      "license_url": "https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data",
+      "license_note": "US federal work, no proprietary rights, as with the BOEM Gulf of Mexico collections in this group. Not for navigation.",
+      "attribution": "Bureau of Ocean Energy Management (BOEM), Renewable Energy GIS Data",
+      "citation": "Bureau of Ocean Energy Management. Renewable Energy GIS Data: Wind Lease Outlines. https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data. Retrieved <date>.",
+      "release": "last file update 2025-02-05",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 5. A real gap: the registry had BOEM Gulf of Mexico platforms and pipelines and EMODnet European wind, and nothing for the US Atlantic wind build-out, where transit and survey traffic is heaviest. Polygons, under 10 MB. Page and service URLs read [R], not GetCapabilities-checked. VERIFIED NEGATIVE: guessed marinecadastre.gov/downloads/data/mc/WindLease*.zip URLs all 404 - use BOEM's own feature services. BOEM's wind 'planning areas' were RESCINDED 2025-07-30, so build only the lease outlines; do not publish planning areas as current.",
+      "providers": [
+        {
+          "name": "Bureau of Ocean Energy Management",
+          "description": "Leases and maps the US outer continental shelf for renewable energy.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.boem.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wind-lease-outlines",
+          "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer",
+          "type": "application/json",
+          "title": "Wind Lease Outlines FeatureServer"
+        },
+        {
+          "key": "active-wind-leases",
+          "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer",
+          "type": "application/json",
+          "title": "Active Wind Leases FeatureServer"
+        },
+        {
+          "key": "shapefiles",
+          "href": "https://www.boem.gov/renewable-energy/boem-renewable-energy-shapefiles",
+          "type": "text/html",
+          "title": "BOEM renewable energy shapefiles page"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "emodnet-vessel-density",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 2,
+      "join_role": "recent traffic density at a point, by ship type (Europe only; keep worldbank-shipping-traffic-density for global coverage)",
+      "geometry": "raster",
+      "source_cache": "sources/emodnet-vessel-density/",
+      "source_name": "EMODnet Human Activities vessel density (with EMSA route density)",
+      "source_page": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/0f2f3ff1-30ef-49e1-96e7-8ca78d58a07c",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "CC BY 4.0 [R] 2026-12-03, not read on the record page itself; confirm per record as with the other EMODnet collections. An earlier lead worried that the AIS input is commercial - that does not block this product, which EMODnet publishes under CC BY 4.0; the derived raster is what is mirrored, never the underlying AIS.",
+      "attribution": "EMODnet Human Activities; vessel density based on EMSA data (CC BY 4.0)",
+      "citation": "EMODnet Human Activities. Vessel Density. https://emodnet.ec.europa.eu/. Retrieved <date>.",
+      "release": "monthly rasters, 2017 to 2023+",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 11, as the recency enhancement over shipping-traffic/worldbank-shipping-traffic-density, whose AIS basis ends 2021-02. Monthly GeoTIFF rasters by ship type, several GB for the full series: MIRROR ANNUAL COMPOSITES, not every month. Method described in HumanActivities_20231101_VesselDensityMethod.pdf on the same record. Europe only - say so prominently so a reader does not read the edge of coverage as empty sea.",
+      "providers": [
+        {
+          "name": "EMODnet Human Activities",
+          "description": "Publishes the vessel density rasters.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://emodnet.ec.europa.eu/en/human-activities"
+        },
+        {
+          "name": "European Maritime Safety Agency (EMSA)",
+          "description": "Source of the AIS-derived route density input.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.emsa.europa.eu/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "record",
+          "href": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/0f2f3ff1-30ef-49e1-96e7-8ca78d58a07c",
+          "type": "text/html",
+          "title": "EMODnet vessel density record (monthly GeoTIFF by ship type)"
+        }
+      ],
+      "license_class": "open"
+    },
+    {
+      "id": "emodnet-aquaculture",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 3,
+      "join_role": "is the vessel inside an aquaculture lease, an ocean-energy site or a planned-use marine spatial plan zone - the 'fixed obstruction that is not a platform' case",
+      "geometry": "polygon",
+      "source_cache": "sources/emodnet-aquaculture/",
+      "source_name": "EMODnet Human Activities: aquaculture, ocean energy and marine spatial plan zoning",
+      "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "EMODnet Human Activities records are CC BY 4.0, the same basis as emodnet-telecom-cables and emodnet-wind-farms; CONFIRM PER RECORD before upload - this entry bundles several layers and their records were not read individually.",
+      "attribution": "EMODnet Human Activities (CC BY 4.0)",
+      "citation": "EMODnet Human Activities. Aquaculture, ocean energy and MSP zoning layers. https://emodnet.ec.europa.eu/. Retrieved <date>.",
+      "release": "continuously updated; use retrieval date",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 19. LAYER NAMES VERIFIED LIVE in the WFS GetCapabilities 2026-12-03: emodnet:finfish, emodnet:shellfish, emodnet:shellfishlics, emodnet:macroalgae, emodnet:freshwater, emodnet:oenergy, emodnet:oenergytests, emodnet:activelicenses, emodnet:mspzoningpoly (marine spatial plan zoning by use function). Confidence is high on the layers and LOW on the priority: tier 3 for that reason. Europe only. Drop the freshwater layer from the build; it is not marine.",
+      "providers": [
+        {
+          "name": "EMODnet Human Activities",
+          "description": "Publishes the aquaculture, ocean energy and MSP zoning layers.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://emodnet.ec.europa.eu/en/human-activities"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS (layers emodnet:finfish, shellfish, shellfishlics, macroalgae, oenergy, oenergytests, activelicenses, mspzoningpoly)"
+        }
+      ],
+      "license_class": "open"
     }
   ],
   "assessed_sources": [
     {
       "name": "EMODnet vessel density (routedensity_01)",
       "url": "https://ows.emodnet-humanactivities.eu/wms",
-      "verdict": "rejected",
-      "reason": "Europe only, WMS raster, input data and license unread; World Bank density is global."
+      "verdict": "accepted",
+      "reason": "Reversed 2026-12-03 and accepted as shipping-traffic/emodnet-vessel-density (tier 2) per docs/research/gap-analysis.md section 1 item 11. The first pass rejected it as Europe-only with an unread licence; the licence reads CC BY 4.0 [R] and downloadable monthly GeoTIFFs exist (2017-2023+), which the global World Bank raster cannot match for recency - its AIS ends 2021-02. Both are kept: World Bank for global coverage, EMODnet for recent European traffic."
     },
     {
       "name": "IMO traffic separation schemes",

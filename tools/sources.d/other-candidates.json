@@ -83,8 +83,9 @@
       "id": "nsidc-sea-ice-index",
       "group": "coast-bathymetry",
       "built": false,
-      "tier": 2,
+      "tier": 3,
       "license_class": "open",
+      "notes": "DEMOTED to tier 3 on 2026-12-03 (docs/research/gap-analysis.md section 4). The monthly extent product is weak for the point-in-time join this catalog is built for: a vessel position carries a timestamp, and a monthly median or monthly mean extent cannot say whether there was ice at that position on that day. It is also misfiled in coast-bathymetry for want of an `environment` group (HANDOFF). Build it only if an `environment` group arrives with other time-varying layers, or if a daily-concentration product is substituted.",
       "join_role": "label point and date with sea-ice presence or concentration (polar context flag)",
       "geometry": "raster",
       "source_cache": "noaadata.apps.nsidc.org/NOAA/G02135",
@@ -187,6 +188,183 @@
           "href": "https://data.unesco.org/explore/dataset/whc001/export/",
           "type": "text/html",
           "title": "DataHub export page (CSV, GeoJSON, Shapefile; 50,000-record cap)"
+        }
+      ]
+    },
+    {
+      "id": "osm-wrecks-obstructions",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 2,
+      "license_class": "share-alike",
+      "join_role": "global 'near a charted wreck or obstruction' hazard flag (~200 m buffer); explains dive and salvage vessel loitering",
+      "geometry": "point",
+      "source_cache": "sources/osm/planet-filtered-wrecks.pbf",
+      "source_name": "OpenStreetMap: seamark:type=wreck, seamark:type=obstruction",
+      "source_page": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Share-alike applies to derived databases. Wreck ownership and access law is separate and not resolved by the license.",
+      "attribution": "(c) OpenStreetMap contributors, ODbL",
+      "citation": "OpenStreetMap contributors. Planet extract <date>.",
+      "release": "planet extract date",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 12. The registry's only wreck layer, infrastructure/noaa-wrecks-obstructions, is US-only; this is the global companion. VERIFIED LIVE via the taginfo API 2026-12-03: seamark:type=wreck 8,501 objects, seamark:type=obstruction 11,666. Small. Coverage is uneven by country, as everywhere in OSM seamark tagging - label hits with low confidence and say so in the README.",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Crowd-mapped data, OSMF",
+          "roles": ["producer", "licensor"],
+          "url": "https://www.openstreetmap.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "planet",
+          "href": "https://planet.openstreetmap.org/pbf/",
+          "type": "application/octet-stream",
+          "title": "Planet PBF"
+        }
+      ],
+      "links": [
+        {"rel": "about", "href": "https://taginfo.openstreetmap.org/tags/seamark%3Atype=wreck", "title": "taginfo: seamark:type=wreck (8,501 objects, 2026-12-03)"}
+      ]
+    },
+    {
+      "id": "navigational-aids",
+      "group": "infrastructure",
+      "built": false,
+      "tier": 3,
+      "license_class": "share-alike",
+      "join_role": "nearest charted light, beacon or buoy; buoyed-channel proximity. Honest assessment: lower AIS-join value than its intuitive appeal - it mostly explains near-shore track geometry",
+      "geometry": "point",
+      "source_cache": "sources/osm/planet-filtered-navaids.pbf",
+      "source_name": "Navigational aids (lights, beacons, buoys): OpenStreetMap seamark tags, with NGA List of Lights and EMODnet lighthouses as alternatives",
+      "source_page": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License 1.0 (OSM build); the NGA and EMODnet alternatives are public domain and CC BY 4.0 respectively",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "Classed share-alike because the only globally available source today is OSM (ODbL). If the NGA List of Lights becomes reachable, a public-domain global build is preferable and would reclass this collection `open`; EMODnet's emodnet:lighthouses (CC BY 4.0) covers Europe only.",
+      "attribution": "(c) OpenStreetMap contributors, ODbL",
+      "citation": "OpenStreetMap contributors. Planet extract <date>.",
+      "release": "planet extract date",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 16. Sources in order of preference: (1) NGA List of Lights via the NGALOL API, https://msi.nga.mil/api/publications/ngalol/lights-buoys - public domain, but VERIFIED HTTP 503 on 2026-12-03, site-wide, so blocked; (2) OpenStreetMap - VERIFIED LIVE via taginfo 2026-12-03: man_made=lighthouse 15,141, seamark:type=light_major 4,713, seamark:type=buoy_lateral 64,872; (3) EMODnet Human Activities layer emodnet:lighthouses - layer existence VERIFIED in WFS GetCapabilities 2026-12-03, Europe only, CC BY 4.0. Build from OSM unless and until NGA returns.",
+      "providers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Crowd-mapped data, OSMF",
+          "roles": ["producer", "licensor"],
+          "url": "https://www.openstreetmap.org/"
+        },
+        {
+          "name": "National Geospatial-Intelligence Agency",
+          "description": "Publishes the List of Lights via the NGALOL API (public domain); unreachable 2026-12-03.",
+          "roles": ["producer"],
+          "url": "https://msi.nga.mil/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "planet",
+          "href": "https://planet.openstreetmap.org/pbf/",
+          "type": "application/octet-stream",
+          "title": "Planet PBF"
+        },
+        {
+          "key": "ngalol",
+          "href": "https://msi.nga.mil/api/publications/ngalol/lights-buoys",
+          "type": "application/json",
+          "title": "NGA List of Lights API (public domain; HTTP 503 verified 2026-12-03)"
+        },
+        {
+          "key": "emodnet-wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS (layer emodnet:lighthouses; Europe)"
+        }
+      ]
+    },
+    {
+      "id": "searoute-marnet-network",
+      "group": "shipping-traffic",
+      "built": false,
+      "tier": 3,
+      "license_class": "open",
+      "join_role": "distance from a vessel point to the nearest standard shipping route - 'is this vessel off-route', which no density raster answers crisply",
+      "geometry": "line",
+      "source_cache": "sources/searoute/marnet.gpkg",
+      "source_name": "Eurostat SeaRoute / MARNET maritime network",
+      "source_page": "https://github.com/eurostat/searoute",
+      "license": "other",
+      "license_title": "UNVERIFIED: EUPL-1.2 covers the software, not the network data",
+      "license_url": "https://github.com/eurostat/searoute",
+      "license_note": "LICENSE UNVERIFIED as of 2026-12-03. The eurostat/searoute repository is EUPL-1.2, but that covers the code; the marnet.gpkg network's own terms are the GISCO data terms, which were not read. The `open` class here is PROVISIONAL and must not be relied on - read the GISCO terms before any build or upload, and reclass or drop if they do not permit redistribution. See docs/research/gap-analysis.md section 1 item 17.",
+      "attribution": "Eurostat / GISCO, SeaRoute MARNET maritime network (attribution wording UNVERIFIED)",
+      "citation": "Eurostat GISCO. SeaRoute / MARNET maritime network. https://github.com/eurostat/searoute. Retrieved <date>.",
+      "release": "UNVERIFIED",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 17. The licence is the open question, not the data: the network itself is a small line layer and the off-route join is one ST_Distance call. Also available as SHP/GDB from the GISCO transport networks page, https://ec.europa.eu/eurostat/en/web/gisco/geodata/transport-networks (read [R], not HEAD-checked).",
+      "providers": [
+        {
+          "name": "Eurostat (GISCO)",
+          "description": "Publishes the SeaRoute tool and the MARNET maritime network.",
+          "roles": ["producer", "licensor"],
+          "url": "https://ec.europa.eu/eurostat/web/gisco"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "searoute-repo",
+          "href": "https://github.com/eurostat/searoute",
+          "type": "text/html",
+          "title": "eurostat/searoute repository (code EUPL-1.2; network marnet.gpkg)"
+        },
+        {
+          "key": "gisco-transport-networks",
+          "href": "https://ec.europa.eu/eurostat/en/web/gisco/geodata/transport-networks",
+          "type": "text/html",
+          "title": "GISCO transport networks (SHP/GDB; data terms UNVERIFIED)"
+        }
+      ]
+    },
+    {
+      "id": "allen-coral-atlas-reef-extent",
+      "group": "protected-areas",
+      "built": false,
+      "tier": 3,
+      "license_class": "open",
+      "join_role": "reef extent as a grounding-hazard and anchoring-restriction polygon, and the physical basis under many reef MPAs",
+      "geometry": "polygon",
+      "source_cache": "sources/allen-coral-atlas/reef-extent",
+      "source_name": "Allen Coral Atlas reef extent (v2)",
+      "source_page": "https://www.allencoralatlas.org",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (UNVERIFIED on the producer page)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "CC BY 4.0 read from secondary sources 2026-12-03 [R], including the Earth Engine catalogue entry; not read on allencoralatlas.org itself. Confirm before mirroring.",
+      "attribution": "Allen Coral Atlas (2022). Imagery, maps and monitoring of the world's tropical coral reefs.",
+      "citation": "Allen Coral Atlas (2022). Imagery, maps and monitoring of the world's tropical coral reefs. Zenodo. https://doi.org/10.5281/zenodo.3833242",
+      "release": "v2 (2022 onward)",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 18. Mirror the REEF EXTENT vectorization only: the full 5 m benthic and geomorphic rasters are far too large for this catalog and have little vessel-context value. Mirrored in Earth Engine as ACA/reef_habitat/v2_0. Size unmeasured. Global shallow tropical reefs, 5 m pixels.",
+      "providers": [
+        {
+          "name": "Allen Coral Atlas",
+          "description": "Partnership (Arizona State University, Planet, University of Queensland, National Geographic Society) producing global coral reef habitat maps.",
+          "roles": ["producer", "licensor"],
+          "url": "https://www.allencoralatlas.org"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "atlas-download",
+          "href": "https://www.allencoralatlas.org/atlas/",
+          "type": "text/html",
+          "title": "Allen Coral Atlas download (account may be required; UNVERIFIED)"
+        },
+        {
+          "key": "earth-engine",
+          "href": "https://developers.google.com/earth-engine/datasets/catalog/ACA_reef_habitat_v2_0",
+          "type": "text/html",
+          "title": "Earth Engine mirror: ACA/reef_habitat/v2_0"
         }
       ]
     }

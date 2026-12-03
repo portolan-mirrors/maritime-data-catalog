@@ -15,6 +15,7 @@
       "license_title": "UNEP-WCMC and IUCN Protected Planet terms",
       "license_url": "https://www.protectedplanet.net/en/legal",
       "license_note": "Terms: users 'may not redistribute the WDPCA and GD-PAME Data ... by any means including ... web downloads'; sub-licensing incl. Derivative Works and commercial use need written permission. Metadata-only collection; no data assets.",
+      "notes": "This is the catalog's single link-only pointer for the global MPA question. MPAtlas (Marine Conservation Institute, https://www.marine-conservation.org/mpatlas/) was dropped as its own entry 2026-12-03 (docs/research/gap-analysis.md section 4): its terms are also non-commercial, no-redistribution, request-form only, so it was a second metadata-only pointer to the same question. It is recorded here as a `related` link instead - name it in this collection's README alongside WDPA, with the open alternatives in this group (protectedseas-navigator, noaa-mpa-inventory, eea-natura2000-marine, osm-protected-areas). MPAtlas remains worth citing for its protection-level assessments, which WDPA does not carry.",
       "attribution": "UNEP-WCMC and IUCN (year), Protected Planet: The World Database on Protected Areas (WDPA). Available at: www.protectedplanet.net",
       "citation": "UNEP-WCMC and IUCN (year), Protected Planet: [component database]. Available at: www.protectedplanet.net",
       "release": "monthly (UNVERIFIED)",
@@ -42,49 +43,12 @@
           "type": "text/html",
           "title": "Terms of use"
         }
-      ]
-    },
-    {
-      "id": "mpatlas",
-      "group": "protected-areas",
-      "built": false,
-      "tier": 3,
-      "license_class": "link-only",
-      "join_role": "label point inside an MPAtlas-assessed MPA (link-only)",
-      "geometry": "polygon",
-      "source_cache": "protected-areas/mpatlas",
-      "source_name": "MPAtlas",
-      "source_page": "https://www.marine-conservation.org/mpatlas/download/",
-      "license": "other",
-      "license_title": "Marine Conservation Institute MPAtlas Data Use terms",
-      "license_url": "https://www.marine-conservation.org/data-use/",
-      "license_note": "Non-commercial; no redistribution incl. web downloads; derived works need permission for commercial use; request form. Metadata-only collection.",
-      "attribution": "Marine Conservation Institute [and Partners]. (year), MPAtlas [On-line]. Glen Ellen, CA. Available at: mpatlas.org",
-      "citation": "Marine Conservation Institute [and Partners]. (year), MPAtlas [On-line]. Glen Ellen, CA. Available at: mpatlas.org",
-      "release": "continuously updated",
-      "providers": [
-        {
-          "name": "Marine Conservation Institute",
-          "description": "Producer of MPAtlas",
-          "roles": [
-            "producer",
-            "licensor"
-          ],
-          "url": "https://www.marine-conservation.org/mpatlas/"
-        }
       ],
-      "source_assets": [
+      "links": [
         {
-          "key": "download-request",
-          "href": "https://www.marine-conservation.org/mpatlas/download/",
-          "type": "text/html",
-          "title": "MPAtlas download request"
-        },
-        {
-          "key": "terms",
-          "href": "https://www.marine-conservation.org/data-use/",
-          "type": "text/html",
-          "title": "Data use and terms"
+          "rel": "related",
+          "href": "https://www.marine-conservation.org/mpatlas/",
+          "title": "MPAtlas (Marine Conservation Institute): a second global MPA database, with protection-level assessments. Also non-commercial and not redistributable; download by request at https://www.marine-conservation.org/mpatlas/download/, terms at https://www.marine-conservation.org/data-use/"
         }
       ]
     },
@@ -266,6 +230,12 @@
     }
   ],
   "assessed_sources": [
+    {
+      "name": "MPAtlas (Marine Conservation Institute)",
+      "url": "https://www.marine-conservation.org/mpatlas/download/",
+      "verdict": "rejected",
+      "reason": "Dropped as its own collection 2026-12-03 (docs/research/gap-analysis.md section 4): a second link-only pointer to the same global-MPA question as wdpa-marine, with the same non-commercial, no-redistribution, request-form terms and so no join value. Kept as a `related` link on wdpa-marine, where its protection-level assessments are worth naming."
+    },
     {
       "name": "Regional MPA sets (CAPAD, CPCAD, JNCC, OSPAR, HELCOM)",
       "url": "https://www.protectedplanet.net/",

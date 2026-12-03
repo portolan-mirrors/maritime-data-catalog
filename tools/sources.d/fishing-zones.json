@@ -149,20 +149,116 @@
           "title": "ASD README"
         }
       ]
+    },
+    {
+      "id": "ices-statistical-areas",
+      "group": "fisheries",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "label a point with its ICES division and subdivision, and with its statistical rectangle - the units European catch and effort data are reported in",
+      "geometry": "polygon",
+      "source_cache": "sources/ices/ICES_areas.zip",
+      "source_name": "ICES Statistical Areas (and statistical rectangles mapped to them)",
+      "source_page": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
+      "license": "other",
+      "license_title": "ICES Data Policy (not an SPDX licence)",
+      "license_url": "https://ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx",
+      "license_note": "The product page states only that the data is 'available under the terms of the ICES Data Policy', which is not an SPDX licence and whose text was not read. The `open` class is PROVISIONAL - CONFIRM with accessions@ices.dk before upload. A cleaner-licensed fallback exists: EMODnet serves the layer `emodnet:icesareas` under CC BY 4.0, so if the ICES Data Policy turns out to restrict redistribution, build from EMODnet instead and keep the ICES record as the citation.",
+      "attribution": "International Council for the Exploration of the Sea (ICES)",
+      "citation": "ICES. ICES Statistical Areas. https://gis.ices.dk/. Retrieved <date>.",
+      "release": "shapefiles Last-Modified 2025-05-05",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 3, where it is called the biggest hole in the fisheries group: FAO Major Area 27 (the whole North-East Atlantic) is one undivided polygon in fisheries/fao-major-fishing-areas, while every European fishery statistic is reported by ICES division and rectangle. Pair the two so Area 27 becomes subdividable. VERIFIED LIVE 2026-12-03: ICES_areas.zip HTTP 200, 14,890,688 bytes, Last-Modified 2025-05-05; ICES_StatRec_mapto_ICES_Areas.zip HTTP 200, 582,956 bytes, Last-Modified 2025-05-05. EPSG:4326 shapefiles, OGC services also offered. The download URLs and sizes are verified; the licence classification is NOT.",
+      "providers": [
+        {
+          "name": "International Council for the Exploration of the Sea (ICES)",
+          "description": "Defines and publishes the ICES statistical areas and rectangles.",
+          "roles": ["producer", "licensor"],
+          "url": "https://www.ices.dk/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "areas",
+          "href": "https://gis.ices.dk/shapefiles/ICES_areas.zip",
+          "type": "application/zip",
+          "title": "ICES_areas.zip (14,890,688 bytes; verified live 2026-12-03)"
+        },
+        {
+          "key": "rectangles",
+          "href": "https://gis.ices.dk/shapefiles/ICES_StatRec_mapto_ICES_Areas.zip",
+          "type": "application/zip",
+          "title": "ICES_StatRec_mapto_ICES_Areas.zip (582,956 bytes; verified live 2026-12-03)"
+        },
+        {
+          "key": "emodnet-wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS, layer emodnet:icesareas (CC BY 4.0 fallback)"
+        }
+      ]
+    },
+    {
+      "id": "gfw-fishing-effort",
+      "group": "fisheries",
+      "built": false,
+      "tier": 2,
+      "license_class": "noncommercial",
+      "join_role": "how much apparent fishing effort occurs in this cell and month - is a detected vessel in a fished area, and is its behaviour consistent with the fleet around it",
+      "geometry": "raster",
+      "source_cache": "sources/gfw-effort/zenodo-14982712",
+      "source_name": "Global AIS-based Apparent Fishing Effort Dataset v3.0.0 (Global Fishing Watch)",
+      "source_page": "https://zenodo.org/records/14982712",
+      "license": "CC-BY-NC-4.0",
+      "license_title": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "license_note": "CC BY-NC 4.0, read off the Zenodo record 2026-12-03 (verified). NonCommercial: the collection carries a bold notice first, per AGENTS.md, and must stay out of derived/maritime-zones-lookup and every other derived collection meant for general use. Key advantage over the registry's other GFW entries: THE ZENODO RECORD NEEDS NO LOGIN.",
+      "attribution": "Global Fishing Watch",
+      "citation": "Global Fishing Watch. Global AIS-based Apparent Fishing Effort Dataset, version 3.0.0. Zenodo. https://zenodo.org/records/14982712",
+      "release": "v3.0.0; covers 2012-2024",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 4: AGENTS.md's fisheries group lists 'fishing effort' and no collection delivered it. Verified by fetching the Zenodo record: CC BY-NC 4.0, 26.3 GB in total, CSV zipped per year, 2012-2024, 0.01 and 0.1 degree grids, daily aggregated to monthly, fleet-level / MMSI-level / vessel-metadata variants, JSON schemas included; also queryable as BigQuery global-fishing-watch.fishing_effort_v3. MIRROR ONLY the 0.1 degree monthly fleet-level aggregate (single-digit GB, a few hundred MB as GeoParquet) - never the whole 26.3 GB. Build in a cloud workspace; the maintainer's Mac is disk-short.",
+      "providers": [
+        {
+          "name": "Global Fishing Watch",
+          "description": "Producer of the apparent fishing effort dataset.",
+          "roles": ["producer", "licensor"],
+          "url": "https://globalfishingwatch.org/"
+        },
+        {
+          "name": "Zenodo (CERN)",
+          "description": "Hosts the dataset record; no login required.",
+          "roles": ["host"],
+          "url": "https://zenodo.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "zenodo-record",
+          "href": "https://zenodo.org/records/14982712",
+          "type": "text/html",
+          "title": "Zenodo record 14982712 (26.3 GB total; CSV per year; no login)"
+        },
+        {
+          "key": "bigquery",
+          "href": "https://console.cloud.google.com/bigquery?p=global-fishing-watch&d=fishing_effort_v3",
+          "type": "text/html",
+          "title": "BigQuery: global-fishing-watch.fishing_effort_v3"
+        }
+      ]
     }
   ],
   "assessed_sources": [
     {
       "name": "ICES Statistical Areas",
       "url": "https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb",
-      "verdict": "deferred",
-      "reason": "Licence only 'ICES Data Policy' (text not retrievable; CC BY 4.0 only per third-party catalogue). Subdivides FAO Area 27, already covered by FAO layer. Download: https://gis.ices.dk/shapefiles/ICES_areas.zip (14.9 MB)."
+      "verdict": "accepted",
+      "reason": "Reversed 2026-12-03 and accepted as fisheries/ices-statistical-areas (tier 2) per docs/research/gap-analysis.md section 1 item 3. The first pass dismissed it as 'already covered by the FAO layer', but the FAO layer's Area 27 is one undivided polygon covering the whole North-East Atlantic, which is exactly where European catch and effort data is reported by ICES division and rectangle. Download URLs and sizes verified live; the ICES Data Policy still needs confirming with accessions@ices.dk."
     },
     {
       "name": "ICES statistical rectangles",
       "url": "https://www.eea.europa.eu/data-and-maps/data/external/ices-statistical-rectangles",
-      "verdict": "deferred",
-      "reason": "Same ICES licence question; EEA copy licence unchecked."
+      "verdict": "accepted",
+      "reason": "Folded into fisheries/ices-statistical-areas 2026-12-03 as a second source asset, taken from ICES itself (ICES_StatRec_mapto_ICES_Areas.zip, verified live) rather than the EEA copy, so one licence question covers both."
     },
     {
       "name": "Other RFMO convention areas as separate sets (IOTC, WCPFC, ICCAT, IATTC, NAFO, NEAFC, SPRFMO, SIOFA, GFCM)",

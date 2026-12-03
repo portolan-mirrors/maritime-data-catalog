@@ -14,6 +14,7 @@
       "license_title": "US Government work (public domain); UNVERIFIED on the producer page",
       "license_url": "https://msi.nga.mil/Publications/WPI",
       "license_note": "msi.nga.mil unreachable from the research environment. Confirm the distribution statement in a browser before building.",
+      "notes": "BLOCKED, VERIFIED 2026-12-03: msi.nga.mil returned HTTP 503 site-wide with an NGA apology page (not 404) on four endpoints - /api/publications/world-port-index, /api/publications/asam, /api/publications/ngalol/lights-buoys, /api/publications/ngalol/radio-navaids. HANDOFF's earlier 'check from a US network' hypothesis is WRONG: this was tested from the maintainer's own network, so the API is down or blocking site-wide, not geo-fenced. Retry msi.nga.mil periodically. Fallbacks per docs/research/gap-analysis.md section 0: the NGA WPI viewer offers csv/gpkg/json/shp/fgdb when the site is up [R]; third-party WPI copies (NASA Harvest Portal GeoJSON/SHP, geodataviewer) exist but are stale, so use them only to prototype the builder, never to publish. Enhancement: carry the UN/LOCODE crosswalk as a documented column, joining to ports/un-locode.",
       "attribution": "National Geospatial-Intelligence Agency, World Port Index (Pub. 150)",
       "citation": "National Geospatial-Intelligence Agency. World Port Index, Pub. 150. Retrieved <date>.",
       "release": "monthly; use retrieval date",
@@ -196,14 +197,104 @@
         }
       ],
       "license_class": "link-only"
+    },
+    {
+      "id": "un-locode",
+      "group": "ports",
+      "built": false,
+      "tier": 1,
+      "join_role": "resolve an AIS declared destination to a location; crosswalk WPI / PortWatch / OSM port records",
+      "geometry": "point",
+      "source_cache": "sources/un-locode/code-list-improved.csv",
+      "source_name": "UN/LOCODE (UNECE), via the coordinates-improved mirror cristan/improved-un-locodes",
+      "source_page": "https://unlocode.unece.org/publications",
+      "license": "other",
+      "license_title": "Mixed: UN/LOCODE CC BY 4.0, Nominatim/OSM ODbL, Wikidata CC0 (the mirror's own statement)",
+      "license_url": "https://github.com/cristan/improved-un-locodes",
+      "license_note": "UNECE's own terms CONFLICT and are UNRESOLVED as of 2026-12-03: the site terms say personal, non-commercial use with no redistribution, while the UN/CEFACT footer says CC BY 4.0. ASK UNECE for a written answer before building from the official publication. The improved mirror is explicitly mixed - UN/LOCODE CC BY 4.0, Nominatim/OSM ODbL for the added coordinates, Wikidata CC0 for aliases - so building from the mirror makes the collection `share-alike` (the ODbL component dominates) and sidesteps the unresolved UNECE question for the geometry. State the share-alike obligation first in the README.",
+      "attribution": "UNECE UN/LOCODE; coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases from Wikidata (CC0); compiled by cristan/improved-un-locodes",
+      "citation": "UNECE. United Nations Code for Trade and Transport Locations (UN/LOCODE). Coordinates improved by cristan/improved-un-locodes. Retrieved <date>.",
+      "release": "UNECE publishes twice yearly; use the mirror's release and the retrieval date",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 2. Named in AGENTS.md's ports group but absent from the first registry draft: the ports dossier deferred it on the ground that 'the value is the code, which WPI and PortWatch already carry'. That misses the main join - AIS Message 5 carries a free-text destination field that is very often a UN/LOCODE (for example NLRTM), so a LOCODE-to-coordinate table is what resolves declared destinations, not just an alternate key. The mirror has coordinates for 98.7% of locations against roughly 80% in the official list, plus parents.csv and 670k+ aliases [R, repo README, not independently counted]. About 110k rows, a few MB as GeoParquet points. Non-spatial-reference convention: this and derived/mmsi-mid-flag-states are the catalog's two lookup tables, and the nine groups assume geometry - un-locode at least has points, so it sits in `ports`.",
+      "providers": [
+        {
+          "name": "United Nations Economic Commission for Europe (UNECE)",
+          "description": "Maintains UN/LOCODE with UN/CEFACT.",
+          "roles": ["producer", "licensor"],
+          "url": "https://unece.org/trade/cefact/UNLOCODE-Download"
+        },
+        {
+          "name": "cristan/improved-un-locodes",
+          "description": "Community mirror that fills UN/LOCODE coordinates from Nominatim/OSM and adds aliases from Wikidata.",
+          "roles": ["processor"],
+          "url": "https://github.com/cristan/improved-un-locodes"
+        },
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Source of the improved coordinates, via Nominatim (ODbL).",
+          "roles": ["producer"],
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "code-list-improved",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/code-list-improved.csv",
+          "type": "text/csv",
+          "title": "code-list-improved.csv (coordinates for 98.7% of locations; path UNVERIFIED)"
+        },
+        {
+          "key": "unece-publications",
+          "href": "https://unlocode.unece.org/publications",
+          "type": "text/html",
+          "title": "UNECE UN/LOCODE publications (csv/txt/mdb; licence terms conflict, see license_note)"
+        }
+      ],
+      "license_class": "share-alike"
+    },
+    {
+      "id": "marinecadastre-pilot-boarding-areas",
+      "group": "ports",
+      "built": false,
+      "tier": 2,
+      "join_role": "pilot boarding places explain the near-port stop and slow-down signature in AIS tracks; also where a port call effectively begins",
+      "geometry": "polygon",
+      "source_cache": "sources/marinecadastre/PilotBoardingArea.zip",
+      "source_name": "Pilot Boarding Areas, MarineCadastre.gov",
+      "source_page": "https://catalog.data.gov/dataset/pilot-boarding-areas",
+      "license": "other",
+      "license_title": "US Government work (public domain)",
+      "license_url": "https://www.marinecadastre.gov/about/disclaimer.html",
+      "license_note": "No formal license; US federal work, as with the other MarineCadastre layers in this group.",
+      "attribution": "NOAA Office for Coastal Management, MarineCadastre.gov, Pilot Boarding Areas",
+      "citation": "NOAA Office for Coastal Management. Pilot Boarding Areas. MarineCadastre.gov. Retrieved <date>.",
+      "release": "zip Last-Modified 2026-07-06",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 7. VERIFIED LIVE 2026-12-03: HTTP 200, 2,440,426 bytes, Last-Modified 2026-07-06 - the freshest MarineCadastre layer touched in that pass. Points and polygons, 2.4 MB. US waters only.",
+      "providers": [
+        {
+          "name": "NOAA Office for Coastal Management",
+          "description": "MarineCadastre.gov",
+          "roles": ["producer", "licensor"],
+          "url": "https://marinecadastre.gov/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "zip",
+          "href": "https://marinecadastre.gov/downloads/data/mc/PilotBoardingArea.zip",
+          "type": "application/zip",
+          "title": "PilotBoardingArea.zip (2,440,426 bytes; verified live 2026-12-03)"
+        }
+      ],
+      "license_class": "open"
     }
   ],
   "assessed_sources": [
     {
       "name": "UN/LOCODE (UNECE)",
       "url": "https://unlocode.unece.org/",
-      "verdict": "deferred",
-      "reason": "License unclear (site terms forbid redistribution; footer says CC BY 4.0); coordinates are degree-minute text and often empty; WPI and PortWatch already carry LOCODE."
+      "verdict": "accepted",
+      "reason": "Reversed 2026-12-03 and accepted as ports/un-locode (tier 1, share-alike) per docs/research/gap-analysis.md section 1 item 2. The first pass deferred it because WPI and PortWatch already carry the code, but the join that matters is the other direction: the AIS Message 5 destination field is often a bare LOCODE, so a LOCODE-to-coordinate table is what resolves declared destinations. The coordinate problem is solved by the cristan/improved-un-locodes mirror (98.7% coverage); the UNECE licence conflict is still unresolved and recorded on the entry."
     },
     {
       "name": "WPI mirrors (Kaggle, HDX, GeoDataViewer)",

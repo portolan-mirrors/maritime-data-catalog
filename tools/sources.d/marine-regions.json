@@ -421,7 +421,7 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Download form: 'This dataset is licensed under a Creative Commons Attribution 4.0 International License.' VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision). LICENSE RISK, UNVERIFIED 2026-12-03: this product is the intersect of the EEZ layer with IHO Sea Areas, which VLIZ publishes as CC-BY-NC-SA-4.0 (see marineregions-iho-sea-areas). If that NonCommercial term propagates through VLIZ's own intersect product, this collection is `noncommercial`, not `open`. Verify VLIZ's licence for the intersect before writing the builder; if it is NC, reclass it and keep it out of derived/maritime-zones-lookup, which would otherwise be the natural source of the lookup's sea-name column. See docs/research/derived-collections.md finding 1.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
       "citation": "Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. https://doi.org/10.14284/699",
       "release": "v5 (2024-10-10; from EEZ v12)",
@@ -464,15 +464,15 @@
       "group": "maritime-zones",
       "built": false,
       "tier": 3,
-      "join_role": "label point with IHO ocean/sea name",
-      "geometry": "polygon",
-      "source_cache": "marine-regions/World_Seas_IHO_v3.zip",
+      "join_role": "none (metadata-only pointer; open sea naming comes from marineregions-eez-iho and natural-earth-marine-polys)",
+      "geometry": "none",
+      "source_cache": "",
       "source_name": "IHO Sea Areas v3",
       "source_page": "https://www.marineregions.org/downloads.php",
       "license": "CC-BY-NC-SA-4.0",
       "license_title": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_note": "Product-level download form states NC-SA, which differs from the site-wide 'CC-BY since v11' statement. Mirror with NonCommercial/ShareAlike notices. VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
+      "license_note": "Product-level download form states NC-SA, which differs from the site-wide 'CC-BY since v11' statement. VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. DEMOTED TO link-only 2026-12-03 (docs/research/gap-analysis.md section 4): the NonCommercial term would poison every derived product that read it, and the sea-naming role is already delivered openly by marineregions-eez-iho and natural-earth-marine-polys. This collection carries metadata and a source link only; never download its data into staging/publish/.",
       "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
       "citation": "Flanders Marine Institute (2018). IHO Sea Areas, version 3. https://doi.org/10.14284/323",
       "release": "v3 (2018)",
@@ -492,48 +492,10 @@
           "key": "data",
           "href": "https://www.marineregions.org/download_file.php?name=World_Seas_IHO_v3.zip",
           "type": "application/zip",
-          "title": "IHO Sea Areas v3 (shapefile zip; form-gated page)"
+          "title": "IHO Sea Areas v3 (producer download page; form-gated, not mirrored here)"
         }
       ],
-      "license_class": "noncommercial"
-    },
-    {
-      "id": "marineregions-longhurst-provinces",
-      "group": "maritime-zones",
-      "built": false,
-      "tier": 3,
-      "join_role": "label point with Longhurst biogeochemical province",
-      "geometry": "polygon",
-      "source_cache": "marine-regions/longhurst_v4_2010.zip",
-      "source_name": "Longhurst Provinces v4",
-      "source_page": "https://www.marineregions.org/downloads.php",
-      "license": "CC-BY-NC-SA-4.0",
-      "license_title": "CC-BY-NC-SA (version not stated on form)",
-      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_note": "Download form says only 'This product is licensed under CC-BY-NC-SA' (version unstated; 4.0 assumed). VLIZ asks users not to make products available for download elsewhere and to refer to marineregions.org. Permission to mirror not yet obtained (open decision).",
-      "attribution": "Flanders Marine Institute (VLIZ). Marine Regions, https://www.marineregions.org/",
-      "citation": "Longhurst, A.R. (2006). Ecological Geography of the Sea, 2nd ed. Academic Press. Via Flanders Marine Institute (VLIZ), Marine Regions.",
-      "release": "v4 (March 2010)",
-      "providers": [
-        {
-          "name": "Flanders Marine Institute (VLIZ)",
-          "description": "Producer of Marine Regions",
-          "roles": [
-            "producer",
-            "licensor"
-          ],
-          "url": "https://www.marineregions.org/"
-        }
-      ],
-      "source_assets": [
-        {
-          "key": "data",
-          "href": "https://www.marineregions.org/download_file.php?name=longhurst_v4_2010.zip",
-          "type": "application/zip",
-          "title": "Longhurst Provinces v4 (shapefile zip; form-gated page)"
-        }
-      ],
-      "license_class": "noncommercial"
+      "license_class": "link-only"
     },
     {
       "id": "marineregions-marpol-eca-2019",
@@ -578,6 +540,45 @@
         }
       ],
       "license_class": "open"
+    },
+    {
+      "id": "regional-sea-convention-areas",
+      "group": "maritime-zones",
+      "built": false,
+      "tier": 2,
+      "join_role": "which regional sea convention area, and so which discharge and reporting regime, contains the point",
+      "geometry": "polygon",
+      "source_cache": "sources/emodnet-conventions/",
+      "source_name": "Regional sea convention areas (HELCOM, OSPAR, Barcelona, Bucharest), EMODnet Human Activities",
+      "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "EMODnet Human Activities records are CC BY 4.0, the same basis as infrastructure/emodnet-telecom-cables; CONFIRM PER RECORD before upload - the per-layer records were not read. Each convention secretariat also publishes its own area, which is the better citation if a licence question arises.",
+      "attribution": "EMODnet Human Activities (CC BY 4.0); areas defined by the HELCOM, OSPAR, Barcelona and Bucharest conventions",
+      "citation": "EMODnet Human Activities. Regional sea convention areas (HELCOM, OSPAR, Barcelona, Bucharest). https://emodnet.ec.europa.eu/. Retrieved <date>.",
+      "release": "continuously updated; use retrieval date",
+      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 9. The gap: HELCOM, OSPAR, Barcelona and Bucharest convention areas are the regulatory frame for discharge and reporting rules in European seas, and none were in the registry. LAYER NAMES VERIFIED LIVE in the WFS GetCapabilities 2026-12-03: emodnet:helcom, emodnet:ospar, emodnet:barcelona, emodnet:bucharest, emodnet:intconventions. High confidence on layer existence, per-layer licence unread. These are large polygons: ship a `-subdivided` companion per AGENTS.md. Europe only.",
+      "providers": [
+        {
+          "name": "EMODnet Human Activities",
+          "description": "Serves the convention area layers.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://emodnet.ec.europa.eu/en/human-activities"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/wfs",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities WFS (layers emodnet:helcom, ospar, barcelona, bucharest, intconventions)"
+        }
+      ],
+      "license_class": "open"
     }
   ],
   "assessed_sources": [
@@ -592,6 +593,12 @@
       "url": "https://www.marineregions.org/downloads.php",
       "verdict": "rejected",
       "reason": "Both are NC-SA per product form; routed to noncommercial group instead of marineregions."
+    },
+    {
+      "name": "Longhurst Provinces v4 (VLIZ Marine Regions)",
+      "url": "https://www.marineregions.org/download_file.php?name=longhurst_v4_2010.zip",
+      "verdict": "rejected",
+      "reason": "Dropped from the registry 2026-12-03 (docs/research/gap-analysis.md section 4). A purely scientific biogeochemical partition with no vessel-context value, and its CC-BY-NC-SA term would make noncommercial every derived product that read it. Same reasoning as MEOW above."
     },
     {
       "name": "Marine Regions ECA layers as-is (2019)",

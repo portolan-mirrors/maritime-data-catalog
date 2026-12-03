@@ -269,7 +269,75 @@
     }
    ],
    "source_assets": [],
-   "license_class": "share-alike"
+   "license_class": "share-alike",
+   "notes": "Pair with infrastructure/cable-protection-zones, which adds statutory (ACMA, Geoscience Australia, NZ) protection-zone geometry to this patchy 137-feature OSM layer, so the 'do not anchor' story has some authoritative basis. See docs/research/gap-analysis.md section 3 item 5."
+  },
+  {
+   "id": "cable-protection-zones",
+   "group": "infrastructure",
+   "built": false,
+   "tier": 3,
+   "join_role": "is the vessel anchoring inside a statutory cable protection zone - an offence, not just a risk",
+   "geometry": "polygon",
+   "source_cache": "sources/cable-protection-zones/",
+   "source_name": "Statutory submarine cable protection zones (ACMA Australia, Geoscience Australia, NZ)",
+   "source_page": "https://www.acma.gov.au/protection-zones",
+   "license": "CC-BY-4.0",
+   "license_title": "Creative Commons Attribution 4.0 International (UNVERIFIED per item)",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_note": "Australian agency data is normally CC BY 4.0 and New Zealand portal items usually CC BY 4.0, both read from secondary sources 2026-12-03 [R]; CONFIRM PER ITEM before upload. The per-zone URLs were not individually HEAD-checked.",
+   "attribution": "Australian Communications and Media Authority; Geoscience Australia; Land Information New Zealand / data.govt.nz (attribution wording UNVERIFIED per item)",
+   "citation": "ACMA declared submarine cable protection zones; Geoscience Australia, Australia's Submarine Telecommunication Cable Locations 2021; NZ Cable Protection Areas. Retrieved <date>.",
+   "release": "ACMA NSW zone data updated 2025-10; Geoscience Australia 2021",
+   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 15. Topical: anchor-dragging cable damage is the live maritime-security question of 2024-2026, and the registry had only infrastructure/osm-cable-areas (tier 3, 137 polygons globally) for it. Tiny. CONFIDENCE medium [R]: the three sources are read from their landing pages, not HEAD-checked per zone. Coverage is Australia and New Zealand only - this is statutory geometry where it exists, not a global layer; say so plainly rather than implying global cable protection. ACMA declares three zones: Perth, Northern Sydney and Southern Sydney, published as a shapefile per zone.",
+   "providers": [
+    {
+     "name": "Australian Communications and Media Authority",
+     "description": "Declares and maps Australian submarine cable protection zones.",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.acma.gov.au/"
+    },
+    {
+     "name": "Geoscience Australia",
+     "description": "Publishes Australia's submarine telecommunication cable locations.",
+     "roles": [
+      "producer"
+     ],
+     "url": "https://www.ga.gov.au/"
+    },
+    {
+     "name": "data.govt.nz",
+     "description": "Publishes New Zealand cable protection areas.",
+     "roles": [
+      "producer"
+     ],
+     "url": "https://catalogue.data.govt.nz/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "acma-nsw",
+     "href": "https://www.acma.gov.au/publications/2019-10/data/geospatial-data-new-south-wales-protection-zones",
+     "type": "application/zip",
+     "title": "ACMA NSW protection zones geospatial data (zip; updated 2025-10; URL read [R], not HEAD-checked)"
+    },
+    {
+     "key": "ga-cables",
+     "href": "https://data.gov.au/dataset/ds-ga-ecat_145601",
+     "type": "text/html",
+     "title": "Geoscience Australia, Australia's Submarine Telecommunication Cable Locations 2021 (CC BY 4.0, WFS; URL UNVERIFIED)"
+    },
+    {
+     "key": "nz-cable-protection-areas",
+     "href": "https://catalogue.data.govt.nz/dataset?q=cable+protection+areas",
+     "type": "text/html",
+     "title": "NZ Cable Protection Areas on catalogue.data.govt.nz (exact record UNVERIFIED)"
+    }
+   ],
+   "license_class": "open"
   }
  ],
  "assessed_sources": [

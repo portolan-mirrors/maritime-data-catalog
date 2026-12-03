@@ -1,0 +1,486 @@
+{
+  "_comment": "The derived group: collections this catalog computes from its own source collections. Written 2026-12-03 from docs/research/derived-collections.md, which holds the full design (build steps, schemas, sizes, styling, dependencies and the reasoning for every rejected candidate). Read it before writing any builder here.",
+  "_inputs_comment": "Every entry carries 'inputs': the collection ids it reads. license_class is the most restrictive class among the inputs (open < share-alike < noncommercial < link-only), per AGENTS.md. Compute it in code, never type it: tools/derived_common.py should expose derived_license_class(input_ids, registry), raise on a link-only input, and every build_<derived>.py should call it so the entry's license_class is checked against its inputs at build time. Each builder must also record 'input_versions' (pinned source versions or retrieval dates) and 'derived_at' in the written collection: a derived collection is reproducible only when its inputs are pinned.",
+  "_build_order_comment": "Build order, from docs/research/derived-collections.md finding 4: offshore-structures, traffic-corridors, depth-bands, distance-fields, port-approaches, sensitive-areas, maritime-zones-lookup, risk-areas, ocean-context-grid. offshore-structures first because distance-fields and sensitive-areas should read it rather than its four sources; risk-areas after the lookup because its JWC country entries join to the Marine Regions 12 nm polygons by MRGID; ocean-context-grid last because it reads three of the others. maritime-zones-lookup is the featured collection but is hard-blocked on HANDOFF open decision 1 (VLIZ rehosting), so it is not the first build.",
+  "collections": [
+    {
+      "id": "maritime-zones-lookup",
+      "group": "derived",
+      "built": false,
+      "tier": 1,
+      "license_class": "open",
+      "join_role": "the catalog's featured entry point: one flat, subdivided polygon table answering 'which maritime zone is this vessel position in?' in a single ST_Intersects",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "Maritime zones lookup (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited from the inputs; attribute every input producer)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Open by construction: every non-commercial input is kept OUT on purpose, as AGENTS.md requires, so the featured layer stays usable by anyone. Notably excluded: maritime-zones/marineregions-iho-sea-areas (link-only) and maritime-zones/marineregions-eez-iho until VLIZ's licence for the intersect product is confirmed - if that product carries the IHO NonCommercial term it cannot be the source of the name column. The README must list every input and its licence and attribute each producer.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from VLIZ Marine Regions, FAO, ICES and NOAA MarineCadastre sources; see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/maritime-zones-lookup. Built from the collections listed in its inputs field; cite those producers as well.",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md (design rules, and finding 2 on the Marine Regions block)",
+      "inputs": [
+        "marineregions-eez",
+        "marineregions-territorial-sea-12nm",
+        "marineregions-contiguous-zone-24nm",
+        "marineregions-internal-waters",
+        "marineregions-archipelagic-waters",
+        "marineregions-high-seas",
+        "marineregions-extended-continental-shelf",
+        "fao-major-fishing-areas",
+        "ices-statistical-areas",
+        "marinecadastre-danger-zones-restricted-areas"
+      ],
+      "notes": "BLOCKED on HANDOFF open decision 1 (VLIZ rehosting): this is the only one of the nine derived collections that is hard-blocked, because its spine is Marine Regions. The other eight are buildable without it. Build it LAST among the unblocked work regardless, since it is a convenience over the source collections and never a replacement. Schema: zone_id, zone_kind, name, sovereign, source_collection, plus overlap_count and contested (so the rejected derived/eez-disputes idea is delivered as a flag here and as a style on the EEZ collections, per derived-collections.md). zone_kind values: eez, territorial_sea, contiguous_zone, internal_waters, archipelagic_waters, high_seas, extended_continental_shelf, fao_area, ices_area, restricted_area (gap-analysis section 3 item 6 also suggested sar_region, which cannot be included: other-candidates/sar-regions is link-only). One flat table, ST_MakeValid, CRS84, split at the antimeridian, Hilbert-sorted GeoParquet with a `-subdivided` companion at about 256 vertices per part - the un-subdivided file stays the default asset.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "mmsi-mid-flag-states",
+      "group": "derived",
+      "built": false,
+      "tier": 1,
+      "license_class": "open",
+      "join_role": "turn the first three digits of every AIS MMSI into a flag state - the cheapest high-value enrichment in the catalog",
+      "geometry": "none",
+      "source_cache": "sources/mid/navcen-mid-table.html",
+      "source_name": "MMSI Maritime Identification Digits to flag state (ITU-R M.585-10, via the USCG NAVCEN table)",
+      "source_page": "https://navcen.uscg.gov/maritime-identification-digits",
+      "license": "other",
+      "license_title": "US Government work (public domain) for the NAVCEN table; ITU publication terms cover the ITU document",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_note": "ITU publication terms are restrictive for the DOCUMENT, but the MID-to-country mapping is a factual table and the US Coast Guard republishes it as a US federal work (public domain). Build from the NAVCEN/USCG table and cite ITU-R M.585-10 as the authority. `open` WITH THAT CAVEAT: do not redistribute the ITU PDF itself, only the table of facts.",
+      "attribution": "Maritime Identification Digits per ITU-R Recommendation M.585-10; table republished by USCG NAVCEN",
+      "citation": "ITU-R Recommendation M.585-10 (2026), Annex: Maritime Identification Digits. Table as republished by USCG NAVCEN. Retrieved <date>.",
+      "release": "ITU-R M.585-10 (2026-04); rebuild when ITU revises the Annex",
+      "design": "docs/research/gap-analysis.md section 1 item 1",
+      "inputs": [],
+      "notes": "NON-SPATIAL REFERENCE TABLE, about 250 rows, kilobytes, CSV and Parquet, no geometry. It sits in `derived` because the nine theme groups all assume geometry and this is a lookup, not a layer; gap-analysis section 3 item 7 asks for exactly this convention (the other lookup, ports/un-locode, at least has points, so it stays in ports). Sources: ITU-R M.585-10 Annex, https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf; the consolidated ITU MARS 'Table 3', https://itu.int/ITU-R/terrestrial/mars/help/table-3.pdf; the USCG NAVCEN mirror. CONFIDENCE: the source documents exist and are linked from ITU and USCG [R], but NAVCEN returned HTTP 403 to automated fetch on 2026-12-03, so transcribe from the ITU PDF and VERIFY THE ROW COUNT BY HAND before publishing. Document the join as substr(mmsi, 1, 3), and say in the README what the flag state does and does not tell a reader: it is the registry the vessel broadcasts, not ownership, not operator, and spoofable.",
+      "providers": [
+        {
+          "name": "International Telecommunication Union",
+          "description": "Allocates Maritime Identification Digits in ITU-R Recommendation M.585.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.itu.int/"
+        },
+        {
+          "name": "US Coast Guard Navigation Center",
+          "description": "Republishes the MID table as a US federal work.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://navcen.uscg.gov/"
+        },
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Transcribes and publishes the table as CSV and Parquet.",
+          "roles": [
+            "processor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "itu-m585",
+          "href": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf",
+          "type": "application/pdf",
+          "title": "ITU-R Recommendation M.585-10, Annex (MID allocation)"
+        },
+        {
+          "key": "itu-mars-table-3",
+          "href": "https://itu.int/ITU-R/terrestrial/mars/help/table-3.pdf",
+          "type": "application/pdf",
+          "title": "ITU MARS consolidated Table 3"
+        },
+        {
+          "key": "navcen",
+          "href": "https://navcen.uscg.gov/maritime-identification-digits",
+          "type": "text/html",
+          "title": "USCG NAVCEN Maritime Identification Digits (HTTP 403 to automated fetch 2026-12-03)"
+        }
+      ]
+    },
+    {
+      "id": "offshore-structures",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "what fixed structure is this vessel next to - crew-transfer and wind-farm service-vessel attribution, and the input to the dist_to_platform_km band of derived/distance-fields",
+      "geometry": "point",
+      "source_cache": "",
+      "source_name": "Offshore structures, deduplicated across sources (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited; attribute every input producer)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "`open` because the two truly global sources are deliberately EXCLUDED: infrastructure/osm-offshore-platforms (ODbL) and infrastructure/gfw-fixed-infrastructure (CC BY-NC). Note a possible future `-global` variant at share-alike or noncommercial rather than quietly mixing them in.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from BOEM/BSEE, EMODnet Human Activities and NOAA sources; see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/offshore-structures. Built from the collections listed in its inputs field; cite those producers as well.",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 7",
+      "inputs": [
+        "boem-gom-platforms",
+        "emodnet-oil-gas-installations",
+        "emodnet-wind-farms",
+        "noaa-wrecks-obstructions"
+      ],
+      "notes": "BUILD THIS FIRST of the derived group: derived/distance-fields and derived/sensitive-areas should read it instead of its four sources. Schema: structure_id, structure_kind (platform|wind_turbine|wind_farm|oil_gas_installation|wreck|obstruction), name, operator, status, install_year, water_depth_m, country_iso3, source_collection, source_id, duplicate_of, coverage_region. About 50k points, under 20 MB; wind farms also keep their polygon in a companion asset. Dedup rule, which is the documented value of the collection: normalize each source to the common schema, then an ST_DWithin self-join at 150 m in EPSG:6933 with priority BOEM > EMODnet > NOAA, keeping the highest priority and recording duplicate_of. COVERAGE is US + Europe + Gulf of Mexico; carry coverage_region on every row so silence is not read as absence.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "traffic-corridors",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "is this vessel on a known shipping corridor, or off-route - and with vessel_class, is a vessel broadcasting cargo sitting inside a fishing corridor",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "Vectorized global shipping corridors (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited from the World Bank density rasters)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Single CC BY 4.0 input: the cleanest licence story in the derived group.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from the World Bank / IMF Global Shipping Traffic Density rasters (Cerdeiro et al., 2020).",
+      "citation": "Portolan maritime-data-catalog. derived/traffic-corridors. Built from shipping-traffic/worldbank-shipping-traffic-density; cite Cerdeiro, Komaromi, Liu and Saeed (2020) as well.",
+      "release": "rebuilt when the input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 1",
+      "inputs": [
+        "worldbank-shipping-traffic-density"
+      ],
+      "notes": "The name avoids 'lanes', which implies a legal traffic separation scheme; these are emergent corridors. Schema: corridor_id, vessel_class (all|commercial|fishing|oil_gas|passenger|leisure), density_band (high|very_high|core), pct_threshold, min_density, max_density, area_km2, source_layer, derived_at. About 50-150 MB for all six classes plus the subdivided companion. Build: warp each density layer to a common 0.005 degree grid and take log10(x+1); compute p90/p99/p99.9 over water cells only (mask with GEBCO depth below zero) and STORE THE ACTUAL THRESHOLDS; reclass to a 3-class Byte raster per layer; sieve specks at 16 pixels; polygonize; then in DuckDB ST_MakeValid, ST_SimplifyPreserveTopology at 0.002, drop parts under 5 km2, union by (layer, band), explode to parts and assign corridor_id. CAVEAT TO DOCUMENT LOUDLY: the AIS behind the input is 2015 to 2021-02, so there is no post-2021 Red Sea or Panama rerouting in it. This is a historical baseline, not current traffic.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collection listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "depth-bands",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "is the water here deep enough for this vessel - draft feasibility and AIS-spoof detection, as a polygon table instead of a 3 GB raster read per point",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "Polygonized isobath bands (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "other",
+      "license_title": "Inherited from the GEBCO grid terms (public domain per gebco.net; see the input's unresolved terms)",
+      "license_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "license_note": "Single input, coast-bathymetry/gebco-2025-grid, whose own terms are not fully reconciled (public domain on gebco.net versus licence-with-attribution elsewhere). Resolve that question on the input before publishing this collection, and carry the GEBCO citation either way.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025).",
+      "citation": "Portolan maritime-data-catalog. derived/depth-bands. Built from coast-bathymetry/gebco-2025-grid; cite GEBCO Compilation Group (2025) as well.",
+      "release": "rebuilt per GEBCO release; carries derived_at and gebco_version",
+      "design": "docs/research/derived-collections.md section 2",
+      "inputs": [
+        "gebco-2025-grid"
+      ],
+      "notes": "The highest-value derived layer after maritime-zones-lookup. Schema: band_id, band_code (0_10|10_20|20_50|50_200|200_1000|1000_4000|deep), band_min_m, band_max_m, shoal, area_km2, gebco_version, derived_at; shoal := band_max_m > -20. About 150-400 MB with the subdivided companion. Build: warp GEBCO 15 arc-second to 1/120 degree (about 900 m) with -r average to keep the vectorization tractable; reclass to a band index at 0 / -10 / -20 / -50 / -200 / -1000 / -4000 m; sieve at 8 pixels; polygonize; then ST_MakeValid, simplify at about 200 m, drop parts under 1 km2, compute area_km2. BUILD IN A CLOUD WORKSPACE: the input is 3 GB and the maintainer's Mac is disk-short. If GEBCO ends up link-only, this becomes the catalog's only usable bathymetry asset, which raises its value rather than lowering it.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collection listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "distance-fields",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "how far is this point from shore, a port, the nearest structure or a maritime boundary - the four numbers every AIS feature table starts with, from one raster read",
+      "geometry": "raster",
+      "source_cache": "",
+      "source_name": "Multi-band distance COG (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited; attribute every input producer)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "`open` by deliberate exclusion: coast-bathymetry/osm-water-polygons (ODbL, for the coastline) and the dropped GFW distance-from-port layer (CC BY-NC) are kept out. FLAG FOR THE MAINTAINER: coast-bathymetry/nasa-dist2coast carries a HANDOFF hold on NASA's formal terms. If that hold stands, the substitute for the dist_to_shore band is the OSM coastline (the boundary of osm-water-polygons), and THE WHOLE COLLECTION BECOMES share-alike.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from NASA OBPG, GEBCO, NGA, BOEM, EMODnet, NOAA and VLIZ Marine Regions sources; see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/distance-fields. Built from the collections listed in its inputs field; cite those producers as well.",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 3",
+      "inputs": [
+        "nasa-dist2coast",
+        "gebco-2025-grid",
+        "nga-world-port-index",
+        "offshore-structures",
+        "noaa-submarine-cables-us",
+        "emodnet-telecom-cables",
+        "marineregions-eez-boundaries"
+      ],
+      "notes": "AGENTS.md already sanctions distance rasters in `derived`. This is ONE multi-band COG, not four collections: the bands share a grid, a build step and a sampling call, so four single-band collections would quadruple the metadata for no reader benefit. Bands: dist_to_shore_km, dist_to_port_km, dist_to_large_port_km (WPI harbour size medium or larger), dist_to_platform_km, dist_to_charted_cable_km, dist_to_eez_boundary_km, depth_m, plus a has_structure_coverage Byte band. About 40-120 MB per band compressed, about 400 MB in total. Build: rasterize each target set to EPSG:6933 at 2 km, gdal_proximity -distunits GEO (proximity in an EQUAL-AREA CRS, never in degrees), warp back to EPSG:4326 at 0.02 degree (18000x9000), scale to Int16 decikilometres with a nodata value, gdalbuildvrt -separate, then one COG with DEFLATE and overviews. dist_to_shore is a resample of NASA's native 0.01 degree grid, not recomputed. 0.02 degree is chosen over 0.01 to halve the footprint: dist2coast's own stated uncertainty is already about 1 km, so finer would be false precision. STRUCTURE AND CABLE BANDS ARE REGIONAL ONLY (US + Europe + Gulf of Mexico): ship has_structure_coverage so a reader cannot mistake 'no structures within 500 km' for 'unsurveyed'. Reads derived/offshore-structures rather than its four sources. dist_to_eez_boundary_km is also the honest replacement for a rejected eez-disputes collection: 'near a contested line' becomes a number.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "port-approaches",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "share-alike",
+      "join_role": "is this vessel at berth, at anchor, inbound, or at sea - one ST_Intersects returns exactly one zone_kind per point",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "Port approach partition: berth, anchorage, approach, fairway (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "ODbL-1.0",
+      "license_title": "Open Data Commons Open Database License 1.0 (share-alike, inherited from the OSM input)",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "SHARE-ALIKE, and that is a real cost: ports/osm-harbours (ODbL) is the only global source of port-area POLYGONS, and without it the layer degrades to concentric circles around WPI centroids. Endorsed with the share-alike obligation stated FIRST in the README, per AGENTS.md. An ODbL-free fallback exists - a WPI-rings-only variant at `open` - but WPI positions are harbour centres, not berths, so the open variant cannot say 'at berth'.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from the NGA World Port Index, NOAA MarineCadastre, NOAA fairways and OpenStreetMap (ODbL); see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/port-approaches. Built from the collections listed in its inputs field; cite those producers as well, including (c) OpenStreetMap contributors (ODbL).",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 4",
+      "inputs": [
+        "nga-world-port-index",
+        "marinecadastre-anchorage-areas",
+        "osm-harbours",
+        "noaa-shipping-fairways-lanes"
+      ],
+      "notes": "Schema: approach_id, wpi_port_number, port_name, country_iso3, zone_kind (port_area|anchorage|inner_approach|approach|fairway), priority, radius_km (null for real polygons), geometry_origin (wpi_buffer|osm|marinecadastre|noaa), harbor_size, area_km2. About 50k features, 30-80 MB. Build: WPI to rings by harbor_size (large 1/5/15 km, medium 1/3/10, small 0.5/2/6, buffered in EPSG:6933); OSM port areas to zone_kind='port_area'; OSM and MarineCadastre anchorages to zone_kind='anchorage'; attach each OSM/MC polygon to its nearest WPI port within 25 km by ST_DistanceSphere so every row keys back to a port; then PRIORITY-DIFFERENCE the overlaps with ST_Difference so the output is a PARTITION, not a pile (port_area erases inner_approach, anchorage erases approach, and so on); union fairway polygons as zone_kind='fairway' where they fall inside the outer ring; ST_MakeValid; subdivided companion. The partition step is the value: queried separately the sources give four overlapping candidate hits and no rule for which wins. Port dwell time, turnaround and anchorage congestion all become GROUP BY approach_id. BLOCKED in practice on ports/nga-world-port-index, which is blocked on the msi.nga.mil 503.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "sensitive-areas",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "is this vessel somewhere it should not be loitering or anchoring - anchor-drag over cables, fishing inside an MPA, drifting in a platform safety zone",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "Sensitive areas: MPAs, cable and pipeline corridors, safety zones (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited; attribute every input producer)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "`open` ONLY because protected-areas/osm-protected-areas and infrastructure/osm-cable-areas (ODbL) and infrastructure/gfw-fixed-infrastructure (CC BY-NC) are dropped from the inputs. Military and restricted areas now DO have sources in the registry (maritime-security/marinecadastre-danger-zones-restricted-areas, emodnet-military-and-munitions-areas, osm-restricted-areas), but the first two are US and Europe only and the third is ODbL; adding the OSM one would make this collection share-alike. Decide explicitly at build time and say which way in the README.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from ProtectedSeas, NOAA, EEA, BOEM and EMODnet sources; see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/sensitive-areas. Built from the collections listed in its inputs field; cite those producers as well.",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 6",
+      "inputs": [
+        "protectedseas-navigator",
+        "noaa-mpa-inventory",
+        "eea-natura2000-marine",
+        "offshore-structures",
+        "noaa-submarine-cables-us",
+        "emodnet-telecom-cables",
+        "emodnet-power-cables",
+        "boem-gom-pipelines",
+        "marinecadastre-danger-zones-restricted-areas"
+      ],
+      "notes": "Schema: sensitive_id, sensitivity_kind (mpa|cable_corridor|pipeline_corridor|platform_safety_zone|wind_farm|restricted_area), name, protection_level, buffer_m, authority, source_collection, source_id, coverage_region (global|us|eu|gom), area_km2. About 150 MB with the companion. Build: MPAs pass through with a normalized protection_level; platforms to 500 m buffers (the IMO safety-zone radius - CITE IT); cables and pipelines to 0.25 nm corridors; union per sensitivity_kind; priority-difference so overlaps resolve; ST_MakeValid; subdivided companion. Reads derived/offshore-structures rather than the platform sources directly. BIGGEST HONEST WEAKNESS IS COVERAGE: WDPA is link-only, so global MPA coverage is ProtectedSeas-only, and cables and platforms are US + EU + GoM. The coverage_region column and a loud README caveat are MANDATORY; without them this layer's silence looks like safety. Also blocked on the ProtectedSeas written permission recorded in HANDOFF.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "risk-areas",
+      "group": "derived",
+      "built": false,
+      "tier": 2,
+      "license_class": "open",
+      "join_role": "was this vessel in a war-risk or piracy listed area on this date, and how active is that area",
+      "geometry": "polygon",
+      "source_cache": "",
+      "source_name": "War-risk and piracy listed areas, with incident density (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "other",
+      "license_title": "Public domain (NGA ASAM) plus digitized-fact derivatives; see the inputs table",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_note": "maritime-security/imb-piracy-reports and maritime-security/recaap-incidents are link-only and therefore EXCLUDED: the README must name them as incident sources this collection cannot include, so a reader knows the incident counts are ASAM-only. NOT OFFICIAL AND NOT FOR UNDERWRITING - carry that notice, and a hatched style plus an `approximate` flag on every row whose geometry came from an approximation.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from NGA ASAM, JWC circulars, UKMTO and MDAT-GoG publications and VLIZ Marine Regions; see the inputs table in the collection README.",
+      "citation": "Portolan maritime-data-catalog. derived/risk-areas. Built from the collections listed in its inputs field, with every digitized vertex cited to its circular.",
+      "release": "one row per area per circular; rebuilt when a circular is issued",
+      "design": "docs/research/derived-collections.md section 5",
+      "inputs": [
+        "jwc-listed-areas-digitized",
+        "mdat-gog-vra-approx",
+        "ukmto-vra-approx",
+        "nga-asam-subregions",
+        "nga-asam",
+        "marineregions-territorial-sea-12nm"
+      ],
+      "notes": "BLOCKED on HANDOFF open decision 3 (is hand-digitizing worth it, and the LMA/IUA legal position), on the msi.nga.mil 503 for ASAM, and on the HOLD now recorded on ukmto-vra-approx and mdat-gog-vra-approx (no vertex has a primary source yet). High value; schedule behind the unblocked collections. Two design points that make it worth building at all. (1) TEMPORAL: JWC listed areas move - JWLA-033's Red Sea limit was 15 N and later 18 N - so there is ONE ROW PER AREA PER CIRCULAR with valid_from and valid_to, and the join is point-in-polygon AND vessel_ts BETWEEN valid_from AND valid_to. Without this the layer silently mislabels historical voyages, which is the main use. (2) INCIDENT DENSITY AS ATTRIBUTES, not a second grid: incidents_5y, incidents_total, incidents_per_1000km2 and last_incident_date per polygon from an ASAM spatial join - one table, choropleth-ready. Schema: risk_area_id, area_name, risk_kind (jwc_listed|vra|hra_approx|asam_subregion), issuer, circular_id, circular_date, valid_from, valid_to, is_current, approximate, incidents_5y, incidents_total, incidents_per_1000km2, last_incident_date, source_collection, notes. Under 5 MB, no subdivided companion needed. Build after maritime-zones-lookup, because the JWC country entries ('ports and coastal waters up to 12 nm') join to the Marine Regions 12 nm polygons by MRGID.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from the source collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    },
+    {
+      "id": "ocean-context-grid",
+      "group": "derived",
+      "built": false,
+      "tier": 3,
+      "license_class": "open",
+      "join_role": "enrich hundreds of millions of AIS points with context using nothing but an equi-join on an H3 cell id - no spatial index, no raster library",
+      "geometry": "none",
+      "source_cache": "",
+      "source_name": "H3 resolution-6 ocean context grid (derived here)",
+      "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (inherited from the three derived inputs)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Inherits `open` from derived/distance-fields, derived/depth-bands and derived/traffic-corridors. If distance-fields becomes share-alike (the NASA dist2coast hold), so does this.",
+      "attribution": "Derived by the Portolan maritime-data-catalog from its own derived collections; attribute the original producers listed in those collections.",
+      "citation": "Portolan maritime-data-catalog. derived/ocean-context-grid. Built from derived/distance-fields, derived/depth-bands and derived/traffic-corridors.",
+      "release": "rebuilt when an input changes; carries derived_at and input_versions",
+      "design": "docs/research/derived-collections.md section 8",
+      "inputs": [
+        "distance-fields",
+        "depth-bands",
+        "traffic-corridors"
+      ],
+      "notes": "BUILD LAST, and optional. This is a deliberately NARROW version of a 'pre-join everything' idea: CONTINUOUS FIELDS ONLY, where a cell mean is meaningful. The categorical pre-joins (zone, in-MPA, in-risk-area, near-cable) are REJECTED: an H3 res-6 cell straddles the 12 nm line and every EEZ boundary, so a cell-level zone label is wrong exactly where zone labels matter, and once maritime-zones-lookup ships a subdivided table the exact polygon join is already cheap. Schema: h3_6 (string and uint64), lon, lat, dist_to_shore_km, dist_to_port_km, depth_mean_m, depth_band_code, traffic_band_all, traffic_band_fishing, is_ocean, derived_at. RESOLUTION, worked: res 5 is about 2.0 M cells (1.4 M ocean) at about 9 km edge - too coarse; RES 6 is about 14.1 M cells (about 10 M ocean) at about 3.2 km edge and about 250-600 MB at 12 columns - the sweet spot; res 7 is about 98 M cells (2-5 GB) and still 1.2 km, coarser than a port, so it buys nothing the rasters do not already give. Say in the README that anything needing sub-3 km truth must join the source polygons. Build with the DuckDB h3 extension: generate ocean cell centroids, sample each COG band at the centroid (depth as a cell mean), left-join traffic_band by centroid containment, write Hilbert-sorted GeoParquet partitioned by the H3 res-2 parent. The real argument for it is PORTABILITY, not speed: JOIN ... ON h3_6 works in BigQuery, Snowflake and pandas with no GIS support.",
+      "providers": [
+        {
+          "name": "Portolan maritime-data-catalog",
+          "description": "Builds this collection from its own derived collections listed in inputs.",
+          "roles": [
+            "processor",
+            "licensor"
+          ],
+          "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+        }
+      ],
+      "source_assets": []
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "derived/regulatory-context",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "Three of its four inputs do not exist: no global open traffic separation scheme layer (HANDOFF open decision 4 unresolved), fairways are US-only, and there is no speed-zone source at all. The one real input, maritime-zones/marineregions-marpol-eca-2019, is stale (it lacks the Mediterranean SOx ECA in force 2025-05-01). A union of one stale layer is not a derived collection. Revisit if a global TSS or a refreshed ECA set appears. See docs/research/derived-collections.md."
+    },
+    {
+      "name": "derived/eez-disputes",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "An attribute filter (POL_TYPE, unsettled-median-line types) on marineregions-eez and marineregions-eez-boundaries, not a new layer. Delivered instead as a STYLE on those collections, plus overlap_count and contested flags in derived/maritime-zones-lookup and the dist_to_eez_boundary_km band of derived/distance-fields."
+    },
+    {
+      "name": "Global anchorages union",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "The only global source is ports/gfw-named-anchorages (CC BY-NC, login); the rest are OSM (ODbL, about 4,700 anchorage objects worldwide) and US-only MarineCadastre. The union would be noncommercial with poor coverage. Anchorage polygons are already a zone_kind in derived/port-approaches."
+    },
+    {
+      "name": "Coastal proximity bands (0-12 / 12-24 / 24-200 nm rings)",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "That IS derived/maritime-zones-lookup (territorial sea, contiguous zone, EEZ). Recomputed rings from the coastline would also be legally wrong: zones run from baselines, not from the coast, and the 200 nm line is modified by every boundary agreement."
+    },
+    {
+      "name": "Separate per-target distance collections",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "Folded into derived/distance-fields as bands of one multi-band COG: the bands share a grid, a build step and a sampling call."
+    },
+    {
+      "name": "Standalone piracy-incident density grid",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "rejected",
+      "reason": "Folded into derived/risk-areas as polygon attributes (incidents_5y, incidents_total, incidents_per_1000km2, last_incident_date)."
+    },
+    {
+      "name": "derived/sea-names-open",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "verdict": "deferred",
+      "reason": "Borderline, not endorsed: open named sea areas from natural-earth-marine-polys intersected with EEZ and FAO areas, giving every point a sea name without a non-commercial IHO input. Pretty map, low analytic value. It only matters if the marineregions-eez-iho licence question (derived-collections.md finding 1) turns out to be real."
+    },
+    {
+      "name": "Canal and chokepoint transit geometry",
+      "url": "https://www.openstreetmap.org/",
+      "verdict": "deferred",
+      "reason": "OSM waterway=canal has 816,916 objects globally (verified taginfo 2026-12-03), almost all inland, so an OSM extraction is the wrong approach; shipping-traffic/imf-portwatch-chokepoints is already in the registry as link-only. If a chokepoint layer is wanted, hand-build about 30 cited polygons as a derived collection. See docs/research/gap-analysis.md section 2."
+    }
+  ]
+}

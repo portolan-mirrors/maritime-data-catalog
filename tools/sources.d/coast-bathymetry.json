@@ -14,6 +14,7 @@
       "license_title": "Open Database License (ODbL) 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "license_note": "Page states: \"Data is copyright OpenStreetMap contributors and available under the ODbL. [More...](/info/license.html)\" Share-alike applies to derived databases. Host usage policy for bulk redistribution is UNVERIFIED.",
+      "notes": "The coastline is the boundary of these polygons: the water and land polygons are the same osmdata.openstreetmap.de product cut two ways, and the coastline is their shared edge, recoverable with ST_Boundary (or ST_ExteriorRing per part). The former osm-coastlines collection folded in here on 2026-12-03 (docs/research/gap-analysis.md section 4); the distance-to-coastline role it carried belongs to coast-bathymetry/nasa-dist2coast and derived/distance-fields. Document the ST_Boundary recipe in this collection's AGENTS.md so a reader looking for a coastline line layer finds it.",
       "attribution": "© OpenStreetMap contributors",
       "citation": "OpenStreetMap contributors, water-polygons (osmdata.openstreetmap.de)",
       "release": "UNVERIFIED (regenerated periodically; no date on page)",
@@ -69,7 +70,7 @@
       "id": "osm-land-polygons",
       "group": "coast-bathymetry",
       "built": false,
-      "tier": 2,
+      "tier": 3,
       "join_role": "cross-check land test for points; land/water decision with osm-water-polygons",
       "geometry": "polygon",
       "source_cache": "osmdata.openstreetmap.de",
@@ -79,6 +80,7 @@
       "license_title": "Open Database License (ODbL) 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "license_note": "Same OSM-derived license as osm-water-polygons. Land-polygon page link was not read; the download was HEAD-checked only.",
+      "notes": "DEMOTED to tier 3 on 2026-12-03 (docs/research/gap-analysis.md section 4): this is the strict complement of coast-bathymetry/osm-water-polygons, from the same osmdata.openstreetmap.de build, so one of the two plus an ST_Difference (or a negated ST_Intersects) recipe answers the land/water question on its own. Build it only if a reader needs the land side as its own indexed table; otherwise point them at osm-water-polygons.",
       "attribution": "© OpenStreetMap contributors",
       "citation": "OpenStreetMap contributors, land-polygons (osmdata.openstreetmap.de)",
       "release": "UNVERIFIED (regenerated periodically; no date on page)",
@@ -107,52 +109,6 @@
           "href": "https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip",
           "type": "application/zip",
           "title": "Land polygons, complete, EPSG:4326 (~927 MB)"
-        }
-      ],
-      "license_class": "share-alike"
-    },
-    {
-      "id": "osm-coastlines",
-      "group": "coast-bathymetry",
-      "built": false,
-      "tier": 2,
-      "join_role": "distance from point to coastline (fallback if NASA dist2coast is not used)",
-      "geometry": "line",
-      "source_cache": "osmdata.openstreetmap.de",
-      "source_name": "OpenStreetMap coastlines (split, EPSG:4326)",
-      "source_page": "https://osmdata.openstreetmap.de/data/water-polygons.html",
-      "license": "ODbL-1.0",
-      "license_title": "Open Database License (ODbL) 1.0",
-      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "Same OSM-derived license. Coastline page link was not read; the download was HEAD-checked only.",
-      "attribution": "© OpenStreetMap contributors",
-      "citation": "OpenStreetMap contributors, coastlines (osmdata.openstreetmap.de)",
-      "release": "UNVERIFIED (regenerated periodically; no date on page)",
-      "providers": [
-        {
-          "name": "OpenStreetMap contributors",
-          "description": "Source coastline data (OSM).",
-          "roles": [
-            "producer",
-            "licensor"
-          ],
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "name": "osmdata.openstreetmap.de",
-          "description": "Community mirror serving coastline shapefiles.",
-          "roles": [
-            "producer"
-          ],
-          "url": "https://osmdata.openstreetmap.de/"
-        }
-      ],
-      "source_assets": [
-        {
-          "key": "coastlines-split-4326",
-          "href": "https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip",
-          "type": "application/zip",
-          "title": "Coastlines, split, EPSG:4326 (~929 MB)"
         }
       ],
       "license_class": "share-alike"
@@ -299,50 +255,71 @@
       "license_class": "open"
     },
     {
-      "id": "gfw-distance-from-port",
-      "group": "ports",
+      "id": "gebco-undersea-feature-names",
+      "group": "coast-bathymetry",
       "built": false,
       "tier": 2,
-      "join_role": "label point with distance to nearest port (km); hold, prefer derived WPI-based distance",
-      "geometry": "raster",
-      "source_cache": "globalfishingwatch.org",
-      "source_name": "Global Fishing Watch distance from port (static)",
-      "source_page": "https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1",
-      "license": "CC-BY-NC-4.0",
-      "license_title": "Creative Commons Attribution-NonCommercial 4.0 International (site-wide GFW terms; dataset license UNVERIFIED)",
-      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "license_note": "GFW states site and services are for non-commercial use under CC BY-NC 4.0 (per vessel identity page, as summarized). This dataset's own license is UNVERIFIED. A third-party ArcGIS listing shows CC BY-NC-SA 4.0 for a different GFW layer; conflict unresolved. Requires GFW login to download.",
-      "attribution": "Global Fishing Watch (exact wording UNVERIFIED)",
-      "citation": "Global Fishing Watch, distance from port (UNVERIFIED version)",
-      "release": "UNVERIFIED (BigQuery source pipe_static.distance_from_port_20201105)",
+      "join_role": "name the seafloor feature nearest a vessel point (bank, seamount, trench) - human-readable location context where no zone or port applies",
+      "geometry": "point",
+      "source_cache": "sources/gebco-scufn/undersea_features.geojson",
+      "source_name": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN)",
+      "source_page": "https://www.gebco.net/data-products/undersea-feature-names",
+      "license": "other",
+      "license_title": "No formal license; citation required (same caveat as gebco-2025-grid)",
+      "license_url": "https://www.gebco.net/data-products/undersea-feature-names",
+      "license_note": "No license statement found on the GEBCO or IHO DCDB/NOAA NCEI pages; the stated requirement is a citation: \"IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net\" (UNVERIFIED, from secondary reading 2026-12-03). Classed `open` with the same unresolved terms caveat gebco-2025-grid already carries; reconcile both before release.",
+      "attribution": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net",
+      "citation": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net. Retrieved <date>.",
+      "release": "continuously maintained by SCUFN; use retrieval date",
+      "notes": "Named in AGENTS.md's coast-bathymetry group ('undersea feature names') and listed unverified in docs/research/_leads.md; added to the registry 2026-12-03 per docs/research/gap-analysis.md section 1 item 8. VERIFIED LIVE 2026-12-03: the FeatureServer answers a layer-0 count query with 2,645 features and offers csv/shapefile/geoPackage/geojson/kml export. Under 10 MB. Nearest-feature join, not point-in-polygon: document an ST_Distance k-NN recipe, not ST_Intersects.",
       "providers": [
         {
-          "name": "Global Fishing Watch",
-          "description": "Producer of the distance-from-port static dataset.",
+          "name": "IHO-IOC GEBCO Sub-Committee on Undersea Feature Names (SCUFN)",
+          "description": "Maintains the gazetteer of standardized undersea feature names.",
           "roles": [
             "producer",
             "licensor"
           ],
-          "url": "https://globalfishingwatch.org/"
+          "url": "https://www.gebco.net/data-products/undersea-feature-names"
+        },
+        {
+          "name": "IHO Data Centre for Digital Bathymetry (NOAA NCEI)",
+          "description": "Hosts the gazetteer as an ArcGIS feature service.",
+          "roles": [
+            "host"
+          ],
+          "url": "https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry"
         }
       ],
       "source_assets": [
         {
-          "key": "gfw-distance-from-port",
-          "href": "https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1",
-          "type": "text/html",
-          "title": "GFW data download portal entry (login required; format UNVERIFIED)"
+          "key": "featureserver",
+          "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/ArcGIS/rest/services/Undersea_Features/FeatureServer",
+          "type": "application/json",
+          "title": "Undersea Features FeatureServer (2,645 features; verified live 2026-12-03)"
         }
       ],
-      "license_class": "noncommercial"
+      "license_class": "open"
     }
   ],
   "assessed_sources": [
     {
       "name": "GEBCO SCUFN Gazetteer of Undersea Feature Names",
       "url": "https://www.gebco.net/data-products/undersea-feature-names",
-      "verdict": "deferred",
-      "reason": "License not found on GEBCO or NCEI pages (citation required only). Low join value for vessel points (seafloor feature names). Revisit when license confirmed."
+      "verdict": "accepted",
+      "reason": "Accepted 2026-12-03 as gebco-undersea-feature-names (tier 2) per docs/research/gap-analysis.md section 1 item 8: the FeatureServer was verified live (2,645 features, several export formats) and AGENTS.md names undersea feature names in the coast-bathymetry group. The license position is still citation-only and unconfirmed, as noted on the entry."
+    },
+    {
+      "name": "OpenStreetMap coastlines, split EPSG:4326 (osmdata.openstreetmap.de)",
+      "url": "https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip",
+      "verdict": "rejected",
+      "reason": "Dropped as its own collection 2026-12-03 (docs/research/gap-analysis.md section 4). It is the same osmdata.openstreetmap.de build as the water and land polygons - the coastline is their shared boundary, recoverable with ST_Boundary - and the distance-to-coast role belongs to nasa-dist2coast and derived/distance-fields. Folded into osm-water-polygons."
+    },
+    {
+      "name": "Global Fishing Watch distance from port (static)",
+      "url": "https://globalfishingwatch.org/data-download/datasets/public-distance-from-port-v1",
+      "verdict": "rejected",
+      "reason": "Dropped 2026-12-03 (docs/research/gap-analysis.md section 4 and derived-collections.md finding 3). Superseded by the dist_to_port_km and dist_to_large_port_km bands of derived/distance-fields, computed from the public-domain NGA World Port Index. The entry's own note already said 'hold, prefer derived WPI-based distance'; removing it keeps a CC BY-NC, login-gated input out of the derived chain entirely."
     },
     {
       "name": "GEBCO 2024 sub-ice COG on Zenodo (record 15741950)",

@@ -15,6 +15,7 @@
    "license_title": "US Government work, public domain",
    "license_url": "https://www.usa.gov/government-works",
    "license_note": "Public-domain status from secondary sources; not confirmed on a producer page (msi.nga.mil unreachable). Archive reported frozen; endpoint /api/publications/asam reported retired. Descriptions may name crew/vessels.",
+   "notes": "BLOCKED, VERIFIED 2026-12-03: msi.nga.mil returned HTTP 503 site-wide with an NGA apology page (not 404) on four endpoints - /api/publications/asam, /api/publications/world-port-index, /api/publications/ngalol/lights-buoys, /api/publications/ngalol/radio-navaids. HANDOFF's earlier 'check from a US network' hypothesis is WRONG: this was tested from the maintainer's own network, so the API is down or blocking site-wide, not geo-fenced. Retry msi.nga.mil periodically. Fallbacks per docs/research/gap-analysis.md section 0: the hrbrmstr/asam R package and Wayback Machine snapshots, both already noted in the dossier, plus the Kaggle copy in assessed_sources below. Treat all three as prototyping inputs with unverified date ranges, not as the published source.",
    "attribution": "Source: National Geospatial-Intelligence Agency, Anti-Shipping Activity Messages",
    "citation": "NGA. Anti-Shipping Activity Messages (ASAM) database. https://msi.nga.mil/Piracy",
    "release": "UNVERIFIED (frozen archive; date range unknown)",
@@ -97,6 +98,7 @@
    "license_title": "No license; rights reserved (UNVERIFIED)",
    "license_url": "https://icc-ccs.org/",
    "license_note": "Terms page not read this session. No API or download known. Alternatives: nga-asam, ReCAAP.",
+   "notes": "KEPT as its own entry, reviewed 2026-12-03. docs/research/gap-analysis.md section 4 suggested collapsing this and recaap-incidents into one pointer; the decision is to keep both. They are distinct producers with distinct reporting areas and distinct terms - the IMB Piracy Reporting Centre (ICC, global) and ReCAAP ISC (Asia) - and a reader looking for one should find it under its own name. A link-only entry is metadata and two links, so the cost of keeping both is close to nothing.",
    "attribution": "ICC International Maritime Bureau",
    "citation": "ICC IMB Piracy Reporting Centre. https://icc-ccs.org/piracy-reporting-centre/",
    "release": "live",
@@ -135,6 +137,7 @@
    "license_title": "All rights reserved",
    "license_url": "https://www.recaap.org/terms",
    "license_note": "Terms: 'Any rights not expressly granted herein are reserved.' No API or dataset; PDFs only.",
+   "notes": "KEPT as its own entry, reviewed 2026-12-03. docs/research/gap-analysis.md section 4 suggested collapsing this and imb-piracy-reports into one pointer; the decision is to keep both, because they are distinct producers with distinct reporting areas and terms - ReCAAP ISC covers Asia under an intergovernmental agreement, the IMB Piracy Reporting Centre is global and run by the ICC - and a link-only entry costs almost nothing.",
    "attribution": "ReCAAP Information Sharing Centre",
    "citation": "ReCAAP ISC. Incident reports. https://www.recaap.org/reports",
    "release": "weekly (latest seen 24-30 Nov 2026)",
@@ -211,6 +214,7 @@
    "license_title": "Derived from published coordinates; no license stated",
    "license_url": "https://www.register-iri.com/wp-content/uploads/MG-2-11-14.pdf",
    "license_note": "Five vertices rounded to whole degrees; authoritative chart UKHO Q6114. Mark approximate.",
+   "notes": "HOLD, do not build or publish until the coordinates are read off a PRIMARY document (the issuer's own circular, notice or chart - here UKHO Q6114), not off secondary prose. Publishing approximate war-risk boundaries that look authoritative is a liability: readers will use them for routing and underwriting decisions whatever the README says. The sibling entry ukmto-vra-approx is held for the same reason, with the added problem that the UKMTO PDF returns HTTP 403 to automated fetch. If and when it is built: keep `-approx` in the id, carry a bold notice first, cite every vertex to its document, and keep the dossier's 'not official, not for underwriting' wording. Covered by HANDOFF open decision 3 and docs/research/gap-analysis.md section 4.",
    "attribution": "Digitized from MDAT-GoG VRA coordinates as published in RMI Marine Guideline MG 2-11-14; approximate",
    "citation": "Republic of the Marshall Islands. Marine Guideline MG 2-11-14 (Jan 2023).",
    "release": "2023-01",
@@ -249,6 +253,7 @@
    "license_title": "Derived from a published text description; no license stated",
    "license_url": "https://www.ukmto.org/",
    "license_note": "Official definition is on UKHO chart Q6099; no coordinates confirmed. UKMTO PDF returned 403. Build only as a labelled approximation.",
+   "notes": "HOLD, do not build or publish until the coordinates are read off a PRIMARY document. The official VRA definition is on UKHO chart Q6099 and the UKMTO overview PDF returned HTTP 403 to scripted fetch (verified), so no vertex in this entry has a primary source yet. Publishing approximate war-risk boundaries that look authoritative is a liability: readers will use them for routing and underwriting decisions whatever the README says. Same hold as mdat-gog-vra-approx. If and when it is built: keep `-approx` in the id, carry a bold notice first, cite every vertex to its document, and keep the dossier's 'not official, not for underwriting' wording. Covered by HANDOFF open decision 3 and docs/research/gap-analysis.md section 4.",
    "attribution": "Approximate, after UKMTO Voluntary Reporting Area description",
    "citation": "UKMTO. VRA overview. https://www.ukmto.org/",
    "release": "2026-09-11 (PDF date, unread)",
@@ -269,6 +274,143 @@
      "href": "https://www.ukmto.org/-/media/ukmto/products/20260911-ukmto_vra_overview.pdf",
      "type": "application/pdf",
      "title": "UKMTO VRA overview (403 to scripted fetch)"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "marinecadastre-danger-zones-restricted-areas",
+   "tier": 1,
+   "join_role": "is the vessel inside a military danger zone or restricted area (firing range, naval restricted water) - the best 'why is this vessel behaving oddly' context layer in US waters",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "sources/marinecadastre/DangerZoneRestrictedArea.zip",
+   "source_name": "Danger Zones and Restricted Areas, MarineCadastre.gov",
+   "source_page": "https://www.fisheries.noaa.gov/inport/item/48876",
+   "license": "other",
+   "license_title": "US Government work (public domain)",
+   "license_url": "https://www.marinecadastre.gov/about/disclaimer.html",
+   "license_note": "No formal license; US federal work, as with the other MarineCadastre layers in this catalog. Derived from the Code of Federal Regulations and raster nautical charts. Not for navigation.",
+   "attribution": "U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal Management, MarineCadastre.gov",
+   "citation": "NOAA Office for Coastal Management. Danger Zones and Restricted Areas. MarineCadastre.gov. Retrieved <date>.",
+   "release": "zip Last-Modified 2022-10-27",
+   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 6, where it ranks sixth of nineteen candidates. VERIFIED LIVE 2026-12-03: HTTP 200, 1,243,035 bytes, Last-Modified 2022-10-27. Polygons, 1.2 MB. Tier 1 for the US specifically: nothing else in the registry covered restricted or military areas ANYWHERE before this pass. Its companions are maritime-security/emodnet-military-and-munitions-areas (Europe) and maritime-security/osm-restricted-areas (global, patchy); say in the README that this one is US waters only.",
+   "providers": [
+    {
+     "name": "U.S. Army Corps of Engineers",
+     "description": "Originator (33 CFR 334 danger zones and restricted areas)",
+     "roles": [
+      "producer"
+     ],
+     "url": "https://www.usace.army.mil/"
+    },
+    {
+     "name": "NOAA Office for Coastal Management",
+     "description": "MarineCadastre.gov",
+     "roles": [
+      "licensor"
+     ],
+     "url": "https://marinecadastre.gov/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "zip",
+     "href": "https://marinecadastre.gov/downloads/data/mc/DangerZoneRestrictedArea.zip",
+     "type": "application/zip",
+     "title": "DangerZoneRestrictedArea.zip (1,243,035 bytes; verified live 2026-12-03)"
+    },
+    {
+     "key": "inport",
+     "href": "https://www.fisheries.noaa.gov/inport/item/48876",
+     "type": "text/html",
+     "title": "InPort metadata record 48876"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "emodnet-military-and-munitions-areas",
+   "tier": 2,
+   "join_role": "is the vessel in a military practice area or over a dumped-munitions site - an anchoring and fishing restriction, and an explanation for odd loitering",
+   "geometry": "polygon",
+   "license_class": "open",
+   "source_cache": "sources/emodnet-military-munitions/",
+   "source_name": "EMODnet Human Activities: military areas, dumped munitions, dredging and dredge-spoil disposal",
+   "source_page": "https://emodnet.ec.europa.eu/en/human-activities",
+   "license": "CC-BY-4.0",
+   "license_title": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_note": "EMODnet Human Activities records are CC BY 4.0, the same basis as the EMODnet collections in the infrastructure group; CONFIRM PER RECORD before upload - this entry bundles several layers whose records were not read individually.",
+   "attribution": "EMODnet Human Activities (CC BY 4.0)",
+   "citation": "EMODnet Human Activities. Military areas, munitions, dredging and dredge-spoil layers. https://emodnet.ec.europa.eu/. Retrieved <date>.",
+   "release": "continuously updated; use retrieval date",
+   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 10. LAYER NAMES VERIFIED LIVE in the WFS GetCapabilities 2026-12-03: emodnet:militaryareas, emodnet:militaryareaspoly, emodnet:munitions, emodnet:munitionspoly, plus emodnet:dredgespoil / emodnet:dredgespoilpoly and emodnet:dredging. Polygons and points, small. Europe only. High confidence on layer existence, licence per record unread.",
+   "providers": [
+    {
+     "name": "EMODnet Human Activities",
+     "description": "Publishes the military, munitions and dredging layers.",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://emodnet.ec.europa.eu/en/human-activities"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "wfs",
+     "href": "https://ows.emodnet-humanactivities.eu/wfs",
+     "type": "application/xml",
+     "title": "EMODnet Human Activities WFS (layers emodnet:militaryareas, militaryareaspoly, munitions, munitionspoly, dredgespoil, dredgespoilpoly, dredging)"
+    }
+   ]
+  },
+  {
+   "group": "maritime-security",
+   "built": false,
+   "id": "osm-restricted-areas",
+   "tier": 2,
+   "join_role": "the only GLOBAL restricted and no-entry layer available; complements the US (marinecadastre-danger-zones-restricted-areas) and European (emodnet-military-and-munitions-areas) sets",
+   "geometry": "polygon",
+   "license_class": "share-alike",
+   "source_cache": "sources/osm/planet-filtered-restricted.pbf",
+   "source_name": "OpenStreetMap: seamark:type=restricted_area, seamark:type=military_area",
+   "source_page": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL-1.0",
+   "license_title": "Open Data Commons Open Database License 1.0",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Share-alike applies to derived databases; state the obligation first in the README.",
+   "attribution": "(c) OpenStreetMap contributors, ODbL",
+   "citation": "OpenStreetMap contributors. Planet extract <date>.",
+   "release": "planet extract date",
+   "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 13. VERIFIED LIVE via the taginfo API 2026-12-03: seamark:type=restricted_area 4,733 objects, seamark:type=military_area 104. Related seamark counts from the same pass, for a reader deciding what else to extract: anchor_berth 775, fairway 1,810, dredged_area 383. Small. CONFIDENCE: high on the counts, LOW on completeness - coverage is uneven by country, so label every hit as low confidence and say in the README that an absence of polygons means nothing.",
+   "providers": [
+    {
+     "name": "OpenStreetMap contributors",
+     "description": "Crowd-mapped data, OSMF",
+     "roles": [
+      "producer",
+      "licensor"
+     ],
+     "url": "https://www.openstreetmap.org/"
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "planet",
+     "href": "https://planet.openstreetmap.org/pbf/",
+     "type": "application/octet-stream",
+     "title": "Planet PBF"
+    }
+   ],
+   "links": [
+    {
+     "rel": "about",
+     "href": "https://taginfo.openstreetmap.org/tags/seamark%3Atype=restricted_area",
+     "title": "taginfo: seamark:type=restricted_area (4,733 objects, 2026-12-03)"
     }
    ]
   }
