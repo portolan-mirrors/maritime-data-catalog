@@ -50,6 +50,6 @@ producer's own download page, and a link to the open alternative in this catalog
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
 - [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 4 collections
+- [Derived: products built here](../derived/README.md), 6 collections
 
 See the [catalog README](../README.md) for every collection and every license.

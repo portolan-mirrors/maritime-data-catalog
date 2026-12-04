@@ -7,7 +7,7 @@
   "id": "infrastructure",
   "title": "Offshore infrastructure",
   "description": "The fixed things in the water: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and wrecks and obstructions. A vessel loitering near one of these is a different event from a vessel loitering in open water. Coverage is regional for the authoritative sources (EMODnet for Europe, BOEM for the Gulf of Mexico, NOAA for US waters); the global cable map is non-commercial, and OpenStreetMap fills gaps under the ODbL.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",

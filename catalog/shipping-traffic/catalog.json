@@ -7,7 +7,7 @@
   "id": "shipping-traffic",
   "title": "Shipping traffic",
   "description": "Where ships actually go, and where they are told to go: traffic density rasters, designated fairways and shipping lanes, traffic separation schemes, and the chokepoints the world's trade passes through. Use the density rasters as a prior on a sparse AIS feed, and the fairways and separation schemes to tell a vessel following the rules from one that is not.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",

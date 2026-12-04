@@ -60,6 +60,8 @@ collection under its theme. A collection id is its path from the root, for examp
 | `derived/offshore-structures` | Offshore structures, deduplicated across sources (derived) | CC-BY-4.0 | `open` | 82,610 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet` |
 | `derived/depth-bands` | Polygonized isobath bands from GEBCO (derived) | other | `open` | 148,477 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/depth-bands/depth-bands.parquet` |
 | `derived/distance-fields` | Multi-band distance and depth COG (derived) | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/distance-fields/distance-fields.tif` |
+| `derived/port-approaches` | Port approaches: berth, anchorage and fairway partition (derived, no WPI yet) | ODbL-1.0 | `share-alike` | 29,793 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/port-approaches/port-approaches.parquet` |
+| `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
 
 ## How to read it
 

@@ -7,7 +7,7 @@
   "id": "ports",
   "title": "Ports, harbours and anchorages",
   "description": "Where a vessel stops: port and harbour points and polygons, designated anchorage areas, and named anchorages derived from vessel behaviour. A port call in an AIS track is a position inside one of these, so the shapes matter as much as the names. The public-domain [NGA World Port Index](https://msi.nga.mil/Publications/WPI) is the global spine; OpenStreetMap adds harbour geometry under the share-alike ODbL, and the Global Fishing Watch anchorages are non-commercial.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",

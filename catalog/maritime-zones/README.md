@@ -55,13 +55,13 @@ producer's own download page, and a link to the open alternative in this catalog
 
 ## The other groups
 
-- [Marine protected areas](../protected-areas/README.md), 2 collections
+- [Marine protected areas](../protected-areas/README.md), 4 collections
 - [Ports, harbours and anchorages](../ports/README.md), 5 collections
 - [Offshore infrastructure](../infrastructure/README.md), 10 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
 - [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 3 collections
+- [Derived: products built here](../derived/README.md), 6 collections
 
 See the [catalog README](../README.md) for every collection and every license.

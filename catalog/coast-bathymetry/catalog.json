@@ -7,7 +7,7 @@
   "id": "coast-bathymetry",
   "title": "Coast and bathymetry",
   "description": "Where the water is and how deep it gets: water and land polygons, coastlines, distance to the nearest shore, and the global bathymetric grid. Distance to shore and depth are the two covariates almost every vessel analysis wants, and the land and water polygons are what tells a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike; the grids are open.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",

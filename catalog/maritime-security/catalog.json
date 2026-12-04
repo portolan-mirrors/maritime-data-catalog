@@ -7,7 +7,7 @@
   "id": "maritime-security",
   "title": "Maritime security",
   "description": "Piracy and armed-robbery incidents, and the areas the industry lists as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the one open global incident set with coordinates; the other reporting centres publish reports but forbid redistribution of the underlying data, so they are `link-only` here. The risk-area polygons are published as prose and chart coordinates, not as data, so the collections that carry them are explicitly approximations and say in their README how they were digitised.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",

@@ -7,7 +7,7 @@
   "id": "derived",
   "title": "Derived: products built here",
   "description": "Products this catalog computes from the others: the flat `maritime-zones-lookup` table that answers 'which zone is this position in' in one join, the multi-band distance raster, polygonized depth bands and shipping corridors, a port-approach partition that tells at-berth from at-anchor from inbound, one deduplicated table of offshore structures, the sensitive and risk-area layers, an H3 context grid, and the MMSI flag-state lookup. Each collection lists every input and its license, and carries the most restrictive class of its inputs. Non-commercial inputs are kept out of `maritime-zones-lookup` on purpose, so the featured layer stays usable by anyone. The design for the whole group is in [docs/research/derived-collections.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md).",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",
@@ -92,6 +92,24 @@
       "href": "./depth-bands/collection.json",
       "type": "application/json",
       "title": "Polygonized isobath bands from GEBCO (derived)"
+    },
+    {
+      "rel": "child",
+      "href": "./distance-fields/collection.json",
+      "type": "application/json",
+      "title": "Multi-band distance and depth COG (derived)"
+    },
+    {
+      "rel": "child",
+      "href": "./port-approaches/collection.json",
+      "type": "application/json",
+      "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet)"
+    },
+    {
+      "rel": "child",
+      "href": "./sensitive-areas/collection.json",
+      "type": "application/json",
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)"
     }
   ]
 }

@@ -7,7 +7,7 @@
   "id": "maritime-zones",
   "title": "Maritime zones",
   "description": "Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, MARPOL emission control areas, named seas and the regional sea convention areas. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are open, with one exception: the IHO sea areas are non-commercial, so they are carried as a `link-only` pointer and the open sea naming comes from the EEZ-IHO intersect and the Natural Earth marine polygons instead.",
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T12:10:24Z",
   "links": [
     {
       "rel": "root",
