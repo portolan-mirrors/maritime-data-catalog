@@ -1,0 +1,349 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coast-bathymetry/osm-water-polygons",
+  "title": "OpenStreetMap water polygons (oceans and seas)",
+  "description": "The sea, as 53,328 polygons. Every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline) is assembled into rings by [OSMCoastline](https://osmcode.org/osmcoastline/) and the water side of those rings is published as this shapefile by [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/water-polygons.html), which this collection mirrors as GeoParquet 2.0. One row is not a sea: it is the piece of water inside one 1-degree cell (45,511 cells carry data), because the producer cuts the global ocean polygon into chunks that are \"easier and faster to work with\".\n\nIt is the land/water test for a vessel position: a point inside one of these polygons is at sea, a point in none of them is on land or on an inland water body. The companion `osm-water-polygons-subdivided.parquet` (874,383 pieces of at most 256 vertices) is what a join over millions of AIS positions should read; the full-resolution file carries 79,826,025 vertices and up to 761,719 in one row.\n\nTwo caveats before you use it. The chunks **overlap slightly** — the producer: \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\" — so a position near a cell edge matches more than one row; count distinct positions, not matching rows. And the scope is the coastline only: \"This dataset only contains bodies of water bordered by ways tagged natural=coastline, it does not contain lakes, reservoirs, etc. tagged with natural=water etc.\" Lakes, reservoirs and rivers are *not* in here, so \"not water\" means \"not sea\".\n\nThe coastline itself is the boundary of these polygons: `ST_Boundary(geometry)` gives the line layer, and the [agent guide](AGENTS.md) has the recipe, the land/water flag and the distance-to-coast alternatives. Licensed under the ODbL: share-alike, and credit © OpenStreetMap contributors.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "coastline",
+    "water",
+    "land-water mask",
+    "oceans",
+    "seas",
+    "OpenStreetMap",
+    "OSMCoastline",
+    "ODbL",
+    "polygons",
+    "global",
+    "at-sea flag",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Source coastline and water data (OSM).",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "osmdata.openstreetmap.de",
+      "description": "Community mirror that derives and serves OSM water and land polygons as shapefiles.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://osmdata.openstreetmap.de/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -78.73859,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T01:53:47Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T10:53:46Z",
+  "assets": {
+    "data": {
+      "href": "./osm-water-polygons.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OpenStreetMap water polygons, GeoParquet (full resolution)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 660497098,
+      "file:checksum": "1220f9383ae482bc1195e560d42b6447768052f41a34925fa4c6bcb83d8b615a1d71",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 53328
+    },
+    "pmtiles": {
+      "href": "./osm-water-polygons.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap water polygons, PMTiles (layer: osm-water-polygons)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 64262825,
+      "file:checksum": "122009f47578fa6d78b262f19ae549045b5aa4e459e152bb9d5fe62c1d52c91c15f8",
+      "pmtiles:layers": [
+        "osm-water-polygons"
+      ]
+    },
+    "style-water-mask": {
+      "href": "./styles/water-mask.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Water mask (one colour)",
+      "description": "Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single mask, which is what this collection is for. The map answers one question — is this position water? — so there is nothing to classify and **no legend renders**, by design. Pair it with a land-coloured basemap, or with the land side of the same rings in [osm-land-polygons](../osm-land-polygons/README.md).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1511,
+      "file:checksum": "1220078de14ad47e77d49a40e0f1dee15216bc87dc82c5c822082c5dc8dddbd9940d"
+    },
+    "style-polygon-size": {
+      "href": "./styles/polygon-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Piece size (km², five bands)",
+      "description": "Five deep-to-pale cyan bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full open-ocean chunk; the pattern it draws is the coastline, because the small pieces are the ones the coast cuts up. The only legend-bearing style here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2951,
+      "file:checksum": "12206db7d39db68e1ed6316f537d3ce2aed095a8f057ccd8a243208cab487959545c"
+    },
+    "style-overlay": {
+      "href": "./styles/overlay.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Low-opacity overlay",
+      "description": "The same mask at 0.3 opacity with a crisper outline, for drawing over vessel tracks, a bathymetry raster or another collection without hiding them. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1523,
+      "file:checksum": "1220bc98c877c7c3a09494fc2bea77a70a6661cbe7d3821aadb3975901b2e641a261"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1198244,
+      "file:checksum": "1220055a536131a1644a133430cb888e7d64b12a416e18e16eae97ab633c10de98aa"
+    },
+    "source-water-split-4326": {
+      "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip",
+      "type": "application/zip",
+      "title": "Water polygons, split, EPSG:4326 (~910 MB) — the file this collection mirrors",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-water-split-3857": {
+      "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-3857.zip",
+      "type": "application/zip",
+      "title": "Water polygons, split, EPSG:3857 (~935 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-water-simplified-3857": {
+      "href": "https://osmdata.openstreetmap.de/download/simplified-water-polygons-split-3857.zip",
+      "type": "application/zip",
+      "title": "Simplified water polygons, EPSG:3857, for zoom 0-9 (~24 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-coastlines": {
+      "href": "https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip",
+      "type": "application/zip",
+      "title": "Coastlines as linestrings, split, EPSG:4326 (the same rings as a line layer)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./osm-water-polygons-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Water polygons, subdivided for point-in-polygon joins",
+      "description": "The same water pieces, cut along the longer side of each part's bounding box until a part holds at most 256 vertices, so a point-in-polygon join reads few bytes per probe. 874,383 rows, mean 96.6 vertices, 256 at most. Columns: `polygon_id`, `chunk_x`, `chunk_y`, `area_km2` (the **parent** piece's area, repeated on every part), `part_index` (0-based part number within the parent), `vertex_count` (the part's own), `geometry` and `bbox`. This is the file to join vessel positions against; the un-subdivided file stays the default asset and is the one to draw or to re-tile.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 825458402,
+      "file:checksum": "12206a942490b420584950fdd83bc25a4fd75eee523e07e54a159cc1c8be64afac8b",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 874383
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-water-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap water polygons (oceans and seas)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/osm-water-polygons.png",
+      "type": "image/png",
+      "title": "OpenStreetMap water polygons (oceans and seas) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "type": "text/html",
+      "title": "OpenStreetMap water polygons (split, EPSG:4326) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "about",
+      "href": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "title": "Dataset page"
+    },
+    {
+      "rel": "about",
+      "href": "https://osmdata.openstreetmap.de/processing/coastline.html",
+      "type": "text/html",
+      "title": "How the coastline polygons are assembled and repaired"
+    },
+    {
+      "rel": "about",
+      "href": "https://osmcode.org/osmcoastline/",
+      "type": "text/html",
+      "title": "OSMCoastline, the program that builds these polygons"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./osm-water-polygons.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap water polygons, PMTiles (layer: osm-water-polygons)",
+      "pmtiles:layers": [
+        "osm-water-polygons"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-water-polygons/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap water polygons (oceans and seas) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-land-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap land polygons (the land side of the same rings)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/nasa-dist2coast/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest coastline (NASA/PacIOOS)"
+    }
+  ],
+  "table:row_count": 53328,
+  "table:columns": [
+    {
+      "name": "polygon_id",
+      "type": "int32",
+      "description": "Derived by this catalog. The producer ships no identifier at all — the shapefile has two columns, `x` and `y` — so rows are numbered 1 to 53,328 over a deterministic order (`chunk_x`, `chunk_y`, descending `area_km2`, then the piece's own west and south edge). **Stable within a release only**: the polygons are regenerated from OSM continuously, so this number says nothing across two downloads. Use it to group the pieces of one join result, not as a long-lived key; there is no long-lived key in this data. Unique and never null (checked at build time)."
+    },
+    {
+      "name": "chunk_x",
+      "type": "int32",
+      "description": "Source column `x`. Undocumented by the producer; established here by measurement. It is the integer longitude of the south-west corner of the 1-degree cell this piece was clipped to: correlation with the piece's own `bbox.xmin` is 0.9999976, and 53,328 of 53,328 rows sit inside [`chunk_x`, `chunk_x` + 1] widened by 0.2 degrees. Range -180 to 179. 45,511 distinct cells carry data."
+    },
+    {
+      "name": "chunk_y",
+      "type": "int32",
+      "description": "Source column `y`, the integer latitude of the same cell corner (correlation with `bbox.ymin` 0.9999884). Range -79 to 89. Together with `chunk_x` it identifies the cell, and at most 28 rows share one cell."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived by this catalog: the piece's area in square kilometres, measured with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`). Not a producer figure; the producer publishes none. Range 0.000000 to 12,333.1 km², median 7,745.85, 362,365,491 km² in total. A 1-degree cell is about 12 300 km² at the equator and shrinks towards the poles, which is the ceiling here: this is the area of a *piece*, never of a sea."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NPoints` of the repaired geometry. 79,826,025 vertices in all, median 5, 761,719 in the heaviest row. This column is the argument for the `osm-water-polygons-subdivided.parquet` companion: a point-in-polygon probe against a 761,719-vertex piece reads the whole piece."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The water piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `water_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so the coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` — 0 of 53,328 source rows needed it. The producer has already cut every piece at +/-180: 53,328 polygon parts, 0 straddling the antimeridian (checked at build time, and the build fails if any does)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. The GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in degrees, written by [gpio](https://github.com/developmentseed/geoparquet-io) so a 1.x-era reader prunes row groups as a GeoParquet 2.0 reader does from the column statistics. Filter on it before `ST_Contains`."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2026-12-03 (zip Last-Modified Thu, 03 Dec 2026 01:53:47 GMT; DBF_DATE_LAST_UPDATE 2026-12-03)",
+  "maritime:subdivided_max_vertices": 256,
+  "maritime:subdivided_pieces": 874383,
+  "maritime:source_last_modified": "Thu, 03 Dec 2026 01:53:47 GMT"
+}

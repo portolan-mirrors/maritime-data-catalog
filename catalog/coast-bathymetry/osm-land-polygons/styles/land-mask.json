@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Land mask",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/osm-land-polygons"
+  },
+  "sources": {
+    "osm-land-polygons": {
+      "type": "vector",
+      "url": "pmtiles://../osm-land-polygons.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), polygons by osmdata.openstreetmap.de"
+    }
+  },
+  "layers": [
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "fill-color": "#3f8ca8",
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "land-outline",
+      "type": "line",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "line-color": "#3f8ca8",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "land-dot",
+      "type": "circle",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "circle-color": "#3f8ca8",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

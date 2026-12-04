@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:24:33Z",
+  "updated": "2026-12-04T11:02:03Z",
   "assets": {
     "data": {
       "href": "./osm-harbours.parquet",
@@ -75,8 +75,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 13270568,
-      "file:checksum": "1220c405798df89b33b133c8a722208f663778c99dc80005c2ddc34e9c2dce2c0cba",
+      "file:size": 13271139,
+      "file:checksum": "1220244c9f2b3d322543b6530e6cf30d1e1e5533a8adb5c667d30a5bf65d9b2ba4fa",
       "table:primary_geometry": "geometry",
       "table:row_count": 49558
     },
@@ -87,8 +87,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 46764639,
-      "file:checksum": "122079cde76161f8ccfb6e25d9d91225599becd5c903b781e042cd5cde86cff512d0",
+      "file:size": 46757590,
+      "file:checksum": "1220e6fd7c3a13de958e543dc509bcc3c902cf7d565bdfb5b40093b8ac9abedd01e6",
       "pmtiles:layers": [
         "osm-harbours"
       ]
@@ -170,6 +170,16 @@
       ],
       "file:size": 1420,
       "file:checksum": "12203aab6314de9960a87c812409abe795a062a8dcdd253e1388252b5f2e73482657"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 704044,
+      "file:checksum": "1220556143725493385352d7c17bc77ecbbe5ac9892484e1acd2ac7112c39d27b5eb"
     },
     "source-overpass": {
       "href": "https://overpass-api.de/api/interpreter",
@@ -400,7 +410,7 @@
     {
       "name": "seamark_type",
       "type": "string",
-      "description": "Source tag [`seamark:type`](https://wiki.openstreetmap.org/wiki/Key:seamark:type), kept verbatim: \"Defines the type of seamarks and other navigation aids for marine charts.\" This collection queried three of its values — `harbour`, `harbour_basin` and `anchorage` — and their counts are `harbour` 25,525, `anchorage` 4,703, `harbour_basin` 263, `small_craft_facility` 85, `berth` 66, `mooring` 60, `sea_area` 37, `harbor` 34, `building` 11, `platform` 10, `restricted_area` 8, `marina` 5, `dock` 2, `floating_dock` 2, `shoreline_construction` 2, `seabed_area` 1, `tanker` 1, `buoy_special_purpose` 1, `recommended_track` 1, `coastguard_station` 1, `naval` 1, `light_minor` 1, `port` 1, `cable_submarine` 1, `landmark` 1, `minor_berth` 1, `buoy_lateral` 1, `light_major` 1, `terminal` 1, `beacon_lateral` 1, `yes` 1, `no` 1. Other values appear only where such a feature also carries one of the queried tags."
+      "description": "Source tag [`seamark:type`](https://wiki.openstreetmap.org/wiki/Key:seamark:type), kept verbatim: \"Defines the type of seamarks and other navigation aids for marine charts.\" This collection queried three of its values — `harbour`, `harbour_basin` and `anchorage` — and their counts are `harbour` 25,525, `anchorage` 4,703, `harbour_basin` 263, `small_craft_facility` 85, `berth` 66, `mooring` 60, `sea_area` 37, `harbor` 34, `building` 11, `platform` 10, `restricted_area` 8, `marina` 5, `floating_dock` 2, `shoreline_construction` 2, `dock` 2, `minor_berth` 1, `landmark` 1, `beacon_lateral` 1, `yes` 1, `buoy_lateral` 1, `light_major` 1, `terminal` 1, `recommended_track` 1, `no` 1, `port` 1, `cable_submarine` 1, `buoy_special_purpose` 1, `coastguard_station` 1, `naval` 1, `tanker` 1, `light_minor` 1, `seabed_area` 1. Other values appear only where such a feature also carries one of the queried tags."
     },
     {
       "name": "harbour_category",

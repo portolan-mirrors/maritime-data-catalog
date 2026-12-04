@@ -203,10 +203,10 @@ Overpass plumbing in `tools/osmcommon.py`:
 5. tiles:
 
    ```
-   (skipped)
+   tylertoo tiles osm-harbours.parquet osm-harbours.pmtiles --layer-name osm-harbours --max-zoom 12 --name "OpenStreetMap harbours, ports, anchorages and marinas" --description "49,558 OSM features tagged industrial=port, harbour=yes, landuse=harbour, seamark:type=harbour|harbour_basin|anchorage or leisure=marina; areas, points and a few lines" --attribution "© OpenStreetMap contributors (ODbL)" --spill-dir <tmp dir> --memory-limit 3000MB -f --point-thinning 1 --min-zoom 0 --collapse --polygon-visibility 0 --include-property harbour_id --include-property osm_type --include-property osm_id --include-property name --include-property harbour_kind --include-property primary_tag --include-property source_tags --include-property geometry_kind --include-property name_status --include-property harbour_category --include-property harbour_category_primary --include-property harbour_category_group --include-property harbour_category_desc --include-property anchorage_category --include-property anchorage_category_desc --include-property operator --include-property area_km2 --include-property vertex_count
    ```
 
-   Tile stats: z0-12, largest tile 0 B, z0 0 B. `--collapse --polygon-visibility 0` turns the
+   Tile stats: z0-12, largest tile 493,872 B, z0 493,872 B. `--collapse --polygon-visibility 0` turns the
    sub-pixel harbour polygons into points at low zoom, which every style's circle layer
    draws, and `--point-thinning 1` keeps the coastal clusters a reader opens the world view
    to see.

@@ -1,0 +1,327 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coast-bathymetry/osm-land-polygons",
+  "title": "OpenStreetMap land polygons (continents and islands)",
+  "description": "The land, as 877,326 polygons: continents and islands, the **strict complement** of [osm-water-polygons](../osm-water-polygons/README.md). Both come from one run of [OSMCoastline](https://osmcode.org/osmcoastline/) over every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline): the rings are assembled once, and [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/land-polygons.html) publishes the sea side and the land side as two shapefiles in the same release. One row is one piece of land inside one 1-degree cell (26,207 cells carry land), because the producer cuts the big polygons into chunks.\n\n**Which of the two do you want?** For an at-sea flag on a vessel position, use the water collection and test for a match. Use this one when you need the land side as its own indexed table: nearest-land distance, a land mask to subtract, or a \"which positions are implausibly inland\" check on an AIS feed. The companion `osm-land-polygons-subdivided.parquet` (1,379,413 pieces of at most 256 vertices) is the file to join against.\n\nThe same two caveats as its sibling apply, in the producer's words: the chunks \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\", so a position near a cell edge matches more than one row; and the data is cut from the coastline only, so inland water is simply absent — a vessel on a lake is in neither collection. Licensed under the ODbL: share-alike, and credit © OpenStreetMap contributors.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "coastline",
+    "land",
+    "land-water mask",
+    "islands",
+    "continents",
+    "OpenStreetMap",
+    "OSMCoastline",
+    "ODbL",
+    "polygons",
+    "global",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Source coastline and land data (OSM).",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "osmdata.openstreetmap.de",
+      "description": "Community mirror serving derived land polygons.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://osmdata.openstreetmap.de/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          83.665113
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-03T01:51:02Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T11:01:22Z",
+  "assets": {
+    "data": {
+      "href": "./osm-land-polygons.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OpenStreetMap land polygons, GeoParquet (full resolution)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 704367683,
+      "file:checksum": "12208a57eec72eefd3a99cad93b6503d0abbb304665d421fcf415904bd5bf6d043e7",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 877326
+    },
+    "pmtiles": {
+      "href": "./osm-land-polygons.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap land polygons, PMTiles (layer: osm-land-polygons)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 80830388,
+      "file:checksum": "1220f13f382a59faab609d82707b96230251d809e8a1ed2d9241c97adc8a3fecefcd",
+      "pmtiles:layers": [
+        "osm-land-polygons"
+      ]
+    },
+    "style-land-mask": {
+      "href": "./styles/land-mask.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Land mask (one colour)",
+      "description": "Every land polygon in one pale cyan-grey at 0.9 opacity: the land as a single mask, the complement of [osm-water-polygons](../osm-water-polygons/README.md). One question, one answer, so there is nothing to classify and **no legend renders**, by design.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1498,
+      "file:checksum": "1220502821af456c8a1129ffe2f7ba1d469a5e1dc9fee85bfb10d7700aba9a93f1bd"
+    },
+    "style-polygon-size": {
+      "href": "./styles/polygon-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Piece size (km², five bands)",
+      "description": "Five dark-to-pale bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. It separates the hundreds of thousands of small islands and rocks from the full 1-degree chunks of continental interior, which is the shape of this file: most rows are tiny, most area is in a few. The only legend-bearing style here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2957,
+      "file:checksum": "12200caa1fe719781c939447a7d42dc54fd90199eac19f703538cb0742d4ae9cfe39"
+    },
+    "style-overlay": {
+      "href": "./styles/overlay.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Low-opacity overlay",
+      "description": "The same mask at 0.3 opacity with a crisper outline, for drawing under or over another collection without hiding it. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1513,
+      "file:checksum": "12208dd60cbabfb49edb7d322b9d48e9aa5210b8be115ced216859f1c9d4a4233a94"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1627108,
+      "file:checksum": "1220c30ff5d7705c5603e7e9357a132c9db91061f14f4c4fa6cadf6bb4cca9969e6c"
+    },
+    "source-land-split-4326": {
+      "href": "https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip",
+      "type": "application/zip",
+      "title": "Land polygons, split, EPSG:4326 (~932 MB) — the file this collection mirrors",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-land-complete-4326": {
+      "href": "https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip",
+      "type": "application/zip",
+      "title": "Land polygons, complete (unsplit), EPSG:4326 (~927 MB)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./osm-land-polygons-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Land polygons, subdivided for point-in-polygon joins",
+      "description": "The same land pieces, cut along the longer side of each part's bounding box until a part holds at most 256 vertices, so a point-in-polygon join reads few bytes per probe. 1,379,413 rows, mean 59.6 vertices, 256 at most. Columns: `polygon_id`, `chunk_x`, `chunk_y`, `area_km2` (the **parent** piece's area, repeated on every part), `part_index`, `vertex_count` (the part's own), `geometry` and `bbox`. Join vessel positions against this one; the un-subdivided file stays the default asset.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 883220229,
+      "file:checksum": "1220f9d8b28aa64a1776873cc4636b3de24b50de7664ea73ced7c38e18df4cdc7143",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1379413
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-land-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap land polygons (continents and islands)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/osm-land-polygons.png",
+      "type": "image/png",
+      "title": "OpenStreetMap land polygons (continents and islands) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://osmdata.openstreetmap.de/data/land-polygons.html",
+      "type": "text/html",
+      "title": "OpenStreetMap land polygons (split, EPSG:4326) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License (ODbL) 1.0"
+    },
+    {
+      "rel": "about",
+      "href": "https://osmdata.openstreetmap.de/data/land-polygons.html",
+      "type": "text/html",
+      "title": "Dataset page"
+    },
+    {
+      "rel": "about",
+      "href": "https://osmcode.org/osmcoastline/",
+      "type": "text/html",
+      "title": "OSMCoastline, the program that builds these polygons"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./osm-land-polygons.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap land polygons, PMTiles (layer: osm-land-polygons)",
+      "pmtiles:layers": [
+        "osm-land-polygons"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-land-polygons/collection.json",
+      "type": "text/html",
+      "title": "OpenStreetMap land polygons (continents and islands) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-water-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap water polygons (the sea side of the same rings)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/nasa-dist2coast/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest coastline (NASA/PacIOOS)"
+    }
+  ],
+  "table:row_count": 877326,
+  "table:columns": [
+    {
+      "name": "polygon_id",
+      "type": "int32",
+      "description": "Derived by this catalog. The source shapefile has two columns, `x` and `y`, and no identifier, so rows are numbered 1 to 877,326 over a deterministic order (`chunk_x`, `chunk_y`, descending `area_km2`, then the piece's own west and south edge). **Stable within a release only**: the polygons are regenerated from OSM continuously. Unique and never null (checked at build time)."
+    },
+    {
+      "name": "chunk_x",
+      "type": "int32",
+      "description": "Source column `x`. Undocumented by the producer; established here by measurement. It is the integer longitude of the south-west corner of the 1-degree cell this piece was clipped to: correlation with the piece's own `bbox.xmin` is 0.9999934, and 877,326 of 877,326 rows sit inside [`chunk_x`, `chunk_x` + 1] widened by 0.2 degrees. Range -180 to 179; 26,207 distinct cells carry land."
+    },
+    {
+      "name": "chunk_y",
+      "type": "int32",
+      "description": "Source column `y`, the integer latitude of the same cell corner (correlation with `bbox.ymin` 0.9999701). Range -90 to 83. With `chunk_x` it identifies the cell, and up to 17,434 rows share one cell — the small-island archipelagos."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived by this catalog: the piece's area in square kilometres, measured with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`). The producer publishes no area. Range 0.000000 to 12,333.1 km², median 0.0014, 149,011,751 km² in total — close to the 148.9 million km² of the Earth's land surface, short of it by the ice sheets the producer ships separately and by inland water, which is cut out of these polygons. A 1-degree cell is about 12 300 km² at the equator, which is the ceiling for a row: this is the area of a *piece*, never of an island."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived by this catalog: `ST_NPoints` of the repaired geometry. 79,765,165 vertices in all, median 15, 161,314 in the heaviest row. The reason the `osm-land-polygons-subdivided.parquet` companion exists."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The land piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `land_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` — 0 of 877,326 source rows needed it. Already cut at +/-180 by the producer: 877,326 polygon parts, 0 straddling the antimeridian (checked at build time; the build fails if any does)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. The GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in degrees, written by [gpio](https://github.com/developmentseed/geoparquet-io). Filter on it before `ST_Contains`; with 1-degree pieces it prunes very well."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "2026-12-03 (zip Last-Modified Thu, 03 Dec 2026 01:51:02 GMT; DBF_DATE_LAST_UPDATE 2026-12-03)",
+  "maritime:subdivided_max_vertices": 256,
+  "maritime:subdivided_pieces": 1379413,
+  "maritime:source_last_modified": "Thu, 03 Dec 2026 01:51:02 GMT"
+}

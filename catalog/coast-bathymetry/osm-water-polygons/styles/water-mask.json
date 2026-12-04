@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Water mask",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/osm-water-polygons"
+  },
+  "sources": {
+    "osm-water-polygons": {
+      "type": "vector",
+      "url": "pmtiles://../osm-water-polygons.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), polygons by osmdata.openstreetmap.de"
+    }
+  },
+  "layers": [
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "osm-water-polygons",
+      "source-layer": "osm-water-polygons",
+      "paint": {
+        "fill-color": "#1c6fa5",
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "water-outline",
+      "type": "line",
+      "source": "osm-water-polygons",
+      "source-layer": "osm-water-polygons",
+      "paint": {
+        "line-color": "#1c6fa5",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "water-dot",
+      "type": "circle",
+      "source": "osm-water-polygons",
+      "source-layer": "osm-water-polygons",
+      "paint": {
+        "circle-color": "#1c6fa5",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": 8,
+  "name": "Land pieces by area",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/osm-land-polygons"
+  },
+  "sources": {
+    "osm-land-polygons": {
+      "type": "vector",
+      "url": "pmtiles://../osm-land-polygons.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), polygons by osmdata.openstreetmap.de"
+    }
+  },
+  "layers": [
+    {
+      "id": "size",
+      "type": "fill",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#123b4d",
+          0.000159,
+          "#235c75",
+          0.000696,
+          "#3f8ca8",
+          0.00293,
+          "#8ccadd",
+          0.0212,
+          "#d6ecf3"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "size-outline",
+      "type": "line",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#123b4d",
+          0.000159,
+          "#235c75",
+          0.000696,
+          "#3f8ca8",
+          0.00293,
+          "#8ccadd",
+          0.0212,
+          "#d6ecf3"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "size-dot",
+      "type": "circle",
+      "source": "osm-land-polygons",
+      "source-layer": "osm-land-polygons",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "#123b4d",
+          0.000159,
+          "#235c75",
+          0.000696,
+          "#3f8ca8",
+          0.00293,
+          "#8ccadd",
+          0.0212,
+          "#d6ecf3"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_km2"
+          ],
+          "rgba(255,255,255,0.85)",
+          0.000159,
+          "rgba(255,255,255,0.85)",
+          0.000696,
+          "rgba(20,20,20,0.6)",
+          0.00293,
+          "rgba(20,20,20,0.6)",
+          0.0212,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
