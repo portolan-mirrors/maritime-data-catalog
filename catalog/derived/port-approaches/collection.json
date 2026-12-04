@@ -1,0 +1,333 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "derived/port-approaches",
+  "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet)",
+  "description": "29,793 polygons that partition the water around every OSM-mapped port and US waters into `port_area`, `anchorage` or `fairway`, so a vessel position answers \"is this at berth, at anchor, or in a fairway\" with one `ST_Intersects`, built here from three collections in this catalog. **DEGRADED BUILD: the NGA World Port Index input is unavailable** (msi.nga.mil has returned HTTP 503 site-wide since at least 2026-12-03); the two WPI-ring zone kinds, `inner_approach` and `approach`, are reserved in the schema but carry no rows yet, and `wpi_port_number` / `harbor_size` / `radius_km` are null on every row. **WPI approach rings will be appended, not inserted, when NGA's service returns** (the registry entry tracks this). What ships now: 26,459 `port_area` polygons from OSM harbour/port/marina mapping, 2,870 `anchorage` polygons (OSM-mapped anchorages plus US 33 CFR 110 anchorage grounds), and 464 `fairway` polygons (US NOAA ENC fairways, lanes and traffic zones), each erased where a higher-priority zone overlaps it, so the result is a partition rather than a pile of overlapping candidates. ODbL-licensed OSM polygons are the only global source of port-area geometry, which makes this collection `share-alike`: see \"Inputs and licenses\" for the obligation. See the [agent guide](AGENTS.md) for the join keys, the priority-difference rule and tested queries, and the [design note](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md) for why this collection exists.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "ports",
+    "anchorages",
+    "fairways",
+    "vessel context",
+    "derived",
+    "partition",
+    "berth",
+    "degraded build",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "Portolan maritime-data-catalog",
+      "description": "Builds this collection from the source collections listed in inputs.",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Derived by the Portolan maritime-data-catalog from the NGA World Port Index, NOAA MarineCadastre, NOAA fairways and OpenStreetMap (ODbL); see the inputs table in the collection README.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -68.58367,
+          180.0,
+          80.774698
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T11:27:18ZT00:00:00Z",
+          "2026-12-04T11:27:18ZT00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T11:27:18Z",
+  "assets": {
+    "data": {
+      "href": "./port-approaches.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Port approaches, GeoParquet (one polygon per partitioned zone)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13948097,
+      "file:checksum": "122046f8bbda97422f2c88f76af8dab98d27c9c16cb852fe89e2d04d3ba027ebbb60",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 29793
+    },
+    "pmtiles": {
+      "href": "./port-approaches.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Port approaches, PMTiles (layer: port-approaches)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 31221240,
+      "file:checksum": "1220a49fc550122a7e2ff095922b43add10dcc9428e59dada4836bd24578b41a0384",
+      "pmtiles:layers": [
+        "port-approaches"
+      ]
+    },
+    "style-zone-kind": {
+      "href": "./styles/zone-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Zone kind (berth, anchor, fairway)",
+      "description": "Default. `match` on `zone_kind`: rust for `port_area` (the berth), amber for `anchorage`, cooling to slate-teal for `fairway` - warmest at the berth, coolest in open water, per the design note. **DEGRADED BUILD**: only these three values occur; `inner_approach` and `approach`, the World Port Index ring zones, are reserved but empty until NGA's service returns (see AGENTS.md).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2922,
+      "file:checksum": "122001fd23422f2d607807fc347f5122c2bb3cba75ccf2739327173344cbf081c86e"
+    },
+    "style-geometry-origin": {
+      "href": "./styles/geometry-origin.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Source collection (provenance)",
+      "description": "`match` on `geometry_origin`: slate for OpenStreetMap (worldwide coverage, share-alike), amber for MarineCadastre anchorages (US only), warm slate for NOAA fairways (US only). Shows the coverage footprint each input actually has: everywhere OSM mapped a polygon, versus US waters only for the other two.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2944,
+      "file:checksum": "1220446e20f13916e14e0a5da462678b92e5ab5b940117d56090c033d3f1ef7b0c42"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Polygon size (km²)",
+      "description": "`step` on `area_km2`, the same rust-to-slate ramp as the default style, pale for the smallest berth polygon through to the largest fairway zone - a provenance read on how fragmented the partition is after the priority-difference step.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2972,
+      "file:checksum": "1220d9d669cc7106cd86ebb0bfa2ff70c31e96ff8df3e6f2dbf0c79516ec8a887ef0"
+    },
+    "style-name-presence": {
+      "href": "./styles/name-presence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Named or unnamed",
+      "description": "`match` on the derived `name_status`: amber where `port_name` is populated, pale slate where it is not. Most MarineCadastre and NOAA rows carry a name; OSM polygon names are uneven, the same completeness gap ports/osm-harbours documents for itself.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2727,
+      "file:checksum": "1220f9d4799c2d506c03b314b1fb7c53ab37c02819b3f90ed229d9725d4e9b12af77"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One slate colour for every polygon. Use it as a backdrop under a vessel track layer. Carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1584,
+      "file:checksum": "1220ded27722344378d855bc228b66a37f9788e4de30d7da1523adb21ba0c4b83d98"
+    },
+    "port-approaches-subdivided": {
+      "href": "./port-approaches-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Port approaches, subdivided companion GeoParquet (~256 vertices per part)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 14339246,
+      "file:checksum": "1220c632e5cbd96f3656b90d523ee9d3bbba9c372bec5647679fd0c0530464a057b6",
+      "description": "Large zone polygons split into ~256-vertex parts with the same key columns plus part_index, so a point-in-polygon join over millions of AIS positions stays fast. Use the main table unless the join is at that scale.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 34205
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: products built here"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/port-approaches/collection.json",
+      "type": "application/json",
+      "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/port-approaches.png",
+      "type": "image/png",
+      "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Port approach partition: berth, anchorage, approach, fairway (derived here) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License 1.0 (share-alike, inherited from the OSM input)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./port-approaches.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Port approaches, PMTiles (layer: port-approaches)",
+      "pmtiles:layers": [
+        "port-approaches"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/port-approaches/collection.json",
+      "type": "text/html",
+      "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 29793,
+  "table:columns": [
+    {
+      "name": "approach_id",
+      "type": "string",
+      "description": "Derived. The stable key of this table. `osm:<harbour_id>` for an OSM-origin row (fully stable, because OSM element ids persist); `marinecadastre:<n>` or `noaa:<n>` for the other two origins (a build-order surrogate, because neither source publishes a persistent per-polygon id: stable only as far as a rebuild preserves input file ordering). A `#<part>` suffix is appended when the priority-difference step split one source polygon into more than one output row. Unique across the table (checked at build time)."
+    },
+    {
+      "name": "wpi_port_number",
+      "type": "int32",
+      "description": "RESERVED, null on every row of this build. The design (docs/research/derived-collections.md section 4) ties every row to its nearest World Port Index port within 25 km via this column; `ports/nga-world-port-index` is unavailable (msi.nga.mil HTTP 503 site-wide, verified at build time) and will populate this column when it is added, not change any `approach_id` already published."
+    },
+    {
+      "name": "port_name",
+      "type": "string",
+      "description": "The row's own source name: OSM `name` or `seamark:name` for `geometry_origin='osm'`, the 33 CFR 110 anchorage name for `'marinecadastre'`, the NOAA ENC object name for `'noaa'`. Populated on 19,090 of 29,793 rows. Not an authoritative port name until the WPI join above exists; see `name_status`."
+    },
+    {
+      "name": "name_status",
+      "type": "string",
+      "description": "Derived: `named` where `port_name` is populated, `unnamed` otherwise. A completeness read, parallel to the same column in `ports/osm-harbours`."
+    },
+    {
+      "name": "country_iso3",
+      "type": "string",
+      "description": "`USA` on every `marinecadastre`- and `noaa`-origin row (both US-only sources); null on every `osm`-origin row, because OSM publishes no reliable country code on most harbour polygons. A null here is \"this row's source does not publish a country\", not \"outside all jurisdiction\"; join the `maritime-zones` group for sovereignty."
+    },
+    {
+      "name": "zone_kind",
+      "type": "string",
+      "description": "Derived. `port_area`, `anchorage`, `fairway` occur in this build; `inner_approach`, `approach` are reserved World Port Index ring values with zero rows until that input is added. The partition is exact across `zone_kind` (priority-difference), not within one value; see README \"What a row is\"."
+    },
+    {
+      "name": "priority",
+      "type": "int32",
+      "description": "Derived. The priority-difference order: `1` port_area, `2` anchorage, `3` fairway. A smaller number wins where zones overlap."
+    },
+    {
+      "name": "radius_km",
+      "type": "double",
+      "description": "RESERVED, null on every row of this build. The design buffers a World Port Index port centroid into this radius to build the `inner_approach` / `approach` rings; those rows do not exist yet, so every row here is a real source polygon, not a buffer, and this column is always null."
+    },
+    {
+      "name": "geometry_origin",
+      "type": "string",
+      "description": "Derived. `osm`, `marinecadastre`, `noaa` occur in this build (`osm` worldwide, `marinecadastre` and `noaa` US-only); `wpi_buffer` is reserved for the future World Port Index rings."
+    },
+    {
+      "name": "harbor_size",
+      "type": "string",
+      "description": "RESERVED, null on every row of this build. The World Port Index's large/medium/small classification, which sizes the `inner_approach` / `approach` ring radii; populated only once that input is added."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. The polygon part's area after the priority-difference, measured by transforming to EPSG:6933 (this group's equal-area metric CRS) and dividing by 1e6. 0.000000 to 362,529.0 km², median 0.0159."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon (WKB, OGC:CRS84), `ST_MakeValid`, one simple polygon per row. No row spans more than 180 degrees of longitude (checked at build time)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "rebuilt when an input changes; carries derived_at and input_versions",
+  "maritime:inputs": [
+    "ports/osm-harbours",
+    "ports/marinecadastre-anchorage-areas",
+    "shipping-traffic/noaa-shipping-fairways-lanes"
+  ],
+  "maritime:input_versions": {
+    "ports/osm-harbours": "Overpass osm_base timestamp of the extract; see maritime:source_release",
+    "ports/marinecadastre-anchorage-areas": "2022-11-17 CFR basis; zip modified 2023-10-26",
+    "shipping-traffic/noaa-shipping-fairways-lanes": "zip 2020-11-09; record updated 2026-03-04"
+  },
+  "maritime:derived_at": "2026-12-04T11:27:18Z",
+  "maritime:degraded_build": true,
+  "maritime:missing_inputs": [
+    "ports/nga-world-port-index"
+  ],
+  "maritime:license_class_computed": "share-alike"
+}

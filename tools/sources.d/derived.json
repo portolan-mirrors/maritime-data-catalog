@@ -296,7 +296,7 @@
     {
       "id": "port-approaches",
       "group": "derived",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "share-alike",
       "join_role": "is this vessel at berth, at anchor, inbound, or at sea - one ST_Intersects returns exactly one zone_kind per point",
@@ -313,12 +313,17 @@
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 4",
       "inputs": [
-        "nga-world-port-index",
         "marinecadastre-anchorage-areas",
         "osm-harbours",
         "noaa-shipping-fairways-lanes"
       ],
-      "notes": "Schema: approach_id, wpi_port_number, port_name, country_iso3, zone_kind (port_area|anchorage|inner_approach|approach|fairway), priority, radius_km (null for real polygons), geometry_origin (wpi_buffer|osm|marinecadastre|noaa), harbor_size, area_km2. About 50k features, 30-80 MB. Build: WPI to rings by harbor_size (large 1/5/15 km, medium 1/3/10, small 0.5/2/6, buffered in EPSG:6933); OSM port areas to zone_kind='port_area'; OSM and MarineCadastre anchorages to zone_kind='anchorage'; attach each OSM/MC polygon to its nearest WPI port within 25 km by ST_DistanceSphere so every row keys back to a port; then PRIORITY-DIFFERENCE the overlaps with ST_Difference so the output is a PARTITION, not a pile (port_area erases inner_approach, anchorage erases approach, and so on); union fairway polygons as zone_kind='fairway' where they fall inside the outer ring; ST_MakeValid; subdivided companion. The partition step is the value: queried separately the sources give four overlapping candidate hits and no rule for which wins. Port dwell time, turnaround and anchorage congestion all become GROUP BY approach_id. BLOCKED in practice on ports/nga-world-port-index, which is blocked on the msi.nga.mil 503.",
+      "input_versions": {
+        "ports/osm-harbours": "Overpass osm_base between 2026-12-01 and 2026-12-04",
+        "ports/marinecadastre-anchorage-areas": "Anchorage.zip, retrieved 2026-12-03",
+        "shipping-traffic/noaa-shipping-fairways-lanes": "ENC Direct shippinglanes.zip, retrieved 2026-12-03"
+      },
+      "derived_at": "2026-12-04",
+      "notes": "BUILT 2026-12-04 by tools/collections/build_port-approaches.py, DEGRADED: without ports/nga-world-port-index. msi.nga.mil has returned HTTP 503 site-wide on every WPI endpoint since at least 2026-12-03 (re-checked at this build's run time, still 503); see ports/nga-world-port-index's own notes for the verification history. The design's fourth input is simply not read: 'inputs' above lists only the three collections actually used, and license_class (share-alike, from osm-harbours' ODbL) is computed from those three and matches regardless, since WPI was always open and never the restrictive input. 29,793 rows (34,205 in the -subdivided companion): 26,459 port_area (all osm, from 25,995 raw OSM port/harbour/harbour-basin/marina area features, never differenced since it is the top priority tier), 2,870 anchorage (2,131 osm + 739 marinecadastre, after 180 of 2,843 candidate anchorage parts intersected an overlapping port_area and were clipped by ST_Difference, 41 of those clipped away to nothing and dropped), 464 fairway (noaa, after 37 of 332 candidate fairway parts intersected a port_area or anchorage and were clipped, 0 dropped) - a second ST_Dump after clipping explains why the final per-tier counts exceed the pre-clip candidate counts (a clipped polygon can split into several pieces). Priority order is port_area (1) > anchorage (2) > fairway (3), ST_Difference prefiltered by ST_Intersects, not a simple union. Schema shipped exactly as designed - approach_id, wpi_port_number, port_name, name_status (new, derived), country_iso3, zone_kind, priority, radius_km, geometry_origin, harbor_size, area_km2 - but zone_kind only ever holds port_area|anchorage|fairway in this build; inner_approach and approach (the WPI-ring zone kinds) are RESERVED values present in zero rows, and wpi_port_number/harbor_size/radius_km are null on every row. 13.9 MB GeoParquet, 14.3 MB subdivided companion, 31.3 MB PMTiles. Only ports/osm-harbours' geometry_kind='area' rows are used (point/line harbour rows have no extent to partition with and are excluded entirely). approach_id is fully stable for osm-origin rows (osm:<harbour_id>, since OSM element ids persist) and a build-order surrogate for marinecadastre/noaa-origin rows (marinecadastre:<n>, noaa:<n>), since neither source publishes a persistent per-polygon id. WPI approach rings will be APPENDED, not inserted, when NGA's service returns, so approach_id values already published stay stable across that rebuild. Known limitation kept rather than hidden: the priority-difference resolves overlap ACROSS zone_kind tiers only, not WITHIN port_area (a marina inside a harbour-basin inside a port area, an OSM quirk ports/osm-harbours documents for itself, still produces more than one overlapping port_area row).",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
