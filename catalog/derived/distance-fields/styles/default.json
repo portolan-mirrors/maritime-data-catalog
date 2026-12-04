@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Distance to shore",
+  "metadata": {
+    "portolan:collection": "derived/distance-fields",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "derived-distance-fields": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fderived%2Fdistance-fields%2Fdistance-fields.tif&colormap=%5B%5B%5B-3000%2C-500%5D%2C%5B94%2C62%2C24%2C255%5D%5D%2C%5B%5B-500%2C-200%5D%2C%5B133%2C93%2C40%2C255%5D%5D%2C%5B%5B-200%2C-50%5D%2C%5B173%2C130%2C65%2C255%5D%5D%2C%5B%5B-50%2C-12%5D%2C%5B207%2C173%2C112%2C255%5D%5D%2C%5B%5B-12%2C0%5D%2C%5B233%2C214%2C176%2C255%5D%5D%2C%5B%5B0%2C1%5D%2C%5B191%2C227%2C245%2C255%5D%5D%2C%5B%5B1%2C5%5D%2C%5B143%2C203%2C234%2C255%5D%5D%2C%5B%5B5%2C12%5D%2C%5B94%2C174%2C215%2C255%5D%5D%2C%5B%5B12%2C24%5D%2C%5B57%2C142%2C192%2C255%5D%5D%2C%5B%5B24%2C50%5D%2C%5B28%2C111%2C165%2C255%5D%5D%2C%5B%5B50%2C120%5D%2C%5B20%2C83%2C130%2C255%5D%5D%2C%5B%5B120%2C370%5D%2C%5B13%2C58%2C96%2C255%5D%5D%2C%5B%5B370%2C3000%5D%2C%5B9%2C37%2C58%2C255%5D%5D%5D&bidx=1&unscale=True&nodata=-9999"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Derived by the Portolan maritime-data-catalog from NASA OBPG, GEBCO, BOEM, EMODnet, NOAA and VLIZ Marine Regions sources; see the inputs table in the collection README.",
+      "bounds": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "derived-distance-fields-raster",
+      "type": "raster",
+      "source": "derived-distance-fields",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Distance to nearest structure",
+  "metadata": {
+    "portolan:collection": "derived/distance-fields",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "derived-distance-fields": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fderived%2Fdistance-fields%2Fdistance-fields.tif&colormap=%5B%5B%5B0%2C1%5D%2C%5B255%2C250%2C205%2C255%5D%5D%2C%5B%5B1%2C5%5D%2C%5B255%2C210%2C80%2C255%5D%5D%2C%5B%5B5%2C15%5D%2C%5B255%2C140%2C40%2C255%5D%5D%2C%5B%5B15%2C40%5D%2C%5B220%2C70%2C20%2C255%5D%5D%2C%5B%5B40%2C100%5D%2C%5B150%2C30%2C20%2C255%5D%5D%2C%5B%5B100%2C300%5D%2C%5B70%2C15%2C15%2C255%5D%5D%2C%5B%5B300%2C3276.7%5D%2C%5B0%2C0%2C0%2C0%5D%5D%5D&bidx=2&unscale=True&nodata=-9999"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Derived by the Portolan maritime-data-catalog from NASA OBPG, GEBCO, BOEM, EMODnet, NOAA and VLIZ Marine Regions sources; see the inputs table in the collection README.",
+      "bounds": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "derived-distance-fields-raster",
+      "type": "raster",
+      "source": "derived-distance-fields",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}
