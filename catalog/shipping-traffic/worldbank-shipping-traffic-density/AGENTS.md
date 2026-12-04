@@ -157,8 +157,8 @@ these recipes are tested, not illustrative.
 
 ## Related collections
 
-- [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json):
-  monthly rasters to 2023 and beyond, Europe only. The recency answer.
+- `shipping-traffic/emodnet-vessel-density` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/traffic-infrastructure.json)):
+  monthly rasters to 2023 and beyond, Europe only. The recency answer, once built.
 - [shipping-traffic/noaa-shipping-fairways-lanes](../noaa-shipping-fairways-lanes/collection.json)
   and `shipping-traffic/osm-traffic-separation`: where traffic is *supposed* to
   go, as polygons, which unlike a raster can carry a legend.

@@ -476,7 +476,7 @@ a full scan):
 INSTALL spatial; LOAD spatial;
 SELECT name, featurecla
 FROM read_parquet('{sub_url}')
-WHERE ST_Intersects(geometry, ST_Point(140.0, 35.0))
+WHERE ST_Intersects(geometry, ST_Point(135.0, 40.0))
 LIMIT 1;
 ```
 

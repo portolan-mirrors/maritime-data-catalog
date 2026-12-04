@@ -1,0 +1,109 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "ports",
+  "title": "Ports, harbours and anchorages",
+  "description": "Where a vessel stops: port and harbour points and polygons, designated anchorage areas, and named anchorages derived from vessel behaviour. A port call in an AIS track is a position inside one of these, so the shapes matter as much as the names. The public-domain [NGA World Port Index](https://msi.nga.mil/Publications/WPI) is the global spine; OpenStreetMap adds harbour geometry under the share-alike ODbL, and the Global Fishing Watch anchorages are non-commercial.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/catalog.json",
+      "type": "application/json",
+      "title": "Ports, harbours and anchorages"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/ports.png",
+      "type": "image/png",
+      "title": "Ports, harbours and anchorages icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Ports, harbours and anchorages README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Ports, harbours and anchorages agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://msi.nga.mil/Publications/WPI",
+      "type": "text/html",
+      "title": "Ports, harbours and anchorages (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/catalog.json",
+      "type": "text/html",
+      "title": "Ports, harbours and anchorages in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./marinecadastre-anchorage-areas/collection.json",
+      "type": "application/json",
+      "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110)"
+    },
+    {
+      "rel": "child",
+      "href": "./osm-harbours/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap harbours, ports, anchorages and marinas"
+    },
+    {
+      "rel": "child",
+      "href": "./imf-portwatch-ports/collection.json",
+      "type": "application/json",
+      "title": "IMF PortWatch ports database"
+    },
+    {
+      "rel": "child",
+      "href": "./un-locode/collection.json",
+      "type": "application/json",
+      "title": "UN/LOCODE locations"
+    },
+    {
+      "rel": "child",
+      "href": "./marinecadastre-pilot-boarding-areas/collection.json",
+      "type": "application/json",
+      "title": "Pilot boarding areas in US waters (MarineCadastre)"
+    }
+  ]
+}

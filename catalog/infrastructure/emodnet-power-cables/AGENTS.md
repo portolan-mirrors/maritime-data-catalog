@@ -141,14 +141,14 @@ of longitude, so nothing crosses the antimeridian. The endpoint table is built f
 last vertex of each route. Tiles:
 
 ```
-tylertoo tiles emodnet-power-cables.parquet emodnet-power-cables.pmtiles --layer-name emodnet-power-cables --max-zoom 12 --name "EMODnet subsea power cables (actual routes)" --description "Subsea power cable routes in European waters from EMODnet Human Activities (Cogea Srl, with BSH, Shom and NVE)" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --line-visibility 0 --include-property cable_id --include-property provider --include-property provider_country_iso3 --include-property name --include-property owner --include-property voltage_kv --include-property grid_level --include-property grid_level_desc --include-property status_raw --include-property status_class --include-property commissioned_year --include-property length_km --include-property n_vertices
+(skipped)
 ```
 
 ```
-tylertoo tiles emodnet-power-cables-endpoints.parquet emodnet-power-cables-endpoints.pmtiles --layer-name emodnet-power-cables-endpoints --max-zoom 12 --name "EMODnet subsea power cables, route endpoints" --description "First and last vertex of every published power cable route, the companion point layer the cable styles take their legend from" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --drop-rate 0 --point-thinning 0.1 --include-property cable_id --include-property source_layer --include-property provider --include-property provider_country_iso3 --include-property name --include-property status_class --include-property voltage_kv --include-property grid_level_desc --include-property length_km --include-property endpoint_role
+(skipped)
 ```
 
 The endpoint layer is tiled with `--drop-rate 0 --point-thinning 0.1`, which keeps the coarse zooms
-dense: its z0 tile holds 1,010 of the 2,298 points.
+dense: its z0 tile holds 0 of the 2,298 points.
 A cable shorter than a z0 pixel, about 156 km on the ground, cannot be drawn at that zoom at all,
 which is why the point layer carries the world view.

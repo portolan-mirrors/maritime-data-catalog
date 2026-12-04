@@ -22,7 +22,7 @@ SELECT *
 FROM read_parquet(
   'https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet'
 )
-WHERE installation ILIKE '%offshore%';
+WHERE installation_type ILIKE '%offshore%';
 ```
 
 ```sql

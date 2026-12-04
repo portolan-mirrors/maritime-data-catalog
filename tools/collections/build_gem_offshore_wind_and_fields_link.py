@@ -35,7 +35,7 @@ def main() -> int:
             "[renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind) "
             "carries the Global Wind Power Tracker, February 2026 release: "
             "33,248 phases at 27,010 project locations in 165 countries and "
-            "areas, with an installation column that classes offshore "
+            "areas, with an installation_type column that classes offshore "
             "projects, confirmed live 2026-12-03. "
             "[oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction) "
             "carries the Global Oil and Gas Extraction Tracker, March 2026 "
@@ -125,7 +125,7 @@ SELECT *
 FROM read_parquet(
   'https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet'
 )
-WHERE installation ILIKE '%offshore%';
+WHERE installation_type ILIKE '%offshore%';
 ```
 
 ```sql

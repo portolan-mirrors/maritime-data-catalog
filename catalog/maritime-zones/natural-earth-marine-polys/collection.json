@@ -3,8 +3,8 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "maritime-zones/natural-earth-marine-polys",
@@ -59,13 +59,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-03T00:00:00Z",
+          "2026-12-04T00:00:00Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-03T22:44:23Z",
+  "updated": "2026-12-04T10:27:43Z",
   "assets": {
     "data": {
       "href": "./natural-earth-marine-polys.parquet",

@@ -1,0 +1,193 @@
+{
+  "version": 8,
+  "name": "Harbours by charted category",
+  "metadata": {
+    "portolan:collection": "ports/osm-harbours"
+  },
+  "sources": {
+    "osm-harbours": {
+      "type": "vector",
+      "url": "pmtiles://../osm-harbours.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL)"
+    }
+  },
+  "layers": [
+    {
+      "id": "category",
+      "type": "fill",
+      "source": "osm-harbours",
+      "source-layer": "osm-harbours",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "harbour_category_group"
+          ],
+          "not stated",
+          "#4a2c06",
+          "marina",
+          "#6d410c",
+          "fishing",
+          "#8a5a0e",
+          "marina_no_facilities",
+          "#a06a12",
+          "other category",
+          "#b8832a",
+          "cargo",
+          "#c9922b",
+          "ferry",
+          "#d9b24a",
+          "container",
+          "#e8c57e",
+          "passenger",
+          "#ffd27a",
+          "#ffd27a"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "category-outline",
+      "type": "line",
+      "source": "osm-harbours",
+      "source-layer": "osm-harbours",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "harbour_category_group"
+          ],
+          "not stated",
+          "#4a2c06",
+          "marina",
+          "#6d410c",
+          "fishing",
+          "#8a5a0e",
+          "marina_no_facilities",
+          "#a06a12",
+          "other category",
+          "#b8832a",
+          "cargo",
+          "#c9922b",
+          "ferry",
+          "#d9b24a",
+          "container",
+          "#e8c57e",
+          "passenger",
+          "#ffd27a",
+          "#ffd27a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "category-dot",
+      "type": "circle",
+      "source": "osm-harbours",
+      "source-layer": "osm-harbours",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "harbour_category_group"
+          ],
+          "not stated",
+          "#4a2c06",
+          "marina",
+          "#6d410c",
+          "fishing",
+          "#8a5a0e",
+          "marina_no_facilities",
+          "#a06a12",
+          "other category",
+          "#b8832a",
+          "cargo",
+          "#c9922b",
+          "ferry",
+          "#d9b24a",
+          "container",
+          "#e8c57e",
+          "passenger",
+          "#ffd27a",
+          "#ffd27a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "harbour_category_group"
+          ],
+          "not stated",
+          "rgba(255,255,255,0.85)",
+          "marina",
+          "rgba(255,255,255,0.85)",
+          "fishing",
+          "rgba(255,255,255,0.85)",
+          "marina_no_facilities",
+          "rgba(255,255,255,0.85)",
+          "other category",
+          "rgba(20,20,20,0.6)",
+          "cargo",
+          "rgba(20,20,20,0.6)",
+          "ferry",
+          "rgba(20,20,20,0.6)",
+          "container",
+          "rgba(20,20,20,0.6)",
+          "passenger",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

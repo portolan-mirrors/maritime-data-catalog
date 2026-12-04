@@ -104,14 +104,19 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return p
 
 
+# Sent on every download, so a producer reading its logs can see who fetched the
+# file and where the mirror lives. A builder that runs curl itself sends it too.
+USER_AGENT = ("portolan-mirrors-maritime-data "
+              "(+https://github.com/portolan-mirrors/maritime-data-catalog)")
+
+
 def download(url: str, dest: Path, *, force: bool = False, timeout: int = 600) -> Path:
     """Fetch url to dest with curl (follows redirects). Skips when present."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0 and not force:
         return dest
     part = dest.with_suffix(dest.suffix + ".part")
-    run(["curl", "-sSfL", "--retry", "3", "-m", str(timeout), "-A",
-         "portolan-mirrors-maritime-data (+https://github.com/portolan-mirrors/maritime-data-catalog)",
+    run(["curl", "-sSfL", "--retry", "3", "-m", str(timeout), "-A", USER_AGENT,
          "-o", part, url])
     part.rename(dest)
     return dest
@@ -159,6 +164,21 @@ def group(slug_or_collection_id: str) -> dict[str, Any]:
 def coll_path(collection_id: str) -> str:
     """Published path of a collection, which is also its STAC id (group/id)."""
     return f"{entry(collection_id)['group']}/{collection_id}"
+
+
+def unbuilt_ref(collection_id: str, registry_file: str) -> str:
+    """A reference to a collection that is not built yet.
+
+    A relative link (`../<id>/README.md` etc.) 404s on GitHub, in the data
+    browser and on the hosting page until that collection is actually built,
+    so an unbuilt peer is named in plain text plus an absolute GitHub link to
+    its registry entry, never by relative path. When the collection is built,
+    switch the caller back to a relative link (e.g. `derived_common.input_link`
+    or the collection's own `rel()` helper) — this function exists only to
+    avoid a dangling relative link in the meantime.
+    """
+    url = f"{REPO}/blob/main/tools/sources.d/{registry_file}"
+    return f"`{coll_path(collection_id)}` (not yet built; [registry entry]({url}))"
 
 
 def catalog_dir(collection_id: str) -> Path:
@@ -432,11 +452,17 @@ def cog(src: Path, out: Path, *, overwrite: bool = True, extra: list[str] | None
     return shown.replace(str(src), src.name).replace(str(out), out.name).replace(str(BIN) + "/", "")
 
 
-def gdal_info(path: Path) -> dict:
-    """`gdalinfo -json` for one raster."""
+def gdal_info(path: Path | str, *, stats: bool = True) -> dict:
+    """`gdalinfo -json` for one raster.
+
+    `stats=False` skips the statistics pass, which reads every pixel: use it when
+    only the grid, the transform or the data type is wanted. A statistics pass
+    over a multi-gigabyte source also leaves a `.aux.xml` cache beside the file.
+    """
     if not have("gdalinfo"):
         raise SystemExit("gdalinfo is not on PATH: install GDAL to describe a raster asset")
-    return json.loads(run(["gdalinfo", "-json", "-stats", path]).stdout)
+    cmd = ["gdalinfo", "-json", *(["-stats"] if stats else []), path]
+    return json.loads(run(cmd).stdout)
 
 
 def raster_fields(path: Path) -> dict:
@@ -491,6 +517,19 @@ def raster_fields(path: Path) -> dict:
     return {k: v for k, v in out.items() if v is not None}
 
 
+def overview_widths(band: dict) -> list[int]:
+    """Pixel widths of a band's overview levels, largest first.
+
+    `gdalinfo -json` reports each level as `{"size": [width, height]}`, not as a
+    number, so a builder quoting overview sizes in its documentation needs this
+    rather than `band["overviews"]` itself.
+    """
+    out = []
+    for level in band.get("overviews", []):
+        out.append(level["size"][0] if isinstance(level, dict) else int(level))
+    return out
+
+
 def cog_asset(path: Path, title: str, *, description: str | None = None,
               key: str = "data") -> tuple[str, dict]:
     """A `data`-role COG asset, with its `proj:` and `raster:bands` fields."""
@@ -537,7 +576,7 @@ def titiler_tiles(cog_url: str, params: dict[str, Any]) -> str:
     for key, value in params.items():
         flat[key] = json.dumps(value, separators=(",", ":")) if isinstance(
             value, (list, dict)) else value
-    return f"{TITILER}/cog/tiles/WebMercatorQuad/{{z}}/{{x}}/{{y}}@1x.png?{urlencode(flat)}"
+    return f"{TITILER}/cog/tiles/WebMercatorQuad/{{z}}/{{x}}/{{y}}.png?{urlencode(flat)}"
 
 
 def cog_url(collection_id: str, cog_name: str) -> str:

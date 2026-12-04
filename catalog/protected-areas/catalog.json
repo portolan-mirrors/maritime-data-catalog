@@ -1,0 +1,91 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "protected-areas",
+  "title": "Marine protected areas",
+  "description": "Where fishing, anchoring or transit is restricted for conservation: marine protected areas, Ramsar wetlands, UNESCO marine World Heritage sites and the regional inventories. The best-known global set, the [World Database on Protected Areas](https://www.protectedplanet.net/), forbids redistribution, so it is here as a `link-only` collection: the metadata and a link to the producer's own download, and a pointer to the open alternatives in this group. Read each collection's license line before you use it; this is the group where the terms vary most.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/catalog.json",
+      "type": "application/json",
+      "title": "Marine protected areas"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/protected-areas.png",
+      "type": "image/png",
+      "title": "Marine protected areas icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Marine protected areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Marine protected areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
+      "type": "text/html",
+      "title": "Marine protected areas (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/catalog.json",
+      "type": "text/html",
+      "title": "Marine protected areas in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./ramsar-sites/collection.json",
+      "type": "application/json",
+      "title": "Ramsar Sites Information Service"
+    },
+    {
+      "rel": "child",
+      "href": "./wdpa-marine/collection.json",
+      "type": "application/json",
+      "title": "World Database on Protected Areas (WDPA) — marine subset"
+    }
+  ]
+}

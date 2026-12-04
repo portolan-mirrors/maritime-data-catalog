@@ -93,10 +93,24 @@ def main() -> int:
             if any(str(v.get("type", "")).endswith("pmtiles") for v in coll["assets"].values()):
                 errors.append(f"{cid}: maritime:spatial is none but it has a PMTiles asset")
             continue
-        if "data" not in coll["assets"] and not held:
-            # link-only collection: no data, no tiles, no styles.
+        link_only = "license:link-only" in coll.get("keywords", [])
+        if link_only:
+            # link-only collection (AGENTS.md "link-only collections"): no data,
+            # no tiles, no styles, ever. The license:link-only keyword is the
+            # authoritative signal for this, not the absence of a "data" asset
+            # key: a registry source_assets entry can be *named* "data" (a
+            # pointer to the producer's download page) without being a real
+            # data asset, and that name collides with this check if it drives
+            # the guard instead of the keyword.
+            if "data" in coll["assets"]:
+                errors.append(f"{cid}: license:link-only but has a data asset")
             if any("style" in v.get("roles", []) for v in coll["assets"].values()):
-                errors.append(f"{cid}: has style assets but no data asset")
+                errors.append(f"{cid}: license:link-only but has style assets")
+            continue
+        if "data" not in coll["assets"] and not held:
+            # Not link-only and not data-held, so it should have a real data
+            # asset; silently skipping here would hide a broken build.
+            errors.append(f"{cid}: has no data asset and is not license:link-only or data_held")
             continue
         # A collection can publish more than one tileset. A line collection
         # (pipelines, cables) gets no legend from a line layer, so AGENTS.md

@@ -11,7 +11,7 @@ that is in these grids. The Red Sea diversions around the Cape of Good Hope,
 the Panama Canal drought restrictions and every other change since are absent,
 and so are any new lanes, new ports and new offshore fields. Use it as a
 historical baseline for where traffic used to be, and use
-[shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json)
+`shipping-traffic/emodnet-vessel-density` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/traffic-infrastructure.json))
 for recent traffic in European waters.
 
 ## What one pixel is
@@ -135,7 +135,7 @@ There has been no new version since v5 of 3 May 2021.
 - [Cloud-Optimized GeoTIFF](https://cogeo.org/) and the
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog:
-  [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json)
+  `shipping-traffic/emodnet-vessel-density` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/traffic-infrastructure.json))
   for recent European traffic, and the planned `derived/traffic-corridors`,
   which will polygonize these grids into legend-bearing vector lanes and will
   inherit the February 2021 cut-off.

@@ -41,10 +41,10 @@
           "#cf6b23",
           "not in use",
           "#7d7168",
-          "coded, not documented",
-          "#5c4033",
           "unknown",
           "#bdb6af",
+          "coded, not documented",
+          "#5c4033",
           "#d9d9d9"
         ],
         "line-width": [
@@ -91,10 +91,10 @@
           "#cf6b23",
           "not in use",
           "#7d7168",
-          "coded, not documented",
-          "#5c4033",
           "unknown",
           "#bdb6af",
+          "coded, not documented",
+          "#5c4033",
           "#d9d9d9"
         ],
         "circle-radius": [
@@ -133,10 +133,10 @@
           "rgba(20,20,20,0.6)",
           "not in use",
           "rgba(255,255,255,0.85)",
-          "coded, not documented",
-          "rgba(255,255,255,0.85)",
           "unknown",
           "rgba(20,20,20,0.6)",
+          "coded, not documented",
+          "rgba(255,255,255,0.85)",
           "rgba(20,20,20,0.6)"
         ],
         "circle-stroke-width": [

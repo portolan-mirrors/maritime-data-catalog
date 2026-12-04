@@ -107,7 +107,7 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-data",
           "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:RFB_COMP&outputFormat=application/json",
           "type": "application/geo+json",
           "title": "RFB_COMP GeoJSON (WFS)"
@@ -151,7 +151,7 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-data",
           "href": "https://raw.githubusercontent.com/ccamlr/data/main/geographical_data/asd/CCAMLR_ASD_EPSG4326.shp",
           "type": "application/x-shapefile",
           "title": "ASD shapefile EPSG:4326 (with .dbf, .shx, .prj alongside)"
@@ -194,7 +194,10 @@
         {
           "name": "International Council for the Exploration of the Sea (ICES)",
           "description": "Defines and publishes the ICES statistical areas and rectangles.",
-          "roles": ["producer", "licensor"],
+          "roles": [
+            "producer",
+            "licensor"
+          ],
           "url": "https://www.ices.dk/"
         }
       ],
@@ -266,13 +269,18 @@
         {
           "name": "Global Fishing Watch",
           "description": "Producer of the apparent fishing effort dataset.",
-          "roles": ["producer", "licensor"],
+          "roles": [
+            "producer",
+            "licensor"
+          ],
           "url": "https://globalfishingwatch.org/"
         },
         {
           "name": "Zenodo (CERN)",
           "description": "Hosts the dataset record; no login required.",
-          "roles": ["host"],
+          "roles": [
+            "host"
+          ],
           "url": "https://zenodo.org/"
         }
       ],

@@ -265,7 +265,7 @@ VOLTAGE_BANDS = [(11, "#e8b98f"), (22, "#dd9459"), (66, "#cf6b23"), (132, "#a33a
                  (300, "#40241a")]
 GRID_COLORS = [("transmission grid", "#40241a"), ("regional grid", "#a33a0f"),
                ("distribution grid", "#e09a5e")]
-LENGTH_BANDS = [(5, "#e8b98f"), (20, "#dd9459"), (100, "#cf6b23"), (400, "#40241a")]
+LENGTH_BANDS = [(5, "#e8b98f"), (20, "#dd9459"), (100, "#cf6b23"), (200, "#40241a")]
 MONO = "#7a3a1a"
 
 STYLES = [
@@ -292,7 +292,7 @@ STYLES = [
                     "coverage. The legend comes from the route endpoints."},
     {"file": "length.json", "default": False, "title": "Route length",
      "description": "Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, "
-                    "100 to 399, and 400 km or more. Most Norwegian rows are short fjord and island "
+                    "100 to 199, and 200 km or more. Most Norwegian rows are short fjord and island "
                     "links; the long ones are interconnectors. The legend comes from the route "
                     "endpoints."},
     {"file": "monochrome.json", "default": False, "title": "Plain overlay",

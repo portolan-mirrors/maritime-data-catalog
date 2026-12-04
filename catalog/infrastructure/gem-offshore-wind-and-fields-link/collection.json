@@ -7,7 +7,7 @@
   ],
   "id": "infrastructure/gem-offshore-wind-and-fields-link",
   "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer, not a restriction case: Global Energy Monitor's trackers are already built, converted and published under CC BY 4.0 by the sibling [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog), maintained by the same team. Copying that data into this catalog would duplicate it for no benefit, so this entry links to it instead.\n\n[renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind) carries the Global Wind Power Tracker, February 2026 release: 33,248 phases at 27,010 project locations in 165 countries and areas, with an installation column that classes offshore projects, confirmed live 2026-12-03. [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction) carries the Global Oil and Gas Extraction Tracker, March 2026 release: 7,673 fields in 95 countries and areas (6,481 operating, 455 discovered, 240 mothballed) plus 972 mapped field outlines, with an onshore/offshore style, also confirmed live 2026-12-03. Join vessel points against those collections directly for offshore wind and oil/gas infrastructure; do not wait for a copy here. See [AGENTS.md](AGENTS.md) for the exact cross-catalog recipe.",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer, not a restriction case: Global Energy Monitor's trackers are already built, converted and published under CC BY 4.0 by the sibling [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog), maintained by the same team. Copying that data into this catalog would duplicate it for no benefit, so this entry links to it instead.\n\n[renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind) carries the Global Wind Power Tracker, February 2026 release: 33,248 phases at 27,010 project locations in 165 countries and areas, with an installation_type column that classes offshore projects, confirmed live 2026-12-03. [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction) carries the Global Oil and Gas Extraction Tracker, March 2026 release: 7,673 fields in 95 countries and areas (6,481 operating, 455 discovered, 240 mothballed) plus 972 mapped field outlines, with an onshore/offshore style, also confirmed live 2026-12-03. Join vessel points against those collections directly for offshore wind and oil/gas infrastructure; do not wait for a copy here. See [AGENTS.md](AGENTS.md) for the exact cross-catalog recipe.",
   "license": "CC-BY-4.0",
   "keywords": [
     "offshore wind",
@@ -58,7 +58,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:46:19Z",
+  "updated": "2026-12-04T10:25:30Z",
   "assets": {
     "sibling-wind": {
       "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind",

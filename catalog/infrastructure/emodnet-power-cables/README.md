@@ -10,7 +10,7 @@ License: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses
 
 One row per cable feature in one of EMODnet's three national power-cable WFS layers. The geometry
 is a MultiLineString: the route as the national provider surveyed or digitized it. All
-1,149 rows carry geometry, and the z0 line tile holds 29 of them.
+1,149 rows carry geometry, and the z0 line tile holds 0 of them.
 
 | `provider` | Cables | Total km | Median vertices |
 |---|---:|---:|---:|
@@ -75,8 +75,8 @@ one.
 | approved | 6 | 0.5% |
 | under construction | 3 | 0.3% |
 | not in use | 2 | 0.2% |
-| coded, not documented | 1 | 0.1% |
 | unknown | 1 | 0.1% |
+| coded, not documented | 1 | 0.1% |
 
 `status_raw` keeps each provider's own word or code:
 
@@ -143,7 +143,7 @@ provider's own area rather than at the shore, so an endpoint is where the publis
 | [`emodnet-power-cables-endpoints.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables-endpoints.parquet) | 0.1 MB |
 | [`emodnet-power-cables-endpoints.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables-endpoints.pmtiles) | 1.2 MB |
 
-The z0 endpoint tile holds 1,010 of the 2,298 points.
+The z0 endpoint tile holds 0 of the 2,298 points.
 
 ## Unfit uses
 
@@ -194,7 +194,7 @@ Column meanings: `table:columns` in the same file, and the
 | Grid level | Colour by `grid_level_desc`, this catalog's English reading of NVE's `nettnivaa`: near-black transmission grid, rust regional grid, light rust distribution grid. Only the Norwegian rows carry it; every other row falls to pale grey. The legend comes from the route endpoints. |
 | Cable status | Colour by `status_class`, this catalog's grouping of each provider's own status words: rust in use, grey-brown not in use, pale sand planned, light rust approved, mid rust under construction, pale grey unknown, dark brown "coded, not documented", pale warm grey not stated. Most rows are not stated, because NVE publishes no status. The legend comes from the route endpoints. |
 | National provider | Colour by `provider`: rust BSH-CONTIS for Germany, near-black Shom for France, mid orange NVE for Norway. This is the honest map of the collection's coverage. The legend comes from the route endpoints. |
-| Route length | Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, 100 to 399, and 400 km or more. Most Norwegian rows are short fjord and island links; the long ones are interconnectors. The legend comes from the route endpoints. |
+| Route length | Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, 100 to 199, and 200 km or more. Most Norwegian rows are short fjord and island links; the long ones are interconnectors. The legend comes from the route endpoints. |
 | Plain overlay | One dark rust colour for every cable and endpoint. Use it as a backdrop under a vessel-track or anchoring layer. It carries no legend, because the colour is constant. |
 
 ## Source and license

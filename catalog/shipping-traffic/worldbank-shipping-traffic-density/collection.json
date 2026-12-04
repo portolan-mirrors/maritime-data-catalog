@@ -10,7 +10,7 @@
   ],
   "id": "shipping-traffic/worldbank-shipping-traffic-density",
   "title": "Global shipping traffic density, AIS positions 2015 to February 2021",
-  "description": "Global shipping traffic density: the total number of AIS positions reported in each 0.005-degree cell (about 500 by 500 m at the equator), as six Cloud-Optimized GeoTIFFs, one for all vessels together and one each for commercial, fishing, passenger, oil-and-gas and leisure vessels.\n\n**The AIS basis runs from January 2015 to February 2021 and stops there.** This is a historical baseline, not current traffic. Nothing that changed the world's shipping routes after February 2021 is in it: the Red Sea diversions around the Cape of Good Hope, the Panama Canal drought restrictions, or any rerouting since. Treat every lane you see as where ships used to go. For recent traffic in European waters use [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json), which is monthly and runs to 2023 and beyond; this collection is here for global coverage.\n\nEach cell is a **count of AIS position reports**, from 0 to 65,468,393 in the all-vessels grid. It is not a vessel count, not a transit count and not a rate: the producer never divided it by time or by area, and the positions \"may have been transmitted by both moving and stationary ships within each grid cell, therefore the density is analogous to the general intensity of shipping activity\". A busy anchorage, where ships sit still and keep transmitting, can therefore outscore a busy shipping lane.\n\nThe layers were produced by the World Bank from the IMF's World Seaborne Trade Monitoring System ([Cerdeiro, Komaromi, Liu and Saeed, 2020](https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393)) and aggregated to vessel groupings chosen for the World Bank's Offshore Wind Development Program, which is why \"oil and gas\" means platforms, rigs and FPSOs rather than tankers. The [agent guide](AGENTS.md) lists the exact AIS ship types in every grouping, in the producer's words, and has the sampling recipes.",
+  "description": "Global shipping traffic density: the total number of AIS positions reported in each 0.005-degree cell (about 500 by 500 m at the equator), as six Cloud-Optimized GeoTIFFs, one for all vessels together and one each for commercial, fishing, passenger, oil-and-gas and leisure vessels.\n\n**The AIS basis runs from January 2015 to February 2021 and stops there.** This is a historical baseline, not current traffic. Nothing that changed the world's shipping routes after February 2021 is in it: the Red Sea diversions around the Cape of Good Hope, the Panama Canal drought restrictions, or any rerouting since. Treat every lane you see as where ships used to go. For recent traffic in European waters use `shipping-traffic/emodnet-vessel-density` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/traffic-infrastructure.json)), which is monthly and runs to 2023 and beyond; this collection is here for global coverage.\n\nEach cell is a **count of AIS position reports**, from 0 to 65,468,393 in the all-vessels grid. It is not a vessel count, not a transit count and not a rate: the producer never divided it by time or by area, and the positions \"may have been transmitted by both moving and stationary ships within each grid cell, therefore the density is analogous to the general intensity of shipping activity\". A busy anchorage, where ships sit still and keep transmitting, can therefore outscore a busy shipping lane.\n\nThe layers were produced by the World Bank from the IMF's World Seaborne Trade Monitoring System ([Cerdeiro, Komaromi, Liu and Saeed, 2020](https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393)) and aggregated to vessel groupings chosen for the World Bank's Offshore Wind Development Program, which is why \"oil and gas\" means platforms, rigs and FPSOs rather than tankers. The [agent guide](AGENTS.md) lists the exact AIS ship types in every grouping, in the producer's words, and has the sampling recipes.",
   "license": "CC-BY-4.0",
   "keywords": [
     "shipping",
@@ -75,7 +75,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:35:17Z",
+  "updated": "2026-12-04T10:22:51Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -522,12 +522,6 @@
       "href": "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fshipping-traffic%2Fworldbank-shipping-traffic-density%2Fworldbank-ship-density-all.tif&colormap=%5B%5B%5B0%2C1%5D%2C%5B0%2C0%2C0%2C0%5D%5D%2C%5B%5B1%2C10%5D%2C%5B246%2C220%2C233%2C255%5D%5D%2C%5B%5B10%2C100%5D%2C%5B232%2C179%2C207%2C255%5D%5D%2C%5B%5B100%2C1000%5D%2C%5B217%2C138%2C181%2C255%5D%5D%2C%5B%5B1000%2C10000%5D%2C%5B199%2C98%2C154%2C255%5D%5D%2C%5B%5B10000%2C100000%5D%2C%5B166%2C44%2C107%2C255%5D%5D%2C%5B%5B100000%2C1000000%5D%2C%5B131%2C32%2C79%2C255%5D%5D%2C%5B%5B1000000%2C10000000%5D%2C%5B94%2C22%2C64%2C255%5D%5D%2C%5B%5B10000000%2C100000000%5D%2C%5B58%2C12%2C39%2C255%5D%5D%5D",
       "type": "image/png",
       "title": "Raster tiles rendered from the all-vessels COG by TiTiler"
-    },
-    {
-      "rel": "related",
-      "href": "../emodnet-vessel-density/collection.json",
-      "type": "application/json",
-      "title": "EMODnet vessel density: recent traffic, Europe only"
     },
     {
       "rel": "cite-as",

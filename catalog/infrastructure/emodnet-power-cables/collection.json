@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:00:40Z",
+  "updated": "2026-12-04T10:29:17Z",
   "assets": {
     "data": {
       "href": "./emodnet-power-cables.parquet",
@@ -122,7 +122,7 @@
         "style"
       ],
       "file:size": 3572,
-      "file:checksum": "1220c6cebfeabd76a8fe6417a8d747238d28c7d546682fc9dcc634963ebd56106f10"
+      "file:checksum": "12204a8e758dbd64f9a067f3abd2ca1fe189915fe6bcc3a6f8486561b328351c4f9d"
     },
     "style-provider": {
       "href": "./styles/provider.json",
@@ -139,12 +139,12 @@
       "href": "./styles/length.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Route length",
-      "description": "Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, 100 to 399, and 400 km or more. Most Norwegian rows are short fjord and island links; the long ones are interconnectors. The legend comes from the route endpoints.",
+      "description": "Light-to-dark rust steps by `length_km`: under 5 km, 5 to 19, 20 to 99, 100 to 199, and 200 km or more. Most Norwegian rows are short fjord and island links; the long ones are interconnectors. The legend comes from the route endpoints.",
       "roles": [
         "style"
       ],
       "file:size": 2836,
-      "file:checksum": "12205fefcc82eee7d05c8fab18be3542bac16719f894d3f922991e018eed019ef139"
+      "file:checksum": "1220baa605ca0db5684959b76f669b9a8f7a4746c08aac724236af15fb3807465dd4"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",

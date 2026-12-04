@@ -258,7 +258,7 @@ def build(refresh: bool = False) -> None:
         "around the Cape of Good Hope, the Panama Canal drought restrictions, or any "
         "rerouting since. Treat every lane you see as where ships used to go. For recent "
         "traffic in European waters use "
-        "[shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json), "
+        f"{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}, "
         "which is monthly and runs to 2023 and beyond; this collection is here for global "
         "coverage.\n\n"
         f"Each cell is a **count of AIS position reports**, from {allf['min']:,.0f} to "
@@ -315,9 +315,12 @@ def build(refresh: bool = False) -> None:
         extra_links=[
             m.xyz_link(CID, allf["cog"], styles[2],
                        "Raster tiles rendered from the all-vessels COG by TiTiler"),
-            {"rel": "related", "href": "../emodnet-vessel-density/collection.json",
-             "type": "application/json",
-             "title": "EMODnet vessel density: recent traffic, Europe only"},
+            # shipping-traffic/emodnet-vessel-density is not built yet (see
+            # tools/sources.d/traffic-infrastructure.json), so no `related` link
+            # to its collection.json here: a relative link to an unbuilt
+            # collection 404s. The README and AGENTS.md name it in prose via
+            # marcommon.unbuilt_ref instead. Restore this link, relative, once
+            # that collection is built.
             {"rel": "cite-as",
              "href": ("https://www.imf.org/en/Publications/WP/Issues/2020/05/14/"
                       "World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-"
@@ -431,7 +434,7 @@ that is in these grids. The Red Sea diversions around the Cape of Good Hope,
 the Panama Canal drought restrictions and every other change since are absent,
 and so are any new lanes, new ports and new offshore fields. Use it as a
 historical baseline for where traffic used to be, and use
-[shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json)
+{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}
 for recent traffic in European waters.
 
 ## What one pixel is
@@ -550,7 +553,7 @@ There has been no new version since v5 of 3 May 2021.
 - [Cloud-Optimized GeoTIFF](https://cogeo.org/) and the
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog:
-  [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json)
+  {m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}
   for recent European traffic, and the planned `derived/traffic-corridors`,
   which will polygonize these grids into legend-bearing vector lanes and will
   inherit the February 2021 cut-off.
@@ -702,8 +705,8 @@ these recipes are tested, not illustrative.
 
 ## Related collections
 
-- [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json):
-  monthly rasters to 2023 and beyond, Europe only. The recency answer.
+- {m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}:
+  monthly rasters to 2023 and beyond, Europe only. The recency answer, once built.
 - [shipping-traffic/noaa-shipping-fairways-lanes](../noaa-shipping-fairways-lanes/collection.json)
   and `shipping-traffic/osm-traffic-separation`: where traffic is *supposed* to
   go, as polygons, which unlike a raster can carry a legend.

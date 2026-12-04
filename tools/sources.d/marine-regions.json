@@ -354,7 +354,7 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-data",
           "href": "https://www.marineregions.org/download_file.php?name=World_ECS_v2_20241010_gpkg.zip",
           "type": "application/geopackage+sqlite3",
           "title": "World Extended Continental Shelves v2 (GeoPackage zip; form-gated page)"
@@ -459,7 +459,7 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-data",
           "href": "https://www.marineregions.org/download_file.php?name=Intersect_EEZ_IHO_v5_20241010.zip",
           "type": "application/zip",
           "title": "Intersect EEZ IHO v5 (shapefile zip; form-gated page)"
@@ -511,7 +511,7 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-data",
           "href": "https://www.marineregions.org/download_file.php?name=World_Seas_IHO_v3.zip",
           "type": "application/zip",
           "title": "IHO Sea Areas v3 (producer download page; form-gated, not mirrored here)"

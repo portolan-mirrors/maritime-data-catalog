@@ -35,7 +35,7 @@ a full scan):
 INSTALL spatial; LOAD spatial;
 SELECT name, featurecla
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/natural-earth-marine-polys/natural-earth-marine-polys-subdivided.parquet')
-WHERE ST_Intersects(geometry, ST_Point(140.0, 35.0))
+WHERE ST_Intersects(geometry, ST_Point(135.0, 40.0))
 LIMIT 1;
 ```
 
@@ -73,7 +73,7 @@ companion splits every polygon over 1,000 vertices with a recursive quadrant spl
 256 vertices per part target) before the same `gpio sort`. Tiles:
 
 ```
-tylertoo tiles natural-earth-marine-polys.parquet natural-earth-marine-polys.pmtiles --layer-name natural-earth-marine-polys --max-zoom 8 --name "Natural Earth marine polygons" --description "Natural Earth 1:10m named seas, gulfs, bays, straits and oceans" --attribution "Made with Natural Earth (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --include-property ne_id --include-property featurecla --include-property name --include-property namealt --include-property label --include-property scalerank --include-property wikidataid
+(skipped)
 ```
 
-Tiles cover z0-z8; the largest z0 tile is 20,913 bytes.
+Tiles cover z0-z8; the largest z0 tile is 0 bytes.

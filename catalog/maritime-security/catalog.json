@@ -1,0 +1,97 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "maritime-security",
+  "title": "Maritime security",
+  "description": "Piracy and armed-robbery incidents, and the areas the industry lists as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the one open global incident set with coordinates; the other reporting centres publish reports but forbid redistribution of the underlying data, so they are `link-only` here. The risk-area polygons are published as prose and chart coordinates, not as data, so the collections that carry them are explicitly approximations and say in their README how they were digitised.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/catalog.json",
+      "type": "application/json",
+      "title": "Maritime security"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/maritime-security.png",
+      "type": "image/png",
+      "title": "Maritime security icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Maritime security README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Maritime security agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://msi.nga.mil/Piracy",
+      "type": "text/html",
+      "title": "Maritime security (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/catalog.json",
+      "type": "text/html",
+      "title": "Maritime security in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./imb-piracy-reports/collection.json",
+      "type": "application/json",
+      "title": "ICC IMB Piracy Reporting Centre incident reports"
+    },
+    {
+      "rel": "child",
+      "href": "./recaap-incidents/collection.json",
+      "type": "application/json",
+      "title": "ReCAAP ISC piracy and armed robbery incident reports"
+    },
+    {
+      "rel": "child",
+      "href": "./marinecadastre-danger-zones-restricted-areas/collection.json",
+      "type": "application/json",
+      "title": "Danger zones and restricted areas in US waters (33 CFR 334)"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "coast-bathymetry",
+  "title": "Coast and bathymetry",
+  "description": "Where the water is and how deep it gets: water and land polygons, coastlines, distance to the nearest shore, and the global bathymetric grid. Distance to shore and depth are the two covariates almost every vessel analysis wants, and the land and water polygons are what tells a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike; the grids are open.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/coast-bathymetry.png",
+      "type": "image/png",
+      "title": "Coast and bathymetry icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Coast and bathymetry README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Coast and bathymetry agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid",
+      "type": "text/html",
+      "title": "Coast and bathymetry (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/catalog.json",
+      "type": "text/html",
+      "title": "Coast and bathymetry in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./osm-water-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap water polygons (oceans and seas)"
+    },
+    {
+      "rel": "child",
+      "href": "./osm-land-polygons/collection.json",
+      "type": "application/json",
+      "title": "OpenStreetMap land polygons (continents and islands)"
+    },
+    {
+      "rel": "child",
+      "href": "./nasa-dist2coast/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree)"
+    },
+    {
+      "rel": "child",
+      "href": "./gebco-2025-grid/collection.json",
+      "type": "application/json",
+      "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second)"
+    },
+    {
+      "rel": "child",
+      "href": "./gebco-undersea-feature-names/collection.json",
+      "type": "application/json",
+      "title": "GEBCO undersea feature names (SCUFN gazetteer)"
+    }
+  ]
+}

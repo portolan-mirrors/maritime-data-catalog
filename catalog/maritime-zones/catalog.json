@@ -1,0 +1,139 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "maritime-zones",
+  "title": "Maritime zones",
+  "description": "Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, MARPOL emission control areas, named seas and the regional sea convention areas. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are open, with one exception: the IHO sea areas are non-commercial, so they are carried as a `link-only` pointer and the open sea naming comes from the EEZ-IHO intersect and the Natural Earth marine polygons instead.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/catalog.json",
+      "type": "application/json",
+      "title": "Maritime zones"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/maritime-zones.png",
+      "type": "image/png",
+      "title": "Maritime zones icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Maritime zones README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Maritime zones agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.marineregions.org/downloads.php",
+      "type": "text/html",
+      "title": "Maritime zones (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/catalog.json",
+      "type": "text/html",
+      "title": "Maritime zones in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./natural-earth-marine-polys/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth marine polygons (1:10m)"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-eez/collection.json",
+      "type": "application/json",
+      "title": "Exclusive Economic Zones (200 NM), Marine Regions v12"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-territorial-sea-12nm/collection.json",
+      "type": "application/json",
+      "title": "Territorial Seas (12 NM), Marine Regions v4"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-contiguous-zone-24nm/collection.json",
+      "type": "application/json",
+      "title": "Contiguous Zones (24 NM), Marine Regions v4"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-internal-waters/collection.json",
+      "type": "application/json",
+      "title": "Internal Waters, Marine Regions v4"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-archipelagic-waters/collection.json",
+      "type": "application/json",
+      "title": "Archipelagic Waters, Marine Regions v4"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-high-seas/collection.json",
+      "type": "application/json",
+      "title": "High Seas, Marine Regions v2"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-eez-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12"
+    },
+    {
+      "rel": "child",
+      "href": "./marineregions-iho-sea-areas/collection.json",
+      "type": "application/json",
+      "title": "IHO Sea Areas (Marine Regions)"
+    },
+    {
+      "rel": "child",
+      "href": "./sar-regions/collection.json",
+      "type": "application/json",
+      "title": "Search and Rescue Regions (AMSA/IMO)"
+    }
+  ]
+}

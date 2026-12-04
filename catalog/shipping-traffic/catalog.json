@@ -1,0 +1,97 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "shipping-traffic",
+  "title": "Shipping traffic",
+  "description": "Where ships actually go, and where they are told to go: traffic density rasters, designated fairways and shipping lanes, traffic separation schemes, and the chokepoints the world's trade passes through. Use the density rasters as a prior on a sparse AIS feed, and the fairways and separation schemes to tell a vessel following the rules from one that is not.",
+  "updated": "2026-12-04T10:29:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/catalog.json",
+      "type": "application/json",
+      "title": "Shipping traffic"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/shipping-traffic.png",
+      "type": "image/png",
+      "title": "Shipping traffic icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Shipping traffic README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Shipping traffic agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+      "type": "text/html",
+      "title": "Shipping traffic (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/catalog.json",
+      "type": "text/html",
+      "title": "Shipping traffic in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./noaa-shipping-fairways-lanes/collection.json",
+      "type": "application/json",
+      "title": "Shipping fairways, lanes and zones in US waters (NOAA)"
+    },
+    {
+      "rel": "child",
+      "href": "./worldbank-shipping-traffic-density/collection.json",
+      "type": "application/json",
+      "title": "Global shipping traffic density, AIS positions 2015 to February 2021"
+    },
+    {
+      "rel": "child",
+      "href": "./imf-portwatch-chokepoints/collection.json",
+      "type": "application/json",
+      "title": "IMF PortWatch chokepoints"
+    }
+  ]
+}
