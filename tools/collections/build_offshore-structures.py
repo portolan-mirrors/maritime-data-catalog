@@ -196,7 +196,7 @@ CREATE TABLE cells AS
 SELECT *, ST_X(geometry) AS lon, ST_Y(geometry) AS lat,
        floor(ST_X(geometry) / {CELL_DEG})::BIGINT AS cx,
        floor(ST_Y(geometry) / {CELL_DEG})::BIGINT AS cy,
-       ST_Transform(geometry, 'EPSG:4326', 'EPSG:6933') AS g6933
+       ST_Transform(geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true) AS g6933
 FROM norm;
 
 CREATE TABLE pairs AS
@@ -742,7 +742,7 @@ WITH vessels(mmsi, lon, lat) AS (
 ),
 pos AS (
   SELECT mmsi, ST_Point(lon, lat) AS g,
-         ST_Transform(ST_Point(lon, lat), 'EPSG:4326', 'EPSG:6933') AS g6933
+         ST_Transform(ST_Point(lon, lat), 'OGC:CRS84', 'EPSG:6933', always_xy := true) AS g6933
   FROM vessels
 ),
 near AS (
@@ -753,7 +753,7 @@ near AS (
   FROM pos p
   JOIN read_parquet('{url}') s
     ON s.duplicate_of IS NULL
-   AND ST_DWithin(ST_Transform(s.geometry, 'EPSG:4326', 'EPSG:6933'), p.g6933, 1200)
+   AND ST_DWithin(ST_Transform(s.geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true), p.g6933, 1200)
   WHERE ST_Distance_Sphere(s.geometry, p.g) <= 1000
 )
 SELECT v.mmsi, n.structure_id, n.structure_kind, n.name, n.status_class,

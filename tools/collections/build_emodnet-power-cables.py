@@ -606,8 +606,8 @@ which is where nearly all of this dataset lives:
 INSTALL spatial; LOAD spatial;
 WITH pos AS (SELECT ST_Point(5.70, 59.89) AS g)         -- Hardangerfjord approaches
 SELECT c.cable_id, c.name, c.provider, c.voltage_kv, round(c.length_km, 1) AS length_km,
-       round(ST_Distance(ST_Transform(c.geometry, 'EPSG:4326', 'EPSG:3035'),
-                         ST_Transform(pos.g, 'EPSG:4326', 'EPSG:3035'))) AS metres
+       round(ST_Distance(ST_Transform(c.geometry, 'OGC:CRS84', 'EPSG:3035', always_xy := true),
+                         ST_Transform(pos.g, 'OGC:CRS84', 'EPSG:3035', always_xy := true))) AS metres
 FROM read_parquet('{url}') c, pos
 WHERE ST_DWithin(c.geometry, pos.g, 0.5)                -- degrees: a cheap pre-filter
 ORDER BY metres
@@ -643,8 +643,8 @@ SELECT v.mmsi, count(c.cable_id) AS cables_within_5km,
        min(coalesce(c.name, c.provider)) AS example
 FROM vessels v
 LEFT JOIN read_parquet('{url}') c
-  ON ST_DWithin(ST_Transform(c.geometry, 'EPSG:4326', 'EPSG:3035'),
-                ST_Transform(ST_Point(v.lon, v.lat), 'EPSG:4326', 'EPSG:3035'), 5000)
+  ON ST_DWithin(ST_Transform(c.geometry, 'OGC:CRS84', 'EPSG:3035', always_xy := true),
+                ST_Transform(ST_Point(v.lon, v.lat), 'OGC:CRS84', 'EPSG:3035', always_xy := true), 5000)
 GROUP BY 1 ORDER BY 1;
 ```
 

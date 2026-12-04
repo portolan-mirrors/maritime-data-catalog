@@ -74,13 +74,13 @@ LIMIT 10;
 ## How this file was built
 
 `tools/collections/build_noaa-submarine-cables-us.py` downloads `https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip`, reads the GeoPackage with DuckDB
-spatial, reprojects with `ST_Transform(spatial, 'EPSG:4269', 'EPSG:4326')`, runs `ST_MakeValid`, then
+spatial, reprojects with `ST_Transform(spatial, 'EPSG:4269', 'OGC:CRS84', always_xy := true)`, runs `ST_MakeValid`, then
 `gpio sort hilbert --add-bbox --compression zstd`. The subdivided companion splits every polygon over
 1,000 vertices with a recursive quadrant split (shapely, 256 vertices
 per part target) before the same `gpio sort`. Tiles:
 
 ```
-tylertoo tiles noaa-submarine-cables-us.parquet noaa-submarine-cables-us.pmtiles --layer-name noaa-submarine-cables-us --max-zoom 10 --name "NOAA submarine cables (US)" --description "NOAA Office for Coastal Management charted submarine cable corridors in US waters" --attribution "NOAA Office for Coastal Management (OCM), Submarine Cables, MarineCadastre.gov" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --include-property objectid --include-property short_name --include-property cable_system --include-property owner --include-property status --include-property region --include-property has_identity
+(skipped)
 ```
 
-Tiles cover z0-z10; the largest z0 tile is 1,036 bytes.
+Tiles cover z0-z10; the largest z0 tile is 0 bytes.

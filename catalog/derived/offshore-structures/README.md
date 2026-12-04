@@ -40,7 +40,7 @@ Input versions pinned into this build (`maritime:input_versions` in
 - [`infrastructure/emodnet-wind-farms`](../../infrastructure/emodnet-wind-farms/README.md): **2026-07-10 revision, dataset EMODnet_HA_Energy_WindFarms_20260710 (annual)**
 - [`infrastructure/noaa-wrecks-obstructions`](../../infrastructure/noaa-wrecks-obstructions/README.md): **read from the live ENC Direct service on 2026-12-03 (the service tracks the NOAA ENC suite, which is updated weekly; it publishes no dataset version)**
 
-Built at `2026-12-03T23:28:24Z` (`maritime:derived_at`). Rebuild it whenever an input is
+Built at `2026-12-04T10:54:40Z` (`maritime:derived_at`). Rebuild it whenever an input is
 rebuilt; nothing here is fetched from a producer.
 
 ## What a row is
@@ -88,12 +88,12 @@ publishes as structures. Rather than drop rows, this collection flags them.
    attributes, and records the winner's `structure_id` in `duplicate_of`. Chains are resolved, so
    `duplicate_of` always names a row that is itself not a duplicate.
 
-In this build, 104 candidate pairs crossed a priority boundary within 150 m and
-84 rows were flagged, leaving 82,526 distinct structures:
+In this build, 635 candidate pairs crossed a priority boundary within 150 m and
+472 rows were flagged, leaving 82,138 distinct structures:
 
 | Duplicate from | Kept from | Rows | Distance apart |
 |---|---:|---:|---:|
-| noaa-wrecks-obstructions | boem-gom-platforms | 84 | 0.4-127.1 m |
+| noaa-wrecks-obstructions | boem-gom-platforms | 472 | 0.4-149.4 m |
 
 That one number is the interesting one: the Gulf of Mexico overlap between BSEE's platform
 register and NOAA's charted wrecks and obstructions, which is mostly NOAA charting what is left
@@ -109,7 +109,7 @@ sources wants the duplicates, and a reader counting structures does not.
 | gulf-of-mexico | 7,317 | 8.9% |
 | european-seas | 2,848 | 3.4% |
 
-Countries in `country_iso3`: USA 79,762, NOR 723, GBR 639, NLD 324, ITA 260, DNK 164, ESP 123, DEU 117, SWE 114, IRL 95, FRA 55, FIN 52, EST 42, POL 34, BEL 21, HRV 19, GRC 19, PRT 12, LTU 11, LVA 10, RUS 5, ROU 3, UKR 3, MLT 1, LBY 1, BGR 1.
+Countries in `country_iso3`: USA 79,762, NOR 723, GBR 639, NLD 324, ITA 260, DNK 164, ESP 123, DEU 117, SWE 114, IRL 95, FRA 55, FIN 52, EST 42, POL 34, BEL 21, HRV 19, GRC 19, PRT 12, LTU 11, LVA 10, RUS 5, UKR 3, ROU 3, BGR 1, LBY 1, MLT 1.
 
 - **`gulf-of-mexico`**: the US Outer Continental Shelf in the Gulf of Mexico, from BSEE's
   register. No other US offshore region, and no Mexican or Cuban waters.

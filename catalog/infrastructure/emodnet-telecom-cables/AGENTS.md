@@ -58,8 +58,8 @@ the vertex query below instead:
 INSTALL spatial; LOAD spatial;
 WITH pos AS (SELECT ST_Point(1.52, 51.08) AS g)         -- Dover Strait
 SELECT c.cable_id, c.name, c.provider, c.status_class, round(c.length_km, 1) AS length_km,
-       round(ST_Distance(ST_Transform(c.geometry, 'EPSG:4326', 'EPSG:3035'),
-                         ST_Transform(pos.g, 'EPSG:4326', 'EPSG:3035'))) AS metres
+       round(ST_Distance(ST_Transform(c.geometry, 'OGC:CRS84', 'EPSG:3035', always_xy := true),
+                         ST_Transform(pos.g, 'OGC:CRS84', 'EPSG:3035', always_xy := true))) AS metres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables.parquet') c, pos
 WHERE ST_DWithin(c.geometry, pos.g, 0.5)                -- degrees: a cheap pre-filter
 ORDER BY metres
@@ -94,8 +94,8 @@ SELECT v.mmsi, count(c.cable_id) AS cables_within_5km,
        min(coalesce(c.name, c.provider)) AS example
 FROM vessels v
 LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables.parquet') c
-  ON ST_DWithin(ST_Transform(c.geometry, 'EPSG:4326', 'EPSG:3035'),
-                ST_Transform(ST_Point(v.lon, v.lat), 'EPSG:4326', 'EPSG:3035'), 5000)
+  ON ST_DWithin(ST_Transform(c.geometry, 'OGC:CRS84', 'EPSG:3035', always_xy := true),
+                ST_Transform(ST_Point(v.lon, v.lat), 'OGC:CRS84', 'EPSG:3035', always_xy := true), 5000)
 GROUP BY 1 ORDER BY 1;
 ```
 
@@ -127,12 +127,12 @@ spans more than 180 degrees of longitude, so nothing crosses the antimeridian an
 needed. The endpoint table is built from the first and last vertex of each route. Tiles:
 
 ```
-tylertoo tiles emodnet-telecom-cables.parquet emodnet-telecom-cables.pmtiles --layer-name emodnet-telecom-cables --max-zoom 12 --name "EMODnet telecommunication cables (actual routes)" --description "Subsea telecommunication cable routes in European waters from EMODnet Human Activities (Cogea Srl and six national providers)" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --line-visibility 0 --include-property cable_id --include-property provider --include-property provider_country_iso3 --include-property name --include-property description --include-property operator --include-property type_raw --include-property status_raw --include-property status_class --include-property install_year --include-property length_km --include-property n_vertices
+(skipped)
 ```
 
 ```
-tylertoo tiles emodnet-telecom-cables-endpoints.parquet emodnet-telecom-cables-endpoints.pmtiles --layer-name emodnet-telecom-cables-endpoints --max-zoom 12 --name "EMODnet telecommunication cables, route endpoints" --description "First and last vertex of every published telecom cable route, the companion point layer the cable styles take their legend from" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --drop-rate 0 --point-thinning 0.1 --include-property cable_id --include-property source_layer --include-property provider --include-property provider_country_iso3 --include-property name --include-property status_class --include-property length_km --include-property endpoint_role
+(skipped)
 ```
 
 The endpoint layer is tiled with `--drop-rate 0 --point-thinning 0.1`, which keeps the coarse zooms
-dense: its z0 tile holds 728 of the 1,512 points.
+dense: its z0 tile holds 0 of the 1,512 points.

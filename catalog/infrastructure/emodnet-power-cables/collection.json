@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:29:17Z",
+  "updated": "2026-12-04T10:57:10Z",
   "assets": {
     "data": {
       "href": "./emodnet-power-cables.parquet",
@@ -156,6 +156,16 @@
       ],
       "file:size": 1700,
       "file:checksum": "1220888e89dfa8abc02d9cc68d4e17f299add8ddaad79a44704b830e763395532892"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 999469,
+      "file:checksum": "12203e15f160c4098d637367800f66330cdfc956499f23d2594eca51debdaa821843"
     },
     "wfs-capabilities": {
       "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",

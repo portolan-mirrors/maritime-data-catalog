@@ -74,7 +74,7 @@ COLUMNS = [
 ]
 DERIVED = [
     ("has_identity", "boolean", "Derived. True where any of `short_name`, `cable_system` or `owner` is populated; false where the row carries only a geometry, `status` and `region`."),
-    ("geometry", "geometry", "Derived. MultiPolygon (WKB, OGC:CRS84) reprojected from the source's NAD83 (EPSG:4269) coordinates with `ST_Transform` to EPSG:4326 (the NAD83-to-WGS84 shift is below this data's own positional accuracy; see docs/research/cables.md), run through `ST_MakeValid`. **This source is polygon geometry, a correction from the registry's stated `line` type** (see the module docstring); each polygon is the charted cable corridor NOAA buffers around a surveyed or reported cable route, not the cable's exact position."),
+    ("geometry", "geometry", "Derived. MultiPolygon (WKB, OGC:CRS84) reprojected from the source's NAD83 (EPSG:4269) coordinates with `ST_Transform(..., always_xy := true)` to OGC:CRS84 (the NAD83-to-WGS84 shift is below this data's own positional accuracy; see docs/research/cables.md), run through `ST_MakeValid`. **This source is polygon geometry, a correction from the registry's stated `line` type** (see the module docstring); each polygon is the charted cable corridor NOAA buffers around a surveyed or reported cable route, not the cable's exact position."),
     ("bbox", "struct", "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."),
 ]
 
@@ -106,7 +106,7 @@ def build_parquet(gpkg: Path) -> dict:
     SELECT OBJECTID AS objectid, shortName AS short_name, cableSystem AS cable_system,
            owner AS owner, status, region,
            (shortName IS NOT NULL OR cableSystem IS NOT NULL OR owner IS NOT NULL) AS has_identity,
-           ST_AsWKB(ST_MakeValid(ST_Transform(spatial, 'EPSG:4269', 'EPSG:4326'))) AS geometry
+           ST_AsWKB(ST_MakeValid(ST_Transform(spatial, 'EPSG:4269', 'OGC:CRS84', always_xy := true))) AS geometry
     FROM raw
     ORDER BY OBJECTID
     """
@@ -372,7 +372,7 @@ as "not reported", not as "inactive".
 
 - **"Gulf of America"** is NOAA's current label (as downloaded) for the region long called the Gulf of
   Mexico; this collection keeps the producer's own text unchanged.
-- The product's CRS is NAD83 (EPSG:4269); this collection reprojects to EPSG:4326/CRS84 with `ST_Transform`.
+- The product's CRS is NAD83 (EPSG:4269); this collection reprojects to OGC:CRS84 with `ST_Transform(..., always_xy := true)` (the `always_xy` flag matters: duckdb-spatial's default axis handling for an EPSG-labeled geographic source CRS does not match this catalog's lon/lat coordinate order).
   The InPort record and docs/research/cables.md both describe the NAD83-to-WGS84 shift as negligible at this
   data's own accuracy; this build does not skip the transform regardless.
 - One cable corridor (`short_name` `JUS`, region Pacific Islands) crosses the antimeridian: {anti}. NOAA's
@@ -486,7 +486,7 @@ LIMIT 10;
 ## How this file was built
 
 `tools/collections/build_noaa-submarine-cables-us.py` downloads `{URL}`, reads the GeoPackage with DuckDB
-spatial, reprojects with `ST_Transform(spatial, 'EPSG:4269', 'EPSG:4326')`, runs `ST_MakeValid`, then
+spatial, reprojects with `ST_Transform(spatial, 'EPSG:4269', 'OGC:CRS84', always_xy := true)`, runs `ST_MakeValid`, then
 `gpio sort hilbert --add-bbox --compression zstd`. The subdivided companion splits every polygon over
 {SUBDIVIDE_TRIGGER:,} vertices with a recursive quadrant split (shapely, {SUBDIVIDE_MAX_VERTICES} vertices
 per part target) before the same `gpio sort`. Tiles:

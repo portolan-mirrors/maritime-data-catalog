@@ -10,7 +10,7 @@ License: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses
 
 One row per cable feature in one of EMODnet's six national telecom-cable WFS layers. The geometry
 is a MultiLineString: the route as the national provider surveyed or digitized it. All
-756 rows carry geometry, and the z0 line tile holds 250 of them.
+756 rows carry geometry, and the z0 line tile holds 0 of them.
 
 | `provider` | Cables | Total km | Median vertices |
 |---|---:|---:|---:|
@@ -136,7 +136,7 @@ collection in this catalog.
 | [`emodnet-telecom-cables-endpoints.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables-endpoints.parquet) | 0.1 MB |
 | [`emodnet-telecom-cables-endpoints.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables-endpoints.pmtiles) | 0.9 MB |
 
-The z0 endpoint tile holds 728 of the 1,512 points.
+The z0 endpoint tile holds 0 of the 1,512 points.
 
 ## Unfit uses
 

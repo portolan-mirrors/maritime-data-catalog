@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:00:32Z",
+  "updated": "2026-12-04T10:57:18Z",
   "assets": {
     "data": {
       "href": "./emodnet-telecom-cables.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1808,
       "file:checksum": "122057415362649499d13e67a32ff6f1c862518d22469c55f04552030594569fb036"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1114714,
+      "file:checksum": "1220581f1d388b1a53fe354f4c97359ae2b9fbc40f34f3cb586ed089823ed44a4767"
     },
     "wfs-capabilities": {
       "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",

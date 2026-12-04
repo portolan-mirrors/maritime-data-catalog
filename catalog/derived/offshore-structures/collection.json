@@ -60,12 +60,12 @@
       "interval": [
         [
           "1942-01-01T00:00:00Z",
-          "2026-12-03T23:28:24Z"
+          "2026-12-04T10:54:40Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-03T23:28:24Z",
+  "updated": "2026-12-04T10:54:41Z",
   "assets": {
     "data": {
       "href": "./offshore-structures.parquet",
@@ -74,8 +74,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 3170869,
-      "file:checksum": "12206614bc00a3d1c3874d401160d3d5354473974824d36715fddef6d9d78b2662b0",
+      "file:size": 3173242,
+      "file:checksum": "12202a0693b78ee745ec4de2f55c67afb9de635abbb6869aa2ef235c35e278d37616",
       "table:primary_geometry": "geometry",
       "table:row_count": 82610
     },
@@ -86,8 +86,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 16620213,
-      "file:checksum": "12202226b75df7be838df566a36b3447c04c96d861dcaa31c9ce9f1553f20423a218",
+      "file:size": 16635399,
+      "file:checksum": "12207a906dabc66b61c6dd6d278f67ffe095b6aa5c7c4efab7e44212456b3a881dc3",
       "pmtiles:layers": [
         "offshore-structures"
       ]
@@ -147,6 +147,16 @@
       ],
       "file:size": 984,
       "file:checksum": "122092063a00aa25b0dfd0b10d61dabef3f05c8c388f27e3c079fb1373c5dc51c951"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1389635,
+      "file:checksum": "1220b103a3eeb8157538ed8e036a09c613c47cb99e14f718d8f4ba62f2bd7a91ba20"
     },
     "wind-farm-polygons": {
       "href": "./offshore-structures-wind-farm-polygons.parquet",
@@ -305,7 +315,7 @@
     {
       "name": "duplicate_of",
       "type": "string",
-      "description": "Derived. Null on a distinct structure (82,526 rows). Otherwise the `structure_id` of a higher-priority row from another input within 150 m, which this row duplicates (84 rows). Priority is BOEM > EMODnet > NOAA; chains are resolved, so the value always names a row that is itself not a duplicate. Nothing is deleted: the default query filter is `duplicate_of IS NULL`. The rule in full is in README.md."
+      "description": "Derived. Null on a distinct structure (82,138 rows). Otherwise the `structure_id` of a higher-priority row from another input within 150 m, which this row duplicates (472 rows). Priority is BOEM > EMODnet > NOAA; chains are resolved, so the value always names a row that is itself not a duplicate. Nothing is deleted: the default query filter is `duplicate_of IS NULL`. The rule in full is in README.md."
     },
     {
       "name": "coverage_region",
@@ -337,6 +347,6 @@
     "infrastructure/emodnet-wind-farms": "2026-07-10 revision, dataset EMODnet_HA_Energy_WindFarms_20260710 (annual)",
     "infrastructure/noaa-wrecks-obstructions": "read from the live ENC Direct service on 2026-12-03 (the service tracks the NOAA ENC suite, which is updated weekly; it publishes no dataset version)"
   },
-  "maritime:derived_at": "2026-12-03T23:28:24Z",
+  "maritime:derived_at": "2026-12-04T10:54:40Z",
   "maritime:dedup_distance_m": 150
 }

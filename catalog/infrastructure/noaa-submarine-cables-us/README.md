@@ -36,7 +36,7 @@ geometry after `ST_MakeValid` (all of them, in this release).
 `region` is always populated; `short_name`, `cable_system` and `owner` are not: only 389
 of 2,816 rows (13.8%) carry any of the three, meaning most rows are an
 unnamed charted corridor. Where `owner` is given (368 rows, 118 distinct
-values), the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `Pacific Carriage Limited Inc` (10).
+values), the most frequent are `AT&T Corp` (54), `Department of Defense` (34), `Edge USA` (32), `GCI Communication Corp` (19), `<Null>` (10).
 
 ## Status
 
@@ -55,7 +55,7 @@ as "not reported", not as "inactive".
 
 - **"Gulf of America"** is NOAA's current label (as downloaded) for the region long called the Gulf of
   Mexico; this collection keeps the producer's own text unchanged.
-- The product's CRS is NAD83 (EPSG:4269); this collection reprojects to EPSG:4326/CRS84 with `ST_Transform`.
+- The product's CRS is NAD83 (EPSG:4269); this collection reprojects to OGC:CRS84 with `ST_Transform(..., always_xy := true)` (the `always_xy` flag matters: duckdb-spatial's default axis handling for an EPSG-labeled geographic source CRS does not match this catalog's lon/lat coordinate order).
   The InPort record and docs/research/cables.md both describe the NAD83-to-WGS84 shift as negligible at this
   data's own accuracy; this build does not skip the transform regardless.
 - One cable corridor (`short_name` `JUS`, region Pacific Islands) crosses the antimeridian: OBJECTID 549 (JUS, Pacific Islands). NOAA's
@@ -92,9 +92,9 @@ this mirror.
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`noaa-submarine-cables-us.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet) | 9.3 MB |
+| GeoParquet | [`noaa-submarine-cables-us.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet) | 9.7 MB |
 | PMTiles | [`noaa-submarine-cables-us.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.pmtiles) | 2.6 MB |
-| GeoParquet | [`noaa-submarine-cables-us-subdivided.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us-subdivided.parquet) | 9.4 MB |
+| GeoParquet | [`noaa-submarine-cables-us-subdivided.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us-subdivided.parquet) | 9.9 MB |
 
 Row count: 2,816 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
@@ -114,7 +114,7 @@ Producer: [NOAA Office for Coastal Management](https://marinecadastre.gov/).
 Original source: [NOAA OCM Submarine Cables (MarineCadastre)](https://www.fisheries.noaa.gov/inport/item/66190).
 Original files:
 
-- [Shapefile zip (8.0 MB)](https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip)
+- [GeoPackage zip, 2,816 MultiPolygon features, NAD83/EPSG:4269 (8.0 MB; CORRECTED 2026-12-03 from 'Shapefile zip' -- the zip holds SubmarineCable.gpkg, not a .shp, and the layer is MultiPolygon, not line)](https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip)
 - [ArcGIS FeatureServer](https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer)
 
 Mirrored release: **data through 2024-09-30; file 2025-02-19**.
@@ -125,5 +125,5 @@ Attribution: *NOAA Office for Coastal Management (OCM), Submarine Cables, Marine
 
 Cite as: *NOAA Office for Coastal Management. Submarine Cables. InPort 66190.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

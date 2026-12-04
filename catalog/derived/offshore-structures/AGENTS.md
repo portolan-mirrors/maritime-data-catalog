@@ -1,8 +1,8 @@
 # Agent guide: offshore structures (derived)
 
 82,610 rows, one per offshore structure, normalized from four collections in this catalog and
-deduplicated across them at 150 m. 82,526 rows are distinct structures
-(`duplicate_of IS NULL`) and 84 are flagged duplicates that are kept, not dropped.
+deduplicated across them at 150 m. 82,138 rows are distinct structures
+(`duplicate_of IS NULL`) and 472 are flagged duplicates that are kept, not dropped.
 GeoParquet 2.0, point geometry in OGC:CRS84, `bbox` covering column, Hilbert-sorted, zstd.
 `license_class` `open`, computed from the inputs; attribute
 "Derived by the Portolan maritime-data-catalog from BOEM/BSEE, EMODnet Human Activities and NOAA sources; see the inputs table in the collection README.".
@@ -48,7 +48,7 @@ What it found in this build:
 
 | Duplicate from | Kept from | Rows |
 |---|---:|---:|
-| noaa-wrecks-obstructions | boem-gom-platforms | 84 |
+| noaa-wrecks-obstructions | boem-gom-platforms | 472 |
 
 Read the flagged pairs back, with the distance recomputed:
 
@@ -79,7 +79,7 @@ WITH vessels(mmsi, lon, lat) AS (
 ),
 pos AS (
   SELECT mmsi, ST_Point(lon, lat) AS g,
-         ST_Transform(ST_Point(lon, lat), 'EPSG:4326', 'EPSG:6933') AS g6933
+         ST_Transform(ST_Point(lon, lat), 'OGC:CRS84', 'EPSG:6933', always_xy := true) AS g6933
   FROM vessels
 ),
 near AS (
@@ -90,7 +90,7 @@ near AS (
   FROM pos p
   JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet') s
     ON s.duplicate_of IS NULL
-   AND ST_DWithin(ST_Transform(s.geometry, 'EPSG:4326', 'EPSG:6933'), p.g6933, 1200)
+   AND ST_DWithin(ST_Transform(s.geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true), p.g6933, 1200)
   WHERE ST_Distance_Sphere(s.geometry, p.g) <= 1000
 )
 SELECT v.mmsi, n.structure_id, n.structure_kind, n.name, n.status_class,
@@ -155,7 +155,7 @@ antimeridian splitting was needed. Tiles:
 tylertoo tiles offshore-structures.parquet offshore-structures.pmtiles --layer-name offshore-structures --max-zoom 12 --name "Offshore structures (derived)" --description "Fixed offshore structures - platforms, oil and gas installations, wind farms, wrecks and obstructions - from four source collections, deduplicated at 150 m" --attribution "Derived by the Portolan maritime-data-catalog from BOEM/BSEE, EMODnet Human Activities and NOAA sources; see the inputs table in the collection README." --spill-dir <tmp dir> --memory-limit 1500MB -f --point-thinning 1 --min-zoom 0 --drop-rate 0 --include-property structure_id --include-property structure_kind --include-property name --include-property operator --include-property status --include-property status_class --include-property install_year --include-property water_depth_m --include-property country_iso3 --include-property source_collection --include-property source_id --include-property duplicate_of --include-property coverage_region
 ```
 
-Largest tile 177,663 bytes, z0 tile 63,216 bytes, zooms
+Largest tile 178,655 bytes, z0 tile 63,196 bytes, zooms
 z0-z12. The coarse zooms are kept dense on purpose, because the shape
 of this layer *is* its clusters: z0 holds 2,880 of the 82,610 rows, z2
 10,617, z4 25,805, and z12 carries
