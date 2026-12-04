@@ -40,6 +40,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -198,6 +199,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collection listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -281,6 +283,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -320,6 +323,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -364,6 +368,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -405,6 +410,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
@@ -443,6 +449,7 @@
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from its own derived collections listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
