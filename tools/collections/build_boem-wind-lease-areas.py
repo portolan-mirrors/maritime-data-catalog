@@ -98,7 +98,7 @@ SVC = f"[BOEM's Offshore Wind Lease Outlines service]({SERVICE})"
 
 COLUMNS = [
     ("lease_number", "string",
-     "Source column `LEASE_NUMBER`, BOEM's lease identifier such as `OCS-A 0486`. **Not unique**: "
+     "Source column `LEASE_NUMBER`, BOEM's lease identifier such as `OCS-A 0486`. Not unique: "
      "a lease and its export-cable easement are separate rows with the same number. Use "
      "`lease_area_id` as the row key, and this column to join to BOEM's lease documents and to "
      f"its [Wind Leases block-level service]({LEASES_SERVICE})."),
@@ -189,7 +189,7 @@ COLUMNS = [
      "`n/a - constructed` here; it is reproduced as published rather than turned into a null."),
     ("objectid", "int64",
      f"Source column `OBJECTID` ({ALIASES}) - the feature service's internal row number. Kept so a "
-     "row can be traced back to the live service, but **not** a stable identifier: ArcGIS "
+     "row can be traced back to the live service, but not a stable identifier: ArcGIS "
      "renumbers it when a layer is republished. Use `lease_area_id`."),
 ]
 
@@ -204,7 +204,7 @@ SUB_COLUMNS = [
     ("state_code", "string", "The parent row's `state_code`."),
     ("lease_year", "int32", "The parent row's `lease_year`."),
     ("area_km2", "double",
-     "The **parent** lease's geodesic area in square kilometres, not the part's. Aggregating it "
+     "The parent lease's geodesic area in square kilometres, not the part's. Aggregating it "
      "over parts would multiply it; group by `lease_area_id` first."),
 ]
 
@@ -530,7 +530,7 @@ def description(f) -> str:
         f"and term, the state, the protraction diagram, the planned project names, and links to "
         f"the lease document and the project's Federal Permitting Dashboard page. Coverage is the "
         f"Atlantic, the Pacific ({f['pacific']} lease areas off California) and the Gulf of "
-        f"Mexico ({f['gulf']}, which BOEM labels `Louisanna/Texas`). **Lease outlines only.** BOEM also publishes wind planning areas "
+        f"Mexico ({f['gulf']}, which BOEM labels `Louisanna/Texas`). Lease outlines only: BOEM also publishes wind planning areas "
         f"and wind energy areas; those are proposals, and since the January 2025 withdrawal of "
         f"unleased OCS areas from wind leasing (recited in BOEM's "
         f"[rescission of its leasing schedule]({WITHDRAWAL_RULE})) they no longer indicate where "
@@ -556,10 +556,10 @@ BOEM describes the layer itself as: "{f['service_description']}"
 
 ## What a row is
 
-One polygon per **lease area**: {f['n']:,} rows covering {f['leases']:,} lease
+One polygon per lease area: {f['n']:,} rows covering {f['leases']:,} lease
 numbers, {f['geom']:,} with geometry, all {f['n']:,} in the tiles. `lease_number`
-is **not** unique, because a lease and its export-cable easement are separate
-rows with the same number; `lease_area_id` is this catalog's unique row key, and
+is not unique, because a lease and its export-cable easement are separate
+rows with the same number. `lease_area_id` is this catalog's unique row key, and
 it is derived, because BOEM publishes no per-polygon identifier and `OBJECTID` is
 renumbered whenever the layer is republished.
 
@@ -568,30 +568,30 @@ renumbered whenever the layer is republished.
 
 ## Coverage, vintage and what is missing
 
-- **Leases, not plans.** This collection carries lease outlines only. BOEM's
-  [Renewable Energy GIS Data page]({GIS_PAGE}) also offers wind planning areas,
-  wind energy areas and marine hydrokinetic planning areas. Those are proposals;
-  a January 2025 withdrawal of unleased OCS areas from wind leasing, recited in
+- This collection carries lease outlines only, not wind planning areas, wind
+  energy areas or marine hydrokinetic planning areas, which BOEM also offers on
+  its [Renewable Energy GIS Data page]({GIS_PAGE}). Those are proposals; a
+  January 2025 withdrawal of unleased OCS areas from wind leasing, recited in
   BOEM's own [rescission of the renewable energy leasing schedule]({WITHDRAWAL_RULE})
   (published 2025-08-05, effective 2025-09-04), means they no longer indicate
   where leasing will happen next. A lease is a property interest that stands
   whatever the leasing schedule does.
-- **Federal waters only.** BOEM's service description for the companion layer is
-  explicit: "State leases are managed by individual state leasing authorities",
-  so a state-water wind lease is not here.
-- **Provisional leases are included.** BOEM: "Leases are considered provisional
+- Coverage is federal waters only. BOEM's service description for the companion
+  layer is explicit: "State leases are managed by individual state leasing
+  authorities", so a state-water wind lease is not included here.
+- Provisional leases are included. BOEM: "Leases are considered provisional
   after auction and prior to signatures from BOEM and the Lessee."
-- **Vintage.** The ArcGIS Online item was last modified
+- Vintage: the ArcGIS Online item was last modified
   {f['item_modified']}; the newest lease date in this release is
   {f['dates'][1]:%Y-%m-%d}. BOEM states no update cadence for the service. The
   shapefile and geodatabase downloads on the
   [GIS data page]({GIS_PAGE}) and the
   [shapefiles page]({SHAPEFILE_PAGE}) lag the service, which is why this
   collection is built from the service.
-- **Attribute gaps.** {f['acres_null']:,} rows have no `acres`,
+- Attribute gaps: {f['acres_null']:,} rows have no `acres`,
   {f['date_null']:,} no parsable lease date, {f['term_null']:,} no lease term.
   `area_km2` is computed from the geometry and is never null.
-- **BOEM's own values are untidy, and are reproduced as published.** The `state`
+- BOEM's own values are untidy, and are reproduced as published. The `state`
   column has {f['n_state_labels']} spellings for {len(f['by_state'])} states,
   including the misspellings `Massachussets` and `Louisanna/Texas`;
   `project_easement` carries both `TBD` and the typo `TDB`. This catalog adds
@@ -688,7 +688,7 @@ Tiles: `{PUBLIC_BASE}/{coll_path(ID)}/{PMTILES.name}` (layer `{ID}`)
 | Column | Use |
 |---|---|
 | `lease_area_id` | Unique row key, derived here (`lease_number` + lease type + an ordinal). |
-| `lease_number` | BOEM's lease number. **Not unique**: {f['n']:,} rows carry {f['leases']:,} numbers, because easements share the lease's number. Join to BOEM's lease documents and to its block-level [Wind Leases service]({LEASES_SERVICE}) on it. |
+| `lease_number` | BOEM's lease number. Not unique: {f['n']:,} rows carry {f['leases']:,} numbers, because easements share the lease's number. Join to BOEM's lease documents and to its block-level [Wind Leases service]({LEASES_SERVICE}) on it. |
 | `protraction_number` | Official Protraction Diagram, for joining to BOEM lease-block data. |
 | `objectid` | The live service's row number. Traceability only: ArcGIS renumbers it on republish. |
 | `sovereign_iso3` | `USA` throughout, so this collection joins to the rest of the catalog on the same column name. |
@@ -700,28 +700,28 @@ point-in-polygon join over many positions: the main file holds
 {f['verts'][0]:,} vertices, {f['verts'][1]:,} of them in one export-cable
 easement, so a probe against it reads that whole geometry. The subdivided parts
 hold at most {f['sub_max']:,} vertices each. Group by `lease_area_id` afterwards;
-`area_km2` in the subdivided file is the **parent's** area, so summing it over
+`area_km2` in the subdivided file is the parent's area, so summing it over
 parts multiplies it.
 
 ## Quirks a query will hit
 
-- **`lease_number` is not a row key.** A lease and its easement share it.
-- **Easements are not leases.** `lease_type = 'Easement'` rows are export-cable
+- `lease_number` is not a row key. A lease and its easement share it.
+- Easements are not leases. `lease_type = 'Easement'` rows are export-cable
   corridors: long thin polygons running shoreward. Filter them out for a
   "how much sea is leased" answer, keep them for "is this vessel over a cable
   corridor".
-- **BOEM's text columns are untidy and are reproduced as published**: two
+- BOEM's text columns are untidy and are reproduced as published: two
   misspelled state labels, `TDB` for `TBD` in `project_easement`, the literal
   `n/a - constructed` in `fast41_url`, trailing line breaks in `company`
-  (stripped here). Use `state_code` when you need to group by state.
-- **`acres` is null on {f['acres_null']:,} rows** and disagrees with the geometry
+  (stripped here). Group by `state_code` for state-level totals.
+- `acres` is null on {f['acres_null']:,} rows and disagrees with the geometry
   on others; `area_km2` is derived from the geometry and is always present.
-- **No status column.** BOEM publishes no "constructed / under construction /
+- No status column: BOEM publishes no "constructed / under construction /
   planned" flag here. `fast41_url` sometimes carries `n/a - constructed`, which
   is the only hint in the data, and the proposed and installed turbine, cable and
   substation layers on the [GIS data page]({GIS_PAGE}) are where build status
   actually lives.
-- **Planning areas are not here**, deliberately; see the README.
+- Planning areas are not included here, deliberately; see the README.
 
 ## State normalisation
 

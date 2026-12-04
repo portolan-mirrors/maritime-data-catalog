@@ -4,7 +4,7 @@
 
 License: [US Government work (public domain)](https://www.marinecadastre.gov/about/disclaimer.html).
 
-422 military danger zones and restricted areas in United States waters, designated by the US Army Corps of Engineers under [33 CFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) and published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/). [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2) defines the two main types: a danger zone is "A defined water area (or areas) used for target practice, bombing, rocket firing or other especially hazardous operations, normally for the armed forces", and a restricted area is "A defined water area for the purpose of prohibiting or limiting public access to the area". Each row carries the regulation, the agency the water is reserved for, the office that controls entry, the metes-and-bounds text, and what the outline was digitised from. For AIS work this is the best "why is this vessel behaving oddly" layer in US waters: a track that detours around nothing, or a vessel loitering where no port or anchorage explains it, is often beside a live range. **US waters only** — the companions are `maritime-security/emodnet-military-and-munitions-areas` for Europe and `maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and the layer has no planned maintenance, so read the vintage note in the README before relying on it. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48876) · [MarineCadastre data registry](https://marinecadastre.gov/data/) · [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
+422 military danger zones and restricted areas in United States waters, designated by the [US Army Corps of Engineers](https://www.usace.army.mil/) under [33 CFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) and published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/). [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2) defines the two main types: a danger zone is "A defined water area (or areas) used for target practice, bombing, rocket firing or other especially hazardous operations, normally for the armed forces", and a restricted area is "A defined water area for the purpose of prohibiting or limiting public access to the area". Each row carries the regulation, the agency the water is reserved for, the office that controls entry, the metes-and-bounds text, and what the outline was digitised from. For AIS work this layer gives context for unusual vessel behavior in US waters: a track that detours around nothing, or a vessel loitering where no port or anchorage explains it, is often beside a live range. This covers US waters only; the companions are `maritime-security/emodnet-military-and-munitions-areas` for Europe and `maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and the layer has no planned maintenance, so read the vintage note in the README before relying on it. Geometry is CRS84, transformed from the source's NAD83. It is for coastal and ocean planning, not for navigation. [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48876) · [MarineCadastre data registry](https://marinecadastre.gov/data/) · [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
 
 ## What a row is
 
@@ -33,9 +33,9 @@ those definitions verbatim and is null for the rest:
 | Prohibited Area | 3 | 3.6 | 0.61 |
 | Restricted Airspace | 2 | 255.0 | 127.52 |
 | Torpedo Testing Area | 1 | 16.0 | 16.02 |
-| Naval Operations Area | 1 | 48.3 | 48.29 |
 | Missile Testing Area | 1 | 431482.2 | 431482.2 |
 | Test Area | 1 | 10.8 | 10.78 |
+| Naval Operations Area | 1 | 48.3 | 48.29 |
 
 By the agency the water is reserved for (`agency_primary`, the first agency named):
 
@@ -48,10 +48,10 @@ By the agency the water is reserved for (`agency_primary`, the first agency name
 | (null) | 19 | 2286.8 |
 | U.S. Coast Guard | 11 | 26.6 |
 | NASA | 6 | 3321.6 |
-| Air National Guard | 1 | 3238.2 |
-| Virginia National Guard | 1 | 2.8 |
 | Missile Defense Agency | 1 | 2.6 |
 | U.S. Armed Forces | 1 | 35.3 |
+| Air National Guard | 1 | 3238.2 |
+| Virginia National Guard | 1 | 2.8 |
 
 By state or territory, the twelve with the most areas:
 
@@ -83,7 +83,7 @@ The largest areas, which are the offshore operating areas rather than the coasta
 | Gulf of Mexico south and west of Apalachicola, | FL | Danger Zone | U.S. Air Force | 6448.6 |
 | Atlantic Ocean off Georgia Coast - air-to-air  | GA | Danger Zone | U.S. Air Force | 5262.2 |
 
-`contact` names 179 distinct controlling offices — the office a mariner asks for
+`contact` names 179 distinct controlling offices: the office a mariner asks for
 permission to enter, and the single most operationally useful column here.
 
 ## How much to trust an outline
@@ -92,8 +92,8 @@ permission to enter, and the single most operationally useful column here.
 |---|---:|
 | U.S. Code of Federal Regulations | 355 |
 | Raster Navigational Charts | 63 |
-| Federal Register | 2 |
 | National Geodetic Survey | 2 |
+| Federal Register | 2 |
 
 The Code of Federal Regulations rows are digitisations of a legal metes-and-bounds description,
 which `boundary_description` reproduces. The Raster Navigational Chart rows were traced from a
@@ -109,8 +109,8 @@ Original datum, before MarineCadastre put everything in NAD83:
 | UTM18N | 3 |
 | UTM10N | 3 |
 | Guam 1963 | 2 |
-| UTM9N | 1 |
 | UTM4N | 1 |
+| UTM9N | 1 |
 | UTM16N | 1 |
 
 The producer does not say whether the NAD27 and Guam 1963 rows had a datum shift applied. An
@@ -132,21 +132,21 @@ FAA airspace designator instead, for example:
 | See RNC 11520 (Note B) | Danger Area | NC |
 | See RNC 11521 (Note B) | Danger Area | SC |
 
-The zip was last modified **2022-10-27** (checked 2026-12-03) and the
+The zip was last modified 2022-10-27 (checked 2026-12-03) and the
 [InPort record](https://www.fisheries.noaa.gov/inport/item/48876) states the time frame as 2022-07-01. This builder checks each cited
 section against the live [eCFR structure for title 33](https://www.ecfr.gov/api/versioner/v1/structure/2026-01-01/title-33.json) (the 2026-01-01 edition:
 4,693 sections in title 33, 210 of
 them in part 334):
 
-- **Every section cited in the data still exists** in the 2026-01-01 edition of title 33, so `cfr_section_current` is true wherever a citation is present.
+- Every section cited in the data still exists in the 2026-01-01 edition of title 33, so `cfr_section_current` is true wherever a citation is present.
 - The check cannot see a boundary that was amended in place, and four years of Federal Register
   notices are invisible to it. For current law, read [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334).
 
-**Link rot in the producer's own source links.** `boundary_source_url` has
+The producer's own source links show link rot. `boundary_source_url` has
 11 distinct values. Checked at build time with a redirect-following HEAD request,
 0 of them failed, which affects 0 rows
 (0.0%). Every `gpo.gov/fdsys` path now redirects to
-govinfo.gov, and govinfo answers some of those PDFs with a 502 — not always the same ones, so
+govinfo.gov, and govinfo answers some of those PDFs with a 502, not always the same ones, so
 treat the status column below as a sample from one build rather than a fixed verdict, and expect
 more of these links to rot than any single run shows. The authoritative, stable substitute for
 all of them is [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334):
@@ -160,17 +160,17 @@ all of them is [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/
 | http://www.gpo.gov/fdsys/pkg/CFR-2013-title33-vol3/pdf/CFR-2013-title33-… | 11 | 200 |
 | https://www.gpo.gov/fdsys/pkg/CFR-2015-title33-vol3/pdf/CFR-2015-title33… | 5 | 200 |
 | http://www.gpo.gov/fdsys/pkg/CFR-2014-title33-vol3/pdf/CFR-2014-title33-… | 4 | 200 |
-| http://www.ngs.noaa.gov/NSDE/ | 2 | 200 |
 | http://www.gpo.gov/fdsys/pkg/FR-2004-06-09/pdf/04-12968.pdf | 2 | 200 |
+| http://www.ngs.noaa.gov/NSDE/ | 2 | 200 |
 | https://www.gpo.gov/fdsys/pkg/CFR-2016-title33-vol2/pdf/CFR-2016-title33… | 1 | 200 |
 | https://www.gpo.gov/fdsys/pkg/CFR-2017-title33-vol3/pdf/CFR-2017-title33… | 1 | 200 |
 
 ## Accuracy and fitness
 
 MarineCadastre's use constraint is "For coastal and ocean planning" ([InPort record](https://www.fisheries.noaa.gov/inport/item/48876)).
-**Do not navigate with it and do not treat it as a live picture of what is active.** A danger zone
-is often closed only intermittently — 33 CFR 334.2 says they "may be closed to the public on a
-full-time or intermittent basis, as stated in the regulations" — and nothing in this layer says
+This layer is not for navigation and is not a live picture of what is active. A danger zone
+is often closed only intermittently (33 CFR 334.2 says they "may be closed to the public on a
+full-time or intermittent basis, as stated in the regulations"), and nothing in this layer says
 when. The authority for entry is the office in `contact` and the regulation in
 `boundary_identifier`; the broadcast authority for what is active today is the Local Notice to
 Mariners.

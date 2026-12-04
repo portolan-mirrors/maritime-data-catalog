@@ -248,33 +248,36 @@ def build(refresh: bool = False) -> None:
     m.write_style_files(m.catalog_dir(CID), styles[0])
 
     description = (
-        "Global shipping traffic density: the total number of AIS positions reported in "
+        "[Global shipping traffic density](https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density): "
+        "the total number of AIS positions reported in "
         f"each {allf['px']:g}-degree cell (about 500 by 500 m at the equator), as six "
         "Cloud-Optimized GeoTIFFs, one for all vessels together and one each for "
         "commercial, fishing, passenger, oil-and-gas and leisure vessels.\n\n"
-        "**The AIS basis runs from January 2015 to February 2021 and stops there.** "
+        "The AIS basis runs from January 2015 to February 2021 and stops there. "
         "This is a historical baseline, not current traffic. Nothing that changed the "
         "world's shipping routes after February 2021 is in it: the Red Sea diversions "
         "around the Cape of Good Hope, the Panama Canal drought restrictions, or any "
-        "rerouting since. Treat every lane you see as where ships used to go. For recent "
-        "traffic in European waters use "
-        f"{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}, "
-        "which is monthly and runs to 2023 and beyond; this collection is here for global "
-        "coverage.\n\n"
-        f"Each cell is a **count of AIS position reports**, from {allf['min']:,.0f} to "
+        "rerouting since. Every lane in these grids shows where ships used to go. For "
+        "recent traffic in European waters, "
+        f"{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')} "
+        "is monthly and runs to 2023 and beyond; this collection remains the one with "
+        "global coverage.\n\n"
+        f"Each cell is a count of AIS position reports, from {allf['min']:,.0f} to "
         f"{allf['max']:,.0f} in the all-vessels grid. It is not a vessel count, not a "
         "transit count and not a rate: the producer never divided it by time or by area, "
         "and the positions \"may have been transmitted by both moving and stationary "
         "ships within each grid cell, therefore the density is analogous to the general "
         "intensity of shipping activity\". A busy anchorage, where ships sit still and "
         "keep transmitting, can therefore outscore a busy shipping lane.\n\n"
-        "The layers were produced by the World Bank from the IMF's World Seaborne Trade "
+        "The layers were produced by the [World Bank](https://datacatalog.worldbank.org/) "
+        "from the IMF's World Seaborne Trade "
         "Monitoring System ([Cerdeiro, Komaromi, Liu and Saeed, 2020]"
         "(https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393)) "
         "and aggregated to vessel groupings chosen for the World Bank's Offshore Wind "
         "Development Program, which is why \"oil and gas\" means platforms, rigs and "
-        "FPSOs rather than tankers. The [agent guide](AGENTS.md) lists the exact AIS ship "
-        "types in every grouping, in the producer's words, and has the sampling recipes."
+        "FPSOs; tankers are classified under commercial. The [agent guide](AGENTS.md) "
+        "lists the exact AIS ship types in every grouping, in the producer's words, and "
+        "has the sampling recipes."
     )
 
     m.write_collection(
@@ -376,8 +379,8 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
                 f"positions are transparent, so the shape of the traffic is the shape of "
                 f"the data. This grid tops out at {f['max']:,.0f} positions in a single "
                 f"{f['px']:g}-degree cell. Vessel types in this grouping, in the "
-                f"producer's words: {VESSEL_TYPES_SHORT[key]} Remember the basis: January 2015 "
-                f"to February 2021, so this is where these ships used to go. {no_legend}"),
+                f"producer's words: {VESSEL_TYPES_SHORT[key]} The basis is January 2015 "
+                f"to February 2021, so this shows where these ships used to go. {no_legend}"),
         })
 
     f = facts["data"]
@@ -393,10 +396,10 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
         "description": (
             "One threshold, one colour: every cell that reported at least one AIS "
             "position between January 2015 and February 2021 is painted the group's "
-            "magenta, and every empty cell is transparent. Strips out the dynamic range "
-            "entirely, which makes it the style for the opposite question: not where the "
-            "traffic is heaviest but where no ship was ever seen. Read the empty areas "
-            "with care, because they also include waters outside terrestrial AIS "
+            "magenta, and every empty cell is transparent. This strips out the dynamic "
+            "range entirely, showing presence versus absence of any traffic rather than "
+            "where traffic is heaviest. The empty areas deserve care, because they also "
+            "include waters outside terrestrial AIS "
             f"reception and above 85 degrees of latitude. {no_legend}"),
     })
     return docs, entries, default_params
@@ -429,32 +432,32 @@ def readme_body(facts: dict) -> str:
         for k in facts)
     return f"""## The caveat first: this series ends in February 2021
 
-The underlying AIS runs from **January 2015 to February 2021**. Nothing after
+The underlying AIS runs from January 2015 to February 2021. Nothing after
 that is in these grids. The Red Sea diversions around the Cape of Good Hope,
 the Panama Canal drought restrictions and every other change since are absent,
-and so are any new lanes, new ports and new offshore fields. Use it as a
-historical baseline for where traffic used to be, and use
-{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}
-for recent traffic in European waters.
+and so are any new lanes, new ports and new offshore fields. This is a
+historical baseline for where traffic used to be; for recent traffic in
+European waters, see
+{m.unbuilt_ref('emodnet-vessel-density', 'traffic-infrastructure.json')}.
 
 ## What one pixel is
 
-A **count of AIS position reports**: the total number of positions transmitted
+A count of AIS position reports: the total number of positions transmitted
 from that {f['px']:g}-degree cell (about 500 by 500 m at the equator) over the whole
 six-year window, by the vessels in that grouping. The producer's own
 description: the positions "may have been transmitted by both moving and
 stationary ships within each grid cell, therefore the density is analogous to
 the general intensity of shipping activity".
 
-Three consequences worth stating plainly:
+Three consequences follow:
 
-- It is **not a rate**. Nothing was divided by time or by area. Two cells with
+- It is not a rate. Nothing was divided by time or by area. Two cells with
   the same value may represent six years of steady transits or one month of a
   parked fleet.
-- **Stationary ships count.** An anchorage where ships wait for a berth, still
+- Stationary ships count. An anchorage where ships wait for a berth, still
   transmitting every few minutes, accumulates more positions than a lane that
   ships pass through at 14 knots. The brightest cells in this data are often
-  places where ships stop, not places where they travel.
+  places where ships stop rather than places where they travel.
 - Reporting rate differs by vessel and by state. A Class A transponder reports
   far more often than a Class B one, so a leisure fleet and a cargo fleet
   cannot be compared cell for cell.
@@ -465,11 +468,11 @@ Three consequences worth stating plainly:
 |---|---|---|---|---|
 {rows}
 
-The vessel groupings are the World Bank's, chosen "to suit the needs of the WBG
-Offshore Wind Development Program", which is why **"oil and gas" means
-platforms, rigs and FPSOs**, not tankers: tankers are in `commercial`. The
-exact AIS ship types in each grouping, in the producer's own words, are listed
-in the [agent guide](AGENTS.md).
+The vessel groupings are the [World Bank](https://datacatalog.worldbank.org/)'s,
+chosen "to suit the needs of the WBG Offshore Wind Development Program", which
+is why "oil and gas" means platforms, rigs and FPSOs; tankers are classified
+under `commercial`. The exact AIS ship types in each grouping, in the
+producer's own words, are listed in the [agent guide](AGENTS.md).
 
 ## Grid, computed from the COGs
 
@@ -487,51 +490,51 @@ in the [agent guide](AGENTS.md).
 Every number in this README was read back out of the published COGs with
 `gdalinfo -json -stats`; none of it is typed by hand.
 
-## Quirks, in the order you will hit them
+## Quirks, roughly in order of impact
 
-1. **The series stops in February 2021.** See the top of this page. It is the
-   single most important fact about this collection.
-2. **The magnitudes do not reconcile with a literal count of AIS messages, and
-   this catalog could not resolve why.** The producer's wording is quoted above
-   and is reproduced faithfully, but the arithmetic is worth seeing before you
-   quote a number from these grids. The all-vessels grid has
+1. The series stops in February 2021; see the opening section above for what
+   that excludes.
+2. The magnitudes do not reconcile with a literal count of AIS messages, and
+   this catalog could not resolve why. The producer's wording is quoted above
+   and is reproduced faithfully, but the arithmetic is worth seeing before
+   quoting a number from these grids. The all-vessels grid has
    {f['width'] * f['height']:,} cells and a mean of {f['mean']:,.0f}, which implies
    about {f['mean'] * f['width'] * f['height']:.3g} positions in total; and its
    busiest single {f['px']:g}-degree cell holds {f['max']:,.0f}, which over the
    {AIS_SECONDS / 86400 / 365.25:.1f} years of the window is one position every
    {AIS_SECONDS / f['max']:.1f} seconds, continuously, from that one 500 m square.
-   Neither figure is impossible to explain - the IMF method interpolates vessel
+   Neither figure is impossible to explain (the IMF method interpolates vessel
    routes between received positions, so one position can contribute to many
-   cells - but the producer does not document a scaling, and no scale factor or
-   unit is recorded anywhere in the GeoTIFFs. **Treat the values as a relative
-   index of shipping intensity, which is how the producer's own sentence reads
-   ("analogous to the general intensity of shipping activity"), and not as a
-   message tally.** Ratios between cells and between layers are the useful part.
-3. **Latitude stops at about 85 degrees.** The grid runs from
+   cells), but the producer does not document a scaling, and no scale factor or
+   unit is recorded anywhere in the GeoTIFFs. The values should be read as a
+   relative index of shipping intensity, consistent with the producer's own
+   description ("analogous to the general intensity of shipping activity"),
+   rather than as a message tally. Ratios between cells and between layers are
+   the useful part.
+3. Latitude stops at about 85 degrees. The grid runs from
    {f['bbox'][3]:.4f} degrees north to {abs(f['bbox'][1]):.4f} degrees south and
    no further. There is no Arctic Ocean above that line and no Antarctic coast
    below it: outside the grid is not the same as no traffic.
-4. **Nodata is {f['nodata']:,.0f}**, the maximum of a signed 32-bit integer, and it
+4. Nodata is {f['nodata']:,.0f}, the maximum of a signed 32-bit integer, and it
    is not the same as zero. A cell can legitimately hold 0, meaning "in the
    grid, no positions reported". Code that treats nodata as a number will
    produce enormous nonsense totals.
-5. **The producer's grid overhangs the antimeridian** by about 0.015 degrees at
+5. The producer's grid overhangs the antimeridian by about 0.015 degrees at
    each end, so its own corner coordinates fall outside the valid longitude
    range. The COGs published here are cropped to the largest whole-pixel window
    inside -180 to 180, dropping {f['dropped_west']} columns in the west and
    {f['dropped_east']} in the east, a sliver about 0.02 degrees wide on each side
-   of the antimeridian. No pixel was resampled and no value changed; if you
-   need that sliver, take it from the World Bank download, whose native extent
+   of the antimeridian. No pixel was resampled and no value changed; that
+   sliver can be recovered from the World Bank download, whose native extent
    is {f['native_west']:.6f} to {f['native_east']:.6f} degrees of longitude at
    {f['native_width']:,} x {f['native_height']:,} cells.
-6. **Satellite and terrestrial AIS are mixed and not separated.** Coverage far
+6. Satellite and terrestrial AIS are mixed, not separated. Coverage far
    from shore depends on satellite reception during the window, so a faint
    mid-ocean lane is a reception artefact as much as a traffic measurement.
-7. **Vessels that do not transmit AIS are invisible**, including most small
-   fishing craft, naval vessels, and anyone who switched a transponder off. Do
-   not read this as a census of activity at sea; read it as a census of
-   *reported* activity.
-8. **The dynamic range is extreme** ({f['min']:,.0f} to {f['max']:,.0f} in one
+7. Vessels that do not transmit AIS are invisible, including most small
+   fishing craft, naval vessels, and any vessel with its transponder switched
+   off. The data measures reported activity, not activity at sea in general.
+8. The dynamic range is extreme ({f['min']:,.0f} to {f['max']:,.0f} in one
    cell). Any linear colour ramp over it shows one bright dot and nothing else,
    which is why every style here steps by decade.
 
@@ -571,19 +574,20 @@ def agents_md(facts: dict, sample_out: str) -> str:
     return f"""# Agent guide: global shipping traffic density (World Bank / IMF)
 
 Collection id `{m.coll_path(CID)}`. Six global single-band COGs. No table, no
-join key, no geometry: you sample them at a coordinate.
+join key, no geometry: these are sampled at a coordinate.
 
 ## The two things to get right
 
-1. **The AIS basis is January 2015 to February 2021.** Never present a figure
-   from this collection as current traffic. Anything that changed routing after
-   February 2021 is absent, and any derived product inherits the cut-off.
-2. **A pixel is a relative intensity, not a rate and not a vessel count.** The
+1. The AIS basis is January 2015 to February 2021. A figure from this
+   collection should never be presented as current traffic. Anything that
+   changed routing after February 2021 is absent, and any derived product
+   inherits the cut-off.
+2. A pixel is a relative intensity, not a rate and not a vessel count. The
    producer calls it a count of AIS positions, but the magnitudes do not
    reconcile with a literal message tally (README quirk 2 shows the
-   arithmetic), and no scale factor is recorded in the files. Compare cells and
-   layers by ratio. Do not divide a value by anything and call the result
-   traffic per day, and do not report an absolute total. The grid also mixes
+   arithmetic), and no scale factor is recorded in the files. Cells and
+   layers should be compared by ratio, never divided to produce a traffic-per-day
+   figure, and never reported as an absolute total. The grid also mixes
    moving and stationary vessels, so anchorages score as high as lanes.
 
 ## The assets
@@ -598,8 +602,8 @@ shares the same grid, so the six can be stacked cell for cell.
 ## Vessel groupings, in the producer's own words
 
 From `readme_ddh.txt` in the World Bank download, "Types of ships in each
-category". Note that `oil-and-gas` is **structures and drilling units**, not
-tankers: tankers are in `commercial`.
+category". `oil-and-gas` is structures and drilling units; tankers are
+classified under `commercial`.
 
 | Asset key | AIS ship types |
 |---|---|
@@ -613,7 +617,7 @@ tankers: tankers are in `commercial`.
 | Size | {f['width']:,} x {f['height']:,} |
 | Pixel size | {f['px']:g} degrees (about 500 m at the equator) |
 | Pixel type | {f['dtype']} |
-| Nodata | {f['nodata']:,.0f} (signed 32-bit maximum; **not** zero) |
+| Nodata | {f['nodata']:,.0f} (signed 32-bit maximum, not zero) |
 | Latitude coverage | about 85 N to 85 S, no further |
 | Overviews | {len(f['ovr'])} levels |
 
@@ -665,7 +669,7 @@ echo "1.26 51.05" | gdallocationinfo -valonly -geoloc \\
 
 The pattern the derived collections use: read positions with DuckDB, sample
 with rasterio, carry the count back as a column, and compare against a
-threshold you choose and state.
+stated threshold.
 
 ```python
 import duckdb, rasterio

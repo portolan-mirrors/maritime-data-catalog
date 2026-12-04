@@ -1,8 +1,8 @@
 # Agent guide: MMSI Maritime Identification Digits to flag state
 
-A **non-spatial** reference table: 294 rows, one per MID allocation, 292 distinct MIDs,
-231 ISO 3166-1 alpha-3 codes. Plain Parquet with zstd compression — **no geometry column, no `bbox`
-column, no Hilbert sort, no PMTiles and no map styles**, because a flag state is an attribute of a vessel and not
+A non-spatial reference table: 294 rows, one per MID allocation, 292 distinct MIDs,
+231 ISO 3166-1 alpha-3 codes. Plain Parquet with zstd compression, no geometry column, no `bbox`
+column, no Hilbert sort, no PMTiles and no map styles, because a flag state is an attribute of a vessel and not
 a place. Sorted by `mid`. 13,804 bytes.
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/mmsi-mid-flag-states.parquet`
@@ -11,16 +11,16 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/m
 
 | Column | Use |
 |---|---|
-| `mid` | The join key: `substr(mmsi, 1, 3)`. Three characters, **not unique** (see below). |
+| `mid` | The join key: `substr(mmsi, 1, 3)`. Three characters, not unique (see below). |
 | `iso3` | ISO 3166-1 alpha-3. The join key to every other collection here that names a country. |
 | `iso2` | ISO 3166-1 alpha-2. Joins to `country` in [ports/un-locode](../../ports/un-locode/AGENTS.md). |
 | `sovereign_iso3` | The flag state including its dependencies; group on this to count a fleet by state. |
 
 ## Quirks a query will hit
 
-- `mid` is **not** a primary key: one MID is allocated to more than one administration
+- `mid` is not a primary key: one MID is allocated to more than one administration
   ('306'), so a naive join multiplies vessel rows. `administrations_for_mid = 1` filters them out.
-- `mid` is a **string**, not an integer: `substr(mmsi, 1, 3)` gives a string, and MMSIs and MIDs keep leading
+- `mid` is a string, not an integer: `substr(mmsi, 1, 3)` gives a string, and MMSIs and MIDs keep leading
   digits that an integer cast would be happy to lose. Store MMSI as text, or use `lpad(mmsi::VARCHAR, 9, '0')`.
 - `iso3` is null on 0 rows in this release; do not assume it is populated.
 - Not every nine-digit MMSI has a MID in position 1-3. Per [ITU-R M.585-10](https://www.itu.int/rec/R-REC-M.585/en): a coast station is
@@ -32,7 +32,7 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/m
 
 ## Recipes (all tested against this release)
 
-Resolve a batch of MMSIs to a flag state — the one join this collection exists for:
+Resolve a batch of MMSIs to a flag state, the one join this collection exists for:
 
 ```sql
 WITH ais(mmsi) AS (
@@ -49,7 +49,7 @@ ORDER BY a.mmsi;
 
 The last MMSI returns nulls: `123` is allocated to nobody, which is what an unresolvable prefix looks like.
 
-Resolve only real ship stations, and never multiply a row — the safe form for a large AIS table:
+Resolve only real ship stations without multiplying a row, the safe form for a large AIS table:
 
 ```sql
 WITH ais(mmsi) AS (
@@ -119,7 +119,7 @@ MIDs into one row per MID, resolves the ITU administration name to ISO 3166-1 wi
 (`COPY ... (FORMAT parquet, COMPRESSION zstd)`), ordered by `mid`.
 
 There is no `gpio sort hilbert` step and no `tylertoo` step: both need geometry. The builder also records what
-[USCG NAVCEN](https://navcen.uscg.gov/maritime-identification-digits) answers on each run — HTTP 403 this time — because the registry named NAVCEN as
+[USCG NAVCEN](https://navcen.uscg.gov/maritime-identification-digits) answers on each run (HTTP 403 this time), because the registry named NAVCEN as
 the intended source and it has been refusing automated fetches.
 
 Cross-check at build time: Wikipedia's independently maintained MID list holds 236 MIDs, all of which

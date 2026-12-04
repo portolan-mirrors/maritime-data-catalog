@@ -10,8 +10,8 @@ License: [Creative Commons Attribution 4.0 International](https://creativecommon
 
 One row per feature of the WFS layer `emodnet:platforms`, which the service titles "Offshore
 Installations". A row is one installation: a platform, a subsea structure, a terminal or a mooring
-buoy. All 1,617 rows carry a point geometry, 0 of them reach the
-finest tile zoom z12, and the z0 tile holds 0.
+buoy. All 1,617 rows carry a point geometry, 1,617 of them reach the
+finest tile zoom z12, and the z0 tile holds 994.
 
 `name` has 1,613 distinct values over 1,617 rows, so a few names repeat.
 `platform_id` is the national source's own id and is present on 1,598 rows with
@@ -115,17 +115,17 @@ depth. Distance to coast runs from 55 m to 285.1 km
 
 ## Quirks and unfit uses
 
-- **`water_depth_m` = 0 means "not stated".** 529 rows carry it. Filter
-  `water_depth_m > 0` before you average or band it.
-- **Not a navigation product.** These are harmonized regulator extracts of varying vintage, not a
-  survey. Do not use them for safety-zone or anti-collision work. Read the national notices to
-  mariners for that.
-- **One vintage for the whole layer.** The dataset was revised on 2024-02-16 and EMODnet refreshes
+- `water_depth_m` = 0 means "not stated". 529 rows carry it. Filter
+  `water_depth_m > 0` before averaging or banding it.
+- This is not a navigation product. These are harmonized regulator extracts of varying vintage,
+  not a survey. They are not suited to safety-zone or anti-collision work; the national notices to
+  mariners cover that.
+- The layer is one vintage. The dataset was revised on 2024-02-16 and EMODnet refreshes
   it about once a year, so a recently installed platform may be missing and a recently removed one
   may still be present.
-- **Mixed vocabularies.** `category`, `function`, `current_status` and `operator` keep each national
-  source's own words. Group them before you count.
-- **No stable id.** `installation_id` is the WFS feature id of this release.
+- Vocabularies are mixed. `category`, `function`, `current_status` and `operator` keep each
+  national source's own words. Group them before counting.
+- There is no stable id. `installation_id` is the WFS feature id of this release.
 - A handful of rows share a `name`, and `platform_id` is null on 19 rows.
 
 ## Fixing the data

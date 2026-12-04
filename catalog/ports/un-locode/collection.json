@@ -81,7 +81,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:45:49Z",
+  "updated": "2026-12-04T22:30:53Z",
   "assets": {
     "data": {
       "href": "./un-locode.parquet",
@@ -146,7 +146,7 @@
       "href": "./styles/status.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "UNECE approval status",
-      "description": "Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the approved forms (approved by a national agency, customs, a facilitation body, a standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey is 'recognised location' (the commonest value by far - name checked against a gazetteer, nothing more), yellow 'not verified since date of entry', blue a national request, magenta a user request not officially approved, red 'will be removed from the next issue'.",
+      "description": "Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the approved forms (approved by a national agency, customs, a facilitation body, a standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey is 'recognised location' (the commonest value by far, name checked against a gazetteer, nothing more), yellow 'not verified since date of entry', blue a national request, magenta a user request not officially approved, red 'will be removed from the next issue'.",
       "roles": [
         "style"
       ],
@@ -168,7 +168,7 @@
       "href": "./styles/plain.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Every location, one colour",
-      "description": "Every location as one small dark teal dot, no classification. Use it to read the shape of the coverage itself - where UN/LOCODE is dense and where it is empty - without a colour scheme competing for attention. A single-colour layer carries no legend by design.",
+      "description": "Every location as one small dark teal dot, no classification. Use it to read the shape of the coverage itself, where UN/LOCODE is dense and where it is empty, without a colour scheme competing for attention. A single-colour layer carries no legend by design.",
       "roles": [
         "style"
       ],
@@ -413,7 +413,7 @@
     {
       "name": "function_class",
       "type": "string",
-      "description": "Derived. One label per row for mapping and grouping: the first of `maritime port`, `multimodal`, `inland road or rail`, `airport`, `postal exchange office`, `fixed transport installation`, `cross-border`, `not officially functional` that applies, in that order, which puts the maritime reading first because that is what this catalog is for. A location that is both a port and an airport is `maritime port` here; use the boolean columns when you need all of a row's functions."
+      "description": "Derived. One label per row for mapping and grouping: the first of `maritime port`, `multimodal`, `inland road or rail`, `airport`, `postal exchange office`, `fixed transport installation`, `cross-border`, `not officially functional` that applies, in that order, which puts the maritime reading first because that is what this catalog is for. A location that is both a port and an airport is `maritime port` here; the boolean columns give every function set on a row."
     },
     {
       "name": "is_port",
@@ -488,7 +488,7 @@
     {
       "name": "coordinates_ddmm",
       "type": "string",
-      "description": "Source column `Coordinates` in the improved file. **Not UNECE's original coordinate.** In UNECE's own release this field holds the official position in `DDMM[N/S] DDDMM[W/E]` degrees-and-minutes form; the mirror rewrites it to the coordinate it finally chose, in the same format, so on the 25,474 rows where `coordinate_source` is not `official` this is a re-encoding of an OpenStreetMap, Wikidata or borrowed coordinate rather than anything UNECE published ([the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js)). It is kept because it is the form UNECE users recognise; for a position use `longitude` and `latitude`, and for UNECE's original go to the mirror's [code-list.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv) or to [UNECE](https://unlocode.unece.org/publications)."
+      "description": "Source column `Coordinates` in the improved file. In UNECE's own release this field holds the official position in `DDMM[N/S] DDDMM[W/E]` degrees-and-minutes form; the mirror rewrites it to the coordinate it finally chose, in the same format, so on the 25,474 rows where `coordinate_source` is not `official` this value is a re-encoding of an OpenStreetMap, Wikidata or borrowed coordinate, not UNECE's own published figure ([the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js)). It is kept because it is the form UNECE users recognise; for a position use `longitude` and `latitude`, and for UNECE's original coordinate go to the mirror's [code-list.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv) or to [UNECE](https://unlocode.unece.org/publications)."
     },
     {
       "name": "longitude",
@@ -503,7 +503,7 @@
     {
       "name": "coordinate_source",
       "type": "string",
-      "description": "Derived from the source column `Source`, which the mirror does not document; the meanings below are read off [the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js). `official` = UNECE's own coordinate was accepted; `openstreetmap` = the coordinate came from [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/), so it is [OpenStreetMap](https://www.openstreetmap.org/copyright) data under [ODbL](https://opendatacommons.org/licenses/odbl/1-0/); `wikidata` = from [Wikidata](https://www.wikidata.org/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/); `other_locode` = the coordinate of a different UN/LOCODE entry was reused; `none` = no coordinate was found, and the row carries no geometry. Counts: `official` (89,125); `openstreetmap` (24,178); `none` (1,499); `wikidata` (1,202); `other_locode` (91). **This is the column that decides the licence of a row's position** - see the licence section of the README."
+      "description": "Derived from the source column `Source`, which the mirror does not document; the meanings below are read off [the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js). `official` = UNECE's own coordinate was accepted; `openstreetmap` = the coordinate came from [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/), so it is [OpenStreetMap](https://www.openstreetmap.org/copyright) data under [ODbL](https://opendatacommons.org/licenses/odbl/1-0/); `wikidata` = from [Wikidata](https://www.wikidata.org/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/); `other_locode` = the coordinate of a different UN/LOCODE entry was reused; `none` = no coordinate was found, and the row carries no geometry. Counts: `official` (89,125); `openstreetmap` (24,178); `none` (1,499); `wikidata` (1,202); `other_locode` (91). **This is the column that decides the licence of a row's position; see the licence section of the README.**"
     },
     {
       "name": "coordinate_source_url",
@@ -518,7 +518,7 @@
     {
       "name": "coordinate_disagreement_km",
       "type": "int32",
-      "description": "Derived from the source column `Distance`, undocumented by the mirror; read off [the script](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js), it is the great-circle distance in kilometres, rounded to a whole number, between the coordinate this row publishes and the alternative the mirror compared it against (the Nominatim result when the official coordinate was kept, the official coordinate when a replacement was used). Present on 88,085 rows; median 1 km, 90th percentile 3 km, maximum 17,326 km. **It is a disagreement measure, not an error bar**: a large value means the two sources name different places, and does not say which is right. Null where there was nothing to compare - see `coordinate_note`."
+      "description": "Derived from the source column `Distance`, undocumented by the mirror; read off [the script](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js), it is the great-circle distance in kilometres, rounded to a whole number, between the coordinate this row publishes and the alternative the mirror compared it against (the Nominatim result when the official coordinate was kept, the official coordinate when a replacement was used). Present on 88,085 rows; median 1 km, 90th percentile 3 km, maximum 17,326 km. It measures disagreement between the two sources compared: a large value means they name different places, and does not say which one is right. Null where there was nothing to compare; see `coordinate_note`."
     },
     {
       "name": "coordinate_note",
@@ -528,7 +528,7 @@
     {
       "name": "parent_locode",
       "type": "string",
-      "description": "Derived. The UN/LOCODE this one sits inside, joined on `locode` from the mirror's [parents.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/parents.csv), which exists because UN/LOCODE itself records no hierarchy: the mirror's README gives `DEBHQ` (Bahrenfeld) having parent `DEHAM` (Hamburg) as the case it solves ([README](https://github.com/cristan/improved-un-locodes#readme)). Present on 4,247 rows. Use it to collapse a city's many terminal codes onto one place before counting. `parents.csv` records **more than one** parent for 63 LOCODEs; this column keeps all of them, comma-separated and sorted, rather than choosing one, so split on `,` before joining it back."
+      "description": "Derived. The UN/LOCODE this one sits inside, joined on `locode` from the mirror's [parents.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/parents.csv), which exists because UN/LOCODE itself records no hierarchy: the mirror's README gives `DEBHQ` (Bahrenfeld) having parent `DEHAM` (Hamburg) as the case it solves ([README](https://github.com/cristan/improved-un-locodes#readme)). Present on 4,247 rows. Use it to collapse a city's many terminal codes onto one place before counting. `parents.csv` records more than one parent for 63 LOCODEs; this column keeps all of them, comma-separated and sorted, rather than choosing one, so split on `,` before joining it back."
     },
     {
       "name": "country_class",
@@ -538,7 +538,7 @@
     {
       "name": "geometry",
       "type": "geometry",
-      "description": "Derived. Point (WKB, OGC:CRS84, longitude then latitude) built with `ST_Point` from the source column `CoordinatesDecimal`. **Null on 1,499 of 116,095 rows** (1.3%), which are the locations no source could place; those rows are kept, per this catalog's rule that no source row is dropped, and they do not reach the tiles. The point is the location UNECE or the mirror identifies, usually a town or city centre, **not a berth, a terminal or a port entrance**: do not use it to decide whether a vessel is alongside."
+      "description": "Derived. Point (WKB, OGC:CRS84, longitude then latitude) built with `ST_Point` from the source column `CoordinatesDecimal`. Null on 1,499 of 116,095 rows (1.3%), the locations no source could place; those rows are kept, per this catalog's rule that no source row is dropped, and they do not reach the tiles. The point is the location UNECE or the mirror identifies, usually a town or city centre rather than a berth, a terminal or a port entrance. Do not use it to decide whether a vessel is alongside."
     },
     {
       "name": "bbox",

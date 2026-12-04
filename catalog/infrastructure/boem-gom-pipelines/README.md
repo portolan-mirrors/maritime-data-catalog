@@ -4,11 +4,11 @@
 
 License: [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html).
 
-15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Pipelines` geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). **Current and historic**: two thirds of the file is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. **Gulf of Mexico only**; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately and they are not here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data "is not to be used for navigational purposes". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.
+15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) [`Pipelines`](https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip) geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). The file holds current and historic segments alike: two thirds of it is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. It covers the Gulf of Mexico only; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately, and those segments are not included here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data "is not to be used for navigational purposes". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.
 
 ## What a row is
 
-One row per **pipeline segment** as BSEE numbers them: `segment_num` is unique
+One row per pipeline segment as BSEE numbers them: `segment_num` is unique
 here (0 duplicates), and is the same number BSEE's
 [pipeline permit and right-of-way tables](https://www.data.bsee.gov/Main/Pipeline.aspx) use. 15,592 rows,
 15,592 with geometry, all 15,592 in the tiles, drawn with
@@ -22,31 +22,34 @@ tell them apart.
 
 ## Coverage, vintage and what is missing
 
-- **Gulf of Mexico federal OCS only.** BSEE's purpose statement is "Current and
-  historic pipeline locations in the Gulf of Mexico Outer Continental Shelf"
-  ([metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Pacific OCS pipelines are published through
-  [a separate page](https://www.data.boem.gov/Main/PacificPipeline.aspx) and are not in this collection; the id names
-  the Gulf limit so that empty water off California reads as "not covered here".
-- **Current and historic.** Only 2,938 of 15,592 segments
-  (18.8%) are active. An abandoned line is usually
-  still on the seabed; a removed one is not. Both are in the file.
-- **Monthly**, per BSEE's metadata, but the metadata page lags the data file.
-  The FGDC page is dated 2026-03-02 and states a feature count of
-  15,480; this release holds 15,592 segments. Where the two
-  disagree, the file wins. The exact file date this collection mirrors is in
-  the "Mirrored release" line below.
-- **Accuracy.** As with BSEE's platforms, the geometry is an approximate mapping
-  product, "not to be used for navigational purposes"
-  ([metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Reprojecting NAD27 to WGS84 moved segment centroids
-  by 1 to 30 m (median 10 m).
-- **Gaps in the attributes.** 603 segments have no size code,
+- The collection covers the Gulf of Mexico federal OCS only. BSEE's purpose
+  statement is "Current and historic pipeline locations in the Gulf of Mexico
+  Outer Continental Shelf" ([metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Pacific OCS pipelines are
+  published through [a separate page](https://www.data.boem.gov/Main/PacificPipeline.aspx) and are not in this
+  collection; the id names the Gulf limit so that empty water off California
+  reads as "not covered here".
+- The file holds current and historic segments together. Only 2,938
+  of 15,592 segments (18.8%) are active. An
+  abandoned line is usually still on the seabed; a removed one is not. Both
+  are in the file.
+- BSEE updates the source monthly, per its metadata, but the metadata page
+  lags the data file. The FGDC page is dated 2026-03-02 and states a
+  feature count of 15,480; this release holds 15,592
+  segments. Where the two disagree, the file wins. The exact file date this
+  collection mirrors is in the "Mirrored release" line below.
+- On accuracy: as with BSEE's platforms, the geometry is an approximate
+  mapping product, "not to be used for navigational purposes"
+  ([metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html)). Reprojecting NAD27 to WGS84 moved segment
+  centroids by 1 to 30 m (median
+  10 m).
+- The attributes have gaps: 603 segments have no size code,
   1,493 no operator name, 10,390 no right-of-way number
-  (expected: those are the lease-term segments), and 167 no
-  federal-portion length.
-- **Lengths disagree, for a documented reason.** The drawn geometry totals
-  78,026 km; BSEE's `SEG_LENGTH` column totals 74,912 km,
-  because it measures only "the Federal portion of the pipeline segment" and
-  stops at the seaward edge of the state's territorial sea.
+  (expected, since those are the lease-term segments), and 167
+  no federal-portion length.
+- Lengths disagree, for a documented reason. The drawn geometry totals
+  78,026 km; BSEE's `SEG_LENGTH` column totals 74,912
+  km, because it measures only "the Federal portion of the pipeline segment"
+  and stops at the seaward edge of the state's territorial sea.
 
 ## Status
 
@@ -60,8 +63,8 @@ tell them apart.
 | `A/C` | Abandoned and combined | 185 | 403 |
 | `PREM` | Propose removal | 117 | 342 |
 | `PROP` | Proposed | 32 | 89 |
-| `CNCL` | Cancelled | 1 | 0 |
 | `COMB` | Combined | 1 | 27 |
+| `CNCL` | Cancelled | 1 | 0 |
 
 ## What the lines carry
 

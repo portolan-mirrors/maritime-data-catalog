@@ -21,6 +21,7 @@ TESTS = [
     "test_conformance.py",
     "test_styles.py",      # legend classes vs data; values skip without staged data
     "test_queries.py",     # documented SQL; skips under CI_LIGHT unless MARITIME_QUERY_REMOTE=1
+    "test_raster_samples.py",  # documented Python/rasterio recipes for the COG collections
 ]
 
 failed = []

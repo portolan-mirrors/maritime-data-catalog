@@ -9,7 +9,7 @@
   ],
   "id": "ports/marinecadastre-pilot-boarding-areas",
   "title": "Pilot boarding areas in US waters (MarineCadastre)",
-  "description": "168 pilot boarding areas in United States waters — the patches of water where a pilot transfers to or from a ship — published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/) for 159 named pilot stations. Each row carries the station name and the source document's own words for where the boarding happens; this catalog parses the distance, the true bearing and the quoted position out of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. For AIS work these polygons explain a signature that otherwise looks like trouble: a deep-draft vessel slowing to a near-stop a few miles off the coast, then getting under way again, is usually embarking a pilot, and a port call effectively begins here rather than at the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [dataset page on data.gov](https://catalog.data.gov/dataset/pilot-boarding-areas) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "description": "168 pilot boarding areas in United States waters, the locations where a pilot transfers to or from a ship, published by [NOAA Office for Coastal Management](https://marinecadastre.gov/data/) on [MarineCadastre.gov](https://marinecadastre.gov/data/) for 159 named pilot stations. Each row carries the station name and the source document's own words for where the boarding happens; this catalog parses the distance, the true bearing and the quoted position out of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. A deep-draft vessel slowing to a near-stop a few miles off the coast and then getting under way again is usually embarking or disembarking a pilot. These polygons mark that location, and a port call is often considered to begin here, before the vessel reaches the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [dataset page on data.gov](https://catalog.data.gov/dataset/pilot-boarding-areas) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
   "license": "other",
   "keywords": [
     "pilot boarding areas",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:45:27Z",
+  "updated": "2026-12-04T22:05:08Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-pilot-boarding-areas.parquet",
@@ -106,7 +106,7 @@
       "href": "./styles/description-kind.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "How the description defines it",
-      "description": "Dark amber where the source text gives a distance and a true bearing from a named feature, mid amber where it gives a distance only, pale amber where it only says 'north of' or 'in the vicinity of'. A map of how exactly the boarding place is specified.",
+      "description": "Dark amber where the source text gives a distance and a true bearing from a named feature, mid amber where it gives a distance only, and pale amber where it only says 'north of' or 'in the vicinity of'.",
       "roles": [
         "style"
       ],
@@ -139,7 +139,7 @@
       "href": "./styles/monochrome.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Single colour",
-      "description": "Every polygon in one amber tone: a plain overlay to put under a track. No legend, by design.",
+      "description": "Every polygon in one amber tone, as a plain overlay to put under a track. This style has no legend.",
       "roles": [
         "style"
       ],
@@ -253,7 +253,7 @@
     {
       "name": "station_name",
       "type": "string",
-      "description": "Source column `stationName`. The pilot station or place the boarding area belongs to, for example 'Adak Island' or 'Long Beach'. Populated on every row but **not unique**: seven names carry more than one polygon (Saint Thomas Island has four), because a station can have several boarding places for different approaches or vessel sizes. See the [dataset page](https://catalog.data.gov/dataset/pilot-boarding-areas)."
+      "description": "Source column `stationName`. The pilot station or place the boarding area belongs to, for example 'Adak Island' or 'Long Beach'. Populated on every row but not unique: seven names carry more than one polygon (Saint Thomas Island has four), because a station can have several boarding places for different approaches or vessel sizes. See the [dataset page](https://catalog.data.gov/dataset/pilot-boarding-areas)."
     },
     {
       "name": "description",
@@ -278,7 +278,7 @@
     {
       "name": "has_cited_position",
       "type": "boolean",
-      "description": "Derived. True when the description quotes a position in degrees and minutes (a substring like `51°52'N`), which is the strongest form of the definition. A reader checking the polygon against the source text should start with these rows."
+      "description": "Derived. True when the description quotes a position in degrees and minutes (a substring like `51°52'N`), which is the strongest form of the definition. These are the rows most easily checked against the source text."
     },
     {
       "name": "area_km2",

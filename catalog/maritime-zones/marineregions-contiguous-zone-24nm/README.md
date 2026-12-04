@@ -68,11 +68,11 @@ the coast is open water, and a crescent shape wherever it is not.
 212 of 220 rows are measurably non-convex for that reason. Two
 consequences for a join:
 
-- **A near-shore position does not match.** Anything inside 12 NM is in the
+- A near-shore position does not match. Anything inside 12 NM is in the
   [territorial sea](../marineregions-territorial-sea-12nm/README.md), not here. Testing
   only this collection for "within 24 NM of the coast" gives the wrong answer for every
   position inside 12 NM.
-- **"Within 24 NM" needs both collections.** Union this one with the territorial sea, or
+- "Within 24 NM" needs both collections. Union this one with the territorial sea, or
   use the precedence chain below.
 
 ## Where this sits among the six
@@ -87,8 +87,8 @@ collections as exclusive. The lines between the polygons are
 [derived/maritime-zones-lookup](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md)
 is the flat precedence-resolved table this catalog will build from all six.
 
-`mrgid_eez` is the MRGID of the EEZ polygon this ring sits inside — populated on
-220 of 220 rows — so the sovereign context is a key join, not a
+`mrgid_eez` is the MRGID of the EEZ polygon this ring sits inside. It is populated on
+220 of 220 rows, so the sovereign context is a key join, not a
 second spatial one.
 
 ## Coverage
@@ -137,17 +137,18 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **The polygons are rings.** See above. This is the quirk that will bite.
-- **Not every state claims one.** 220 rows here against
+- The polygons are rings. See above; this is the quirk most likely to produce a wrong
+  match.
+- Not every state claims one. 220 rows here against
   230 in the territorial-sea layer. A missing state has made no claim VLIZ
   records.
-- **It nests inside the EEZ polygon**, which includes it: “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”
-- **6 of 220 source rows are not valid geometry.**
+- It nests inside the EEZ polygon, which includes it: “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”
+- 6 of 220 source rows are not valid geometry.
   `ST_MakeValid` repaired each one and only the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — 623 polygon parts, of
+- Geometry is split at the antimeridian already: 623 polygon parts, of
   which 0 straddle it. This catalog reads VLIZ's standard -180..180
   variant.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by 0.002% on the median row and 0.02% at the 90th percentile, with a worst row at 2.0%.
 - **Not for navigation or for law.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”
 

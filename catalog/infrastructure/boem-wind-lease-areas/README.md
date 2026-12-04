@@ -4,16 +4,16 @@
 
 License: [U.S. Government Work (public domain)](https://www.usa.gov/publicdomain/label/1.0/).
 
-52 polygons covering the active offshore wind leases on the United States Outer Continental Shelf, as [BOEM's Offshore Wind Lease Outlines](https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) feature service publishes them: 45 lease numbers held by 43 lessees, 14,499 km2 in all, from 2012-12-01 to 2024-12-16. A row is a commercial lease, a research lease, or the export-cable easement that serves one: BOEM dissolves a lease's blocks into one outline but keeps the easement separate, so a lease number can appear more than once. Attributes are the lessee, the lease date and term, the state, the protraction diagram, the planned project names, and links to the lease document and the project's Federal Permitting Dashboard page. Coverage is the Atlantic, the Pacific (5 lease areas off California) and the Gulf of Mexico (1, which BOEM labels `Louisanna/Texas`). **Lease outlines only.** BOEM also publishes wind planning areas and wind energy areas; those are proposals, and since the January 2025 withdrawal of unleased OCS areas from wind leasing (recited in BOEM's [rescission of its leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)) they no longer indicate where leasing will happen next. A companion `-subdivided` GeoParquet cuts the polygons into parts of at most 256 vertices for fast point-in-polygon joins. US Government work, [public domain](https://www.usa.gov/publicdomain/label/1.0/). Not for navigation. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.
+52 polygons covering the active offshore wind leases on the United States Outer Continental Shelf, as [BOEM's Offshore Wind Lease Outlines](https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) feature service publishes them: 45 lease numbers held by 43 lessees, 14,499 km2 in all, from 2012-12-01 to 2024-12-16. A row is a commercial lease, a research lease, or the export-cable easement that serves one: BOEM dissolves a lease's blocks into one outline but keeps the easement separate, so a lease number can appear more than once. Attributes are the lessee, the lease date and term, the state, the protraction diagram, the planned project names, and links to the lease document and the project's Federal Permitting Dashboard page. Coverage is the Atlantic, the Pacific (5 lease areas off California) and the Gulf of Mexico (1, which BOEM labels `Louisanna/Texas`). Lease outlines only: BOEM also publishes wind planning areas and wind energy areas; those are proposals, and since the January 2025 withdrawal of unleased OCS areas from wind leasing (recited in BOEM's [rescission of its leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)) they no longer indicate where leasing will happen next. A companion `-subdivided` GeoParquet cuts the polygons into parts of at most 256 vertices for fast point-in-polygon joins. US Government work, [public domain](https://www.usa.gov/publicdomain/label/1.0/). Not for navigation. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.
 
 BOEM describes the layer itself as: "These data are an outline version of offshore wind leases managed by the Bureau of Ocean Energy Management (BOEM). Active offshore wind leasing areas within the U.S. Outer Continental Shelf (OCS) waters include commercial, research, and right of way lease areas. Leases are considered provisional after auction and prior to signatures from BOEM and the Lessee. All blocks for each lease have been dissolved by Lease Number to create outline polygons of active wind leases managed by BOEM. Easement sections are not dissolved into the lease but are considered part of the lease agreement."
 
 ## What a row is
 
-One polygon per **lease area**: 52 rows covering 45 lease
+One polygon per lease area: 52 rows covering 45 lease
 numbers, 52 with geometry, all 52 in the tiles. `lease_number`
-is **not** unique, because a lease and its export-cable easement are separate
-rows with the same number; `lease_area_id` is this catalog's unique row key, and
+is not unique, because a lease and its export-cable easement are separate
+rows with the same number. `lease_area_id` is this catalog's unique row key, and
 it is derived, because BOEM publishes no per-polygon identifier and `OBJECTID` is
 renumbered whenever the layer is republished.
 
@@ -22,30 +22,30 @@ renumbered whenever the layer is republished.
 
 ## Coverage, vintage and what is missing
 
-- **Leases, not plans.** This collection carries lease outlines only. BOEM's
-  [Renewable Energy GIS Data page](https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data) also offers wind planning areas,
-  wind energy areas and marine hydrokinetic planning areas. Those are proposals;
-  a January 2025 withdrawal of unleased OCS areas from wind leasing, recited in
+- This collection carries lease outlines only, not wind planning areas, wind
+  energy areas or marine hydrokinetic planning areas, which BOEM also offers on
+  its [Renewable Energy GIS Data page](https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data). Those are proposals; a
+  January 2025 withdrawal of unleased OCS areas from wind leasing, recited in
   BOEM's own [rescission of the renewable energy leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)
   (published 2025-08-05, effective 2025-09-04), means they no longer indicate
   where leasing will happen next. A lease is a property interest that stands
   whatever the leasing schedule does.
-- **Federal waters only.** BOEM's service description for the companion layer is
-  explicit: "State leases are managed by individual state leasing authorities",
-  so a state-water wind lease is not here.
-- **Provisional leases are included.** BOEM: "Leases are considered provisional
+- Coverage is federal waters only. BOEM's service description for the companion
+  layer is explicit: "State leases are managed by individual state leasing
+  authorities", so a state-water wind lease is not included here.
+- Provisional leases are included. BOEM: "Leases are considered provisional
   after auction and prior to signatures from BOEM and the Lessee."
-- **Vintage.** The ArcGIS Online item was last modified
+- Vintage: the ArcGIS Online item was last modified
   2026-04-03; the newest lease date in this release is
   2024-12-16. BOEM states no update cadence for the service. The
   shapefile and geodatabase downloads on the
   [GIS data page](https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data) and the
   [shapefiles page](https://www.boem.gov/renewable-energy/boem-renewable-energy-shapefiles) lag the service, which is why this
   collection is built from the service.
-- **Attribute gaps.** 5 rows have no `acres`,
+- Attribute gaps: 5 rows have no `acres`,
   1 no parsable lease date, 1 no lease term.
   `area_km2` is computed from the geometry and is never null.
-- **BOEM's own values are untidy, and are reproduced as published.** The `state`
+- BOEM's own values are untidy, and are reproduced as published. The `state`
   column has 15 spellings for 14 states,
   including the misspellings `Massachussets` and `Louisanna/Texas`;
   `project_easement` carries both `TBD` and the typo `TDB`. This catalog adds
@@ -63,7 +63,7 @@ renumbered whenever the layer is republished.
 
 | Code | BOEM's own label(s) | Rows | km2 |
 |---|---|---:|---:|
-| `MA` | Massachussets / Massachusetts | 12 | 4,232 |
+| `MA` | Massachusetts / Massachussets | 12 | 4,232 |
 | `NY-NJ` | NY/NJ | 6 | 1,976 |
 | `CA` | CA | 5 | 1,511 |
 | `NJ` | New Jersey | 7 | 1,420 |

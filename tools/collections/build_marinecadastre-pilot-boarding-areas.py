@@ -47,7 +47,7 @@ def log(msg):
 COLUMNS = [
     ("station_name", "string",
      f"Source column `stationName`. The pilot station or place the boarding area belongs to, for "
-     f"example 'Adak Island' or 'Long Beach'. Populated on every row but **not unique**: seven "
+     f"example 'Adak Island' or 'Long Beach'. Populated on every row but not unique: seven "
      f"names carry more than one polygon (Saint Thomas Island has four), because a station can "
      f"have several boarding places for different approaches or vessel sizes. See the "
      f"[dataset page]({DATAGOV})."),
@@ -74,8 +74,8 @@ COLUMNS = [
      "part are referred to true meridian'; these descriptions say 'true' explicitly."),
     ("has_cited_position", "boolean",
      "Derived. True when the description quotes a position in degrees and minutes (a substring "
-     "like `51°52'N`), which is the strongest form of the definition. A reader checking the "
-     "polygon against the source text should start with these rows."),
+     "like `51°52'N`), which is the strongest form of the definition. These are the rows most "
+     "easily checked against the source text."),
     *mcad.DERIVED_COLUMNS,
 ]
 
@@ -168,9 +168,8 @@ STYLES_META = [
                     "offshore boarding ground."},
     {"file": "description-kind.json", "default": False, "title": "How the description defines it",
      "description": "Dark amber where the source text gives a distance and a true bearing from a "
-                    "named feature, mid amber where it gives a distance only, pale amber where it "
-                    "only says 'north of' or 'in the vicinity of'. A map of how exactly the "
-                    "boarding place is specified."},
+                    "named feature, mid amber where it gives a distance only, and pale amber where "
+                    "it only says 'north of' or 'in the vicinity of'."},
     {"file": "offset-distance.json", "default": False, "title": "Offset distance in the description",
      "description": "Stepped amber by the distance in nautical miles the description puts between "
                     "the boarding place and its reference feature: under 1, 1-2, 2-4, 4-8 and "
@@ -180,8 +179,8 @@ STYLES_META = [
                     "and minutes, pale where it names a feature without coordinates. The darker "
                     "polygons are the ones a reader can check against the source text."},
     {"file": "monochrome.json", "default": False, "title": "Single colour",
-     "description": "Every polygon in one amber tone: a plain overlay to put under a track. No "
-                    "legend, by design."},
+     "description": "Every polygon in one amber tone, as a plain overlay to put under a track. "
+                    "This style has no legend."},
 ]
 
 
@@ -216,16 +215,17 @@ def facts() -> dict:
 def description(f) -> str:
     t = entry(ID)
     return (
-        f"{f['n']:,} pilot boarding areas in United States waters — the patches of water where a "
-        f"pilot transfers to or from a ship — published by NOAA Office for Coastal Management on "
+        f"{f['n']:,} pilot boarding areas in United States waters, the locations where a pilot "
+        f"transfers to or from a ship, published by "
+        f"[NOAA Office for Coastal Management]({mcad.MC_DATA}) on "
         f"[MarineCadastre.gov]({mcad.MC_DATA}) for {f['stations']:,} named pilot stations. Each row "
         f"carries the station name and the source document's own words for where the boarding "
         f"happens; this catalog parses the distance, the true bearing and the quoted position out "
         f"of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. "
-        f"For AIS work these polygons explain a signature that otherwise looks like trouble: a "
-        f"deep-draft vessel slowing to a near-stop a few miles off the coast, then getting under "
-        f"way again, is usually embarking a pilot, and a port call effectively begins here rather "
-        f"than at the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is "
+        f"A deep-draft vessel slowing to a near-stop a few miles off the coast and then getting "
+        f"under way again is usually embarking or disembarking a pilot. These polygons mark that "
+        f"location, and a port call is often considered to begin here, before the vessel reaches "
+        f"the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is "
         f"CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for "
         f"navigation.** [MarineCadastre data registry]({mcad.MC_DATA}) · "
         f"[dataset page on data.gov]({DATAGOV}) · [license and disclaimer]({t['license_url']})."
@@ -250,7 +250,7 @@ point-in-polygon join needs no `*-subdivided` companion and none is published.
 The stations with more than one boarding area: {dupes}. A station has several when different
 approaches, drafts or weather call for different boarding places, so `station_name` is not a key.
 
-## The description is the real definition
+## The description is authoritative
 
 The polygon is a digitisation; the authority is the sentence in `description`. How tightly those
 sentences pin the place:
@@ -274,17 +274,17 @@ The largest and smallest areas, with the start of their descriptions:
 
 US waters only. The bounding box is {f['bbox'][0]:.3f}, {f['bbox'][1]:.3f} to
 {f['bbox'][2]:.3f}, {f['bbox'][3]:.3f}, which spans the antimeridian because the layer reaches
-both Attu Island (Alaska, east longitude) and Guam; no single polygon crosses it, so a naive
-bounding-box filter over the Pacific still behaves.
+both Attu Island (Alaska, east longitude) and Guam. No single polygon crosses it, so a
+bounding-box filter across the Pacific still returns correct results.
 
-The zip was last modified **2026-07-06** (checked 2026-12-03), which makes this the freshest of
+The zip was last modified 2026-07-06 (checked 2026-12-03), the most recently modified of
 the three MarineCadastre layers in this catalog. The layer carries no per-row date: there is no
 column for when a boarding area was established or last revised, so a row cannot be aged.
 
 Pilotage itself is regulated by the states for most waters and federally for the Great Lakes
-([46 CFR part 401]({CFR401})); the pilot associations listed by the
+([46 CFR part 401]({CFR401})). The pilot associations listed by the
 [American Pilots' Association]({APA}) are the operational authority for where their pilots
-actually board, and they can change a boarding place without this layer changing.
+board, and they can change a boarding place without this layer changing.
 
 ## Accuracy and fitness
 
@@ -327,12 +327,12 @@ Data: `{url}`
 
 | Column | Use |
 |---|---|
-| `station_name` | The pilot station. {f['stations']:,} distinct values over {f['n']:,} rows, so **not unique**; {len(f['dupes'])} names repeat. |
+| `station_name` | The pilot station. {f['stations']:,} distinct values over {f['n']:,} rows, so not unique; {len(f['dupes'])} names repeat. |
 | `station_name` + `description` | Unique in this release, and the pair to join or group on. |
 
 The source publishes no id column at all, and the GeoPackage's `OBJECTID` is a row number in that
-file, so it is deliberately not republished. If you need a stable key across releases, hash
-`station_name || description`.
+file, so it is deliberately not republished. A stable key across releases can be built by
+hashing `station_name || description`.
 
 ## Quirks a query will hit
 
@@ -343,9 +343,9 @@ file, so it is deliberately not republished. If you need a stable key across rel
   null where the text does not give them ({f['n'] - f['offset'][0]:,} and
   {f['n'] - f['bearing']:,} rows respectively).
 - The extent spans the antimeridian (Attu Island to Guam) but no polygon crosses it.
-- Boarding areas can overlap an anchorage or a fairway, so a vessel position can match several
-  collections at once. That is the point.
-- **DuckDB coordinate-order trap.** The planar predicates (`ST_Contains`, `ST_Intersects`) take
+- Boarding areas can overlap an anchorage or a fairway, so a vessel position can match more than
+  one collection at once; this is expected, not an error.
+- DuckDB coordinate-order trap: the planar predicates (`ST_Contains`, `ST_Intersects`) take
   this file's (longitude, latitude) geometry as published, but DuckDB spatial's spheroid and sphere
   measures (`ST_Area_Spheroid`, `ST_Distance_Sphere`, `ST_DWithin_Spheroid`) read coordinates as
   (latitude, longitude) and need `ST_FlipCoordinates` on both arguments. `area_km2` and
@@ -409,7 +409,7 @@ ORDER BY offset_distance_nm DESC LIMIT 10;
 - `ports/nga-world-port-index`: the port the pilot station serves.
 - `shipping-traffic/noaa-shipping-fairways-lanes`: boarding areas usually sit at the seaward end
   of a fairway or inside a precautionary area.
-- `derived/port-approaches`: the planned collection that will combine these.
+- [`ports/port-approaches`](../port-approaches/README.md): the partition of port waters built from these areas and the OSM harbours.
 
 ## How this file was built
 

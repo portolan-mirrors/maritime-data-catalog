@@ -85,8 +85,8 @@ COLUMNS = [
      "state; see the README."),
     ("boundary_identifier", "string",
      f"Source column `boundaryIdentifier`. The citation of the regulation that creates the area, "
-     f"for example `334.10(a)`, or — for the areas digitised from chart notes rather than from "
-     f"regulation — a chart reference such as `See RNC 11490 (Note B)` or an FAA airspace "
+     f"for example `334.10(a)`, or, for the areas digitised from chart notes rather than from "
+     f"regulation, a chart reference such as `See RNC 11490 (Note B)` or an FAA airspace "
      f"designator such as `R-6604A`. Populated on every row and the nearest thing to a key. Read "
      f"the regulation at [eCFR part 334]({CFR334})."),
     ("cfr_part", "string",
@@ -118,7 +118,7 @@ COLUMNS = [
      "`agency_of_use` is null."),
     ("effective_date", "timestamp",
      "Source column `effectiveDate`. The date of the edition of the source the boundary was taken "
-     "from, as published — not the date the area was established. Populated on every row; the "
+     "from, as published, not the date the area was established. Populated on every row; the "
      "values cluster on CFR annual-edition dates such as 2013-07-01."),
     ("effective_year", "int32",
      "Derived. Calendar year of `effective_date`, as an integer."),
@@ -360,7 +360,7 @@ def description(f) -> str:
     t = entry(ID)
     return (
         f"{f['n']:,} military danger zones and restricted areas in United States waters, "
-        f"designated by the US Army Corps of Engineers under "
+        f"designated by the [US Army Corps of Engineers](https://www.usace.army.mil/) under "
         f"[33 CFR part 334]({CFR334}) and published by NOAA Office for Coastal Management on "
         f"[MarineCadastre.gov]({mcad.MC_DATA}). [33 CFR 334.2]({CFR334_2}) defines the two main "
         f"types: a danger zone is \"A defined water area (or areas) used for target practice, "
@@ -368,15 +368,15 @@ def description(f) -> str:
         f"forces\", and a restricted area is \"A defined water area for the purpose of "
         f"prohibiting or limiting public access to the area\". Each row carries the regulation, "
         f"the agency the water is reserved for, the office that controls entry, the metes-and-"
-        f"bounds text, and what the outline was digitised from. For AIS work this is the best "
-        f"\"why is this vessel behaving oddly\" layer in US waters: a track that detours around "
+        f"bounds text, and what the outline was digitised from. For AIS work this layer gives "
+        f"context for unusual vessel behavior in US waters: a track that detours around "
         f"nothing, or a vessel loitering where no port or anchorage explains it, is often beside "
-        f"a live range. **US waters only** — the companions are "
+        f"a live range. This covers US waters only; the companions are "
         f"`maritime-security/emodnet-military-and-munitions-areas` for Europe and "
         f"`maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and "
         f"the layer has no planned maintenance, so read the vintage note in the README before "
-        f"relying on it. Geometry is CRS84, transformed from the source's NAD83. **For coastal "
-        f"and ocean planning, not for navigation.** [InPort metadata record]({INPORT}) · "
+        f"relying on it. Geometry is CRS84, transformed from the source's NAD83. It is for "
+        f"coastal and ocean planning, not for navigation. [InPort metadata record]({INPORT}) · "
         f"[MarineCadastre data registry]({mcad.MC_DATA}) · [eCFR part 334]({CFR334}) · "
         f"[license and disclaimer]({t['license_url']})."
     )
@@ -422,7 +422,7 @@ The largest areas, which are the offshore operating areas rather than the coasta
 
 {mcad.table(f['biggest'], ('`boundary_name`', 'State', 'Type', 'Agency', 'km²'))}
 
-`contact` names {f['contacts']:,} distinct controlling offices — the office a mariner asks for
+`contact` names {f['contacts']:,} distinct controlling offices: the office a mariner asks for
 permission to enter, and the single most operationally useful column here.
 
 ## How much to trust an outline
@@ -449,25 +449,25 @@ FAA airspace designator instead, for example:
 
 {mcad.table(f['noncfr'], ('`boundary_identifier`', '`boundary_type`', 'State'))}
 
-The zip was last modified **2022-10-27** (checked 2026-12-03) and the
+The zip was last modified 2022-10-27 (checked 2026-12-03) and the
 [InPort record]({INPORT}) states the time frame as 2022-07-01. This builder checks each cited
 section against the live [eCFR structure for title 33]({ECFR_API}) (the 2026-01-01 edition:
 {tiles.get('live_sections', 0):,} sections in title 33, {tiles.get('part_334_sections', 0)} of
 them in part 334):
 
-- {("**" + format(f['cfr'][3], ',') + " rows cite a section that no longer exists** in title 33: "
+- {(format(f['cfr'][3], ',') + " rows cite a section that no longer exists in title 33: "
     + ', '.join(f'`{s}`' for s, _ in f['gone']) + "."
    ) if f['cfr'][3] else
-   "**Every section cited in the data still exists** in the 2026-01-01 edition of title 33, so "
+   "Every section cited in the data still exists in the 2026-01-01 edition of title 33, so "
    "`cfr_section_current` is true wherever a citation is present."}
 - The check cannot see a boundary that was amended in place, and four years of Federal Register
   notices are invisible to it. For current law, read [eCFR part 334]({CFR334}).
 
-**Link rot in the producer's own source links.** `boundary_source_url` has
+The producer's own source links show link rot. `boundary_source_url` has
 {len(f['urls'])} distinct values. Checked at build time with a redirect-following HEAD request,
 {f['url_dead_urls']} of them failed, which affects {f['url_dead_rows']:,} rows
 ({mcad.pct(f['url_dead_rows'], f['n'])}). Every `gpo.gov/fdsys` path now redirects to
-govinfo.gov, and govinfo answers some of those PDFs with a 502 — not always the same ones, so
+govinfo.gov, and govinfo answers some of those PDFs with a 502, not always the same ones, so
 treat the status column below as a sample from one build rather than a fixed verdict, and expect
 more of these links to rot than any single run shows. The authoritative, stable substitute for
 all of them is [eCFR part 334]({CFR334}):
@@ -477,9 +477,9 @@ all of them is [eCFR part 334]({CFR334}):
 ## Accuracy and fitness
 
 MarineCadastre's use constraint is "For coastal and ocean planning" ([InPort record]({INPORT})).
-**Do not navigate with it and do not treat it as a live picture of what is active.** A danger zone
-is often closed only intermittently — 33 CFR 334.2 says they "may be closed to the public on a
-full-time or intermittent basis, as stated in the regulations" — and nothing in this layer says
+This layer is not for navigation and is not a live picture of what is active. A danger zone
+is often closed only intermittently (33 CFR 334.2 says they "may be closed to the public on a
+full-time or intermittent basis, as stated in the regulations"), and nothing in this layer says
 when. The authority for entry is the office in `contact` and the regulation in
 `boundary_identifier`; the broadcast authority for what is active today is the Local Notice to
 Mariners.
@@ -509,8 +509,8 @@ def agents_md(f, tiles) -> str:
 
 Polygons, one per designated area ({f['n']:,} rows, {f['geom']:,} with geometry, all tiled).
 GeoParquet 2.0, WKB MultiPolygon in OGC:CRS84 (transformed from the source's EPSG:4269), a `bbox`
-covering column, Hilbert-sorted, zstd. US Government work, public domain; for planning, **not for
-navigation**.
+covering column, Hilbert-sorted, zstd. US Government work, public domain; for planning, not for
+navigation.
 
 Data: `{url}`
 
@@ -527,11 +527,12 @@ The GeoPackage's `OBJECTID` is a row number in that file and is not republished.
 
 ## Quirks a query will hit
 
-- **This is not a live activity picture.** A danger zone can be active intermittently and the
-  layer says nothing about when. Treat a hit as "there is a reason to look", not "the range is hot".
+- This is not a live activity picture. A danger zone can be active intermittently and the
+  layer says nothing about when. Treat a hit as a reason to look, not as confirmation that the
+  range is hot.
 - {f['noncfr_n']:,} rows have no CFR citation (chart notes and airspace designators), so
-  `cfr_section` and `cfr_section_current` are null there. Use `IS FALSE`, not `= false`, when you
-  filter on the currency flag, or three-valued logic will drop those rows silently.
+  `cfr_section` and `cfr_section_current` are null there. Use `IS FALSE`, not `= false`, for the
+  currency-flag filter, or three-valued logic will drop those rows silently.
 - `agency_of_use` can name several agencies in one comma-separated string; `agency_primary` is the
   first of them.
 - `effective_date` is the date of the *source edition*, not of the designation. Every row has one,
@@ -546,7 +547,7 @@ The GeoPackage's `OBJECTID` is a row number in that file and is not republished.
   a floor. It is kept because the rule is to keep every source row.
 - Areas overlap each other and overlap anchorages and fairways; expect several rows per position.
 - No polygon crosses the antimeridian, although the extent spans it.
-- **DuckDB coordinate-order trap.** `ST_Contains` and `ST_Intersects` take this file's
+- DuckDB has a coordinate-order trap here. `ST_Contains` and `ST_Intersects` take this file's
   (longitude, latitude) geometry as published, but `ST_Area_Spheroid`, `ST_Distance_Sphere` and
   `ST_DWithin_Spheroid` read coordinates as (latitude, longitude) and need `ST_FlipCoordinates`,
   or points built in (lat, lon) order. `area_km2` and `perimeter_km` already account for it.
@@ -581,7 +582,7 @@ WHERE boundary_type IN ('Danger Zone', 'Danger Area', 'Missile Testing Area',
 GROUP BY 1 ORDER BY 3 DESC;
 ```
 
-The regulation's own words for one area, which is what you cite rather than the polygon:
+The regulation's own words for one area, the citation to use rather than the polygon:
 
 ```sql
 SELECT boundary_identifier, boundary_type, boundary_type_definition,

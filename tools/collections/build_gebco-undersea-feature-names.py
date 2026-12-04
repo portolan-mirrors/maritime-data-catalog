@@ -244,10 +244,12 @@ def fill(text: str, f: dict) -> str:
 
 def description(f) -> str:
     return (
-        f"The IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN): {f['n']:,} named seafloor features "
+        f"The [IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) "
+        f"(SCUFN): {f['n']:,} named seafloor features "
         f"(seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO "
-        f"Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the IHO Data "
-        f"Centre for Digital Bathymetry (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` "
+        f"Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the "
+        f"[IHO Data Centre for Digital Bathymetry](https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry) "
+        f"(NOAA NCEI). Each row carries the gazetteer's own `name` and `type` "
         f"text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than "
         f"one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, "
         f"not point-in-polygon) when no maritime zone, port or protected area applies. Read the "
@@ -264,7 +266,7 @@ def readme_body(f, tiles) -> str:
 
 One named undersea feature from the gazetteer, as a point (or, for {f['n_multi']:,} of the {f['n']:,} rows,
 a MultiPoint of up to {f['max_pts']} points mapping one name to several charted peaks or low points in a
-chain). The file keeps **all {f['n']:,} rows** the FeatureServer returned on retrieval.
+chain). The file keeps all {f['n']:,} rows the FeatureServer returned on retrieval.
 
 The GEBCO [dataset page]({PAGE}) describes the gazetteer as maintained by the "GEBCO Sub-Committee on
 Undersea Feature Names (SCUFN)", which reviews and ratifies name proposals; the page does not state how
@@ -289,7 +291,7 @@ classes. The 15 most common:
 ## Multi-point features
 
 {f['n_single']:,} rows ({pct(f['n_single'], f['n'])}) carry exactly one point. {f['n_multi']:,} rows carry
-2 to {f['max_pts']} points under one name — most often a chain of seamounts, knolls or hills charted as
+2 to {f['max_pts']} points under one name, most often a chain of seamounts, knolls or hills charted as
 several peaks. `point_count` and `is_multi_point` are derived from the geometry at build time.
 
 ## Quirks
@@ -300,7 +302,8 @@ several peaks. `point_count` and `is_multi_point` are derived from the geometry 
 - Positions come from SCUFN's own gazetteer entries, at whatever precision the original name proposal
   used; treat as approximate, not survey-grade.
 - The license position is unresolved: GEBCO requires the citation below but states no formal license
-  on this page or on NCEI's hosting page. Treat this collection the same as `coast-bathymetry/gebco-2025-grid`,
+  on this page or on [NCEI's hosting page](https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry).
+  Treat this collection the same as `coast-bathymetry/gebco-2025-grid`,
   whose grid-licence caveat is the same open question.
 
 ## Fixing the data
@@ -321,7 +324,8 @@ def agents_md(f, tiles) -> str:
     url = f"{PUBLIC_BASE}/{coll_path(ID)}/{PARQUET.name}"
     return f"""# Agent guide: GEBCO undersea feature names
 
-One row per named seafloor feature in the IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN)
+One row per named seafloor feature in the
+[IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) (SCUFN)
 ({f['n']:,} rows, retrieved from the [Undersea Features FeatureServer]({FEATURE_SERVER}) layer 0 on the
 date in this file's `updated` field). GeoParquet, WKB MultiPoint geometry in OGC:CRS84 (the service
 reports EPSG:4326, longitude/latitude; no reprojection), run through `ST_MakeValid`, a `bbox` covering
@@ -339,7 +343,7 @@ Data: `{url}`
 
 ## Quirks a query will hit
 
-- Geometry is **MultiPoint**, not Point: {f['n_multi']:,} of {f['n']:,} rows carry more than one vertex.
+- Geometry is MultiPoint, not Point: {f['n_multi']:,} of {f['n']:,} rows carry more than one vertex.
   `ST_Centroid(geometry)` collapses a row to a single point for a nearest-feature join; for the 1-point rows
   this is the point itself.
 - This is a point gazetteer, not a coverage raster: a "nearest named feature" answer can legitimately be

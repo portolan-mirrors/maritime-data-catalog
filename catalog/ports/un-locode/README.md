@@ -13,13 +13,13 @@ mix itself ([README](https://github.com/cristan/improved-un-locodes#readme)), an
 
 | Part of the table | Licence | Holder |
 |---|---|---|
-| The code list: `locode`, `name`, `status`, `function`, `subdivision`, `iata`, `remarks`, `date_yymm` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | UNECE — but see the conflict below |
+| The code list: `locode`, `name`, `status`, `function`, `subdivision`, `iata`, `remarks`, `date_yymm` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | UNECE (see the conflict below) |
 | Coordinates where `coordinate_source = 'openstreetmap'` (24,178 rows) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/) |
 | Coordinates where `coordinate_source = 'wikidata'` (1,202 rows) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikidata](https://www.wikidata.org/) |
 | Everything else the mirror adds (`parents.csv`, the alias list) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | the mirror; "No attribution to this repo is needed" |
 
-Because the ODbL coordinates are mixed into the same file, **treat the whole file as ODbL unless you drop the
-`openstreetmap` rows**: a database derived from it must be released under the same terms. Filtering
+Because the ODbL coordinates are mixed into the same file, **treat the whole file as ODbL unless the
+`openstreetmap` rows are dropped**: a database derived from it must be released under the same terms. Filtering
 `coordinate_source <> 'openstreetmap'` leaves 91,917 rows whose
 positions carry no share-alike obligation, at the cost of the coverage the mirror exists to provide.
 
@@ -31,8 +31,8 @@ could not establish which applies to the code list". This catalog has not resolv
 the maintainer's list in
 [docs/HANDOFF.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/HANDOFF.md). Until
 UNECE answers in writing, this collection is built from the mirror and classed `share-alike`, which is the
-mirror's own published position rather than a reading of UNECE's terms by this catalog. If you need certainty
-about the code list itself, ask UNECE.
+mirror's own published position rather than a reading of UNECE's terms by this catalog. Anyone needing certainty
+about the code list itself should ask UNECE.
 
 Neither UNECE nor the mirror endorses this republication.
 
@@ -42,9 +42,9 @@ One UN/LOCODE entry: a two-letter country code, a three-character location code,
 saying what the place does and how well the entry is verified. `NLRTM` is
 Rotterdam at 4.5000, 51.9167, function `Maritime transport (sea port or maritime port), Rail transport, Road transport, Air transport (airport) or space transport (spaceport), International Mail Processing Centre (IMPC) recognized by the Universal Postal Union (UPU)`.
 
-A UN/LOCODE is **not** a port. It is a location code used in trade documents, and UNECE assigns them to towns,
-villages, airports, rail yards, postal exchange offices, border crossings and offshore installations as well as
-to seaports. Of 116,095 rows, 17,531 (15.1%) carry the maritime-port function.
+UN/LOCODE is a location code used in trade documents. UNECE assigns codes to towns, villages, airports, rail
+yards, postal exchange offices, border crossings and offshore installations, as well as to seaports. Of
+116,095 rows, 17,531 (15.1%) carry the maritime-port function.
 What a row is for, one label per row, maritime reading first:
 
 | `function_class` | Rows |
@@ -77,8 +77,8 @@ this release.
 
 ## Coverage, and where the coordinates come from
 
-114,596 of 116,095 rows (98.7%) have a coordinate — the number the mirror
-exists to raise, against roughly 80% in UNECE's own list. The remaining 1,499 rows are kept with a
+114,596 of 116,095 rows (98.7%) have a coordinate. Raising that share is
+the reason the mirror exists; UNECE's own list places roughly 80% of its locations. The remaining 1,499 rows are kept with a
 null geometry, because this catalog drops no source row, and they do not reach the tiles. Of the maritime ports,
 16,676 of 17,531 are placed.
 
@@ -90,9 +90,9 @@ null geometry, because this catalog drops no source row, and they do not reach t
 | `wikidata` | 1,202 | 1.0% |
 | `other_locode` | 91 | 0.1% |
 
-`coordinate_disagreement_km` records how far the two sources the mirror compared were apart, for the
-88,085 rows where a comparison was possible. It is a disagreement measure, not an error bar: a big
-number means the sources name different places, not that this one is wrong by that much.
+`coordinate_disagreement_km` records how far apart the two sources the mirror compared were, for the
+88,085 rows where a comparison was possible. It measures disagreement between sources: a big
+number means the sources name different places, and it does not indicate that this one is wrong by that much.
 
 | Disagreement (km) | Rows |
 |---|---:|
@@ -134,34 +134,34 @@ Country coverage is very uneven. The twelve largest hold 79,151 of 116,095 rows
 
 ## Quirks
 
-- **A LOCODE is a place, not a berth.** The point is a town or city centre. `NLRTM` is one point for the whole
-  port of Rotterdam. Use it to resolve a declared destination, never to decide whether a vessel is alongside;
-  for that, join to a port-area or anchorage collection in this group.
-- **`coordinates_ddmm` is not UNECE's original coordinate.** The mirror rewrites that field to the coordinate it
-  finally chose, in UNECE's degrees-and-minutes format, so on the 25,474 rows whose coordinate is
-  not `official` it re-encodes an OpenStreetMap or Wikidata position. UNECE's own value is in the mirror's
-  [code-list.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv).
-- **`status = 'RL'` is not approval.** It is the commonest value (85,513 rows) and
-  means only that the name was checked against a gazetteer. The `A*` codes are the approved forms.
-- **Functions are incomplete.** The mirror's [notes](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md) give Port Tampa (`USPOT`) as a place
-  with "Port" in its name and only the rail function set. A missing `1` is weak evidence that somewhere is not a
-  port.
-- **`XZ` is not a country.** UN/LOCODE uses it for "Installations in International Waters", 46 rows here,
-  mostly named offshore oil and gas fields: `XZAAD` Aasgard (Country: NO); `XZALV` Alve; `XZANT` Ardjuna (Country: ID); `XZANU` Anoa Natuna (Country: ID); `XZBRA` Brage. They have no `iso3`, and `remarks` often names the country the
-  field lies off.
-- **Several LOCODEs can share a point.** Where `coordinate_source = 'other_locode'`
+- A LOCODE marks a place, usually a town or city centre, rather than a berth. `NLRTM` is one point for the
+  whole port of Rotterdam. Use it to resolve a declared destination; join to a port-area or anchorage collection
+  in this group to decide whether a vessel is alongside.
+- `coordinates_ddmm` holds the coordinate the mirror finally chose, in UNECE's degrees-and-minutes format, rather
+  than UNECE's original value. On the 25,474 rows whose coordinate is not `official` it re-encodes
+  an OpenStreetMap or Wikidata position. UNECE's own value is in the mirror's [code-list.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv).
+- `status = 'RL'` means the name was checked against a gazetteer, nothing more. It is the commonest value
+  (85,513 rows) and does not indicate approval. The `A*` codes are the approved
+  forms.
+- Functions are often incomplete. The mirror's [notes](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md) give Port Tampa (`USPOT`) as a place
+  with "Port" in its name and only the rail function set, so a missing `1` is weak evidence that somewhere is
+  not a port.
+- `XZ` is UN/LOCODE's own code for "Installations in International Waters", 46 rows here, mostly named
+  offshore oil and gas fields: `XZAAD` Aasgard (Country: NO); `XZALV` Alve; `XZANT` Ardjuna (Country: ID); `XZANU` Anoa Natuna (Country: ID); `XZBRA` Brage. It has no ISO equivalent, so these rows carry no `iso3`, and `remarks` often
+  names the country the field lies off.
+- Several LOCODEs can share a point. Where `coordinate_source = 'other_locode'`
   (91 rows) the mirror reused another entry's coordinate outright.
-- **Entries marked for removal are still here.** `change_desc = 'to be removed'` and `status = 'XX'` mark entries
-  UNECE intends to drop, and the mirror deliberately keeps some deleted codes because they are still in use. A
+- Entries marked for removal are still included. `change_desc = 'to be removed'` and `status = 'XX'` mark entries
+  UNECE intends to drop; the mirror deliberately keeps some deleted codes because they remain in use, so a
   destination string can legitimately hold a dead code.
-- **UNECE's subdivision codes lag ISO 3166-2**, so `subdivision_name` resolves on 98,898 of the
+- UNECE's subdivision codes lag ISO 3166-2, so `subdivision_name` resolves on 98,898 of the
   102,140 rows that carry a code.
 
 ## Fixing the data
 
 Corrections to the code list itself go to UNECE, which maintains UN/LOCODE with UN/CEFACT and publishes twice a
 year; the [download and submission page](https://unece.org/trade/cefact/UNLOCODE-Download) is the route in, and a request normally comes through a
-national body. Corrections to a **coordinate** belong either in
+national body. Corrections to a coordinate belong either in
 [OpenStreetMap](https://www.openstreetmap.org/copyright), where the mirror will pick them up on its next run, or in the mirror's
 [issue tracker](https://github.com/cristan/improved-un-locodes/issues) when the mirror has chosen the wrong place. Fixes reach this catalog when the
 mirror rebuilds. Do not file data corrections against this mirror-of-a-mirror; file problems with the conversion,
@@ -170,10 +170,10 @@ the decoding or the documentation on the
 
 ## Further reading
 
-- [improved-un-locodes README](https://github.com/cristan/improved-un-locodes#readme) — what the mirror changes and why, and its licence statement
-- [improved-un-locodes ATTRIBUTION.txt](https://github.com/cristan/improved-un-locodes/blob/main/ATTRIBUTION.txt) — the UNECE licence conflict in UNECE's own words
-- [improved-un-locodes datapackage.json](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json) — the field descriptions quoted in `table:columns`
-- [Determining locations](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md) — the mirror's own account of how unreliable each UN/LOCODE field is
+- [improved-un-locodes README](https://github.com/cristan/improved-un-locodes#readme): what the mirror changes and why, and its licence statement
+- [improved-un-locodes ATTRIBUTION.txt](https://github.com/cristan/improved-un-locodes/blob/main/ATTRIBUTION.txt): the UNECE licence conflict in UNECE's own words
+- [improved-un-locodes datapackage.json](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json): the field descriptions quoted in `table:columns`
+- [Determining locations](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md): the mirror's own account of how unreliable each UN/LOCODE field is
 - [UN/LOCODE publications](https://unlocode.unece.org/publications) and [UNECE's UN/LOCODE page](https://unece.org/trade/uncefact/unlocode)
 - [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and [the OpenStreetMap copyright page](https://www.openstreetmap.org/copyright)
 - This catalog's
@@ -199,9 +199,9 @@ Column meanings: `table:columns` in the same file, and the
 | What the location is for (function) (default) | Colour by the first function the UN/LOCODE function classifier lists, maritime reading first: dark teal maritime port, green multimodal, olive inland road or rail, blue airport, purple postal exchange office, magenta fixed transport installation, orange cross-border, slate 'not officially functional'. Ports are drawn larger and on top, because a port is what an AIS destination usually means. |
 | Where the coordinate came from | Teal: UNECE's own coordinate was accepted. Light green: the coordinate is from OpenStreetMap via Nominatim, because UNECE published none or published one that failed a check. Purple: from Wikidata. Orange: another UN/LOCODE's coordinate was reused. Grey: no coordinate at all (those rows carry no geometry and so do not appear). Read this before trusting a position. |
 | How far the sources disagree (km) | Pale to dark green steps by `coordinate_disagreement_km`, the rounded great-circle distance between the coordinate published here and the alternative the mirror compared it against: under 1 km, 1-4, 5-19, 20-99, 100-499, 500 km and more. Dark points are places where the two sources name different spots on the earth; treat them as unresolved. Rows with no comparison (no alternative source) are not coloured by this style. |
-| UNECE approval status | Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the approved forms (approved by a national agency, customs, a facilitation body, a standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey is 'recognised location' (the commonest value by far - name checked against a gazetteer, nothing more), yellow 'not verified since date of entry', blue a national request, magenta a user request not officially approved, red 'will be removed from the next issue'. |
+| UNECE approval status | Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the approved forms (approved by a national agency, customs, a facilitation body, a standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey is 'recognised location' (the commonest value by far, name checked against a gazetteer, nothing more), yellow 'not verified since date of entry', blue a national request, magenta a user request not officially approved, red 'will be removed from the next issue'. |
 | The twelve countries with the most entries | One colour for each of the twelve countries holding the most UN/LOCODE entries, and grey for everywhere else. UN/LOCODE coverage is extremely uneven between countries, and this is the fastest way to see it: the listed twelve hold most of the table. |
-| Every location, one colour | Every location as one small dark teal dot, no classification. Use it to read the shape of the coverage itself - where UN/LOCODE is dense and where it is empty - without a colour scheme competing for attention. A single-colour layer carries no legend by design. |
+| Every location, one colour | Every location as one small dark teal dot, no classification. Use it to read the shape of the coverage itself, where UN/LOCODE is dense and where it is empty, without a colour scheme competing for attention. A single-colour layer carries no legend by design. |
 
 ## Source and license
 

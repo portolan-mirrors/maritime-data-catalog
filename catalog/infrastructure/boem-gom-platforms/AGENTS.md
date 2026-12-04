@@ -3,7 +3,7 @@
 Points, one per offshore structure (7,317 rows, 7,317 with geometry,
 all tiled). GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type plus a `bbox`
 covering column for 1.x readers), Hilbert-sorted, zstd, geometry in OGC:CRS84.
-US Government work, no proprietary rights; **not for navigation**.
+US Government work, no proprietary rights; not for navigation.
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet`
 Tiles: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.pmtiles` (layer `boem-gom-platforms`)
@@ -13,7 +13,7 @@ Tiles: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastr
 | Column | Use |
 |---|---|
 | `structure_id` | `complex_id_num`-`structure_number`. Unique (0 duplicates). Use this as the row key. |
-| `complex_id_num` | BSEE's complex identifier. **Not unique**: 6,399 complexes hold 7,317 structures. Joins to other BSEE platform tables. |
+| `complex_id_num` | BSEE's complex identifier. Not unique: 6,399 complexes hold 7,317 structures. Joins to other BSEE platform tables. |
 | `structure_number` | Structure within the complex, 1-99. |
 | `authority_number` | Lease or right-of-way number (for example `G04138`); joins to BOEM lease files. |
 | `area_code` + `block_number` | OCS block address, as BSEE and BOEM documents write it. |
@@ -22,20 +22,19 @@ Tiles: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastr
 
 BSEE publishes the geodatabase in NAD27 (EPSG:4267, Clarke 1866). This file is
 CRS84: `ogr2ogr -t_srs EPSG:4326` with PROJ 9.6.2, which moved every point by
-1 to 30 m (median 13 m). If
-you compare against another NAD27 BSEE file, reproject that one too rather than
-assuming the datum difference is noise - it is larger than the width of a
-platform.
+1 to 30 m (median 13 m). A
+comparison against another NAD27 BSEE file needs the same reprojection: the
+shift is larger than the width of a platform, not a rounding error to ignore.
 
 ## Quirks a query will hit
 
-- **5,797 of 7,317 rows are removed structures.** Filter
-  `status = 'standing'` for a map of what is in the water now. `status` is
+- 5,797 of 7,317 rows are removed structures. Filtering on
+  `status = 'standing'` gives a map of what is in the water now. `status` is
   derived from `removal_date` being null; BSEE publishes no status column.
-- **`authority_status` is the lease's status, not the structure's.** A
+- `authority_status` is the lease's status, not the structure's. A
   `TERMIN` lease can carry a standing platform.
-- **232 rows have no attributes beyond the mapping file's five
-  columns**, because BSEE's Platform Structures dump has no record for them.
+- 232 rows have no attributes beyond the mapping file's five
+  columns, because BSEE's Platform Structures dump has no record for them.
   Every column from `structure_type_code` onward is null for those rows.
 - `structure_name` is an owner's short label, not an identifier.
 - Coordinates are approximate and BSEE says they are "NOT an OFFICIAL record".
@@ -89,7 +88,7 @@ GROUP BY 1 HAVING count(*) > 4 ORDER BY structures DESC LIMIT 10;
 
 The newest standing structures in one OCS protraction area (Green Canyon, the
 deep-water area south of Louisiana). `area_code` is BSEE's own two-letter area
-code, so this is the cheap way to narrow by place when you do not have a
+code, so this is the cheap way to narrow by place without a
 bounding box:
 
 ```sql
@@ -101,10 +100,10 @@ ORDER BY install_year DESC LIMIT 10;
 
 ## Related collections
 
-- [`infrastructure/boem-gom-pipelines`](../boem-gom-pipelines/AGENTS.md) - the
+- [`infrastructure/boem-gom-pipelines`](../boem-gom-pipelines/AGENTS.md): the
   pipelines and umbilicals that connect these structures, from the same publisher
   and in the same NAD27 source datum.
-- [`infrastructure/boem-wind-lease-areas`](../boem-wind-lease-areas/AGENTS.md) -
+- [`infrastructure/boem-wind-lease-areas`](../boem-wind-lease-areas/AGENTS.md):
   BOEM's offshore wind leases, including the Gulf of Mexico lease areas.
 
 ## How this file was built

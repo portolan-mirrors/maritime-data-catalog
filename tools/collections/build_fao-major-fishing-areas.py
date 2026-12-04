@@ -258,7 +258,7 @@ STYLES = [
                     "the finer level draws on top."},
     {"file": "level.json", "default": False, "title": "Statistical level",
      "description": "Fill by FAO's `F_LEVEL` column, darkest for a major area and palest "
-                    "for a sub-unit. Use it to see how far FAO has subdivided each ocean: "
+                    "for a sub-unit. It shows how far FAO has subdivided each ocean: "
                     "Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly "
                     "stop at the major level."},
     {"file": "status.json", "default": False, "title": "Endorsed or draft",
@@ -365,19 +365,21 @@ def levels_table(f) -> str:
 
 def description(f) -> str:
     return (
-        f"The grid every capture-fishery statistic is reported against: FAO's Major Fishing "
-        f"Areas for Statistical Purposes as {f['n']:,} polygons, marine areas only, in "
-        f"five nested levels from the {f['level_counts']['MAJOR']} major areas down to "
-        f"{f['level_counts']['SUBUNIT']} sub-units. FAO's record calls the boundaries "
-        "\"arbitrary areas, the boundaries of which were determined in consultation with "
-        "international fishery agencies\", drawn so that they \"coincide with the areas of "
-        "competence of other fishery commissions when existing\" "
+        f"The grid every capture-fishery statistic is reported against: "
+        f"[FAO](https://www.fao.org/fishery/en/area)'s "
+        f"[Major Fishing Areas for Statistical Purposes]({RECORD}) as {f['n']:,} polygons, "
+        f"marine areas only, in five nested levels from the {f['level_counts']['MAJOR']} "
+        f"major areas down to {f['level_counts']['SUBUNIT']} sub-units. FAO's record calls "
+        "the boundaries \"arbitrary areas, the boundaries of which were determined in "
+        "consultation with international fishery agencies\", drawn so that they \"coincide "
+        "with the areas of competence of other fishery commissions when existing\" "
         f"([GeoNetwork record]({RECORD})). Built from the `{LAYER}` layer on the "
         f"[FAO Fisheries GeoServer WFS]({WFS}), the variant FAO erases at the coastline and "
-        "aligns to the UN Geospatial country boundaries. Use it to label a vessel position "
-        "with its FAO area code and name, and to compare a track against a reported catch "
-        f"or effort figure. The levels overlap by design, so one position matches up to five "
-        f"rows; the [agent guide](AGENTS.md) shows how to pick one. A companion "
+        "aligns to the UN Geospatial country boundaries. It supports labeling a vessel "
+        "position with its FAO area code and name, and comparing a track against a "
+        f"reported catch or effort figure. The levels overlap by design, so one position "
+        f"matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. "
+        "A companion "
         f"`{SUBDIV.name}` holds the same areas cut into parts of about {MAX_VERTICES} "
         "vertices for fast point-in-polygon joins. Inside Area 27, "
         f"[ICES statistical areas and rectangles]({ICES_README}) add the 0.5 by 1 degree "
@@ -395,7 +397,7 @@ def readme_body(f, tiles) -> str:
     return f"""
 {description(f)}
 
-Release: FAO edition **2026.1.0** (published 2008-02-15, last revised 2026-02-02, per the
+Release: FAO edition 2026.1.0 (published 2008-02-15, last revised 2026-02-02, per the
 [GeoNetwork record]({RECORD})). Layer `{LAYER}`, described by FAO as "FAO statistical areas
 (Marine) - Multipolygons / Erased by coastline (intermediate resolution - aligned with UN
 countries & territories)".
@@ -416,10 +418,10 @@ fifth level, `SUBUNIT`, which the handbook text does not mention.
 
 ## The levels overlap
 
-This is the quirk that decides every query. A row at one level covers the same water as its
-parent, so a point matches one row per level. A probe at 3.5 E, 54.5 N returns {probe}.
-Join on the level you want, or filter to `is_leaf` for the finest area that contains the
-point. The [agent guide](AGENTS.md) carries both recipes.
+A row at one level covers the same water as its parent, so a point matches one row per
+level: a probe at 3.5 E, 54.5 N returns {probe}. Filtering to a specific `area_level`, or to
+`is_leaf` for the finest area that contains the point, resolves the overlap. The
+[agent guide](AGENTS.md) carries both recipes.
 
 ## The 19 marine major areas
 
@@ -427,7 +429,7 @@ point. The [agent guide](AGENTS.md) carries both recipes.
 |---|---|---|
 {major}
 
-Only marine areas are here. FAO also publishes 8 major **inland** fishing areas (codes 01 to
+Only marine areas are here. FAO also publishes 8 major inland fishing areas (codes 01 to
 08) as the separate layer `fifao:FAO_AREAS_INLAND`, which this collection does not mirror.
 
 ## Quirks
@@ -522,8 +524,8 @@ vertices each)
 ## Quirks a query will hit
 
 - **The levels overlap.** A point matches up to one row per level
-  ({f['n']:,} rows for {f['level_counts']['MAJOR']} major areas). Always state the level you
-  want: `WHERE area_level = 'MAJOR'`, or `WHERE is_leaf`, or take `max(area_level_rank)`.
+  ({f['n']:,} rows for {f['level_counts']['MAJOR']} major areas). Each query needs an
+  explicit level: `WHERE area_level = 'MAJOR'`, `WHERE is_leaf`, or `max(area_level_rank)`.
 - {f['status_counts'].get('draft', 0)} rows have `status = 'draft'` and are not endorsed by
   CWP. Add `AND status = 'endorsed'` when the result feeds a statistic.
 - `name_en` is null on {f['name_null']:,} rows. Use `coalesce(name_en, fao_code)` for a label.
@@ -546,8 +548,8 @@ GROUP BY ALL
 ORDER BY min(area_level_rank), status;
 ```
 
-Label sample vessel positions with their FAO major area. This is the join the collection
-exists for. `WHERE area_level = 'MAJOR'` keeps it to one row per position:
+Label sample vessel positions with their FAO major area, the main join this collection
+supports. `WHERE area_level = 'MAJOR'` keeps it to one row per position:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -700,10 +702,10 @@ def columns(f) -> list[dict]:
          "88), so there is no Southern or Antarctic value."},
         {"name": "subocean", "type": "string", "description":
          f"Source column `SUBOCEAN`. {cat} defines it only as \"Subocean\" and lists no "
-         f"values, so **the meaning is not published**. Held as text; the values that occur "
+         f"values, so the meaning is not published. Held as text; the values that occur "
          f"are {subocean_values}. Each major area carries exactly one value, and each value "
-         "sits inside one `ocean`. Read `subocean_label` to see what each one groups, and do "
-         "not build logic on an assumed meaning."},
+         "sits inside one `ocean`. `subocean_label` shows what each value groups; logic "
+         "should not assume a meaning for this column."},
         {"name": "subocean_label", "type": "string", "description":
          "Derived by this catalog, not published by FAO. `ocean`, then the `subocean` value, "
          "then the major-area codes that carry it, for example `Atlantic 2 (areas 21, 27)`. "
@@ -717,7 +719,7 @@ def columns(f) -> list[dict]:
         {"name": "subarea_code", "type": "string", "description":
          f"Source column `F_SUBAREA`, defined by {cat} as \"Subarea code\", for example "
          f"`27.4`. Null on the {f['level_counts']['MAJOR']} major-area rows, which have no "
-         "subarea. Use it instead of parsing `fao_code`."},
+         "subarea. Preferred over parsing `fao_code`."},
         {"name": "division_code", "type": "string", "description":
          f"Source column `F_DIVISION`, defined by {cat} as \"Division code\", for example "
          "`27.4.b`. Null on rows above division level."},

@@ -2,7 +2,7 @@
 
 Points, one per charted wreck or obstruction per ENC usage band (72,445 rows,
 72,445 with geometry, all tiled). GeoParquet 2.0, WKB point in OGC:CRS84, a `bbox`
-covering column, Hilbert-sorted, zstd. US Government work, public domain; **not for navigation**.
+covering column, Hilbert-sorted, zstd. US Government work, public domain; not for navigation.
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-wrecks-obstructions/noaa-wrecks-obstructions.parquet`
 
@@ -19,13 +19,13 @@ Do not treat `objectid` as persistent across releases.
 
 ## Quirks a query will hit
 
-- **One physical wreck can be several rows.** Usage bands are scale ranges, so the same feature is
+- One physical wreck can be several rows. Usage bands are scale ranges, so the same feature is
   charted in more than one band. 60,757 distinct rounded positions carry the
   72,445 rows; 7,101 of them appear in more than one band. Deduplicate before
   counting wrecks (recipe below).
 - `cat_wreck` and `cat_obstruction` arrive truncated by the service (30 and 25 characters).
   Use `cat_wreck_desc` / `cat_obstruction_desc`.
-- `quality_of_sounding` and `technique_of_sounding` are comma-separated **numeric** S-57 codes;
+- `quality_of_sounding` and `technique_of_sounding` are comma-separated numeric S-57 codes;
   `*_desc` carries the decoded, `; `-joined meanings.
 - No positional-quality column: the S-57 `QUAPOS` attribute is not exposed by these layers.
 - `source_date` is an S-57 date string (`YYYYMMDD` or `YYYYMM`), not a date. Use `source_year`.
@@ -35,9 +35,9 @@ Do not treat `objectid` as persistent across releases.
 
 ## Recipes (run against this release)
 
-Vessel points near a charted wreck or obstruction — the hazard flag this collection exists for.
+Vessel points near a charted wreck or obstruction are the hazard flag this collection exists for.
 A point layer needs a buffer, so this one takes everything within 2 km. Note the argument order:
-`ST_DWithin_Spheroid` and `ST_Distance_Sphere` read coordinates as **(latitude, longitude)**, so
+`ST_DWithin_Spheroid` and `ST_Distance_Sphere` read coordinates as (latitude, longitude), so
 the AIS point is built `ST_Point(lat, lon)` and the published geometry is flipped.
 
 ```sql
@@ -103,7 +103,7 @@ GROUP BY 1, 2 ORDER BY 2;
   structures, the other reason a track diverts.
 - `maritime-security/marinecadastre-danger-zones-restricted-areas`: US military danger zones.
 - `ports/marinecadastre-anchorage-areas`: anchorage grounds, where wrecks matter most.
-- `derived/offshore-structures`: the planned union of the structure layers.
+- `infrastructure/offshore-structures`: the planned union of the structure layers.
 
 ## How this file was built
 

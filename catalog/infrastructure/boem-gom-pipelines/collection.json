@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/boem-gom-pipelines",
   "title": "Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)",
-  "description": "15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) `Pipelines` geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). **Current and historic**: two thirds of the file is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. **Gulf of Mexico only**; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately and they are not here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data \"is not to be used for navigational purposes\". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.",
+  "description": "15,592 pipeline, flowline, umbilical and cable segments on the federal Outer Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center](https://www.data.boem.gov/Main/Mapping.aspx) [`Pipelines`](https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip) geodatabase: 78,026 km drawn in all, of which the 2,938 segments BSEE records as active account for 29,032 km. Each row carries BSEE's segment number and right-of-way number, its status, the product it carries, its nominal diameter and its operator, each coded column decoded from the code lists in [BSEE's own FGDC metadata](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html). The file holds current and historic segments alike: two thirds of it is abandoned, removed or out of service, so filter on `status_code` before using it as an obstruction layer. It covers the Gulf of Mexico only; BOEM publishes [Pacific OCS pipelines](https://www.data.boem.gov/Main/PacificPipeline.aspx) separately, and those segments are not included here. A companion [endpoints file](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet) carries both ends of every segment as points with the segment's attributes, which is what every style in this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the data \"is not to be used for navigational purposes\". US Government work, no proprietary rights. See the [agent guide](AGENTS.md) for the join keys, the product grouping and a tested vessel-position recipe.",
   "license": "other",
   "keywords": [
     "pipelines",
@@ -65,7 +65,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:53:56Z",
+  "updated": "2026-12-04T21:57:31Z",
   "assets": {
     "data": {
       "href": "./boem-gom-pipelines.parquet",

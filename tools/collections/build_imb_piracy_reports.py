@@ -28,7 +28,7 @@ def main() -> int:
         description=(
             "**No data is mirrored here.** This collection is a metadata-only "
             "pointer to the [IMB Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/), "
-            "run by the ICC International Maritime Bureau since 1992 as a "
+            "run by the [ICC International Maritime Bureau](https://icc-ccs.org/) since 1992 as a "
             "24-hour, free reporting point for ship masters and a "
             "[live piracy map](https://icc-ccs.org/map/) of attempted, "
             "boarded, fired-upon, hijacked and suspicious-vessel incidents "
@@ -66,10 +66,11 @@ def main() -> int:
     )
     body = f"""## What this is
 
-A pointer, not a mirror. The [ICC International Maritime Bureau (IMB) Piracy
-Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/), based
-in Kuala Lumpur with an office in London, has operated a 24-hour, free
-piracy and armed-robbery reporting service for ship masters since 1992. Its
+This collection points to the [ICC International Maritime Bureau (IMB)
+Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/)
+and mirrors none of its data. The Centre, based in Kuala Lumpur with an
+office in London, has operated a 24-hour, free piracy and armed-robbery
+reporting service for ship masters since 1992. Its
 [live piracy map](https://icc-ccs.org/map/) plots attempted attacks,
 boarded vessels, vessels fired upon, hijackings and suspicious-vessel
 sightings for the current year, with archived maps for prior years, and the
@@ -86,7 +87,7 @@ reuse of incident records was found on the site, and there is no public API
 or structured download. The terms do permit linking to the ICC CCS website
 without prior written consent, which is what this collection does.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record, a link to the live map, and a link to
 the Piracy Reporting Centre's own page. No GeoParquet, no PMTiles, no
@@ -126,9 +127,9 @@ join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset. To see current incidents, open the
-[live piracy map](https://icc-ccs.org/map/) directly, or request a report
+This collection cannot be queried with DuckDB or any other tool: there is no
+`data` asset. Current incidents are on the
+[live piracy map](https://icc-ccs.org/map/), and reports can be requested
 from the [Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/).
 
 ## Schema & field notes
@@ -149,10 +150,10 @@ collection is built.
 
 ## Related collections
 
-- [maritime-security/nga-asam]({rel('nga-asam')}) — public-domain NGA
-  Anti-Shipping Activity Messages; the catalog's actual joinable piracy and
+- [maritime-security/nga-asam]({rel('nga-asam')}): public-domain NGA
+  Anti-Shipping Activity Messages, the catalog's actual joinable piracy and
   maritime-crime point layer.
-- [maritime-security/recaap-incidents]({rel('recaap-incidents')}) — the
+- [maritime-security/recaap-incidents]({rel('recaap-incidents')}): the
   regional (Asia) counterpart to this global pointer, also link-only.
 """
     (mc.catalog_dir(CID) / "AGENTS.md").write_text(agents)

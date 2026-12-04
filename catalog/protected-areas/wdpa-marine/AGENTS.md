@@ -9,10 +9,10 @@ redistribution. There is no GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset. To use WDPA, request it directly from
-[Protected Planet](https://www.protectedplanet.net/en/thematic-areas/wdpa)
-under UNEP-WCMC's own terms.
+This collection cannot be queried with DuckDB or any other tool: there is
+no `data` asset. WDPA data must be requested directly from [Protected
+Planet](https://www.protectedplanet.net/en/thematic-areas/wdpa) under
+UNEP-WCMC's own terms.
 
 ## Schema & field notes
 
@@ -21,8 +21,8 @@ None. `table:columns` is empty in `collection.json`.
 ## Data quality & usage notes
 
 A derived "inside an MPA" flag built from a WDPA download is a Derivative
-Work under UNEP-WCMC's terms and needs their written permission — do not
-build one from a personal WDPA download and publish it from this catalog.
+Work under UNEP-WCMC's terms and needs their written permission. Publishing
+one from a personal WDPA download would violate those terms.
 
 ## Example queries
 
@@ -33,9 +33,9 @@ once that collection is built.
 
 ## Related collections
 
-- [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) —
+- [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json):
   open (CC BY 4.0, pending confirmation) MPA polygons with protection level
-  and fishing regulation; the catalog's actual joinable MPA layer.
-- [MPAtlas](https://www.marine-conservation.org/mpatlas/) — a second
+  and fishing regulation, the catalog's joinable MPA layer.
+- [MPAtlas](https://www.marine-conservation.org/mpatlas/): a second
   non-commercial, non-redistributable MPA database, named for its
   protection-level assessments.

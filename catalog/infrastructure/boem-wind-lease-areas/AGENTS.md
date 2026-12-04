@@ -15,7 +15,7 @@ Tiles: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastr
 | Column | Use |
 |---|---|
 | `lease_area_id` | Unique row key, derived here (`lease_number` + lease type + an ordinal). |
-| `lease_number` | BOEM's lease number. **Not unique**: 52 rows carry 45 numbers, because easements share the lease's number. Join to BOEM's lease documents and to its block-level [Wind Leases service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer) on it. |
+| `lease_number` | BOEM's lease number. Not unique: 52 rows carry 45 numbers, because easements share the lease's number. Join to BOEM's lease documents and to its block-level [Wind Leases service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer) on it. |
 | `protraction_number` | Official Protraction Diagram, for joining to BOEM lease-block data. |
 | `objectid` | The live service's row number. Traceability only: ArcGIS renumbers it on republish. |
 | `sovereign_iso3` | `USA` throughout, so this collection joins to the rest of the catalog on the same column name. |
@@ -27,28 +27,28 @@ point-in-polygon join over many positions: the main file holds
 207,497 vertices, 197,057 of them in one export-cable
 easement, so a probe against it reads that whole geometry. The subdivided parts
 hold at most 256 vertices each. Group by `lease_area_id` afterwards;
-`area_km2` in the subdivided file is the **parent's** area, so summing it over
+`area_km2` in the subdivided file is the parent's area, so summing it over
 parts multiplies it.
 
 ## Quirks a query will hit
 
-- **`lease_number` is not a row key.** A lease and its easement share it.
-- **Easements are not leases.** `lease_type = 'Easement'` rows are export-cable
+- `lease_number` is not a row key. A lease and its easement share it.
+- Easements are not leases. `lease_type = 'Easement'` rows are export-cable
   corridors: long thin polygons running shoreward. Filter them out for a
   "how much sea is leased" answer, keep them for "is this vessel over a cable
   corridor".
-- **BOEM's text columns are untidy and are reproduced as published**: two
+- BOEM's text columns are untidy and are reproduced as published: two
   misspelled state labels, `TDB` for `TBD` in `project_easement`, the literal
   `n/a - constructed` in `fast41_url`, trailing line breaks in `company`
-  (stripped here). Use `state_code` when you need to group by state.
-- **`acres` is null on 5 rows** and disagrees with the geometry
+  (stripped here). Group by `state_code` for state-level totals.
+- `acres` is null on 5 rows and disagrees with the geometry
   on others; `area_km2` is derived from the geometry and is always present.
-- **No status column.** BOEM publishes no "constructed / under construction /
+- No status column: BOEM publishes no "constructed / under construction /
   planned" flag here. `fast41_url` sometimes carries `n/a - constructed`, which
   is the only hint in the data, and the proposed and installed turbine, cable and
   substation layers on the [GIS data page](https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data) are where build status
   actually lives.
-- **Planning areas are not here**, deliberately; see the README.
+- Planning areas are not included here, deliberately; see the README.
 
 ## State normalisation
 

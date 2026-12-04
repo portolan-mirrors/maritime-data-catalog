@@ -150,15 +150,15 @@ def description(f) -> str:
         "This is the zone with the strongest legal consequences for a vessel: inside it the "
         "coastal state exercises sovereignty, subject to the right of innocent passage, so a "
         "position here is under national law in a way that a position in the "
-        "[EEZ](../marineregions-eez/README.md) is not. The zones nest — "
-        f"{mr.EEZ_DEVIATION} — so a position matching this collection also matches the EEZ and, "
+        "[EEZ](../marineregions-eez/README.md) is not. The zones nest ("
+        f"{mr.EEZ_DEVIATION}), so a position matching this collection also matches the EEZ and, "
         "where there is one, the [contiguous zone](../marineregions-contiguous-zone-24nm/README.md), "
         "[internal waters](../marineregions-internal-waters/README.md) or "
         "[archipelagic waters](../marineregions-archipelagic-waters/README.md) polygon. Label from "
         f"the innermost match outwards ({mr.PRECEDENCE}).\n\n"
-        f"{f['vertex_sum']:,} vertices in all and {f['vertex_max']:,} in the heaviest row — a "
+        f"{f['vertex_sum']:,} vertices in all and {f['vertex_max']:,} in the heaviest row. A "
         "12 NM belt traced around fjords, reefs and archipelagos is far more detailed than its "
-        f"area suggests — so a `-subdivided` companion of {f['sub']['pieces']:,} pieces is built "
+        f"area suggests, so a `-subdivided` companion of {f['sub']['pieces']:,} pieces is built "
         "beside the full-resolution file for point-in-polygon work. Join keys, caveats and tested "
         f"DuckDB recipes are in the [agent guide](AGENTS.md). {mr.TERMS_WORDS}"
     )
@@ -230,21 +230,21 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **It nests inside the EEZ polygon.** See above; this is the single most common mistake
-  a reader makes with this family.
-- **A 12 NM belt is not 12 NM wide everywhere.** Where neighbours are closer than 24 NM
+- It nests inside the EEZ polygon. See above; this is the most common mistake a reader
+  makes with this family.
+- A 12 NM belt is not 12 NM wide everywhere. Where neighbours are closer than 24 NM
   apart the belts are cut at the median line or the treaty line; where a state claims
   straight baselines the belt starts from those, not from the coast. The
   [methodology]({mr.METHODOLOGY}) explains both.
-- **Width claims differ from the model.** VLIZ draws 12 NM for every coastal state. A
+- Width claims differ from the model. VLIZ draws 12 NM for every coastal state. A
   handful of states claim a different breadth in national law; this layer does not record
   that, and VLIZ states the data "has no legal value whatsoever".
-- **{f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.**
+- {f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.
   `ST_MakeValid` repaired each one and the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — {f['parts']:,} polygon parts, of
+- Geometry is split at the antimeridian already: {f['parts']:,} polygon parts, of
   which {f['straddling']} straddle it. This catalog reads VLIZ's standard -180..180
   variant, never the `_0_360` one.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by {f['area_agreement']}.
 - **Not for navigation or for law.** VLIZ: {mr.TERMS_WORDS}
 
@@ -279,17 +279,17 @@ zstd. CC BY 4.0: attribute VLIZ.
 
 ## Quirks a query will hit
 
-- **This polygon is also inside the EEZ polygon.** {mr.EEZ_DEVIATION} Resolve with the
+- This polygon is also inside the EEZ polygon. {mr.EEZ_DEVIATION} Resolve with the
   precedence {mr.PRECEDENCE} across the sibling collections.
-- **Use the subdivided companion for point-in-polygon joins.** The full file holds
+- Use the subdivided companion for point-in-polygon joins. The full file holds
   {f['vertex_sum']:,} vertices and up to {f['vertex_max']:,} in one row;
   `{SUBDIV.name}` holds {f['sub']['pieces']:,} pieces of at most
   {f['sub']['max_vertices_requested']} vertices carrying the same keys. The companion
   repeats a belt's keys once per piece, so `DISTINCT` or `GROUP BY` after joining.
-- **`pol_type` is constant** (`{f['pol_types'][0][0]}`). Do not build a filter on it.
-- **`sovereign_group` is for legends only** — {f['group_n']} sovereigns plus `Other`.
+- `pol_type` is constant (`{f['pol_types'][0][0]}`). It does not need a filter.
+- `sovereign_group` is for legends only: {f['group_n']} sovereigns plus `Other`.
   Analyse on `sovereign1` or `sovereign_iso3`.
-- **No overlapping claims in this layer**, unlike the EEZ layer, so one position normally
+- No overlapping claims in this layer, unlike the EEZ layer, so one position normally
   yields one row. Adjacent belts do share boundary lines, so a position exactly on a
   boundary can match two.
 

@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-Who claims which water, and what the sea is divided into: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, MARPOL emission control areas, named seas and the regional sea convention areas. This is the first join a vessel position asks for. Most of it comes from [VLIZ Marine Regions](https://www.marineregions.org/), which compiles the national claims; the boundaries are a compilation, not a legal determination, and each collection says so. Licenses here are open, with one exception: the IHO sea areas are non-commercial, so they are carried as a `link-only` pointer and the open sea naming comes from the EEZ-IHO intersect and the Natural Earth marine polygons instead.
+Maritime jurisdiction and named sea areas: exclusive economic zones, territorial seas, contiguous zones, internal and archipelagic waters, the high seas, extended continental shelf submissions, MARPOL emission control areas, named seas and regional sea convention areas. These polygons answer the first question asked of a vessel position: which zone is it in. Most collections are compiled by [Marine Regions](https://www.marineregions.org/) at the Flanders Marine Institute (VLIZ), which assembles the national claims from treaties and national legislation (see its [methodology](https://www.marineregions.org/eezmethodology.php)); the boundaries are a compilation, not a legal determination, and each collection states this. Licenses are open with one exception: the IHO sea areas carry non-commercial terms and are a `link-only` collection, so open sea naming comes from the EEZ-IHO intersect and the Natural Earth marine polygons.
 
 ## Collections
 
@@ -26,8 +26,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -56,12 +56,12 @@ producer's own download page, and a link to the open alternative in this catalog
 ## The other groups
 
 - [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
-- [Offshore infrastructure](../infrastructure/README.md), 10 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Offshore infrastructure](../infrastructure/README.md), 11 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

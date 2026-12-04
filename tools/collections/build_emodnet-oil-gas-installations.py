@@ -417,17 +417,17 @@ depth. Distance to coast runs from {f['dist'][0]:,.0f} m to {f['dist'][1]:,.1f} 
 
 ## Quirks and unfit uses
 
-- **`water_depth_m` = 0 means "not stated".** {f['depth'][0]:,} rows carry it. Filter
-  `water_depth_m > 0` before you average or band it.
-- **Not a navigation product.** These are harmonized regulator extracts of varying vintage, not a
-  survey. Do not use them for safety-zone or anti-collision work. Read the national notices to
-  mariners for that.
-- **One vintage for the whole layer.** The dataset was revised on 2024-02-16 and EMODnet refreshes
+- `water_depth_m` = 0 means "not stated". {f['depth'][0]:,} rows carry it. Filter
+  `water_depth_m > 0` before averaging or banding it.
+- This is not a navigation product. These are harmonized regulator extracts of varying vintage,
+  not a survey. They are not suited to safety-zone or anti-collision work; the national notices to
+  mariners cover that.
+- The layer is one vintage. The dataset was revised on 2024-02-16 and EMODnet refreshes
   it about once a year, so a recently installed platform may be missing and a recently removed one
   may still be present.
-- **Mixed vocabularies.** `category`, `function`, `current_status` and `operator` keep each national
-  source's own words. Group them before you count.
-- **No stable id.** `installation_id` is the WFS feature id of this release.
+- Vocabularies are mixed. `category`, `function`, `current_status` and `operator` keep each
+  national source's own words. Group them before counting.
+- There is no stable id. `installation_id` is the WFS feature id of this release.
 - A handful of rows share a `name`, and `platform_id` is null on {f['n'] - fill[0]:,} rows.
 
 ## Fixing the data
@@ -568,9 +568,7 @@ def main() -> int:
     ap.add_argument("--skip-tiles", action="store_true")
     ARGS = ap.parse_args()
     build_parquet()
-    tiles = (build_tiles() if not ARGS.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_features": 0,
-                   "zmax_features": 0})
+    tiles = mc.tile_stats(PMTILES, build_tiles, ARGS.skip_tiles)
     f = facts()
     write_styles(f)
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS]

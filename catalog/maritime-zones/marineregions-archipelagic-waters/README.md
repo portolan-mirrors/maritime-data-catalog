@@ -51,7 +51,7 @@ geometry, all tiled; `mrgid` is unique and never null. The WFS reported `numberM
 23 for layer `MarineRegions:eez_archipelagic_waters` and 23 features
 were read, so nothing was dropped.
 
-VLIZ's definition:
+[VLIZ](https://www.marineregions.org/)'s definition:
 
 > “The area of the seas enclosed between the landward side of the Archipelagic baselines and the seaward side of the normal baselines (coastline).”
 
@@ -63,8 +63,8 @@ and the layer abstract:
 themselves are in the
 [boundary collection](../marineregions-eez-boundaries/README.md) under
 `line_type = 'Archipelagic baseline'`, defined by VLIZ as baselines "established by a
-state, sourced from the United Nations' DOALOS repository (see UNCLOS part IV,
-article 47)".
+state, sourced from the United Nations' [DOALOS](https://www.un.org/depts/los/index.htm)
+repository (see UNCLOS part IV, article 47)".
 
 ## Every row in the collection
 
@@ -113,7 +113,7 @@ collections as exclusive. The lines between the polygons are
 [derived/maritime-zones-lookup](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md)
 is the flat precedence-resolved table this catalog will build from all six.
 
-`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside — populated on
+`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside, populated on
 23 of 23 rows.
 
 ## Coverage
@@ -139,11 +139,11 @@ archipelagic baselines does not appear, and should not.
   [internal waters](../marineregions-internal-waters/README.md) can also overlap, since a
   state may declare both; take the innermost match.
 - **Passage rights differ from internal waters.** Archipelagic sea lanes passage applies
-  here; it does not in internal waters. The geometry cannot tell you which lanes: no
-  open global archipelagic-sea-lane layer is in this catalog.
+  here; it does not in internal waters. The geometry does not identify which lanes apply:
+  no open global archipelagic-sea-lane layer is in this catalog.
 - **0 of 23 source rows are not valid geometry** (and
   `ST_MakeValid` repaired any that were).
-- **Geometry is split at the antimeridian already** — 557 polygon parts, of
+- **Geometry is split at the antimeridian already**, with 557 polygon parts, of
   which 0 straddle it; Fiji and Kiribati are the rows that need it.
 - **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
   same geometry differs by 0.019% on the median row and 0.1% at the 90th percentile, with a worst row at 0.1%.

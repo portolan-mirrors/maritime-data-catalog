@@ -125,11 +125,11 @@
     },
     {
       "id": "offshore-structures",
-      "group": "derived",
+      "group": "infrastructure",
       "built": true,
       "tier": 2,
       "license_class": "open",
-      "join_role": "what fixed structure is this vessel next to - crew-transfer and wind-farm service-vessel attribution, and the input to the dist_to_platform_km band of derived/distance-fields",
+      "join_role": "what fixed structure is this vessel next to - crew-transfer and wind-farm service-vessel attribution, and the input to the dist_to_platform_km band of coast-bathymetry/distance-fields",
       "geometry": "point",
       "source_cache": "",
       "source_name": "Offshore structures, deduplicated across sources (derived here)",
@@ -139,7 +139,7 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_note": "`open` because the two truly global sources are deliberately EXCLUDED: infrastructure/osm-offshore-platforms (ODbL) and infrastructure/gfw-fixed-infrastructure (CC BY-NC). Note a possible future `-global` variant at share-alike or noncommercial rather than quietly mixing them in.",
       "attribution": "Derived by the Portolan maritime-data-catalog from BOEM/BSEE, EMODnet Human Activities and NOAA sources; see the inputs table in the collection README.",
-      "citation": "Portolan maritime-data-catalog. derived/offshore-structures. Built from the collections listed in its inputs field; cite those producers as well.",
+      "citation": "Portolan maritime-data-catalog. infrastructure/offshore-structures. Built from the collections listed in its inputs field; cite those producers as well.",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 7",
       "changes_note": "Changes from the sources: the four input schemas are normalized onto one (structure_kind, status_class, install_year, water_depth_m, country_iso3, coverage_region), every row keeps source_collection and source_id, rows within 150 m of a higher-priority row from another input are flagged in duplicate_of rather than dropped, and EMODnet wind-farm outlines are carried as a representative interior point with the outlines in a companion asset. No value is invented: a column a producer does not publish is null, and the README says why. Columns marked *Derived.* are computed here.",
@@ -156,7 +156,7 @@
         "infrastructure/noaa-wrecks-obstructions": "read from the live ENC Direct service on 2026-12-03"
       },
       "derived_at": "2026-12-03",
-      "notes": "BUILT 2026-12-03 by tools/collections/build_offshore-structures.py: 82,610 rows (7,317 BOEM platforms, 1,617 EMODnet oil and gas, 1,231 EMODnet wind farms, 72,445 NOAA wrecks and obstructions), of which 84 NOAA rows are flagged as duplicates of BOEM platforms at 0.4-127.1 m, leaving 82,526 distinct structures. The schema came out as designed plus status_class, the documented normalization of the four status vocabularies; structure_kind carries no wind_turbine rows because no open input publishes turbine-level geometry. 3.2 MB GeoParquet, 0.9 MB wind-farm-outline companion, 16.6 MB PMTiles. Still the first dependency of derived/distance-fields and derived/sensitive-areas, which should read it instead of its four sources. Dedup rule, which is the documented value of the collection: candidate pairs across a priority boundary only (BOEM > EMODnet > NOAA), a 0.01 degree cell and 200 m EPSG:6933 ST_DWithin prefilter, then an exact ST_Distance_Sphere test at 150 m; the loser keeps every attribute and records the winner in duplicate_of, so the default query filter is duplicate_of IS NULL. COVERAGE is US + Europe + Gulf of Mexico; coverage_region is on every row so silence is not read as absence.",
+      "notes": "BUILT 2026-12-03 by tools/collections/build_offshore-structures.py: 82,610 rows (7,317 BOEM platforms, 1,617 EMODnet oil and gas, 1,231 EMODnet wind farms, 72,445 NOAA wrecks and obstructions), of which 84 NOAA rows are flagged as duplicates of BOEM platforms at 0.4-127.1 m, leaving 82,526 distinct structures. The schema came out as designed plus status_class, the documented normalization of the four status vocabularies; structure_kind carries no wind_turbine rows because no open input publishes turbine-level geometry. 3.2 MB GeoParquet, 0.9 MB wind-farm-outline companion, 16.6 MB PMTiles. Still the first dependency of coast-bathymetry/distance-fields and derived/sensitive-areas, which should read it instead of its four sources. Dedup rule, which is the documented value of the collection: candidate pairs across a priority boundary only (BOEM > EMODnet > NOAA), a 0.01 degree cell and 200 m EPSG:6933 ST_DWithin prefilter, then an exact ST_Distance_Sphere test at 150 m; the loser keeps every attribute and records the winner in duplicate_of, so the default query filter is duplicate_of IS NULL. COVERAGE is US + Europe + Gulf of Mexico; coverage_region is on every row so silence is not read as absence.",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
@@ -210,7 +210,7 @@
     },
     {
       "id": "depth-bands",
-      "group": "derived",
+      "group": "coast-bathymetry",
       "built": true,
       "tier": 2,
       "license_class": "open",
@@ -224,7 +224,7 @@
       "license_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
       "license_note": "Single input, coast-bathymetry/gebco-2025-grid, whose own terms are not fully reconciled (public domain on gebco.net versus licence-with-attribution elsewhere). Resolve that question on the input before publishing this collection, and carry the GEBCO citation either way.",
       "attribution": "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025).",
-      "citation": "Portolan maritime-data-catalog. derived/depth-bands. Built from coast-bathymetry/gebco-2025-grid; cite GEBCO Compilation Group (2025) as well.",
+      "citation": "Portolan maritime-data-catalog. coast-bathymetry/depth-bands. Built from coast-bathymetry/gebco-2025-grid; cite GEBCO Compilation Group (2025) as well.",
       "release": "rebuilt per GEBCO release; carries derived_at and gebco_version",
       "design": "docs/research/derived-collections.md section 2",
       "inputs": [
@@ -251,7 +251,7 @@
     },
     {
       "id": "distance-fields",
-      "group": "derived",
+      "group": "coast-bathymetry",
       "built": true,
       "tier": 2,
       "license_class": "open",
@@ -265,7 +265,7 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_note": "`open` by deliberate exclusion: coast-bathymetry/osm-water-polygons (ODbL, for the coastline) and the dropped GFW distance-from-port layer (CC BY-NC) are kept out. One input, maritime-zones/marineregions-eez-boundaries, is `maritime:data_held` (VLIZ asks that its geometry not be rehosted; see docs/HANDOFF.md open decision 1). This builder uses it only to compute a distance value, not to republish the boundary lines, so the open class stands; see the collection README, 'Inputs and licenses', for the full reasoning.",
       "attribution": "Derived by the Portolan maritime-data-catalog from NASA OBPG, GEBCO, BOEM, EMODnet, NOAA and VLIZ Marine Regions sources; see the inputs table in the collection README.",
-      "citation": "Portolan maritime-data-catalog. derived/distance-fields. Built from the collections listed in its inputs field; cite those producers as well.",
+      "citation": "Portolan maritime-data-catalog. coast-bathymetry/distance-fields. Built from the collections listed in its inputs field; cite those producers as well.",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 3",
       "inputs": [
@@ -278,7 +278,7 @@
         "marineregions-eez-boundaries"
       ],
       "changes_note": "Changes from the source: this collection is not a format conversion of one input. It is a built product: six Int16 bands on one 0.02 degree global grid, each computed by gdalwarp resampling (dist_to_shore_km, depth_m) or by gdal_rasterize plus gdal_proximity.py in EPSG:6933 (dist_to_structure_km, dist_to_charted_cable_km, dist_to_eez_boundary_km), combined into one Cloud-Optimized GeoTIFF. See AGENTS.md for the exact build steps and the sampling recipe.",
-      "notes": "BUILT 2026-12-04. Six bands shipped: dist_to_shore_km (resampled, not recomputed, from coast-bathymetry/nasa-dist2coast), dist_to_structure_km (from derived/offshore-structures, duplicate_of IS NULL), dist_to_charted_cable_km (union of infrastructure/noaa-submarine-cables-us, infrastructure/emodnet-telecom-cables, infrastructure/emodnet-power-cables), dist_to_eez_boundary_km (from maritime-zones/marineregions-eez-boundaries), depth_m (resampled from coast-bathymetry/gebco-2025-grid), has_structure_coverage (a Byte-valued gate, 1 on 12.8% of the grid: US, European seas and the Gulf of Mexico, where the structure and cable bands have a source at all). PORT BANDS OMITTED: dist_to_port_km and dist_to_large_port_km, both specified by docs/research/derived-collections.md section 3 and both dependent on ports/nga-world-port-index, are NOT built. msi.nga.mil returns HTTP 503 on every endpoint, site-wide (checked 2026-12-03 and re-checked 2026-12-04 at build time; still 503 both times). The two port bands are reserved as bands 7 and 8: a later build appends them rather than inserting them, so a reader who already addresses band 1 or band 6 by number sees the same band at the same number after they land. COG is 591,623,348 bytes, 18,000x9,000 pixels, 6 bands, DEFLATE-compressed, 512x512 tiles, 5 overview levels. An earlier build of has_structure_coverage used a convex hull per source region; one row in derived/offshore-structures is charted at roughly (-64.1, -64.8) in the Southern Ocean (a NOAA ENC data error, not a US structure), and a convex hull that includes it stretched from the Aleutians to Antarctica and failed to reproject to EPSG:6933. has_structure_coverage is now computed by thresholding the two proximity rasters directly (1 within 300 km of either, 0 otherwise), which is immune to a single bad input point. Also found, and worked around rather than root-caused: gdal_calc.py's maximum() (and even a plain OR) silently returned its Byte nodata fill value (255) on every pixel of this grid's full 18,000x9,000 size in this environment, while the identical calc on a small test raster was correct. The cable band is built instead by exporting all three cable collections as one combined GeoJSON (one DuckDB UNION ALL) and rasterizing once, which sidesteps the bug and was checked against a numpy ground truth before shipping. See tools/collections/build_distance-fields.py and the collection AGENTS.md for both writeups. AGENTS.md already sanctions distance rasters in `derived`. This is ONE multi-band COG, not six collections: the bands share a grid, a build step and a sampling call, so splitting them would multiply the metadata for no reader benefit. Build: rasterize or warp each input, gdal_proximity.py -distunits GEO in EPSG:6933 (proximity in an EQUAL-AREA CRS, never in degrees) for the three proximity bands, warp everything to EPSG:4326 at 0.02 degree (18000x9000), scale distances to Int16 decikilometres with a nodata value, combine into one COG with DEFLATE and overviews. 0.02 degree is chosen over 0.01 to halve the footprint: dist2coast's own stated uncertainty is already about 1 km, so finer would be false precision. STRUCTURE AND CABLE BANDS ARE REGIONAL ONLY (US + Europe + Gulf of Mexico): has_structure_coverage ships so a reader cannot mistake 'no structures within 300 km' for 'unsurveyed'. dist_to_eez_boundary_km is also the honest replacement for a rejected eez-disputes collection: 'near a contested line' becomes a number.",
+      "notes": "BUILT 2026-12-04. Six bands shipped: dist_to_shore_km (resampled, not recomputed, from coast-bathymetry/nasa-dist2coast), dist_to_structure_km (from infrastructure/offshore-structures, duplicate_of IS NULL), dist_to_charted_cable_km (union of infrastructure/noaa-submarine-cables-us, infrastructure/emodnet-telecom-cables, infrastructure/emodnet-power-cables), dist_to_eez_boundary_km (from maritime-zones/marineregions-eez-boundaries), depth_m (resampled from coast-bathymetry/gebco-2025-grid), has_structure_coverage (a Byte-valued gate, 1 on 12.8% of the grid: US, European seas and the Gulf of Mexico, where the structure and cable bands have a source at all). PORT BANDS OMITTED: dist_to_port_km and dist_to_large_port_km, both specified by docs/research/derived-collections.md section 3 and both dependent on ports/nga-world-port-index, are NOT built. msi.nga.mil returns HTTP 503 on every endpoint, site-wide (checked 2026-12-03 and re-checked 2026-12-04 at build time; still 503 both times). The two port bands are reserved as bands 7 and 8: a later build appends them rather than inserting them, so a reader who already addresses band 1 or band 6 by number sees the same band at the same number after they land. COG is 591,623,348 bytes, 18,000x9,000 pixels, 6 bands, DEFLATE-compressed, 512x512 tiles, 5 overview levels. An earlier build of has_structure_coverage used a convex hull per source region; one row in infrastructure/offshore-structures is charted at roughly (-64.1, -64.8) in the Southern Ocean (a NOAA ENC data error, not a US structure), and a convex hull that includes it stretched from the Aleutians to Antarctica and failed to reproject to EPSG:6933. has_structure_coverage is now computed by thresholding the two proximity rasters directly (1 within 300 km of either, 0 otherwise), which is immune to a single bad input point. Also found, and worked around rather than root-caused: gdal_calc.py's maximum() (and even a plain OR) silently returned its Byte nodata fill value (255) on every pixel of this grid's full 18,000x9,000 size in this environment, while the identical calc on a small test raster was correct. The cable band is built instead by exporting all three cable collections as one combined GeoJSON (one DuckDB UNION ALL) and rasterizing once, which sidesteps the bug and was checked against a numpy ground truth before shipping. See tools/collections/build_distance-fields.py and the collection AGENTS.md for both writeups. AGENTS.md already sanctions distance rasters in `derived`. This is ONE multi-band COG, not six collections: the bands share a grid, a build step and a sampling call, so splitting them would multiply the metadata for no reader benefit. Build: rasterize or warp each input, gdal_proximity.py -distunits GEO in EPSG:6933 (proximity in an EQUAL-AREA CRS, never in degrees) for the three proximity bands, warp everything to EPSG:4326 at 0.02 degree (18000x9000), scale distances to Int16 decikilometres with a nodata value, combine into one COG with DEFLATE and overviews. 0.02 degree is chosen over 0.01 to halve the footprint: dist2coast's own stated uncertainty is already about 1 km, so finer would be false precision. STRUCTURE AND CABLE BANDS ARE REGIONAL ONLY (US + Europe + Gulf of Mexico): has_structure_coverage ships so a reader cannot mistake 'no structures within 300 km' for 'unsurveyed'. dist_to_eez_boundary_km is also the honest replacement for a rejected eez-disputes collection: 'near a contested line' becomes a number.",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
@@ -295,7 +295,7 @@
     },
     {
       "id": "port-approaches",
-      "group": "derived",
+      "group": "ports",
       "built": true,
       "tier": 2,
       "license_class": "share-alike",
@@ -309,7 +309,7 @@
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "license_note": "SHARE-ALIKE, and that is a real cost: ports/osm-harbours (ODbL) is the only global source of port-area POLYGONS, and without it the layer degrades to concentric circles around WPI centroids. Endorsed with the share-alike obligation stated FIRST in the README, per AGENTS.md. An ODbL-free fallback exists - a WPI-rings-only variant at `open` - but WPI positions are harbour centres, not berths, so the open variant cannot say 'at berth'.",
       "attribution": "Derived by the Portolan maritime-data-catalog from the NGA World Port Index, NOAA MarineCadastre, NOAA fairways and OpenStreetMap (ODbL); see the inputs table in the collection README.",
-      "citation": "Portolan maritime-data-catalog. derived/port-approaches. Built from the collections listed in its inputs field; cite those producers as well, including (c) OpenStreetMap contributors (ODbL).",
+      "citation": "Portolan maritime-data-catalog. ports/port-approaches. Built from the collections listed in its inputs field; cite those producers as well, including (c) OpenStreetMap contributors (ODbL).",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 4",
       "inputs": [
@@ -360,7 +360,7 @@
       "input_versions": {
         "protected-areas/noaa-mpa-inventory": "feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release",
         "protected-areas/eea-natura2000-marine": "EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)",
-        "derived/offshore-structures": "rebuilt when an input changes; carries derived_at and input_versions",
+        "infrastructure/offshore-structures": "rebuilt when an input changes; carries derived_at and input_versions",
         "infrastructure/noaa-submarine-cables-us": "data through 2024-09-30; file 2025-02-19",
         "infrastructure/emodnet-telecom-cables": "2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)",
         "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
@@ -378,7 +378,7 @@
         "boem-gom-pipelines",
         "marinecadastre-danger-zones-restricted-areas"
       ],
-      "notes": "BUILT 2026-12-04 by tools/collections/build_sensitive-areas.py: 20,712 rows (309,449 in the -subdivided companion). CORRECTION to this draft entry's own inputs list: the 'inputs' array above still names the original nine-input design and is left as drafted (only built/derived_at/input_versions/notes are updated here); the build actually reads SEVEN of them: noaa-mpa-inventory, eea-natura2000-marine, offshore-structures, noaa-submarine-cables-us, emodnet-telecom-cables, emodnet-power-cables, marinecadastre-danger-zones-restricted-areas. protectedseas-navigator is NOT built (still blocked on the ProtectedSeas written-permission question in HANDOFF) and is simply absent, not substituted. boem-gom-pipelines IS built but is deliberately NOT read this release: 'pipeline_corridor' is a value in sensitivity_kind with NO ROW in this build (reserved, the way derived/port-approaches reserves inner_approach/approach), to be appended later without renumbering. offshore-structures is read instead of infrastructure/emodnet-oil-gas-installations and infrastructure/emodnet-wind-farms directly, per that collection's own design note; only its platform and oil_gas_installation rows (duplicate_of IS NULL) feed platform_safety_zone, and wreck/obstruction rows are excluded (a charted hazard is a navigation hazard, not a loitering risk). Row counts by sensitivity_kind: platform_safety_zone 8,934, mpa 5,403, cable_corridor 4,722, wind_farm 1,231, restricted_area 422. coverage_region: eu 9,171, gom 7,317, us 4,224 (global is a reserved, unused value). buffer_m is non-null on 11,470 rows: 500 m (UNCLOS article 60(5)'s safety-zone maximum) for platform_safety_zone and for 631 of the 1,231 wind_farm rows that carry no published outline; 463 m (0.25 nmi) for the 1,905 EMODnet telecom/power cable rows. The other 600 wind_farm rows carry EMODnet's own farm outline (from offshore-structures-wind-farm-polygons.parquet) unbuffered; noaa-submarine-cables-us is ALREADY a charted corridor polygon (see that collection's own README) and is passed through unbuffered too. Total area across all rows (overlaps included, so not a non-overlapping figure) is about 5,860,869 km2. DEVIATIONS from this entry's own schema sketch, each reasoned out in the builder's module docstring: (1) no priority-difference partition - every input row keeps its own geometry, because a vessel can have two independent reasons to be flagged (e.g. a cable under an MPA), unlike derived/port-approaches where one position needs exactly one zone_kind; (2) protection_level is NOT cross-walked to one vocabulary - it is each producer's own field (NOAA's access-restriction scale for mpa rows, boundary_type for restricted_area rows), because Natura 2000 publishes nothing analogous to NOAA's scale to cross-walk against; (3) the antimeridian split touches only the five rows whose bbox actually spans more than 180 degrees (four NOAA MPA archipelago refuges plus one NOAA cable), each split into at most two rows (grouped by which side of the dateline, then re-unioned per side) rather than exploded per-island, which would have turned e.g. Alaska Maritime National Wildlife Refuge into over 20,000 rows. Sizes: sensitive-areas.parquet 326.5 MB, -subdivided 375.6 MB, pmtiles 123.8 MB - well over this entry's original ~150 MB estimate, almost entirely inherited MPA vertex complexity already present in noaa-mpa-inventory and eea-natura2000-marine (passed through unsimplified, as AGENTS.md requires: 'use the producer's own geometry'), not something this builder added. BIGGEST HONEST WEAKNESS IS STILL COVERAGE: with protectedseas-navigator unbuilt, global MPA coverage is noaa-mpa-inventory (US) and eea-natura2000-marine (EU) only, and cables/platforms are US + EU + Gulf of Mexico. The coverage_region column and a loud README caveat ship as designed.",
+      "notes": "BUILT 2026-12-04 by tools/collections/build_sensitive-areas.py: 20,712 rows (309,449 in the -subdivided companion). CORRECTION to this draft entry's own inputs list: the 'inputs' array above still names the original nine-input design and is left as drafted (only built/derived_at/input_versions/notes are updated here); the build actually reads SEVEN of them: noaa-mpa-inventory, eea-natura2000-marine, offshore-structures, noaa-submarine-cables-us, emodnet-telecom-cables, emodnet-power-cables, marinecadastre-danger-zones-restricted-areas. protectedseas-navigator is NOT built (still blocked on the ProtectedSeas written-permission question in HANDOFF) and is simply absent, not substituted. boem-gom-pipelines IS built but is deliberately NOT read this release: 'pipeline_corridor' is a value in sensitivity_kind with NO ROW in this build (reserved, the way ports/port-approaches reserves inner_approach/approach), to be appended later without renumbering. offshore-structures is read instead of infrastructure/emodnet-oil-gas-installations and infrastructure/emodnet-wind-farms directly, per that collection's own design note; only its platform and oil_gas_installation rows (duplicate_of IS NULL) feed platform_safety_zone, and wreck/obstruction rows are excluded (a charted hazard is a navigation hazard, not a loitering risk). Row counts by sensitivity_kind: platform_safety_zone 8,934, mpa 5,403, cable_corridor 4,722, wind_farm 1,231, restricted_area 422. coverage_region: eu 9,171, gom 7,317, us 4,224 (global is a reserved, unused value). buffer_m is non-null on 11,470 rows: 500 m (UNCLOS article 60(5)'s safety-zone maximum) for platform_safety_zone and for 631 of the 1,231 wind_farm rows that carry no published outline; 463 m (0.25 nmi) for the 1,905 EMODnet telecom/power cable rows. The other 600 wind_farm rows carry EMODnet's own farm outline (from offshore-structures-wind-farm-polygons.parquet) unbuffered; noaa-submarine-cables-us is ALREADY a charted corridor polygon (see that collection's own README) and is passed through unbuffered too. Total area across all rows (overlaps included, so not a non-overlapping figure) is about 5,860,869 km2. DEVIATIONS from this entry's own schema sketch, each reasoned out in the builder's module docstring: (1) no priority-difference partition - every input row keeps its own geometry, because a vessel can have two independent reasons to be flagged (e.g. a cable under an MPA), unlike ports/port-approaches where one position needs exactly one zone_kind; (2) protection_level is NOT cross-walked to one vocabulary - it is each producer's own field (NOAA's access-restriction scale for mpa rows, boundary_type for restricted_area rows), because Natura 2000 publishes nothing analogous to NOAA's scale to cross-walk against; (3) the antimeridian split touches only the five rows whose bbox actually spans more than 180 degrees (four NOAA MPA archipelago refuges plus one NOAA cable), each split into at most two rows (grouped by which side of the dateline, then re-unioned per side) rather than exploded per-island, which would have turned e.g. Alaska Maritime National Wildlife Refuge into over 20,000 rows. Sizes: sensitive-areas.parquet 326.5 MB, -subdivided 375.6 MB, pmtiles 123.8 MB - well over this entry's original ~150 MB estimate, almost entirely inherited MPA vertex complexity already present in noaa-mpa-inventory and eea-natura2000-marine (passed through unsimplified, as AGENTS.md requires: 'use the producer's own geometry'), not something this builder added. BIGGEST HONEST WEAKNESS IS STILL COVERAGE: with protectedseas-navigator unbuilt, global MPA coverage is noaa-mpa-inventory (US) and eea-natura2000-marine (EU) only, and cables/platforms are US + EU + Gulf of Mexico. The coverage_region column and a loud README caveat ship as designed.",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
@@ -395,7 +395,7 @@
     },
     {
       "id": "risk-areas",
-      "group": "derived",
+      "group": "maritime-security",
       "built": false,
       "tier": 2,
       "license_class": "open",
@@ -449,9 +449,9 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International (inherited from the three derived inputs)",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Inherits `open` from derived/distance-fields, derived/depth-bands and derived/traffic-corridors. If distance-fields becomes share-alike (the NASA dist2coast hold), so does this.",
+      "license_note": "Inherits `open` from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and derived/traffic-corridors. If distance-fields becomes share-alike (the NASA dist2coast hold), so does this.",
       "attribution": "Derived by the Portolan maritime-data-catalog from its own derived collections; attribute the original producers listed in those collections.",
-      "citation": "Portolan maritime-data-catalog. derived/ocean-context-grid. Built from derived/distance-fields, derived/depth-bands and derived/traffic-corridors.",
+      "citation": "Portolan maritime-data-catalog. derived/ocean-context-grid. Built from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and derived/traffic-corridors.",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 8",
       "inputs": [
@@ -486,13 +486,13 @@
       "name": "derived/eez-disputes",
       "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
       "verdict": "rejected",
-      "reason": "An attribute filter (POL_TYPE, unsettled-median-line types) on marineregions-eez and marineregions-eez-boundaries, not a new layer. Delivered instead as a STYLE on those collections, plus overlap_count and contested flags in derived/maritime-zones-lookup and the dist_to_eez_boundary_km band of derived/distance-fields."
+      "reason": "An attribute filter (POL_TYPE, unsettled-median-line types) on marineregions-eez and marineregions-eez-boundaries, not a new layer. Delivered instead as a STYLE on those collections, plus overlap_count and contested flags in derived/maritime-zones-lookup and the dist_to_eez_boundary_km band of coast-bathymetry/distance-fields."
     },
     {
       "name": "Global anchorages union",
       "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
       "verdict": "rejected",
-      "reason": "The only global source is ports/gfw-named-anchorages (CC BY-NC, login); the rest are OSM (ODbL, about 4,700 anchorage objects worldwide) and US-only MarineCadastre. The union would be noncommercial with poor coverage. Anchorage polygons are already a zone_kind in derived/port-approaches."
+      "reason": "The only global source is ports/gfw-named-anchorages (CC BY-NC, login); the rest are OSM (ODbL, about 4,700 anchorage objects worldwide) and US-only MarineCadastre. The union would be noncommercial with poor coverage. Anchorage polygons are already a zone_kind in ports/port-approaches."
     },
     {
       "name": "Coastal proximity bands (0-12 / 12-24 / 24-200 nm rings)",
@@ -504,7 +504,7 @@
       "name": "Separate per-target distance collections",
       "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
       "verdict": "rejected",
-      "reason": "Folded into derived/distance-fields as bands of one multi-band COG: the bands share a grid, a build step and a sampling call."
+      "reason": "Folded into coast-bathymetry/distance-fields as bands of one multi-band COG: the bands share a grid, a build step and a sampling call."
     },
     {
       "name": "Standalone piracy-incident density grid",

@@ -6,9 +6,10 @@
 
 ## What this is
 
-A pointer, not a mirror. [IMF PortWatch](https://portwatch.imf.org/), built
-with the UN Global Platform, tracks port-level vessel traffic and trade
-statistics worldwide. Its public
+This record documents [IMF PortWatch](https://portwatch.imf.org/)'s ports
+database and links to it. IMF PortWatch, built with the UN Global
+Platform, tracks port-level vessel traffic and trade statistics worldwide.
+Its public
 [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0)
 held exactly 2,071 port points when queried with `returnCountOnly` on
 2026-12-03, with columns for port id, port name, country, ISO3, UN/LOCODE,
@@ -24,23 +25,23 @@ uses, including: Copying or downloading IMF Content in any systematic
 way." The same page adds that "Re-using, publishing, and disseminating a
 substantial amount beyond 'Fair Use,' whether for commercial or
 noncommercial purposes" also needs permission. Downloading and converting
-2,071 rows to GeoParquet would be exactly the systematic copying the terms
+2,071 rows to GeoParquet would be the kind of systematic copying the terms
 require permission for, so this catalog carries no geometry, no row count
 and no `table:columns`.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record and a link to the producer's public
-FeatureServer, which anyone can query directly under the IMF's terms. No
-GeoParquet, no PMTiles, no styles, no thumbnail.
+FeatureServer, which anyone can query directly under the IMF's terms. It
+carries no GeoParquet, no PMTiles, no styles and no thumbnail.
 
 ## Open alternative in this catalog
 
 [ports/nga-world-port-index](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json) carries the NGA
 World Port Index, a public-domain global ports point layer (over 3,700
 ports), buildable and joinable where this pointer is not.
-[ports/un-locode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) resolves UN/LOCODE codes - which
-PortWatch's own `LOCODE` column also carries - to a location, useful for
+[ports/un-locode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) resolves UN/LOCODE codes, which
+PortWatch's own `LOCODE` column also carries, to a location, useful for
 decoding an AIS Message 5 destination string.
 
 ## Caveats

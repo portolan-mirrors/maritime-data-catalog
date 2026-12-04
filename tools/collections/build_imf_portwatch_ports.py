@@ -64,9 +64,10 @@ def main() -> int:
     )
     body = f"""## What this is
 
-A pointer, not a mirror. [IMF PortWatch](https://portwatch.imf.org/), built
-with the UN Global Platform, tracks port-level vessel traffic and trade
-statistics worldwide. Its public
+This record documents [IMF PortWatch](https://portwatch.imf.org/)'s ports
+database and links to it. IMF PortWatch, built with the UN Global
+Platform, tracks port-level vessel traffic and trade statistics worldwide.
+Its public
 [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0)
 held exactly 2,071 port points when queried with `returnCountOnly` on
 2026-12-03, with columns for port id, port name, country, ISO3, UN/LOCODE,
@@ -82,23 +83,23 @@ uses, including: Copying or downloading IMF Content in any systematic
 way." The same page adds that "Re-using, publishing, and disseminating a
 substantial amount beyond 'Fair Use,' whether for commercial or
 noncommercial purposes" also needs permission. Downloading and converting
-2,071 rows to GeoParquet would be exactly the systematic copying the terms
+2,071 rows to GeoParquet would be the kind of systematic copying the terms
 require permission for, so this catalog carries no geometry, no row count
 and no `table:columns`.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record and a link to the producer's public
-FeatureServer, which anyone can query directly under the IMF's terms. No
-GeoParquet, no PMTiles, no styles, no thumbnail.
+FeatureServer, which anyone can query directly under the IMF's terms. It
+carries no GeoParquet, no PMTiles, no styles and no thumbnail.
 
 ## Open alternative in this catalog
 
 [ports/nga-world-port-index]({rel('nga-world-port-index')}) carries the NGA
 World Port Index, a public-domain global ports point layer (over 3,700
 ports), buildable and joinable where this pointer is not.
-[ports/un-locode]({rel('un-locode')}) resolves UN/LOCODE codes - which
-PortWatch's own `LOCODE` column also carries - to a location, useful for
+[ports/un-locode]({rel('un-locode')}) resolves UN/LOCODE codes, which
+PortWatch's own `LOCODE` column also carries, to a location, useful for
 decoding an AIS Message 5 destination string.
 
 ## Caveats
@@ -109,28 +110,29 @@ decoding an AIS Message 5 destination string.
   session; if granted, re-classify this collection and build it properly.
 """
     mc.write_readme(CID, body)
-    agents = f"""# AGENTS.md — ports/imf-portwatch-ports
+    agents = f"""# AGENTS.md: ports/imf-portwatch-ports
 
 ## Overview
 
-This collection carries **no data**. It documents the IMF PortWatch ports
+This collection carries no data. It documents the IMF PortWatch ports
 database and links to its public FeatureServer, because the IMF's
 copyright terms require written permission for systematic copying or
 downloading. There is no GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset in this catalog. The source is a public ArcGIS REST endpoint
-you can query yourself, under the IMF's terms:
+This collection has no `data` asset, so DuckDB and other query tools have
+nothing to read here. The source is a public ArcGIS REST endpoint that can
+be queried directly, under the IMF's terms:
 
 ```
 https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0/query?where=1=1&outFields=*&f=geojson
 ```
 
-Querying the producer's own endpoint directly is not the same as this
-catalog redistributing a copy; whether *your* reuse of the result needs IMF
-permission is between you and the IMF.
+Querying the producer's endpoint directly differs from this catalog
+redistributing a copy. Whether a particular reuse of the results needs IMF
+permission is a question for the IMF, not something this documentation
+settles.
 
 ## Schema & field notes
 
@@ -154,10 +156,10 @@ that collection is built.
 
 ## Related collections
 
-- [ports/nga-world-port-index]({rel('nga-world-port-index')}) —
-  public-domain NGA World Port Index; the catalog's actual joinable global
-  ports point layer.
-- [ports/un-locode]({rel('un-locode')}) — UN/LOCODE codes, for resolving an
+- [ports/nga-world-port-index]({rel('nga-world-port-index')}): public-domain
+  NGA World Port Index, the catalog's actual joinable global ports point
+  layer.
+- [ports/un-locode]({rel('un-locode')}): UN/LOCODE codes, for resolving an
   AIS Message 5 destination string to a location.
 """
     (mc.catalog_dir(CID) / "AGENTS.md").write_text(agents)

@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/emodnet-telecom-cables",
   "title": "Subsea telecommunication cables in European waters (EMODnet Human Activities)",
-  "description": "756 subsea telecommunication cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Telecommunication_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, not the schematic great-circle arcs a global cable map draws, so they are the right layer for asking whether a vessel is anchoring or trawling over a cable. Coverage is a union of six national providers and nothing else: FR SHOM (603), FR SIGCables (60), UK OGA (30), ES CICA (29), DE BSH-CONTIS (28), MT IOI-MOC (6). The routes total 246,269 km. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Attribute detail changes by provider, and two providers publish a bare integer status code with no code list, which this mirror leaves undecoded. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "description": "756 subsea telecommunication cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Telecommunication_20261102` aggregated by Cogea Srl. These are actual surveyed routes, not the schematic great-circle arcs a global cable map draws, so they are the right layer for asking whether a vessel is anchoring or trawling over a cable. Coverage is a union of six national providers and nothing else: FR SHOM (603), FR SIGCables (60), UK OGA (30), ES CICA (29), DE BSH-CONTIS (28), MT IOI-MOC (6). The routes total 246,269 km. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Attribute detail changes by provider, and two providers publish a bare integer status code with no code list, which this mirror leaves undecoded. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
   "license": "CC-BY-4.0",
   "keywords": [
     "submarine cables",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:57:18Z",
+  "updated": "2026-12-04T22:03:16Z",
   "assets": {
     "data": {
       "href": "./emodnet-telecom-cables.parquet",

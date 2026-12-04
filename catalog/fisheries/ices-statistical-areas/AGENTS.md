@@ -29,7 +29,7 @@ not imply ICES endorses the result.
 
 ## Quirks a query will hit
 
-- The areas do **not** overlap and have no parent rows, so a point matches exactly one area.
+- The areas do not overlap and have no parent rows, so a point matches exactly one area.
   No level filter is needed, unlike the FAO layer.
 - 4,818 of 11,074 rectangles have `area_27 IS NULL`:
   land, the Mediterranean, or water outside Area 27. Filter them out for a fisheries join.
@@ -106,7 +106,7 @@ ORDER BY i.area_full
 LIMIT 15;
 ```
 
-Rectangles that straddle several areas, worst first. Use it to judge how much error a
+Rectangles that straddle several areas, worst first, showing how much error a
 rectangle-to-area roll-up introduces:
 
 ```sql

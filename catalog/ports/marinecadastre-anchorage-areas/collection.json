@@ -9,7 +9,7 @@
   ],
   "id": "ports/marinecadastre-anchorage-areas",
   "title": "Anchorage areas in US waters (MarineCadastre, 33 CFR 110)",
-  "description": "679 designated anchorage polygons in United States waters, as the US Coast Guard designates them in [33 CFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) and NOAA Office for Coastal Management publishes them on [MarineCadastre.gov](https://marinecadastre.gov/data/). Each row carries the regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the producer's one-word `anchorage_type`, the water body and state, and the date the designation took effect. The join this exists for is \"is this vessel sitting in a designated anchorage, and which one\": an AIS track that stops for hours inside one of these polygons is anchored legally, and the same stop outside one is worth a second look. Covers US waters only (170 named locations from Maine to Guam); some inland lakes are excluded, and MarineCadastre's maintenance frequency for the layer is 'None Planned', so read the vintage note in the [README](README.md) before using it as current law. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48849) · [33 CFR 110 on eCFR](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "description": "679 designated anchorage polygons in United States waters, as the [US Coast Guard](https://www.uscg.mil/) designates them in [33 CFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) and NOAA Office for Coastal Management publishes them on [MarineCadastre.gov](https://marinecadastre.gov/data/). Each row carries the regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the producer's one-word `anchorage_type`, the water body and state, and the date the designation took effect. The join this exists for is \"is this vessel sitting in a designated anchorage, and which one\": an AIS track that stops for hours inside one of these polygons is anchored legally, and the same stop outside one is worth a second look. Covers US waters only (170 named locations from Maine to Guam); some inland lakes are excluded, and MarineCadastre's maintenance frequency for the layer is 'None Planned', so read the vintage note in the [README](README.md) before using it as current law. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48849) · [33 CFR 110 on eCFR](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
   "license": "other",
   "keywords": [
     "anchorages",
@@ -70,7 +70,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:45:19Z",
+  "updated": "2026-12-04T22:04:51Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-anchorage-areas.parquet",
@@ -295,7 +295,7 @@
     {
       "name": "cfr_section_current",
       "type": "boolean",
-      "description": "Derived. True when `cfr_section` still exists anywhere in title 33 of the CFR as the live eCFR publishes it, checked at build time against the eCFR structure API (the whole title, not just part 110, because of the rows described under `cfr_part`). The shipped data was generated from the CFR of 2022-11-17 and MarineCadastre's maintenance frequency for this layer is 'None Planned', so a false value marks a designation that has since been removed or renumbered, and a true value does not prove the text is unchanged."
+      "description": "Derived. True when `cfr_section` still exists anywhere in title 33 of the CFR as the live eCFR publishes it, checked at build time against the eCFR structure API. The check covers the whole title, including parts other than 110, because of the rows described under `cfr_part`. The shipped data was generated from the CFR of 2022-11-17 and MarineCadastre's maintenance frequency for this layer is 'None Planned', so a false value marks a designation that has since been removed or renumbered, and a true value does not prove the text is unchanged."
     },
     {
       "name": "effective_date",

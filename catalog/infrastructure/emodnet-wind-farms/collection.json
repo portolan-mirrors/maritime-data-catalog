@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/emodnet-wind-farms",
   "title": "Offshore wind farms in European seas (EMODnet Human Activities)",
-  "description": "1,231 offshore wind farms in European seas, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) wind-farm dataset `EMODnet_HA_Energy_WindFarms_20260710` built by CETMAR. 600 rows are lease-area or site polygons and 631 are single points, because EMODnet publishes \"points and/or (where available) polygons\" and most farms appear in only one of its two WFS layers. Every row carries `status`, `country` and, where the national source gave it, capacity in MW, turbine count, foundation type and distance to coast. Coverage is European only: 20 countries, from the Canary Islands north to the Gulf of Bothnia and east to the Gulf of Finland. Use it to answer whether a vessel position sits inside or near a wind farm. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f) for the producer's own description and the [agent guide](AGENTS.md) for join keys, caveats and tested queries. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "description": "1,231 offshore wind farms in European seas, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) wind-farm dataset `EMODnet_HA_Energy_WindFarms_20260710` built by CETMAR. 600 rows are lease-area or site polygons and 631 are single points, because EMODnet publishes \"points and/or (where available) polygons\" and most farms appear in only one of its two WFS layers. Every row carries `status`, `country` and, where the national source gave it, capacity in MW, turbine count, foundation type and distance to coast. Coverage is European only: 20 countries, from the Canary Islands north to the Gulf of Bothnia and east to the Gulf of Finland. The table answers whether a vessel position sits inside or near a wind farm. The [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f) carries the producer's own description, and the [agent guide](AGENTS.md) carries join keys, caveats and tested queries. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
   "license": "CC-BY-4.0",
   "keywords": [
     "offshore wind",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:43:38Z",
+  "updated": "2026-12-04T22:03:18Z",
   "assets": {
     "data": {
       "href": "./emodnet-wind-farms.parquet",

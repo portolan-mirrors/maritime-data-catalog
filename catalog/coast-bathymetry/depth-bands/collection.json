@@ -1,0 +1,321 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coast-bathymetry/depth-bands",
+  "title": "Depth bands: polygonized isobaths from GEBCO",
+  "description": "148,477 polygonized isobath bands, built here from one input in this catalog, coast-bathymetry/gebco-2025-grid. The [GEBCO_2025](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) 15 arc-second elevation grid is averaged to 1/120 degree (~900 m), reclassified into seven bands at 0, -10, -20, -50, -200, -1000 and -4000 m, generalized (small regions merged, slivers under 1 km2 dropped, boundaries simplified to a ~200 m tolerance) and polygonized into `band_code`, `band_min_m`, `band_max_m`, a derived `shoal` flag for water shallower than 20 m (4,623,207 km2 of it), and `area_km2`. A vessel position joins this table in one `ST_Intersects` instead of a windowed read of a 3 GB raster. **Band edges are a ~900 m, ~200 m-simplified generalization of GEBCO's own interpolated model, not a chart: never use this for navigation, draft clearance or any purpose touching safety at sea.** The [agent guide](AGENTS.md) has the join keys, the build pipeline and tested queries; the [design note](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md) specifies why this collection exists.",
+  "license": "other",
+  "keywords": [
+    "bathymetry",
+    "depth",
+    "isobath",
+    "gebco",
+    "derived",
+    "draft feasibility",
+    "vessel context",
+    "shoal water",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Portolan maritime-data-catalog",
+      "description": "Builds this collection from the source collection listed in inputs.",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -81.233333,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T22:32:27Z",
+          "2026-12-04T22:32:27Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T22:32:27Z",
+  "assets": {
+    "data": {
+      "href": "./depth-bands.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Depth bands, GeoParquet (one polygon part per band region)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 39917956,
+      "file:checksum": "122072ed978ac0f8c9a0939a842c3a11bdc309a2c63f72617a37f6d682c1ce24d8c4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 148477
+    },
+    "pmtiles": {
+      "href": "./depth-bands.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Depth bands, PMTiles (layer: depth-bands)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 205908885,
+      "file:checksum": "1220a0fe9bd55b3276c7a0f29e763fa037d8408c7d69a0080c00b0be87ec088c29ba",
+      "pmtiles:layers": [
+        "depth-bands"
+      ]
+    },
+    "style-hypsometric": {
+      "href": "./styles/hypsometric.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hypsometric depth bands",
+      "description": "Default. `match` on `band_code`, seven cyan steps from the palest 0-10 m band to the darkest `deep` (below 4000 m) - the classic depth map, but as legend-bearing polygons rather than a raster. The 200 m shelf break and every trench and ridge the 900 m grid resolves are visible as the boundary between bands.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3482,
+      "file:checksum": "12202b9bb20284bd599fb8d6af960a968fee04a40e8591c550df6ac4c30ad2e80c31"
+    },
+    "style-shoal-alert": {
+      "href": "./styles/shoal-alert.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Shoal water alert",
+      "description": "`match` on the derived `shoal` flag (water shallower than 20 m) in warning amber over a dark slate wash for everything deeper. The grounding-and-anchoring read: one colour, on or off.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2568,
+      "file:checksum": "1220c66c7bc74c6fb4bbd30498f19a16ce1316aad22370a9cbb9d30c4b06d4592053"
+    },
+    "style-shelf-break": {
+      "href": "./styles/shelf-break.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Continental shelf break",
+      "description": "The `50_200` (continental shelf) and `200_1000` (slope) bands only, amber over dark slate; every other band is left out of this style entirely so the 200 m shelf edge traces every continental margin on its own, uncluttered by the open ocean or the shallows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3227,
+      "file:checksum": "122001b155789f1d6f6f6ce2b32e82c1bd5247184a2248a49f0419c164fdd1957529"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Polygon size",
+      "description": "`step` on the derived `area_km2`, pale for the smallest generalized patches (a seamount, a bank) through to the darkest tone for the ocean-basin-scale `deep` parts - a provenance read on how fragmented each band is after simplification and the 1 km2 sliver drop.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3227,
+      "file:checksum": "1220a2bc49dc7fc858044e50ad09dfe41f6d662754d7b960fc30cf33f4d91fabc874"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One slate colour for every band. Use it as a backdrop under a vessel track or a draft-feasibility join; it carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1474,
+      "file:checksum": "1220763a4a066bf82604452710d45ab05830c154815bdb2959a52ae00f2797f4eda7"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1206885,
+      "file:checksum": "12208ffa3ed01bff6f18f79c18755c758aa8ff138b2c3ffe7f1cf7c2b370a963eda3"
+    },
+    "depth-bands-subdivided": {
+      "href": "./depth-bands-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Depth bands, subdivided companion GeoParquet (~256 vertices per part)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 34966419,
+      "file:checksum": "1220ff0fb6aa8485ab4ad0aacb19e9cdafdca4edabf133d0e1d8ab57950ba143677d",
+      "description": "Large band polygons split into ~256-vertex parts with the same key columns plus part_index, so a point-in-polygon join over millions of AIS positions stays fast. Use the main table unless the join is at that scale.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 226104
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/depth-bands/collection.json",
+      "type": "application/json",
+      "title": "Depth bands: polygonized isobaths from GEBCO"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/depth-bands.png",
+      "type": "image/png",
+      "title": "Depth bands: polygonized isobaths from GEBCO icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Polygonized isobath bands (derived here) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "type": "text/html",
+      "title": "Inherited from the GEBCO grid terms (public domain per gebco.net; see the input's unresolved terms)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./depth-bands.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Depth bands, PMTiles (layer: depth-bands)",
+      "pmtiles:layers": [
+        "depth-bands"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/depth-bands/collection.json",
+      "type": "text/html",
+      "title": "Depth bands: polygonized isobaths from GEBCO in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 148477,
+  "table:columns": [
+    {
+      "name": "band_id",
+      "type": "int64",
+      "description": "Derived. A surrogate row key, stable only within this build: rebuilding reassigns it."
+    },
+    {
+      "name": "band_code",
+      "type": "string",
+      "description": "Derived. One of `0_10`, `10_20`, `20_50`, `50_200`, `200_1000`, `1000_4000`, `deep`. The elevation band this polygon falls in, from the fixed edges 0 / -10 / -20 / -50 / -200 / -1000 / -4000 m; `deep` is everything below -4000 m."
+    },
+    {
+      "name": "band_min_m",
+      "type": "double",
+      "description": "Derived. The band's lower elevation bound, metres, positive up (so negative is depth). Fixed for every band except `deep`, whose `band_min_m` is the averaged grid's own observed minimum (-10,916 m in this build), not a constant: it can shift slightly on a future GEBCO release."
+    },
+    {
+      "name": "band_max_m",
+      "type": "double",
+      "description": "Derived. The band's upper elevation bound, metres, positive up. Fixed for every band, including `deep` (-4000 m)."
+    },
+    {
+      "name": "shoal",
+      "type": "boolean",
+      "description": "Derived. `band_max_m > -20`: true for `0_10` and `10_20`, false for every deeper band. The grounding-and-anchoring flag the design fixes at 20 m."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. This polygon part's area, measured by transforming to EPSG:6933 (the group's equal-area metric CRS) and dividing by 1e6. Every row is >= 1 km2; smaller parts were dropped as slivers during the build."
+    },
+    {
+      "name": "gebco_version",
+      "type": "string",
+      "description": "Derived. The input GEBCO release string pinned at build time: `GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)`. The same value for every row in one build; changes only when the collection is rebuilt against a newer GEBCO release."
+    },
+    {
+      "name": "derived_at",
+      "type": "string",
+      "description": "Derived. The ISO date this build ran, so a reader can tell which GEBCO snapshot a row traces to without cross-referencing `collection.json`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon (WKB, OGC:CRS84). Always a single `POLYGON`, never `MULTIPOLYGON`: the raster step's multi-part regions are exploded with `ST_Dump` before the area filter runs, so one row is always one simple polygon."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "rebuilt per GEBCO release; carries derived_at and gebco_version",
+  "maritime:inputs": [
+    "coast-bathymetry/gebco-2025-grid"
+  ],
+  "maritime:input_versions": {
+    "coast-bathymetry/gebco-2025-grid": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)"
+  },
+  "maritime:derived_at": "2026-12-04T22:32:27Z",
+  "maritime:gebco_version": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)",
+  "maritime:license_class_computed": "open"
+}

@@ -50,16 +50,15 @@ MAX_ZOOM = "8"
 STYLES = [
     {"file": "water-mask.json", "default": True, "title": "Water mask (one colour)",
      "description": "Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single "
-                    "mask, which is what this collection is for. The map answers one question "
-                    "— is this position water? — so there is nothing to classify and **no "
-                    "legend renders**, by design. Pair it with a land-coloured basemap, or with "
-                    "the land side of the same rings in "
+                    "mask, which is what this collection is for. The style has one class, water, "
+                    "so **no legend renders**, by design. Pair it with a land-coloured basemap, "
+                    "or with the land side of the same rings in "
                     "[osm-land-polygons](../osm-land-polygons/README.md)."},
     {"file": "polygon-size.json", "default": False, "title": "Piece size (km², five bands)",
      "description": "Five deep-to-pale cyan bands on the derived `area_km2`, cut at the "
                     "quintiles of this release so every legend class holds a fifth of the rows. "
                     "Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full "
-                    "open-ocean chunk; the pattern it draws is the coastline, because the small "
+                    "open-ocean chunk. The pattern it draws is the coastline, because the small "
                     "pieces are the ones the coast cuts up. The only legend-bearing style here."},
     {"file": "overlay.json", "default": False, "title": "Low-opacity overlay",
      "description": "The same mask at 0.3 opacity with a crisper outline, for drawing over "
@@ -68,12 +67,12 @@ STYLES = [
 ]
 
 TILE_NOTE = (
-    "The tiles stop at z8. This is a 1.5-million-vertex-per-degree coastline: at z14 the "
-    "archive would be tens of gigabytes and the tiler hours, and nothing in the collection's "
-    "job needs it, because the join is done against the GeoParquet rather than against tiles. "
-    "z8 is about 600 m per pixel, enough to see which side of a coast a track is on at harbour "
-    "scale; the producer's own simplified product is published for z0-z9 only. For finer work "
-    "read the Parquet, or tile a bbox of it yourself with the command below and a larger "
+    "The tiles stop at z8. This is a coastline with about 1.5 million vertices per degree: at "
+    "z14 the archive would run to tens of gigabytes and the tiler to hours, and nothing in the "
+    "collection's job needs it, since the join runs against the GeoParquet rather than against "
+    "tiles. z8 is about 600 m per pixel, enough to see which side of a coast a track is on at "
+    "harbour scale; the producer's own simplified product is published for z0-z9 only. For "
+    "finer work, read the Parquet, or tile a bbox of it with the command below and a larger "
     "`--max-zoom`.")
 
 
@@ -116,8 +115,8 @@ def columns(f) -> list[dict]:
     cells = f"{f['cells']:,}"
     return [
         {"name": "polygon_id", "type": "int32", "description":
-            "Derived by this catalog. The producer ships no identifier at all — the shapefile "
-            f"has two columns, `x` and `y` — so rows are numbered 1 to {f['rows']:,} over a "
+            "Derived by this catalog. The producer ships no identifier at all: the shapefile "
+            f"has two columns, `x` and `y`, so rows are numbered 1 to {f['rows']:,} over a "
             "deterministic order (`chunk_x`, `chunk_y`, descending `area_km2`, then the piece's "
             "own west and south edge). **Stable within a release only**: the polygons are "
             "regenerated from OSM continuously, so this number says nothing across two "
@@ -154,7 +153,7 @@ def columns(f) -> list[dict]:
             "The water piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from "
             f"`{SPEC['shp']}` through GDAL (which applies the `.prj` axis order, latitude first, "
             f"so the coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` "
-            f"— {f['source_invalid']:,} of {f['source_rows']:,} source rows needed it. The "
+            f"({f['source_invalid']:,} of {f['source_rows']:,} source rows needed it). The "
             f"producer has already cut every piece at +/-180: {f['parts']:,} polygon parts, "
             f"{f['straddling']} straddling the antimeridian (checked at build time, and the "
             "build fails if any does)."},
@@ -188,17 +187,17 @@ def description(f) -> str:
         "It is the land/water test for a vessel position: a point inside one of these polygons "
         "is at sea, a point in none of them is on land or on an inland water body. The "
         f"companion `{SUBDIV.name}` ({f['sub']['pieces']:,} pieces of at most "
-        f"{op.MAX_VERTICES} vertices) is what a join over millions of AIS positions should read; "
-        f"the full-resolution file carries {f['vertex_sum']:,} vertices and up to "
+        f"{op.MAX_VERTICES} vertices) is the file a join over millions of AIS positions should "
+        f"read; the full-resolution file carries {f['vertex_sum']:,} vertices and up to "
         f"{f['vertex_max']:,} in one row.\n\n"
-        "Two caveats before you use it. The chunks **overlap slightly** — the producer: "
-        f"\"{oc.OSMDATA_OVERLAP_WORDS[1:-1]}\" — so a position near a cell edge matches more "
+        "Two caveats apply. The chunks **overlap slightly**, in the producer's own words: "
+        f"\"{oc.OSMDATA_OVERLAP_WORDS[1:-1]}\", so a position near a cell edge matches more "
         "than one row; count distinct positions, not matching rows. And the scope is the "
         f"coastline only: \"{oc.OSMDATA_WATER_SCOPE_WORDS[1:-1]}\" Lakes, reservoirs and rivers "
-        "are *not* in here, so \"not water\" means \"not sea\".\n\n"
+        "are not in here, so \"not water\" means \"not sea\".\n\n"
         "The coastline itself is the boundary of these polygons: `ST_Boundary(geometry)` gives "
         "the line layer, and the [agent guide](AGENTS.md) has the recipe, the land/water flag "
-        "and the distance-to-coast alternatives. Licensed under the ODbL: share-alike, and "
+        "and the distance-to-coast alternatives. Licensed under the ODbL, share-alike, and "
         f"credit {oc.ATTRIBUTION}."
     )
 
@@ -211,14 +210,14 @@ def readme_body(f, tiles) -> str:
 
 One piece of sea, inside one 1-degree cell. {f['rows']:,} rows, all {f['with_geom']:,} with
 geometry, all {f['rows']:,} tiled, from {f['source_rows']:,} features in the source
-shapefile — nothing dropped. There is **no name, no sea, no country** on a row: the
+shapefile, nothing dropped. There is **no name, no sea, no country** on a row: the
 source has exactly two columns, `x` and `y`, and everything else here is derived and
-labelled as such. If you want named sea areas, use
+labelled as such. For named sea areas, use
 [maritime-zones/marineregions-iho-sea-areas](../../maritime-zones/marineregions-iho-sea-areas/README.md)
 or [maritime-zones/natural-earth-marine-polys](../../maritime-zones/natural-earth-marine-polys/README.md);
-if you want legal zones, use the [EEZ](../../maritime-zones/marineregions-eez/README.md)
-and its siblings. This collection answers one question — water or not — and answers it at
-full OSM resolution.
+for legal zones, use the [EEZ](../../maritime-zones/marineregions-eez/README.md)
+and its siblings. This collection answers one question, water or not, at full OSM
+resolution.
 
 The producer describes the derivation as:
 
@@ -250,16 +249,16 @@ The heaviest pieces:
 
 - **Neighbouring pieces overlap.** The producer: "{oc.OSMDATA_OVERLAP_WORDS[1:-1]}" Measured
   here, a piece reaches a median {f['margin'][0]}″ and at most {f['margin'][1]}″ past its
-  own cell — about {f['margin'][2]} km at the equator. Of
+  own cell, about {f['margin'][2]} km at the equator. Of
   {f['overlap'][1]} points tested exactly on a cell's eastern edge, {f['overlap'][0]} fall
   in more than one row (up to {f['overlap'][2]}). A point-in-polygon join therefore
-  returns duplicates near cell edges: `SELECT DISTINCT` your vessel key, or `GROUP BY` it,
+  returns duplicates near cell edges: `SELECT DISTINCT` the vessel key, or `GROUP BY` it,
   as the [agent guide](AGENTS.md) recipes do.
 - **Sea only, not water in general.** "{oc.OSMDATA_WATER_SCOPE_WORDS[1:-1]}" A vessel on the
   Great Lakes, the Caspian or a European canal is in *none* of these polygons, and a
   naive "not in water, therefore on land" flag will call it a lorry. Use
-  `coast-bathymetry/gebco-2025-grid` depth or an OSM `natural=water` extract if inland
-  navigation matters to you.
+  `coast-bathymetry/gebco-2025-grid` depth or an OSM `natural=water` extract where inland
+  navigation matters.
 - **The coastline can be broken upstream, and then nothing updates.** The producer:
   "{oc.OSMDATA_BROKEN_WORDS[1:-1]}" So a release can be older than its timestamp suggests in
   the places where OSM's coastline is currently unclosed. Errors are visible in the
@@ -289,11 +288,11 @@ Both layers of this are fixable upstream, and neither is fixable here:
 
 ## Further reading
 
-- [Water polygons dataset page]({SPEC['page']}) — the producer's own description and downloads
-- [Coastline processing]({oc.OSMDATA}processing/coastline.html) — how the rings are assembled and repaired
-- [OSMCoastline]({oc.OSMCOASTLINE}) — the program that does it
-- [`natural=coastline` in the OSM wiki]({oc.COASTLINE_WIKI}) — the tag and its left/right rule
-- [OSM Inspector, coastline view]({oc.OSM_INSPECTOR}) — current errors, and where to help
+- [Water polygons dataset page]({SPEC['page']}): the producer's own description and downloads
+- [Coastline processing]({oc.OSMDATA}processing/coastline.html): how the rings are assembled and repaired
+- [OSMCoastline]({oc.OSMCOASTLINE}): the program that does it
+- [`natural=coastline` in the OSM wiki]({oc.COASTLINE_WIKI}): the tag and its left/right rule
+- [OSM Inspector, coastline view]({oc.OSM_INSPECTOR}): current errors, and where to help
 - [osmdata.openstreetmap.de licence]({oc.OSMDATA_LICENSE_PAGE}) and [openstreetmap.org/copyright]({oc.COPYRIGHT})
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/coast-bathymetry.md)
 """
@@ -307,19 +306,19 @@ def agents_md(f, tiles) -> str:
 {f['rows']:,} MultiPolygon rows, all with geometry: the water side of the OSM coastline,
 cut into 1-degree pieces. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB in
 OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
-{oc.ATTRIBUTION}, and a database you derive from this one is ODbL too.
+{oc.ATTRIBUTION}, and a database derived from this one is ODbL too.
 
 | File | Size | Rows |
 |---|---:|---:|
 | [`{PARQUET.name}`]({url}) | {PARQUET.stat().st_size / 1e6:,.1f} MB | {f['rows']:,} |
 | [`{SUBDIV.name}`]({sub}) | {SUBDIV.stat().st_size / 1e6:,.1f} MB | {f['sub']['pieces']:,} |
-| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | — |
+| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | n/a |
 
 ## Keys
 
 | Column | Use |
 |---|---|
-| `polygon_id` | This catalog's row number, 1 to {f['rows']:,}. Unique, never null, **stable within this release only** — the source has no identifier. Group a join result on it. |
+| `polygon_id` | This catalog's row number, 1 to {f['rows']:,}. Unique, never null, **stable within this release only** (the source has no identifier). Group a join result on it. |
 | `chunk_x`, `chunk_y` | Source `x`, `y`: the integer lon/lat corner of the 1-degree cell the piece was clipped to. The pair is not unique (up to {f['cell_rows_max']} rows share a cell). Use it to fetch one cell cheaply. |
 | nothing else | There is no name, no sea id, no country, and no ISO code. Join to [marineregions-iho-sea-areas](../../maritime-zones/marineregions-iho-sea-areas/README.md) or the [EEZ](../../maritime-zones/marineregions-eez/README.md) collections to get those. |
 
@@ -334,11 +333,11 @@ OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
   {f['vertex_sum']:,} vertices and up to {f['vertex_max']:,} in one row; the companion
   holds {f['sub']['pieces']:,} parts of at most {op.MAX_VERTICES} vertices with the same
   keys, so the bbox statistics actually prune. Expect the same row to appear once per part
-  only if your point sits in several parts, which cannot happen inside one piece.
+  only if a point sits in several parts, which cannot happen inside one piece.
 - **"Not in water" is not "on land".** Lakes, reservoirs and rivers are out of scope
   ({oc.OSMDATA_WATER_SCOPE_WORDS}). The complement of this collection is
   [osm-land-polygons](../osm-land-polygons/README.md), which is the land side of the same
-  rings — and a point can be in neither, on an inland lake.
+  rings; a point can also be in neither, on an inland lake.
 - **`area_km2` is a piece's area**, not a sea's, and it is derived here, not published.
 - **Geometry is already split at +/-180.** {f['parts']:,} parts, {f['straddling']}
   straddling. Do not re-split it, and do not use the `_0_360` variant of anything else
@@ -363,13 +362,13 @@ LIMIT 5;
 
 Two warnings. A piece's boundary includes the three or four straight cell edges the
 producer cut it on, which are not coast; drop them by intersecting with the cell interior
-if you need a clean line. And for "how far is this vessel from the coast", do not measure
+to get a clean line. And for "how far is this vessel from the coast", do not measure
 against this: use the pre-computed raster in
 [nasa-dist2coast](../nasa-dist2coast/README.md), which is what that collection is for.
 
 ## Recipes (every one run against this build)
 
-Flag vessel positions as at sea or not — the collection's whole job:
+Flag vessel positions as at sea or not, the collection's whole job:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -420,14 +419,14 @@ SELECT (SELECT count(DISTINCT polygon_id) FROM read_parquet('{sub}')) AS pieces_
 
 ## Related collections
 
-- [osm-land-polygons](../osm-land-polygons/README.md) — the land side of the same rings,
-  same release, same licence. One of the two plus a negated test answers land/water; you
-  rarely need both.
-- [nasa-dist2coast](../nasa-dist2coast/README.md) — distance to the nearest coastline as a
+- [osm-land-polygons](../osm-land-polygons/README.md): the land side of the same rings,
+  same release, same licence. One of the two plus a negated test answers land/water;
+  both are rarely needed together.
+- [nasa-dist2coast](../nasa-dist2coast/README.md): distance to the nearest coastline as a
   raster, for "how far offshore".
-- [gebco-2025-grid](../gebco-2025-grid/README.md) — depth at a position.
-- [maritime-zones/marineregions-iho-sea-areas](../../maritime-zones/marineregions-iho-sea-areas/README.md)
-  — if what you wanted was the *name* of the sea.
+- [gebco-2025-grid](../gebco-2025-grid/README.md): depth at a position.
+- [maritime-zones/marineregions-iho-sea-areas](../../maritime-zones/marineregions-iho-sea-areas/README.md):
+  the *name* of the sea, where that is what is needed instead.
 
 {op.how_built(ID, SPEC['shp'], SPEC, f, tiles)}
 

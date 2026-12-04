@@ -18,18 +18,19 @@ Subdivided companion (point-in-polygon joins): `https://data.source.coop/portola
 
 ## Quirks a query will hit
 
-- `scalerank`, `min_label`, `max_label` are undocumented by the producer; do not build logic on a stated
-  meaning, only on the observed behaviour in the README.
-- `name` is null on 11 rows; fall back to `label`, then `namealt` (README "Naming columns").
+- `scalerank`, `min_label` and `max_label` are undocumented by the producer. The README describes their
+  observed behaviour in this layer, which is the basis for any downstream logic.
+- `name` is null on 11 rows; `label`, then `namealt`, serve as fallbacks (README "Naming
+  columns").
 - The Arctic Ocean and Southern Ocean rows are single rings that touch both -180 and 180 longitude by
   design (they encircle a pole); a naive bbox filter across the antimeridian will miss or double-count them
   unless it treats `bbox.xmin = -180 AND bbox.xmax = 180` as "spans everything in longitude", not as a bug.
-- This layer is 1:10m generalised: do not use it as a legal sea-boundary source.
+- This layer is 1:10m generalised and does not serve as a legal sea-boundary source.
 
 ## Recipes (all tested against this release)
 
-Which named sea area is a point in (point-in-polygon; use the subdivided file so a bad index does not force
-a full scan):
+Which named sea area a point is in (point-in-polygon; the subdivided file avoids a full scan when the index
+is poor):
 
 ```sql
 INSTALL spatial; LOAD spatial;

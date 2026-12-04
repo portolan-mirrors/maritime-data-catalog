@@ -4,11 +4,11 @@
 
 License: [CC0 1.0 Universal Public Domain Dedication, per NOAA Office of Coast Survey data licensing](https://nauticalcharts.noaa.gov/data/data-licensing.html).
 
-72,445 charted wreck and obstruction points in United States waters, read from NOAA Office of Coast Survey's [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/) service: 17,871 wrecks and 54,574 obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, and the coded ones (category of wreck, water level effect, quality and technique of sounding, vertical datum) are decoded into companion `*_desc` columns from [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf). The point is the hazard flag for a vessel position: a track that slows, stops or diverts beside a charted wreck usually has a reason. **Not for navigation** — use the official ENC. A usage band is a scale range, not an area, so one physical wreck charted at several scales appears once per band: [see the agent guide](AGENTS.md) for the dedupe recipe. [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/70439) · [license and disclaimer](https://nauticalcharts.noaa.gov/data/data-licensing.html).
+72,445 charted wreck and obstruction points in United States waters, read from [NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/) service: 17,871 wrecks and 54,574 obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, and the coded ones (category of wreck, water level effect, quality and technique of sounding, vertical datum) are decoded into companion `*_desc` columns from [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf). A vessel track that slows, stops or diverts near a charted wreck is often doing so because of it, which is why this collection exists as a hazard flag. Not for navigation; use the official ENC. A usage band is a scale range, not an area, so one physical wreck charted at several scales appears once per band: [see the agent guide](AGENTS.md) for the dedupe recipe. [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/70439) · [license and disclaimer](https://nauticalcharts.noaa.gov/data/data-licensing.html).
 
 ## What a row is
 
-One row per charted wreck or obstruction **point** in one ENC usage band. The row carries the
+One row per charted wreck or obstruction point in one ENC usage band. The row carries the
 S-57 attributes of the charted object: its category, its relationship to the water surface
 (`water_level_desc`), the charted depth over it (`value_of_sounding_m`), how that depth was found
 (`technique_of_sounding_desc`) and how much it can be trusted (`quality_of_sounding_desc`), and
@@ -19,7 +19,7 @@ the chart or report it came from (`source_indication`, `source_date`).
 
 ## Coverage, and the usage-band duplication
 
-ENC Direct serves one layer set per S-57 usage band. A band is a **scale range**, not a region,
+ENC Direct serves one layer set per S-57 usage band. A band is a scale range, not a region,
 so a wreck that matters at approach scale and at harbour scale is charted in both and therefore
 appears twice here. This collection keeps every row, because dropping one loses the band-specific
 attributes; the counts are:
@@ -49,14 +49,14 @@ extremes are real data rather than bad coordinates:
   Island, Antarctica, charted on `US5AN01M`. NOAA charts the Antarctic Peninsula, so this is a
   genuine row.
 
-Check the extent before you clip to a US bounding box: a naive filter drops the territories.
+The extent is wider than the contiguous US: a naive US bounding-box clip drops the territories.
 
-## Position and depth quality: read this before you trust a point
+## Position and depth quality
 
 NOAA's own [InPort record](https://www.fisheries.noaa.gov/inport/item/70439) says: "The exact position of many wrecks is difficult to
 determine because of changes in the environment, varied survey methods, and human error."
 
-- The S-57 attribute that would carry positional quality, `QUAPOS`, is **not exposed** by the
+- The S-57 attribute that would carry positional quality, `QUAPOS`, is not exposed by the
   ENC Direct feature layers used here, so this collection has no position-quality column. What it
   does carry is the quality of the *depth*: `quality_of_sounding_desc`, `technique_of_sounding_desc`,
   `sounding_accuracy_m` and `vertical_accuracy_m`.
@@ -106,7 +106,7 @@ Source type (`source_kind`, the third field of the S-57 `SORIND` citation):
 | Reprt | 13 |
 | survy | 4 |
 | geaph | 2 |
-| Survy | 1 |
+| repet | 1 |
 
 ## What is in the data
 
@@ -144,17 +144,17 @@ Category of obstruction (obstruction rows only, top values):
 | fish haven | 502 |
 | boom | 87 |
 | foul ground | 42 |
-| ground tackle | 14 |
 | diffuser | 14 |
+| ground tackle | 14 |
 
 ## Quirks
 
-- The service **truncates** the text it renders for the list-valued string attributes: `CATWRK` is
+- The service truncates the text it renders for the list-valued string attributes: `CATWRK` is
   clipped at 30 characters and `CATOBS` at 25, so `cat_wreck` arrives as
   `wreck showing any portion of h`. The `*_desc` columns carry the full S-57 wording.
 - `QUASOU` and `TECSOU` arrive as comma-separated numeric codes, not words, unlike `CATWRK`.
   They are decoded into `; `-joined meanings.
-- This collection holds the **point** layers only. Each band also has `Wreck_area`,
+- This collection holds the point layers only. Each band also has `Wreck_area`,
   `Obstruction_area` and `Obstruction_line` layers, which are not included; see the agent guide.
 - Not for navigation. The ENC itself is the only legal chart.
 
@@ -191,7 +191,7 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | Wreck or obstruction (default) | Dark red for wrecks, orange for obstructions: the two ENC object classes this collection holds (S-57 WRECKS and OBSTRN). |
-| Water level effect | Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, always-dry ones palest. The practical hazard reading — an awash wreck threatens any hull. |
+| Water level effect | Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, always-dry ones palest. This is the practical hazard reading: an awash wreck threatens any hull. |
 | ENC usage band | Pale to dark by the chart scale band the feature is charted in, overview through berthing. Shows the scale duplication described in the README. |
 | Charted depth over the feature | Stepped colour by `value_of_sounding_m`: under 0 m (drying), 0-5, 5-10, 10-20, 20-50 and over 50 m. Rows with no charted depth are grey. |
 | Age of the charted source | Stepped colour by `source_year`, the year of the chart or report the feature was charted from: before 1900, 1900-1949, 1950-1979, 1980-1999, 2000-2014 and 2015 or later. Rows with no source year are grey. |

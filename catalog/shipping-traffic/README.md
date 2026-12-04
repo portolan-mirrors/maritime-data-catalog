@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-Where ships actually go, and where they are told to go: traffic density rasters, designated fairways and shipping lanes, traffic separation schemes, and the chokepoints the world's trade passes through. Use the density rasters as a prior on a sparse AIS feed, and the fairways and separation schemes to tell a vessel following the rules from one that is not.
+Observed and designated shipping traffic: the [World Bank global traffic density rasters](https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density) built from AIS, [NOAA's designated fairways and shipping lanes](https://www.fisheries.noaa.gov/inport/item/39986) for US waters, the IMF PortWatch chokepoints, and corridor polygons vectorized from the density rasters. The density layers describe where traffic has been observed; the fairways and separation schemes describe where it is directed. A position can be compared against both.
 
 ## Collections
 
@@ -19,8 +19,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -43,11 +43,11 @@ producer's own download page, and a link to the open alternative in this catalog
 
 - [Maritime zones](../maritime-zones/README.md), 10 collections
 - [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
-- [Offshore infrastructure](../infrastructure/README.md), 10 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Offshore infrastructure](../infrastructure/README.md), 11 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

@@ -8,7 +8,7 @@
   ],
   "id": "maritime-zones/marineregions-high-seas",
   "title": "High Seas, Marine Regions v2",
-  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe high seas: the water that belongs to no state, as a single global polygon. Version 2 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). VLIZ defines it as “The area of the seas that is not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State.” UNCLOS puts it as “all parts of the sea that are not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State”.\n\n**One row.** `MRGID` 63203, `name` “High Seas”, 222,496,418 km² — about 61.6% of the ocean — held as a MultiPolygon of 21 parts and 503,180 vertices. The parts are the great Pacific-Atlantic-Indian body, an Arctic body, and the enclaves that remain where neighbouring EEZs fail to meet: the Banana Hole in the Norwegian Sea, the Peanut Hole in the Sea of Okhotsk, the Donut Hole in the Bering Sea and a dozen smaller ones. Those enclaves are the interesting part of this collection, and they are invisible in a world view.\n\nFor a vessel position this is the complement of the five national-zone collections, so the cheapest correct test is “did the point match nothing else?” rather than a join against this polygon. Note that VLIZ's EEZ polygons include the inner zones (“Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”), so the EEZ layer alone is enough to decide. Because the row is a single half-million-vertex geometry, a `-subdivided` companion of 4,436 pieces is built beside it, and it is the file to join against. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
+  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe high seas: the water that belongs to no state, as a single global polygon. Version 2 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). VLIZ defines it as “The area of the seas that is not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State.” UNCLOS puts it as “all parts of the sea that are not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State”.\n\nThis is one row: `MRGID` 63203, `name` “High Seas”, 222,496,418 km², about 61.6% of the ocean, held as a MultiPolygon of 21 parts and 503,180 vertices. The parts are the great Pacific-Atlantic-Indian body, an Arctic body, and the enclaves that remain where neighbouring EEZs fail to meet: the Banana Hole in the Norwegian Sea, the Peanut Hole in the Sea of Okhotsk, the Donut Hole in the Bering Sea and a dozen smaller ones. These enclaves are small and easy to miss at world-map scale, but they are where this collection matters most for a join.\n\nFor a vessel position this is the complement of the five national-zone collections, so the cheapest correct test is “did the point match nothing else?” rather than a join against this polygon. VLIZ's EEZ polygons include the inner zones (“Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”), so the EEZ layer alone is enough to decide. Because the row is a single half-million-vertex geometry, a `-subdivided` companion of 4,436 pieces is built beside it, and it is the file to join against. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
   "license": "CC-BY-4.0",
   "keywords": [
     "maritime zones",
@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:09:00Z",
+  "updated": "2026-12-04T22:41:53Z",
   "assets": {
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -85,7 +85,7 @@
       "href": "./styles/wash.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Low-opacity wash",
-      "description": "The same feature at low opacity and with no outline, for laying under vessel tracks, traffic density or another collection without hiding them. The enclaves surrounded by EEZ — the Banana Hole, the Peanut Hole, the Donut Hole in the Bering Sea — are easiest to pick out in this style. No legend, as above.",
+      "description": "The same feature at low opacity and with no outline, for laying under vessel tracks, traffic density or another collection without hiding them. The enclaves surrounded by EEZ (the Banana Hole, the Peanut Hole, the Donut Hole in the Bering Sea) are easiest to pick out in this style. No legend, as above.",
       "roles": [
         "style"
       ],
@@ -265,7 +265,7 @@
     {
       "name": "zone_kind",
       "type": "string",
-      "description": "Derived, constant `high_seas`. The vocabulary `derived/maritime-zones-lookup` uses, so this row can be unioned with its five sibling collections. Precedence: internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas — a position matching any other zone is not high seas, whatever this polygon says at its edge."
+      "description": "Derived, constant `high_seas`. The vocabulary `derived/maritime-zones-lookup` uses, so this row can be unioned with its five sibling collections. Precedence: internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas; a position matching any other zone is not high seas, whatever this polygon says at its edge."
     },
     {
       "name": "source",
@@ -280,7 +280,7 @@
     {
       "name": "part_count",
       "type": "int32",
-      "description": "Derived by this catalog: `ST_NumGeometries` of the repaired geometry, 21. The high seas are not contiguous: the polygon is one Pacific-Atlantic-Indian body, an Arctic body, and a set of enclaves — the doughnut holes left where EEZs do not meet, such as the Banana Hole and the Peanut Hole — all carried in one row."
+      "description": "Derived by this catalog: `ST_NumGeometries` of the repaired geometry, 21. The high seas are not contiguous: the polygon is one Pacific-Atlantic-Indian body, an Arctic body, and a set of enclaves (the doughnut holes left where EEZs do not meet, such as the Banana Hole and the Peanut Hole), all carried in one row."
     },
     {
       "name": "vertex_count",
@@ -290,7 +290,7 @@
     {
       "name": "geometry",
       "type": "geometry",
-      "description": "The high-seas polygon, WKB MultiPolygon in OGC:CRS84, as VLIZ served it in EPSG:4326 from the WFS layer `MarineRegions:high_seas`. The source row is **not valid** (`ST_IsValid` is false: ring self-touches at the seams between 21 parts); it is repaired with `ST_MakeValid` and reduced to its polygonal parts, which leaves 503,180 of 503,203 vertices and the same planar area. Longitudes are in -180..180, and no part straddles the antimeridian (the build counted 0); 2 parts do span the full longitude range, because they encircle a pole."
+      "description": "The high-seas polygon, WKB MultiPolygon in OGC:CRS84, as VLIZ served it in EPSG:4326 from the WFS layer `MarineRegions:high_seas`. The source row is not valid (`ST_IsValid` is false: ring self-touches at the seams between 21 parts); it is repaired with `ST_MakeValid` and reduced to its polygonal parts, which leaves 503,180 of 503,203 vertices and the same planar area. Longitudes are in -180..180, and no part straddles the antimeridian (the build counted 0); 2 parts do span the full longitude range, because they encircle a pole."
     },
     {
       "name": "bbox",

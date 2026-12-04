@@ -4,9 +4,9 @@
 
 License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode).
 
-The grid every capture-fishery statistic is reported against: FAO's Major Fishing Areas for Statistical Purposes as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries "arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies", drawn so that they "coincide with the areas of competence of other fishery commissions when existing" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).
+The grid every capture-fishery statistic is reported against: [FAO](https://www.fao.org/fishery/en/area)'s [Major Fishing Areas for Statistical Purposes](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28) as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries "arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies", drawn so that they "coincide with the areas of competence of other fishery commissions when existing" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. It supports labeling a vessel position with its FAO area code and name, and comparing a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).
 
-Release: FAO edition **2026.1.0** (published 2008-02-15, last revised 2026-02-02, per the
+Release: FAO edition 2026.1.0 (published 2008-02-15, last revised 2026-02-02, per the
 [GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Layer `fifao:FAO_AREAS_ERASE`, described by FAO as "FAO statistical areas
 (Marine) - Multipolygons / Erased by coastline (intermediate resolution - aligned with UN
 countries & territories)".
@@ -31,10 +31,10 @@ fifth level, `SUBUNIT`, which the handbook text does not mention.
 
 ## The levels overlap
 
-This is the quirk that decides every query. A row at one level covers the same water as its
-parent, so a point matches one row per level. A probe at 3.5 E, 54.5 N returns `27` (MAJOR), `27.4` (SUBAREA), `27.4.b` (DIVISION).
-Join on the level you want, or filter to `is_leaf` for the finest area that contains the
-point. The [agent guide](AGENTS.md) carries both recipes.
+A row at one level covers the same water as its parent, so a point matches one row per
+level: a probe at 3.5 E, 54.5 N returns `27` (MAJOR), `27.4` (SUBAREA), `27.4.b` (DIVISION). Filtering to a specific `area_level`, or to
+`is_leaf` for the finest area that contains the point, resolves the overlap. The
+[agent guide](AGENTS.md) carries both recipes.
 
 ## The 19 marine major areas
 
@@ -60,7 +60,7 @@ point. The [agent guide](AGENTS.md) carries both recipes.
 | 87 | Pacific, Southeast | Pacific |
 | 88 | Pacific, Antarctic | Pacific |
 
-Only marine areas are here. FAO also publishes 8 major **inland** fishing areas (codes 01 to
+Only marine areas are here. FAO also publishes 8 major inland fishing areas (codes 01 to
 08) as the separate layer `fifao:FAO_AREAS_INLAND`, which this collection does not mirror.
 
 ## Quirks
@@ -156,7 +156,7 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | Ocean (default) | Fill by FAO's `OCEAN` column: dark teal Atlantic, mid teal Pacific, light teal Indian, pale teal Arctic. The five levels nest, so a major area, its subarea and its division stack on the same water; the finer level draws on top. |
-| Statistical level | Fill by FAO's `F_LEVEL` column, darkest for a major area and palest for a sub-unit. Use it to see how far FAO has subdivided each ocean: Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly stop at the major level. |
+| Statistical level | Fill by FAO's `F_LEVEL` column, darkest for a major area and palest for a sub-unit. It shows how far FAO has subdivided each ocean: Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly stop at the major level. |
 | Endorsed or draft | Teal where FAO's `F_STATUS` is `endorsed` (endorsed by the Coordinating Working Party on Fishery Statistics), amber where it is `draft`. The draft polygons are boundaries FAO publishes but CWP has not endorsed, so do not report statistics against them. |
 | Sub-ocean group | Fill by a derived label that pairs FAO's undefined `SUBOCEAN` integer with the major-area codes that carry it, for example 'Atlantic 2 (areas 21, 27)'. FAO documents the column only as 'Subocean', so the label is this catalog's reading of the data, not FAO's definition. |
 | Plain overlay | One teal fill at low opacity with a thin outline, for use as a reference overlay under another layer. A constant colour carries no legend in the data browser. |

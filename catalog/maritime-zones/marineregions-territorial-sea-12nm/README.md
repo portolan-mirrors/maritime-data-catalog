@@ -137,21 +137,21 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **It nests inside the EEZ polygon.** See above; this is the single most common mistake
-  a reader makes with this family.
-- **A 12 NM belt is not 12 NM wide everywhere.** Where neighbours are closer than 24 NM
+- It nests inside the EEZ polygon. See above; this is the most common mistake a reader
+  makes with this family.
+- A 12 NM belt is not 12 NM wide everywhere. Where neighbours are closer than 24 NM
   apart the belts are cut at the median line or the treaty line; where a state claims
   straight baselines the belt starts from those, not from the coast. The
   [methodology](https://marineregions.org/eezmethodology.php) explains both.
-- **Width claims differ from the model.** VLIZ draws 12 NM for every coastal state. A
+- Width claims differ from the model. VLIZ draws 12 NM for every coastal state. A
   handful of states claim a different breadth in national law; this layer does not record
   that, and VLIZ states the data "has no legal value whatsoever".
-- **7 of 230 source rows are not valid geometry.**
+- 7 of 230 source rows are not valid geometry.
   `ST_MakeValid` repaired each one and the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — 767 polygon parts, of
+- Geometry is split at the antimeridian already: 767 polygon parts, of
   which 0 straddle it. This catalog reads VLIZ's standard -180..180
   variant, never the `_0_360` one.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by 0.005% on the median row and 0.08% at the 90th percentile, with a worst row at 4.9%.
 - **Not for navigation or for law.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”
 

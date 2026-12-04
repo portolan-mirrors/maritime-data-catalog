@@ -155,7 +155,7 @@ def description(f) -> str:
         "This is the innermost zone and the strongest jurisdiction in the family. A vessel in "
         "internal waters is under national law in full, with no general right of innocent "
         "passage, so for a vessel position this collection answers a sharper question than the "
-        "[territorial sea](../marineregions-territorial-sea-12nm/README.md) does — and because "
+        "[territorial sea](../marineregions-territorial-sea-12nm/README.md) does, and because "
         f"{mr.EEZ_DEVIATION}, a position here also matches the territorial sea and the "
         "[EEZ](../marineregions-eez/README.md) polygons. Label from the innermost match outwards "
         f"({mr.PRECEDENCE}).\n\n"
@@ -163,7 +163,7 @@ def description(f) -> str:
         "waters exist in this dataset where a state has declared straight or archipelagic "
         "baselines, so an absent coastline means no such declaration was available to VLIZ, not "
         f"that the state has no internal waters in law. Areas run from {f['area_min']:,} to "
-        f"{f['area_max']:,} km² — the largest single row is the Canadian Arctic archipelago, the "
+        f"{f['area_max']:,} km². The largest single row is the Canadian Arctic archipelago, the "
         "most contested straight-baseline claim in the data. Join keys, caveats and tested DuckDB "
         f"recipes are in the [agent guide](AGENTS.md). {mr.TERMS_WORDS}"
     )
@@ -201,7 +201,7 @@ than on the state: {multi}.
 
 {mr.zone_siblings_md(ID)}
 
-`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside — populated on
+`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside. It is populated on
 {f['eez_rows']:,} of {f['rows']:,} rows.
 
 ## Coverage, and what absence means
@@ -217,13 +217,14 @@ declaration, mostly from the United Nations
 [DOALOS](https://www.un.org/depts/los/index.htm) repository, per the
 [methodology]({mr.METHODOLOGY}). So:
 
-- **An absent coast is an absent declaration**, not an absent legal concept. Every state
-  has internal waters landward of its normal baseline in law; this layer only maps the
-  water that straight baselines enclose *seaward* of the coastline.
-- **The claim, not its acceptance.** Several of the largest polygons here rest on
-  baselines that other states formally protest. VLIZ states that it "expresses no opinion
-  about the legal state neither of any country, territory or area nor concerning its
-  delimitation, frontier or borders" and that the data "has no legal value whatsoever".
+- An absent coast reflects an absent declaration, not an absent legal concept. Every
+  state has internal waters landward of its normal baseline in law; this layer only maps
+  the water that straight baselines enclose seaward of the coastline.
+- Several of the largest polygons here rest on baselines that other states formally
+  protest, so this layer maps the claim, not whether other states accept it. VLIZ states
+  that it "expresses no opinion about the legal state neither of any country, territory or
+  area nor concerning its delimitation, frontier or borders" and that the data "has no
+  legal value whatsoever".
 
 {mr.rows_carry(f['iso_ter1_null'])} no `ISO_TER1` code.
 
@@ -243,17 +244,17 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **Partial coverage by design.** See above. Do not read "not in internal waters" as "on
-  the high side of a baseline".
-- **It nests inside the territorial sea and the EEZ polygons.** {mr.EEZ_DEVIATION}
-- **The most detailed geometry in the family for its area:** {f['vertex_sum']:,} vertices
-  over {f['rows']:,} rows, up to {f['vertex_max']:,} in one. Use the subdivided companion
-  for point-in-polygon work.
-- **{f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.**
+- Coverage is partial by design. "Not in internal waters" does not mean "on the high
+  side of a baseline".
+- It nests inside the territorial sea and the EEZ polygons. {mr.EEZ_DEVIATION}
+- This is the most detailed geometry in the family for its area: {f['vertex_sum']:,}
+  vertices over {f['rows']:,} rows, up to {f['vertex_max']:,} in one. Use the subdivided
+  companion for point-in-polygon work.
+- {f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.
   `ST_MakeValid` repaired each one and only the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — {f['parts']:,} polygon parts, of
+- Geometry is split at the antimeridian already: {f['parts']:,} polygon parts, of
   which {f['straddling']} straddle it.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by {f['area_agreement']}, and
   {mr.rows_carry(f['zero_area'])} a value that rounds to 0.
 - **Not for navigation or for law.** VLIZ: {mr.TERMS_WORDS}
@@ -289,21 +290,20 @@ zstd. CC BY 4.0: attribute VLIZ.
 
 ## Quirks a query will hit
 
-- **Coverage is partial and that is meaningful.** {f['sovereign_n']:,} sovereign states
+- Coverage is partial, and that is meaningful. {f['sovereign_n']:,} sovereign states
   only. A position that matches nothing here is not necessarily outside anyone's internal
   waters; it is outside the straight-baseline enclosures VLIZ holds.
-- **This is the innermost zone: a match here also matches the territorial sea and the
-  EEZ polygon.** {mr.EEZ_DEVIATION} Use the precedence {mr.PRECEDENCE} and take the
+- This is the innermost zone: a match here also matches the territorial sea and the
+  EEZ polygon. {mr.EEZ_DEVIATION} Use the precedence {mr.PRECEDENCE} and take the
   innermost.
-- **Use the subdivided companion for point-in-polygon joins.** {f['vertex_sum']:,}
+- Use the subdivided companion for point-in-polygon joins. {f['vertex_sum']:,}
   vertices in the full file, up to {f['vertex_max']:,} in one row; `{SUBDIV.name}` holds
   {f['sub']['pieces']:,} pieces of at most {f['sub']['max_vertices_requested']} vertices
-  with the same keys, repeated per piece — `DISTINCT` or `GROUP BY` after joining.
-- **`area_km2` is 0 on {f['zero_area']:,} of {f['rows']:,} rows** (rounding, not
-  emptiness). Use
-  `ST_Area` on an equal-area projection if you need a real number.
-- **`pol_type` is constant** (`{f['pol_types'][0][0]}`): do not filter on it.
-- **One sovereign, several rows**, keyed on territory: {", ".join(f"{s} ({n})" for s, n in f['multi_row_sov']) or "no repeats in this release"}.
+  with the same keys, repeated per piece. `DISTINCT` or `GROUP BY` after joining.
+- `area_km2` is 0 on {f['zero_area']:,} of {f['rows']:,} rows (rounding, not
+  emptiness). Use `ST_Area` on an equal-area projection for a measured value.
+- `pol_type` is constant (`{f['pol_types'][0][0]}`): it does not need a filter.
+- One sovereign can hold several rows, keyed on territory: {", ".join(f"{s} ({n})" for s, n in f['multi_row_sov']) or "no repeats in this release"}.
 
 ## Recipes (every one run against this build)
 

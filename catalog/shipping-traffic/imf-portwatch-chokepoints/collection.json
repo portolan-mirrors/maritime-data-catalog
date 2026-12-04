@@ -7,7 +7,7 @@
   ],
   "id": "shipping-traffic/imf-portwatch-chokepoints",
   "title": "IMF PortWatch chokepoints",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [IMF PortWatch](https://portwatch.imf.org/) chokepoints database, built with the UN Global Platform. The producer's [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0) held exactly 28 chokepoint points (Panama Canal, Suez Canal, Strait of Hormuz, Strait of Malacca and others) when queried on 2026-12-03, with the same vessel-traffic schema as the ports item. The [IMF's copyright and usage terms](https://www.imf.org/en/about/copyright-and-terms), verified 2026-12-03, state: \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way.\" This catalog therefore carries no geometry, no row count and no `table:columns`.\n\nThere is no open, global, named-chokepoint dataset elsewhere in this registry: the catalog's US-only fairways and lanes layer and its worldwide traffic-density raster are both different kinds of data. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "description": "This collection is a metadata-only pointer to the [IMF PortWatch](https://portwatch.imf.org/) chokepoints database, built with the UN Global Platform; no data is mirrored here. The producer's [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0) held exactly 28 chokepoint points (Panama Canal, Suez Canal, Strait of Hormuz, Strait of Malacca and others) when queried on 2026-12-03, with the same vessel-traffic schema as the ports item. The [IMF's copyright and usage terms](https://www.imf.org/en/about/copyright-and-terms), verified 2026-12-03, state: \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way.\" This catalog therefore carries no geometry, no row count and no `table:columns`.\n\nNo open, global, named-chokepoint dataset exists elsewhere in this registry: the catalog's US-only fairways and lanes layer and its worldwide traffic-density raster are both different kinds of data. See [AGENTS.md](AGENTS.md) for what this pointer does and does not provide.",
   "license": "other",
   "keywords": [
     "chokepoints",
@@ -59,7 +59,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:46:19Z",
+  "updated": "2026-12-04T21:53:51Z",
   "assets": {
     "featureserver": {
       "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0",

@@ -50,7 +50,7 @@ Verification hotspots, from the agents' reports:
   down or blocking site-wide, not geo-fenced. Tier 1
   `ports/nga-world-port-index` and `maritime-security/nga-asam` are both
   blocked on it, and so are `infrastructure/navigational-aids` and
-  `derived/port-approaches`. Retry periodically; the fallbacks (the WPI
+  `ports/port-approaches`. Retry periodically; the fallbacks (the WPI
   viewer's own exports when the site is up, stale third-party WPI copies,
   the `hrbrmstr/asam` R package, Wayback snapshots) are in
   [gap-analysis.md](research/gap-analysis.md) §0 and are for prototyping,
@@ -165,7 +165,7 @@ fishing effort (`noncommercial`, but the Zenodo record needs no login).
 `assessed_sources`: `maritime-zones/marineregions-longhurst-provinces` (no
 vessel-context value, and its NC term would poison every derived product
 that read it), `ports/gfw-distance-from-port` (superseded by
-`derived/distance-fields`, and its own note already said to hold it),
+`coast-bathymetry/distance-fields`, and its own note already said to hold it),
 `coast-bathymetry/osm-coastlines` (the coastline is the boundary of the
 water and land polygons; folded into `osm-water-polygons`), and
 `protected-areas/mpatlas` (a second link-only pointer to the same

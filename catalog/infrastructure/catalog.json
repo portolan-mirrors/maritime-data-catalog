@@ -6,8 +6,8 @@
   ],
   "id": "infrastructure",
   "title": "Offshore infrastructure",
-  "description": "The fixed things in the water: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and wrecks and obstructions. A vessel loitering near one of these is a different event from a vessel loitering in open water. Coverage is regional for the authoritative sources (EMODnet for Europe, BOEM for the Gulf of Mexico, NOAA for US waters); the global cable map is non-commercial, and OpenStreetMap fills gaps under the ODbL.",
-  "updated": "2026-12-04T12:10:24Z",
+  "description": "Fixed offshore structures: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and charted wrecks and obstructions, plus one table that merges and deduplicates the structure layers across sources. Proximity to a fixed structure distinguishes service traffic and hazards from open-water activity. Coverage follows the authoritative regional sources: [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) for European seas, [BOEM](https://www.data.boem.gov/) for the US Gulf of Mexico, and [NOAA](https://www.nauticalcharts.noaa.gov/) for US waters. The global cable map (TeleGeography) is non-commercial and not mirrored here.",
+  "updated": "2026-12-04T22:41:53Z",
   "links": [
     {
       "rel": "root",
@@ -92,6 +92,12 @@
       "href": "./emodnet-power-cables/collection.json",
       "type": "application/json",
       "title": "Subsea power cables in European waters (EMODnet Human Activities)"
+    },
+    {
+      "rel": "child",
+      "href": "./offshore-structures/collection.json",
+      "type": "application/json",
+      "title": "Offshore structures, deduplicated across sources"
     },
     {
       "rel": "child",

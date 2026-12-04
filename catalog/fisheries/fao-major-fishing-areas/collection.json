@@ -9,7 +9,7 @@
   ],
   "id": "fisheries/fao-major-fishing-areas",
   "title": "FAO major fishing areas",
-  "description": "The grid every capture-fishery statistic is reported against: FAO's Major Fishing Areas for Statistical Purposes as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries \"arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies\", drawn so that they \"coincide with the areas of competence of other fishery commissions when existing\" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. Use it to label a vessel position with its FAO area code and name, and to compare a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).",
+  "description": "The grid every capture-fishery statistic is reported against: [FAO](https://www.fao.org/fishery/en/area)'s [Major Fishing Areas for Statistical Purposes](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28) as 370 polygons, marine areas only, in five nested levels from the 19 major areas down to 6 sub-units. FAO's record calls the boundaries \"arbitrary areas, the boundaries of which were determined in consultation with international fishery agencies\", drawn so that they \"coincide with the areas of competence of other fishery commissions when existing\" ([GeoNetwork record](https://www.fao.org/fishery/geonetwork/srv/api/records/ac02a460-da52-11dc-9d70-0017f293bd28)). Built from the `fifao:FAO_AREAS_ERASE` layer on the [FAO Fisheries GeoServer WFS](https://www.fao.org/fishery/geoserver/wfs), the variant FAO erases at the coastline and aligns to the UN Geospatial country boundaries. It supports labeling a vessel position with its FAO area code and name, and comparing a track against a reported catch or effort figure. The levels overlap by design, so one position matches up to five rows; the [agent guide](AGENTS.md) shows how to pick one. A companion `fao-major-fishing-areas-subdivided.parquet` holds the same areas cut into parts of about 256 vertices for fast point-in-polygon joins. Inside Area 27, [ICES statistical areas and rectangles](../ices-statistical-areas/README.md) add the 0.5 by 1 degree statistical rectangle grid European catch returns use, which FAO does not publish, and a non-overlapping partition of the same codes (98 of these rows sit inside Area 27).",
   "license": "CC-BY-4.0",
   "keywords": [
     "fisheries",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:47:27Z",
+  "updated": "2026-12-04T22:03:55Z",
   "assets": {
     "data": {
       "href": "./fao-major-fishing-areas.parquet",
@@ -106,7 +106,7 @@
       "href": "./styles/level.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Statistical level",
-      "description": "Fill by FAO's `F_LEVEL` column, darkest for a major area and palest for a sub-unit. Use it to see how far FAO has subdivided each ocean: Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly stop at the major level.",
+      "description": "Fill by FAO's `F_LEVEL` column, darkest for a major area and palest for a sub-unit. It shows how far FAO has subdivided each ocean: Area 27 and Area 21 reach sub-unit level, the Pacific areas mostly stop at the major level.",
       "roles": [
         "style"
       ],
@@ -374,7 +374,7 @@
     {
       "name": "subocean",
       "type": "string",
-      "description": "Source column `SUBOCEAN`. [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) defines it only as \"Subocean\" and lists no values, so **the meaning is not published**. Held as text; the values that occur are `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`. Each major area carries exactly one value, and each value sits inside one `ocean`. Read `subocean_label` to see what each one groups, and do not build logic on an assumed meaning."
+      "description": "Source column `SUBOCEAN`. [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) defines it only as \"Subocean\" and lists no values, so the meaning is not published. Held as text; the values that occur are `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`. Each major area carries exactly one value, and each value sits inside one `ocean`. `subocean_label` shows what each value groups; logic should not assume a meaning for this column."
     },
     {
       "name": "subocean_label",
@@ -389,7 +389,7 @@
     {
       "name": "subarea_code",
       "type": "string",
-      "description": "Source column `F_SUBAREA`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Subarea code\", for example `27.4`. Null on the 19 major-area rows, which have no subarea. Use it instead of parsing `fao_code`."
+      "description": "Source column `F_SUBAREA`, defined by [FAO's feature catalogue for the layer](https://www.fao.org/fishery/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gfc&elementSetName=full&id=ac02a460-da52-11dc-9d70-0017f293bd28_dsd) as \"Subarea code\", for example `27.4`. Null on the 19 major-area rows, which have no subarea. Preferred over parsing `fao_code`."
     },
     {
       "name": "division_code",

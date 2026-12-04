@@ -9,7 +9,7 @@
   ],
   "id": "protected-areas/eea-natura2000-marine",
   "title": "Marine and coastal Natura 2000 sites (EEA, end 2024)",
-  "description": "4,418 [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) sites with a marine area or lying within a kilometre of the coast, across 22 EU Member States — the marine and coastal subset of the European Environment Agency's end-2024 release. Natura 2000 is the EU's protected-area network: Special Protection Areas designated under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm) and Sites of Community Importance and Special Areas of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm). Each row carries the site code the rest of the Natura 2000 world joins on (`site_code`), the site type (`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea (`marine_area_percent`) and the designation dates. The join this exists for is \"is this vessel inside a European protected site, under which directive, and how much of that site is actually sea\". **1,617 sites have no marine area at all** and are included for their coastline proximity, so filter on `marine_area_percent` before treating a match as an at-sea event; the collection carries no information on what any site permits, because Natura 2000 measures are national and are not in this dataset. Geometry is CRS84, with a `eea-natura2000-marine-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) · [EEA Datahub](https://www.eea.europa.eu/en/datahub) · [Natura 2000 viewer](https://natura2000.eea.europa.eu/) · [licence](https://creativecommons.org/licenses/by/4.0/).",
+  "description": "4,418 [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) sites with a marine area or lying within a kilometre of the coast, across 22 EU Member States: the marine and coastal subset of the European Environment Agency's end-2024 release. Natura 2000 is the EU's protected-area network: Special Protection Areas designated under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm) and Sites of Community Importance and Special Areas of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm). Each row carries the site code the rest of the Natura 2000 world joins on (`site_code`), the site type (`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea (`marine_area_percent`) and the designation dates. The join this exists for is \"is this vessel inside a European protected site, under which directive, and how much of that site is actually sea\". 1,617 sites have no marine area at all and are included for their coastline proximity, so a match should be filtered on `marine_area_percent` before it is treated as an at-sea event. The collection carries no information on what any site permits, because Natura 2000 measures are national and are not in this dataset. Geometry is CRS84, with a `eea-natura2000-marine-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) · [EEA Datahub](https://www.eea.europa.eu/en/datahub) · [Natura 2000 viewer](https://natura2000.eea.europa.eu/) · [licence](https://creativecommons.org/licenses/by/4.0/).",
   "license": "CC-BY-4.0",
   "keywords": [
     "Natura 2000",
@@ -73,7 +73,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T16:01:46Z",
+  "updated": "2026-12-04T22:03:02Z",
   "assets": {
     "data": {
       "href": "./eea-natura2000-marine.parquet",
@@ -116,7 +116,7 @@
       "href": "./styles/directive.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Directive",
-      "description": "The same three classes read as law rather than as a code: Birds Directive, Habitats Directive, or both. Use this legend when the audience does not know the A/B/C codes.",
+      "description": "The same three classes, named by the legal directive instead of the code: Birds Directive, Habitats Directive, or both. Use this legend when the audience does not know the A/B/C codes.",
       "roles": [
         "style"
       ],
@@ -138,7 +138,7 @@
       "href": "./styles/marine-share.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Share of the site that is sea",
-      "description": "Stepped green by `marine_area_percent`: 0 (a coastal site with no marine area, included for its proximity to the coastline), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. The style to read before joining vessel positions — the palest band is land.",
+      "description": "Stepped green by `marine_area_percent`: 0 (a coastal site with no marine area, included for its proximity to the coastline), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. Worth reading before joining vessel positions: the palest band is land.",
       "roles": [
         "style"
       ],
@@ -374,17 +374,17 @@
     {
       "name": "marine_area_percent",
       "type": "double",
-      "description": "Source column `MAR_PERC`. The share of the site that is marine, 0 to 100, as calculated by the EEA. **This is the column that makes the collection a marine subset**, and `0` on a large minority of rows: see `is_marine_or_coastal` and the README's \"What the marine filter is\" section. A site at `0` is here for its coastline proximity, not for marine area."
+      "description": "Source column `MAR_PERC`. The share of the site that is marine, 0 to 100, as calculated by the EEA. This is the column that makes the collection a marine subset, and it is `0` on a large minority of rows: see `is_marine_or_coastal` and the README's \"What the marine filter is\" section. A site at `0` is included for its coastline proximity, without any marine area of its own."
     },
     {
       "name": "is_marine_or_coastal",
       "type": "boolean",
-      "description": "Source column `COAST_MAR`, as a boolean. **True on every row**, because this layer is the subset EMODnet selected with it. The producer's own definition, verbatim from the lineage statement in the [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158): \"Marine and coastal areas are (i) the ones with a marine area percentage higher than 0 (as reported by the EEA) and (ii) the ones that, ev[en if not identified as marine by the EEA], intersect the coastline or that are within a distance of 1 km from the coastline (using a 1 km inner buffer), as by Cogea's calculation. In both cases the COAST_MAR field value=1.\" The coastline used is the [EEA coastline for analysis](https://www.eea.europa.eu/data-and-maps/data/eea-coastline-for-analysis-2). The column is kept so the constant is visible rather than implied."
+      "description": "Source column `COAST_MAR`, as a boolean. True on every row, because this layer is the subset EMODnet selected with it. The producer's own definition, verbatim from the lineage statement in the [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158): \"Marine and coastal areas are (i) the ones with a marine area percentage higher than 0 (as reported by the EEA) and (ii) the ones that, ev[en if not identified as marine by the EEA], intersect the coastline or that are within a distance of 1 km from the coastline (using a 1 km inner buffer), as by Cogea's calculation. In both cases the COAST_MAR field value=1.\" The coastline used is the [EEA coastline for analysis](https://www.eea.europa.eu/data-and-maps/data/eea-coastline-for-analysis-2). The column is kept so the constant is visible in the data instead of only implied."
     },
     {
       "name": "release_date",
       "type": "date",
-      "description": "Source column `RELEASE_DA`. The date of the EEA release in which this site's record last changed — a per-site vintage, not the vintage of the dataset. The range and the null count are in the README, and they are the honest answer to \"how current is this site\"."
+      "description": "Source column `RELEASE_DA`. The date of the EEA release in which this site's record last changed: a per-site vintage, recorded separately from the vintage of the dataset as a whole. The range and the null count are in the README, and they are the honest answer to \"how current is this site\"."
     },
     {
       "name": "date_spa",
@@ -399,7 +399,7 @@
     {
       "name": "date_sac",
       "type": "date",
-      "description": "Source column `DATE_SAC`. The date the site was designated a Special Area of Conservation — the step after SCI, by which the Member State must have put conservation measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not yet designated; the counts are in the README."
+      "description": "Source column `DATE_SAC`. The date the site was designated a Special Area of Conservation, the step after SCI, by which the Member State must have put conservation measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not yet designated; the counts are in the README."
     },
     {
       "name": "area_km2",

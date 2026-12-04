@@ -620,17 +620,18 @@ def table(rows, head):
 def description(f) -> str:
     t = entry(ID)
     return (
-        f"{f['n']:,} charted wreck and obstruction points in United States waters, read from NOAA "
-        f"Office of Coast Survey's [ENC Direct to GIS]({ENC_HELP}) service: "
+        f"{f['n']:,} charted wreck and obstruction points in United States waters, read from "
+        f"[NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s "
+        f"[ENC Direct to GIS]({ENC_HELP}) service: "
         f"{f['by_type'].get('wreck', 0):,} wrecks and {f['by_type'].get('obstruction', 0):,} "
         f"obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA "
         f"Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, "
         f"and the coded ones (category of wreck, water level effect, quality and technique of "
         f"sounding, vertical datum) are decoded into companion `*_desc` columns from "
-        f"{S57_LINK}. The point is the hazard flag for a vessel position: a track that slows, "
-        f"stops or diverts beside a charted wreck usually has a reason. **Not for navigation** — "
-        f"use the official ENC. A usage band is a scale range, not an area, so one physical wreck "
-        f"charted at several scales appears once per band: "
+        f"{S57_LINK}. A vessel track that slows, stops or diverts near a charted wreck is often "
+        f"doing so because of it, which is why this collection exists as a hazard flag. "
+        f"Not for navigation; use the official ENC. A usage band is a scale range, not an "
+        f"area, so one physical wreck charted at several scales appears once per band: "
         f"[see the agent guide](AGENTS.md) for the dedupe recipe. "
         f"[{t['source_name']}]({t['source_page']}) · "
         f"[InPort metadata record]({INPORT}) · "
@@ -645,7 +646,7 @@ def readme_body(f, tiles) -> str:
 
 ## What a row is
 
-One row per charted wreck or obstruction **point** in one ENC usage band. The row carries the
+One row per charted wreck or obstruction point in one ENC usage band. The row carries the
 S-57 attributes of the charted object: its category, its relationship to the water surface
 (`water_level_desc`), the charted depth over it (`value_of_sounding_m`), how that depth was found
 (`technique_of_sounding_desc`) and how much it can be trusted (`quality_of_sounding_desc`), and
@@ -656,7 +657,7 @@ the chart or report it came from (`source_indication`, `source_date`).
 
 ## Coverage, and the usage-band duplication
 
-ENC Direct serves one layer set per S-57 usage band. A band is a **scale range**, not a region,
+ENC Direct serves one layer set per S-57 usage band. A band is a scale range, not a region,
 so a wreck that matters at approach scale and at harbour scale is charted in both and therefore
 appears twice here. This collection keeps every row, because dropping one loses the band-specific
 attributes; the counts are:
@@ -679,14 +680,14 @@ extremes are real data rather than bad coordinates:
   Island, Antarctica, charted on `US5AN01M`. NOAA charts the Antarctic Peninsula, so this is a
   genuine row.
 
-Check the extent before you clip to a US bounding box: a naive filter drops the territories.
+The extent is wider than the contiguous US: a naive US bounding-box clip drops the territories.
 
-## Position and depth quality: read this before you trust a point
+## Position and depth quality
 
 NOAA's own [InPort record]({INPORT}) says: "The exact position of many wrecks is difficult to
 determine because of changes in the environment, varied survey methods, and human error."
 
-- The S-57 attribute that would carry positional quality, `QUAPOS`, is **not exposed** by the
+- The S-57 attribute that would carry positional quality, `QUAPOS`, is not exposed by the
   ENC Direct feature layers used here, so this collection has no position-quality column. What it
   does carry is the quality of the *depth*: `quality_of_sounding_desc`, `technique_of_sounding_desc`,
   `sounding_accuracy_m` and `vertical_accuracy_m`.
@@ -727,12 +728,12 @@ Category of obstruction (obstruction rows only, top values):
 
 ## Quirks
 
-- The service **truncates** the text it renders for the list-valued string attributes: `CATWRK` is
+- The service truncates the text it renders for the list-valued string attributes: `CATWRK` is
   clipped at 30 characters and `CATOBS` at 25, so `cat_wreck` arrives as
   `wreck showing any portion of h`. The `*_desc` columns carry the full S-57 wording.
 - `QUASOU` and `TECSOU` arrive as comma-separated numeric codes, not words, unlike `CATWRK`.
   They are decoded into `; `-joined meanings.
-- This collection holds the **point** layers only. Each band also has `Wreck_area`,
+- This collection holds the point layers only. Each band also has `Wreck_area`,
   `Obstruction_area` and `Obstruction_line` layers, which are not included; see the agent guide.
 - Not for navigation. The ENC itself is the only legal chart.
 
@@ -761,7 +762,7 @@ def agents_md(f, tiles) -> str:
 
 Points, one per charted wreck or obstruction per ENC usage band ({f['n']:,} rows,
 {f['geom']:,} with geometry, all tiled). GeoParquet 2.0, WKB point in OGC:CRS84, a `bbox`
-covering column, Hilbert-sorted, zstd. US Government work, public domain; **not for navigation**.
+covering column, Hilbert-sorted, zstd. US Government work, public domain; not for navigation.
 
 Data: `{url}`
 
@@ -778,13 +779,13 @@ Do not treat `objectid` as persistent across releases.
 
 ## Quirks a query will hit
 
-- **One physical wreck can be several rows.** Usage bands are scale ranges, so the same feature is
+- One physical wreck can be several rows. Usage bands are scale ranges, so the same feature is
   charted in more than one band. {f['positions']:,} distinct rounded positions carry the
   {f['n']:,} rows; {f['dupe_pos']:,} of them appear in more than one band. Deduplicate before
   counting wrecks (recipe below).
 - `cat_wreck` and `cat_obstruction` arrive truncated by the service (30 and 25 characters).
   Use `cat_wreck_desc` / `cat_obstruction_desc`.
-- `quality_of_sounding` and `technique_of_sounding` are comma-separated **numeric** S-57 codes;
+- `quality_of_sounding` and `technique_of_sounding` are comma-separated numeric S-57 codes;
   `*_desc` carries the decoded, `; `-joined meanings.
 - No positional-quality column: the S-57 `QUAPOS` attribute is not exposed by these layers.
 - `source_date` is an S-57 date string (`YYYYMMDD` or `YYYYMM`), not a date. Use `source_year`.
@@ -794,9 +795,9 @@ Do not treat `objectid` as persistent across releases.
 
 ## Recipes (run against this release)
 
-Vessel points near a charted wreck or obstruction — the hazard flag this collection exists for.
+Vessel points near a charted wreck or obstruction are the hazard flag this collection exists for.
 A point layer needs a buffer, so this one takes everything within 2 km. Note the argument order:
-`ST_DWithin_Spheroid` and `ST_Distance_Sphere` read coordinates as **(latitude, longitude)**, so
+`ST_DWithin_Spheroid` and `ST_Distance_Sphere` read coordinates as (latitude, longitude), so
 the AIS point is built `ST_Point(lat, lon)` and the published geometry is flipped.
 
 ```sql
@@ -862,7 +863,7 @@ GROUP BY 1, 2 ORDER BY 2;
   structures, the other reason a track diverts.
 - `maritime-security/marinecadastre-danger-zones-restricted-areas`: US military danger zones.
 - `ports/marinecadastre-anchorage-areas`: anchorage grounds, where wrecks matter most.
-- `derived/offshore-structures`: the planned union of the structure layers.
+- `infrastructure/offshore-structures`: the planned union of the structure layers.
 
 ## How this file was built
 
@@ -891,8 +892,8 @@ STYLES_META = [
                     "collection holds (S-57 WRECKS and OBSTRN)."},
     {"file": "water-level.json", "default": False, "title": "Water level effect",
      "description": "Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, "
-                    "always-dry ones palest. The practical hazard reading — an awash wreck "
-                    "threatens any hull."},
+                    "always-dry ones palest. This is the practical hazard reading: an awash "
+                    "wreck threatens any hull."},
     {"file": "usage-band.json", "default": False, "title": "ENC usage band",
      "description": "Pale to dark by the chart scale band the feature is charted in, overview "
                     "through berthing. Shows the scale duplication described in the README."},

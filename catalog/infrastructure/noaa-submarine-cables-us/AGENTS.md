@@ -1,11 +1,12 @@
 # Agent guide: NOAA submarine cables (US)
 
 One row per charted submarine cable corridor polygon in US waters (2,816 rows, all with geometry, all
-reaching the tiles). NOAA Office for Coastal Management, data through 2024-09-30. GeoParquet, WKB
+reaching the tiles). [NOAA Office for Coastal Management](https://marinecadastre.gov/), data through
+2024-09-30. GeoParquet, WKB
 MultiPolygon geometry in OGC:CRS84 (reprojected from the source NAD83/EPSG:4269 with `ST_Transform`, run
 through `ST_MakeValid`), a `bbox` covering column, Hilbert-sorted, zstd. Public domain (US Government work).
 
-**Geometry correction**: this product is polygon, not line as docs/research/cables.md and the prior registry
+Geometry correction: this product is polygon, not line as docs/research/cables.md and the prior registry
 entry stated; see README "Correction to this product's documented geometry type".
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet`
@@ -15,7 +16,7 @@ Subdivided companion (point-in-polygon joins): `https://data.source.coop/portola
 
 | Column | Use |
 |---|---|
-| `objectid` | The GeoPackage's own FID. Unique in the plain file; **repeated** in the subdivided file (group by it to reassemble one corridor). |
+| `objectid` | The GeoPackage's own FID. Unique in the plain file; repeated in the subdivided file (group by it to reassemble one corridor). |
 | `region` | Always populated; 7 values, see README. |
 | `status`, `owner`, `cable_system`, `short_name` | Sparse; most rows are null (see README "What a row is"). |
 

@@ -4,7 +4,7 @@
 
 License: [ITU copyright notice: "ITU holds copyright in the information available on this Web site, unless otherwise stated"](https://www.itu.int/en/Pages/copyright.aspx).
 
-A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: 294 Maritime Identification Digits (MID) allocations covering 292 distinct MIDs and 231 ISO 3166-1 alpha-3 codes, read from the ITU's own live allocation database ([GLAD](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)). `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. **It has no geometry, no tiles and no map styles**, which is why it sits in `derived` rather than in a theme group. The flag state is the registry a vessel broadcasts: it is not ownership, not the operator, and it is spoofable. See the [agent guide](AGENTS.md) for the join and its traps.
+A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: 294 Maritime Identification Digits (MID) allocations covering 292 distinct MIDs and 231 ISO 3166-1 alpha-3 codes, read from the [ITU](https://www.itu.int/)'s own live allocation database ([GLAD](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)). `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. The table has no geometry, no tiles and no map styles, which is why it sits in `derived` rather than in a theme group. A vessel's flag state is the registry it broadcasts, not its ownership or operator, and it can be spoofed. See the [agent guide](AGENTS.md) for the join and its traps.
 
 ## What a row is
 
@@ -16,7 +16,7 @@ One MID allocation: a three-digit code and the administration the ITU has alloca
 
 Examples from the data: `211` = Germany (DEU), `244` = Netherlands (NLD), `338` = United States (USA), `477` = Hong Kong (HKG), `636` = Liberia (LBR).
 
-The table has **294 rows** for 292 distinct MIDs: a GLAD row listing several MIDs against one
+The table has 294 rows for 292 distinct MIDs: a GLAD row listing several MIDs against one
 administration becomes one row per MID here, and
 one MID is listed against more than one
 administration (below).
@@ -42,8 +42,8 @@ The ITU allocates MIDs in blocks and the first digit goes with a part of the wor
 GLAD table publishes a digit-to-region rule, so this collection publishes `mid_first_digit` and leaves the naming
 of regions to the reader.
 
-Countries and territories with the most MIDs — a large open register needs several, because one MID allows only a
-million MMSIs:
+Countries and territories with the most MIDs (a large open register needs several, because one MID allows only a
+million MMSIs):
 
 | `iso3` | Name | MIDs | Which |
 |---|---|---:|---|
@@ -71,8 +71,8 @@ Territory rows keep both codes, so a query can count by territory or by sovereig
 
 - **`mid` is not unique.** - MID `306`: Netherlands (Kingdom of the) - Bonaire, Sint Eustatius and Saba; Netherlands (Kingdom of the) - Curaçao; Netherlands (Kingdom of the) - Sint Maarten (Dutch part)
   A join on `mid` alone multiplies those rows. Filter `administrations_for_mid = 1` to be safe.
-- **The flag state is not the owner.** It is the registry the vessel broadcasts in its identity. It does not tell
-  you who owns the ship, who operates it, where it is managed or where it trades. Open registers
+- **The flag state is not the owner.** It is the registry the vessel broadcasts in its identity. It does not name
+  who owns the ship, who operates it, where it is managed or where it trades. Open registers
   (Panama, with 12 MIDs) exist precisely so that ownership and flag diverge.
 - **An MMSI can be wrong.** AIS transponders are configured by hand and MMSIs are mistyped, shared, reused and
   deliberately spoofed. A three-digit prefix outside this table is not a country; it is usually a
@@ -91,20 +91,20 @@ Territory rows keep both codes, so a query can count by territory or by sovereig
 ## Why the ITU GLAD table and not USCG NAVCEN
 
 The registry entry asked for the [USCG NAVCEN mirror](https://navcen.uscg.gov/maritime-identification-digits), because a US federal work is unambiguously
-public domain. NAVCEN answered **HTTP 403** to this builder's own fetch, as it did to the research pass on
+public domain. NAVCEN answered HTTP 403 to this builder's own fetch, as it did to the research pass on
 2026-12-03, with the plain client string this catalog uses. The builder records that status on every run.
 
-The fallback the registry named — transcribing from the
-[ITU-R M.585-10 PDF](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf) Annex — **does not work**: M.585-10 defines the MMSI formats and refers the
-reader to the Preface of ITU List VIIA and to RR No. 19 Section VI for the allocations themselves. It contains no
-MID table. The allocation table is published by the ITU as a live database, GLAD, which is what the ITU's own
-[Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx) page embeds, and that is what this builder reads. The result
-is a better source than the mirror: it is first-party and current rather than a copy of unknown age.
+The fallback the registry named, transcribing from the [ITU-R M.585-10 PDF](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf) Annex, does not work:
+M.585-10 defines the MMSI formats and refers the reader to the Preface of ITU List VIIA and to RR No. 19 Section
+VI for the allocations themselves. It contains no MID table. The allocation table is published by the ITU as a
+live database, GLAD, which is what the ITU's own [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx) page
+embeds, and that is what this builder reads. The result is a better source than the mirror: it is first-party and
+current rather than a copy of unknown age.
 
 Cross-check against an independent list: the English Wikipedia article
 [Maritime identification digits](https://en.wikipedia.org/wiki/Maritime_identification_digits) yields
 236 MIDs. Every one of them is in this table (0 are not), and this table holds
-56 more — consistent with the ITU table being the complete and current one. Wikipedia is used
+56 more, consistent with the ITU table being the complete and current one. Wikipedia is used
 only for this count; no value in the published data comes from it.
 
 ## Fixing the data
@@ -112,13 +112,13 @@ only for this count; no value in the published data comes from it.
 MID allocations are made by the ITU Radiocommunication Bureau on request from an administration; they cannot be
 corrected by a third party. A wrong or missing allocation is a matter for the administration and the ITU
 ([ITU-R M.585](https://www.itu.int/rec/R-REC-M.585/en)). An ISO 3166-1 code that this catalog has resolved wrongly, or an administration name
-this catalog has mapped to the wrong country, **is** a bug here: report it on the
+this catalog has mapped to the wrong country, is a bug here: report it on the
 [issue tracker](https://github.com/portolan-mirrors/maritime-data-catalog/issues).
 
 ## Further reading
 
 - [ITU Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx) and the [GLAD allocation table](https://www.itu.int/gladapp/Allocation/MIDs) it embeds
-- [Recommendation ITU-R M.585](https://www.itu.int/rec/R-REC-M.585/en), "Assignment and use of identities in the maritime mobile service" —
+- [Recommendation ITU-R M.585](https://www.itu.int/rec/R-REC-M.585/en), "Assignment and use of identities in the maritime mobile service":
   what an MMSI is and what each form of it identifies
 - [ISO 3166 country codes](https://www.iso.org/iso-3166-country-codes.html), the source of the alpha-2 and alpha-3 codes
 - [USCG NAVCEN MID page](https://navcen.uscg.gov/maritime-identification-digits) (HTTP 403 to automated fetch)

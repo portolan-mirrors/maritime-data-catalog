@@ -11,12 +11,12 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/mar
 
 | Column | Use |
 |---|---|
-| `station_name` | The pilot station. 159 distinct values over 168 rows, so **not unique**; 7 names repeat. |
+| `station_name` | The pilot station. 159 distinct values over 168 rows, so not unique; 7 names repeat. |
 | `station_name` + `description` | Unique in this release, and the pair to join or group on. |
 
 The source publishes no id column at all, and the GeoPackage's `OBJECTID` is a row number in that
-file, so it is deliberately not republished. If you need a stable key across releases, hash
-`station_name || description`.
+file, so it is deliberately not republished. A stable key across releases can be built by
+hashing `station_name || description`.
 
 ## Quirks a query will hit
 
@@ -27,9 +27,9 @@ file, so it is deliberately not republished. If you need a stable key across rel
   null where the text does not give them (54 and
   114 rows respectively).
 - The extent spans the antimeridian (Attu Island to Guam) but no polygon crosses it.
-- Boarding areas can overlap an anchorage or a fairway, so a vessel position can match several
-  collections at once. That is the point.
-- **DuckDB coordinate-order trap.** The planar predicates (`ST_Contains`, `ST_Intersects`) take
+- Boarding areas can overlap an anchorage or a fairway, so a vessel position can match more than
+  one collection at once; this is expected, not an error.
+- DuckDB coordinate-order trap: the planar predicates (`ST_Contains`, `ST_Intersects`) take
   this file's (longitude, latitude) geometry as published, but DuckDB spatial's spheroid and sphere
   measures (`ST_Area_Spheroid`, `ST_Distance_Sphere`, `ST_DWithin_Spheroid`) read coordinates as
   (latitude, longitude) and need `ST_FlipCoordinates` on both arguments. `area_km2` and
@@ -93,7 +93,7 @@ ORDER BY offset_distance_nm DESC LIMIT 10;
 - `ports/nga-world-port-index`: the port the pilot station serves.
 - `shipping-traffic/noaa-shipping-fairways-lanes`: boarding areas usually sit at the seaward end
   of a fairway or inside a precautionary area.
-- `derived/port-approaches`: the planned collection that will combine these.
+- [`ports/port-approaches`](../port-approaches/README.md): the partition of port waters built from these areas and the OSM harbours.
 
 ## How this file was built
 

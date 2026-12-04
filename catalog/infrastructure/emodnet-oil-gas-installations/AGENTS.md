@@ -110,10 +110,10 @@ runs `ST_MakeValid`, then runs `gpio sort hilbert --add-bbox --geoparquet-versio
 Tiles:
 
 ```
-(skipped)
+tylertoo tiles emodnet-oil-gas-installations.parquet emodnet-oil-gas-installations.pmtiles --layer-name emodnet-oil-gas-installations --max-zoom 12 --name "EMODnet offshore oil and gas installations" --description "Offshore oil and gas installations in European seas from EMODnet Human Activities (Cogea Srl)" --attribution "EMODnet Human Activities, Cogea Srl and national sources (OSPAR, NPD, NSTA, TNO, DEA, MISE, CHA, HELCOM, MarineTraffic), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --drop-rate 0 --point-thinning 0.1 --include-property installation_id --include-property platform_id --include-property name --include-property country --include-property country_iso3 --include-property current_status --include-property category --include-property structure_class --include-property function --include-property operator --include-property primary_production --include-property water_depth_m --include-property coast_dist_m
 ```
 
 `--drop-rate 0 --point-thinning 0.1` keeps the coarse zooms dense, because the installations
 cluster in the North Sea and the default density budget thins exactly that cluster. The z0 tile
-holds 0 of the 1,617 rows; the rest land on the same z0 tile coordinate
+holds 994 of the 1,617 rows; the rest land on the same z0 tile coordinate
 as another row.

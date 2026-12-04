@@ -11,9 +11,8 @@ collection metadata, README, agent guide and styles into catalog/.
 **The staged files are not published** (HELD_ASSETS in tools/mrcommon.py;
 docs/HANDOFF.md open decision 1).
 
-The one thing to know about this layer: VLIZ draws the contiguous zone *excluding* the
-12 NM territorial sea, so each polygon is a ring, not a disc. A position 6 NM from shore
-is not in it.
+VLIZ draws the contiguous zone excluding the 12 NM territorial sea, so each polygon is a
+ring, not a disc. A position 6 NM from shore is not in it.
 """
 from __future__ import annotations
 
@@ -153,7 +152,7 @@ def description(f) -> str:
         "customs, fiscal, immigration and sanitary laws (UNCLOS article 33), which makes it the "
         "zone that matters for smuggling, sanctions and quarantine questions about a vessel "
         f"position. Keyed on [MRGID]({mr.GAZETTEER}).\n\n"
-        "**Read the geometry carefully: these are rings, not discs.** VLIZ defines the layer as "
+        "These polygons are rings, not discs. VLIZ defines the layer as "
         f"{mr.layer(ID)['definition']} The 12 NM territorial sea is cut out, so a position 6 "
         "nautical miles from the coast is *not* inside any polygon here; it is in the "
         "[territorial sea collection](../marineregions-territorial-sea-12nm/README.md) instead. "
@@ -200,17 +199,17 @@ the coast is open water, and a crescent shape wherever it is not.
 {f['rings']:,} of {f['rows']:,} rows are measurably non-convex for that reason. Two
 consequences for a join:
 
-- **A near-shore position does not match.** Anything inside 12 NM is in the
+- A near-shore position does not match. Anything inside 12 NM is in the
   [territorial sea](../marineregions-territorial-sea-12nm/README.md), not here. Testing
   only this collection for "within 24 NM of the coast" gives the wrong answer for every
   position inside 12 NM.
-- **"Within 24 NM" needs both collections.** Union this one with the territorial sea, or
+- "Within 24 NM" needs both collections. Union this one with the territorial sea, or
   use the precedence chain below.
 
 {mr.zone_siblings_md(ID)}
 
-`mrgid_eez` is the MRGID of the EEZ polygon this ring sits inside — populated on
-{f['eez_rows']:,} of {f['rows']:,} rows — so the sovereign context is a key join, not a
+`mrgid_eez` is the MRGID of the EEZ polygon this ring sits inside. It is populated on
+{f['eez_rows']:,} of {f['rows']:,} rows, so the sovereign context is a key join, not a
 second spatial one.
 
 ## Coverage
@@ -236,17 +235,18 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **The polygons are rings.** See above. This is the quirk that will bite.
-- **Not every state claims one.** {f['rows']:,} rows here against
+- The polygons are rings. See above; this is the quirk most likely to produce a wrong
+  match.
+- Not every state claims one. {f['rows']:,} rows here against
   {f['ts_hits']:,} in the territorial-sea layer. A missing state has made no claim VLIZ
   records.
-- **It nests inside the EEZ polygon**, which includes it: {mr.EEZ_DEVIATION}
-- **{f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.**
+- It nests inside the EEZ polygon, which includes it: {mr.EEZ_DEVIATION}
+- {f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.
   `ST_MakeValid` repaired each one and only the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — {f['parts']:,} polygon parts, of
+- Geometry is split at the antimeridian already: {f['parts']:,} polygon parts, of
   which {f['straddling']} straddle it. This catalog reads VLIZ's standard -180..180
   variant.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by {f['area_agreement']}.
 - **Not for navigation or for law.** VLIZ: {mr.TERMS_WORDS}
 
@@ -283,18 +283,18 @@ zstd. CC BY 4.0: attribute VLIZ.
 
 ## Quirks a query will hit
 
-- **These polygons are rings: the 12 NM zone is cut out.** A position inside 12 NM does
-  not match. {f['rings']:,} of {f['rows']:,} rows are measurably non-convex. For "within
-  24 NM of the coast" you must union this collection with
+- These polygons are rings: the 12 NM zone is cut out. A position inside 12 NM does
+  not match. {f['rings']:,} of {f['rows']:,} rows are measurably non-convex. A query for
+  "within 24 NM of the coast" must union this collection with
   `marineregions-territorial-sea-12nm`.
-- **It also nests inside the EEZ polygon.** {mr.EEZ_DEVIATION} Resolve with the
+- It also nests inside the EEZ polygon. {mr.EEZ_DEVIATION} Resolve with the
   precedence {mr.PRECEDENCE}.
-- **Use the subdivided companion for point-in-polygon joins.** The full file holds
+- Use the subdivided companion for point-in-polygon joins. The full file holds
   {f['vertex_sum']:,} vertices, up to {f['vertex_max']:,} in one row; `{SUBDIV.name}` holds
   {f['sub']['pieces']:,} pieces of at most {f['sub']['max_vertices_requested']} vertices
-  with the same keys, repeated per piece — `DISTINCT` or `GROUP BY` after joining.
-- **`pol_type` is constant** (`{f['pol_types'][0][0]}`): do not filter on it.
-- **`sovereign_group` is for legends only** ({f['group_n']} sovereigns plus `Other`).
+  with the same keys, repeated per piece. `DISTINCT` or `GROUP BY` after joining.
+- `pol_type` is constant (`{f['pol_types'][0][0]}`): it does not need a filter.
+- `sovereign_group` is for legends only ({f['group_n']} sovereigns plus `Other`).
 
 ## Recipes (every one run against this build)
 

@@ -4,13 +4,13 @@
 
 License: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-756 subsea telecommunication cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Telecommunication_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, not the schematic great-circle arcs a global cable map draws, so they are the right layer for asking whether a vessel is anchoring or trawling over a cable. Coverage is a union of six national providers and nothing else: FR SHOM (603), FR SIGCables (60), UK OGA (30), ES CICA (29), DE BSH-CONTIS (28), MT IOI-MOC (6). The routes total 246,269 km. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Attribute detail changes by provider, and two providers publish a bare integer status code with no code list, which this mirror leaves undecoded. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+756 subsea telecommunication cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Telecommunication_20261102` aggregated by Cogea Srl. These are actual surveyed routes, not the schematic great-circle arcs a global cable map draws, so they are the right layer for asking whether a vessel is anchoring or trawling over a cable. Coverage is a union of six national providers and nothing else: FR SHOM (603), FR SIGCables (60), UK OGA (30), ES CICA (29), DE BSH-CONTIS (28), MT IOI-MOC (6). The routes total 246,269 km. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Attribute detail changes by provider, and two providers publish a bare integer status code with no code list, which this mirror leaves undecoded. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## What a row is
 
 One row per cable feature in one of EMODnet's six national telecom-cable WFS layers. The geometry
 is a MultiLineString: the route as the national provider surveyed or digitized it. All
-756 rows carry geometry, and the z0 line tile holds 0 of them.
+756 rows carry geometry, and the z0 line tile holds 250 of them.
 
 | `provider` | Cables | Total km | Median vertices |
 |---|---:|---:|---:|
@@ -27,20 +27,21 @@ honest statement of what this collection covers.
 
 ## Coverage and what is missing
 
-- **Six countries, not Europe.** Germany, Spain, France, Malta and the United Kingdom only. There
-  is no cable where no provider published one, so a gap on the map is a gap in the dataset.
-- **The Netherlands is gone on purpose.** The record states that this version "excludes submarine
+- Coverage is six countries, not all of Europe: Germany, Spain, France, Malta and the United
+  Kingdom only. There is no cable where no provider published one, so a gap on the map is a gap in
+  the dataset.
+- The Netherlands is absent on purpose. The record states that this version "excludes submarine
   cables in Dutch waters, which have been removed from public dissemination by Rijkswaterstaat for
   security reasons related to the protection of critical infrastructure".
-- **France reaches far outside Europe.** The Shom and SIGCables extracts include French overseas
+- France reaches far outside Europe. The Shom and SIGCables extracts include French overseas
   territories, so `provider_country_iso3` = `FRA` rows appear in the Pacific, the Caribbean and the
   Indian Ocean. The collection bbox is global because of them.
-- **The UK layer is not only telecom.** Its `fluid` value is `FIBRE` throughout, but several
+- The UK layer is not only telecom. Its `fluid` value is `FIBRE` throughout, but several
   `pipe_name` values read `... POWER CABLE ...` or `... UMBILICAL`, so the UK rows are platform
   service cables more than carrier trunk cables.
-- **For a global picture**, use the TeleGeography collections in this catalog's `infrastructure`
-  group. Those are schematic routes with worldwide coverage; this one is actual routes with
-  European coverage.
+- For a global picture, the TeleGeography collections in this catalog's `infrastructure` group
+  cover schematic routes with worldwide coverage; this collection holds actual routes with European
+  coverage.
 
 Attribute fill rates, counted in this release: `name` 150, `description` 30,
 `operator` 30, `type_raw` 661, `status_raw` 448,
@@ -82,8 +83,8 @@ neither provider states that it follows a published one, so this catalog groups 
 documented" rather than guessing. [IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue)
 defines `STATUS` and `CATCBL` attributes with the same acronyms, and Shom is a hydrographic office,
 but the values present do not read sensibly as telecom cables under that catalogue, so the mapping
-stays unmade. If you know the code list, please
-[open an issue](https://github.com/portolan-mirrors/maritime-data-catalog/issues).
+stays unmade. Anyone who knows the code list can report it by
+[opening an issue](https://github.com/portolan-mirrors/maritime-data-catalog/issues).
 
 | `type_raw` | Rows |
 |---|---:|
@@ -92,8 +93,8 @@ stays unmade. If you know the code list, please
 | `(null)` | 95 |
 | `FIBRE` | 30 |
 | `FiberOpticDataCable` | 26 |
-| `Unknown` | 1 |
 | `CoaxDataCable` | 1 |
+| `Unknown` | 1 |
 
 ## Route geometry and its precision
 
@@ -136,16 +137,17 @@ collection in this catalog.
 | [`emodnet-telecom-cables-endpoints.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables-endpoints.parquet) | 0.1 MB |
 | [`emodnet-telecom-cables-endpoints.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables-endpoints.pmtiles) | 0.9 MB |
 
-The z0 endpoint tile holds 0 of the 1,512 points.
+The z0 endpoint tile holds 728 of the 1,512 points.
 
 ## Unfit uses
 
-- **Not a navigation or a works product.** Do not use these routes to plan an anchoring position, a
+- Not a navigation or a works product. Do not use these routes to plan an anchoring position, a
   dredge or a cable crossing. Vertex counts show that many routes are coarse, and no provider
   publishes a positional accuracy. Ask the cable owner and read the national charts.
-- **Do not count cables.** One physical cable can appear as several rows in one provider and again
-  in another, and a trunk cable crossing a border stops at the edge of each provider's extract.
-- **Do not read a null status as in use.** 308 rows state
+- Do not count cables from these rows. One physical cable can appear as several rows in one
+  provider and again in another, and a trunk cable crossing a border stops at the edge of each
+  provider's extract.
+- Do not read a null status as in use. 308 rows state
   no status at all.
 
 ## Fixing the data

@@ -23,10 +23,10 @@ def main() -> int:
         collection_id=CID,
         title="IMF PortWatch chokepoints",
         description=(
-            "**No data is mirrored here.** This collection is a metadata-only "
-            "pointer to the [IMF PortWatch](https://portwatch.imf.org/) "
-            "chokepoints database, built with the UN Global Platform. The "
-            "producer's "
+            "This collection is a metadata-only pointer to the "
+            "[IMF PortWatch](https://portwatch.imf.org/) chokepoints "
+            "database, built with the UN Global Platform; no data is "
+            "mirrored here. The producer's "
             "[FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0) "
             "held exactly 28 chokepoint points (Panama Canal, Suez Canal, "
             "Strait of Hormuz, Strait of Malacca and others) when queried "
@@ -37,11 +37,11 @@ def main() -> int:
             "obtained for other uses, including: Copying or downloading IMF "
             "Content in any systematic way.\" This catalog therefore carries "
             "no geometry, no row count and no `table:columns`.\n\n"
-            "There is no open, global, named-chokepoint dataset elsewhere in "
+            "No open, global, named-chokepoint dataset exists elsewhere in "
             "this registry: the catalog's US-only fairways and lanes layer "
             "and its worldwide traffic-density raster are both different "
-            "kinds of data. See [AGENTS.md](AGENTS.md) for what a reader "
-            "can and cannot do with this pointer."
+            "kinds of data. See [AGENTS.md](AGENTS.md) for what this "
+            "pointer does and does not provide."
         ),
         keywords=["chokepoints", "IMF PortWatch", "UN Global Platform",
                    "shipping lanes", "canal", "strait"],
@@ -58,11 +58,11 @@ def main() -> int:
     )
     body = """## What this is
 
-A pointer, not a mirror. [IMF PortWatch](https://portwatch.imf.org/), built
-with the UN Global Platform, tracks vessel traffic through the world's
-major shipping chokepoints (canals, straits and narrow passages such as the
-Panama Canal, Suez Canal, Strait of Hormuz and Strait of Malacca). Its
-public
+This collection points to chokepoint data without mirroring it.
+[IMF PortWatch](https://portwatch.imf.org/), built with the UN Global
+Platform, tracks vessel traffic through the world's major shipping
+chokepoints (canals, straits and narrow passages such as the Panama Canal,
+Suez Canal, Strait of Hormuz and Strait of Malacca). Its public
 [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0)
 held exactly 28 chokepoint points when queried with `returnCountOnly` on
 2026-12-03, sharing the ports item's schema (vessel counts by ship type,
@@ -81,7 +81,7 @@ carries no geometry, no row count and no `table:columns` for the same
 reason given for
 [ports/imf-portwatch-ports](../../ports/imf-portwatch-ports/README.md).
 
-## What you get here
+## Contents
 
 Metadata and links only: this record and a link to the producer's public
 FeatureServer, which anyone can query directly under the IMF's terms. No
@@ -107,24 +107,25 @@ substitute for "which chokepoint is this vessel near."
 
 ## Overview
 
-This collection carries **no data**. It documents the IMF PortWatch
+This collection carries no data. It documents the IMF PortWatch
 chokepoints database and links to its public FeatureServer, because the
 IMF's copyright terms require written permission for systematic copying or
 downloading. There is no GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset in this catalog. The source is a public ArcGIS REST endpoint
-you can query yourself, under the IMF's terms:
+This collection cannot be queried with DuckDB or any other tool: there is
+no `data` asset in this catalog. The source is a public ArcGIS REST
+endpoint that can be queried directly, under the IMF's terms:
 
 ```
 https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0/query?where=1=1&outFields=*&f=geojson
 ```
 
 Querying the producer's own endpoint directly is not the same as this
-catalog redistributing a copy; whether *your* reuse of the result needs IMF
-permission is between you and the IMF.
+catalog redistributing a copy. Whether a particular reuse of the result
+needs IMF permission is a separate question for the querier to resolve
+with the IMF.
 
 ## Schema & field notes
 

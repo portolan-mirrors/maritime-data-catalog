@@ -8,12 +8,12 @@ License: [PacIOOS use limitation: free use and redistribution, not for legal use
 
 One cell of a 0.01-degree grid (36,000 columns by 18,000 rows,
 648 million cells, Int16 pixels), holding the distance in
-**whole kilometres** from that cell to the nearest coastline. The value is
-**signed**: positive at sea, negative on land, zero on the coastline itself.
+whole kilometres from that cell to the nearest coastline. The value is
+signed: positive at sea, negative on land, zero on the coastline itself.
 Land-locked bodies of water count as land, so a vessel reported on the Caspian
 Sea reads as a negative distance.
 
-Computed by NASA's Ocean Biology Processing Group with
+Computed by [NASA](https://oceancolor.gsfc.nasa.gov/)'s Ocean Biology Processing Group with
 [Generic Mapping Tools](https://www.generic-mapping-tools.org/) from GMT's
 intermediate-resolution coastline, itself derived from the
 [GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/).
@@ -36,28 +36,28 @@ intermediate-resolution coastline, itself derived from the
 Every row of that table was read back out of the published COG with
 `gdalinfo -json -stats`; none of it is typed by hand.
 
-## Quirks, in the order you will hit them
+## Quirks, in the order they come up
 
-1. **The values are integers in kilometres.** Nothing finer than 1 km can be
-   read out of this grid, and the producer states an **uncertainty of up to
-   1 km** on top of that, because distances were computed at 0.04 degrees and
+1. The values are integers in kilometres. Nothing finer than 1 km can be
+   read out of this grid, and the producer states an uncertainty of up to
+   1 km on top of that, because distances were computed at 0.04 degrees and
    bilinearly interpolated to 0.01 degrees. Do not use it to decide whether a
    vessel is inside a 12-nautical-mile limit; use the maritime-zones
    collections for that, and this grid for the coarse "how far out" question.
-2. **There is no nodata value, on purpose.** The source netCDF declares
+2. There is no nodata value, on purpose. The source netCDF declares
    `_FillValue = 0` on the `dist` variable, but the grid is complete and 0 km
    is a real value meaning "on the coastline". Honouring that fill value would
    blank a ring of cells all the way around every coast, so the COG carries no
    nodata and every cell is data.
-3. **Negative means land, not missing.** Code that treats the band as an
+3. Negative means land, not missing. Code that treats the band as an
    unsigned distance will read the whole land surface as very large distances.
-4. **The coastline is GMT's intermediate resolution, from 2012.** Harbour
+4. The coastline is GMT's intermediate resolution, from 2012. Harbour
    walls, reclaimed land, new causeways and small islands mapped since then are
    not in it. A berth inside a reclaimed basin can read as a small negative
    number.
-5. **The dataset id says `1deg` and the grid is 0.01 degree.** That mismatch is
+5. The dataset id says `1deg` and the grid is 0.01 degree. That mismatch is
    in the producer's own metadata; the grid really is 0.01 degree.
-6. **Ice shelves follow the GSHHS convention**, so the Antarctic coastline is
+6. Ice shelves follow the GSHHS convention, so the Antarctic coastline is
    the grounding-line-era shoreline in GSHHS, not the current ice front.
 
 ## Where to fix the data upstream
@@ -80,7 +80,7 @@ about the mirror served here to
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog: [GEBCO 2025 grid](../gebco-2025-grid/collection.json) for
   depth, [OSM water polygons](../osm-water-polygons/collection.json) for the
-  land-or-water test, and `derived/distance-fields`, which will stack this band
+  land-or-water test, and `coast-bathymetry/distance-fields`, which will stack this band
   with distance to port.
 
 ## Files
@@ -100,8 +100,8 @@ Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
 | Distance to coast, ocean side (default) | Default. Eight cyan steps over the ocean side of the grid, from palest (0-1 km from shore) through 1-5, 5-12, 12-24 (the territorial-sea scale), 24-50, 50-120 and 120-370 km to the darkest band beyond 370 km, which is roughly the 200-nautical-mile exclusive-economic-zone limit. The land side (negative values) is left transparent so a basemap shows through. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer. |
 | Signed distance: land and sea | The whole signed grid: warm tans inland (negative kilometres, deepening inland through -12, -50, -200 and -500 km) against the same cyan ocean steps. Use it to read the sign convention off the map and to see that land-locked water bodies are treated as land. No legend renders for a raster layer; the breaks are listed here instead. |
 | Coastal band, 0 to 24 km | Only the first 24 km of sea, in four steps (0-2, 2-6, 6-12, 12-24 km), everything else transparent. 24 km is the outer edge of the contiguous zone and 22.2 km is the 12-nautical-mile territorial-sea limit, so this is the band where a vessel position is most likely to be inside a coastal state's jurisdiction. Pair it with the maritime-zones collections for the legal answer; this style only shows geometric distance. No legend renders for a raster layer. |
-| Beyond the 200 nautical mile limit | A single threshold: everything farther than 370 km from the nearest coast painted one magenta, everything else transparent. 370 km is about 200 nautical miles, so the painted area approximates waters that cannot be within any state's exclusive economic zone measured from a mainland coast. It is a geometric approximation only: real EEZ limits run from baselines and islands, and are claimed, not computed. Magenta rather than cyan because this reading is about traffic and jurisdiction, not depth. No legend renders for a raster layer. |
-| Land side only: distance inland | The negative half of the grid alone, in five tan steps (0 to -12, -12 to -50, -50 to -200, -200 to -500 and beyond -500 km), with all sea transparent. Useful as a sanity check when a position is reported on land: the darker the tan, the deeper inland the reported position is, which is a strong signal of a bad AIS position rather than a vessel in a port. No legend renders for a raster layer. |
+| Beyond the 200 nautical mile limit | A single threshold: everything farther than 370 km from the nearest coast painted one magenta, everything else transparent. 370 km is about 200 nautical miles, so the painted area approximates waters that cannot be within any state's exclusive economic zone measured from a mainland coast. It is a geometric approximation only: real EEZ limits run from baselines and islands, and are claimed, not computed. Magenta distinguishes this reading, about traffic and jurisdiction, from the depth-cyan family used elsewhere. No legend renders for a raster layer. |
+| Land side only: distance inland | The negative half of the grid alone, in five tan steps (0 to -12, -12 to -50, -50 to -200, -200 to -500 and beyond -500 km), with all sea transparent. Useful as a sanity check when a position is reported on land: the darker the tan, the deeper inland the reported position is, which signals a bad AIS position; a vessel actually in port would not read this far inland. No legend renders for a raster layer. |
 
 ## Source and license
 

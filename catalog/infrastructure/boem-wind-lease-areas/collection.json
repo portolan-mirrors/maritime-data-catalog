@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/boem-wind-lease-areas",
   "title": "Offshore wind lease areas, US Outer Continental Shelf (BOEM)",
-  "description": "52 polygons covering the active offshore wind leases on the United States Outer Continental Shelf, as [BOEM's Offshore Wind Lease Outlines](https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) feature service publishes them: 45 lease numbers held by 43 lessees, 14,499 km2 in all, from 2012-12-01 to 2024-12-16. A row is a commercial lease, a research lease, or the export-cable easement that serves one: BOEM dissolves a lease's blocks into one outline but keeps the easement separate, so a lease number can appear more than once. Attributes are the lessee, the lease date and term, the state, the protraction diagram, the planned project names, and links to the lease document and the project's Federal Permitting Dashboard page. Coverage is the Atlantic, the Pacific (5 lease areas off California) and the Gulf of Mexico (1, which BOEM labels `Louisanna/Texas`). **Lease outlines only.** BOEM also publishes wind planning areas and wind energy areas; those are proposals, and since the January 2025 withdrawal of unleased OCS areas from wind leasing (recited in BOEM's [rescission of its leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)) they no longer indicate where leasing will happen next. A companion `-subdivided` GeoParquet cuts the polygons into parts of at most 256 vertices for fast point-in-polygon joins. US Government work, [public domain](https://www.usa.gov/publicdomain/label/1.0/). Not for navigation. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
+  "description": "52 polygons covering the active offshore wind leases on the United States Outer Continental Shelf, as [BOEM's Offshore Wind Lease Outlines](https://www.arcgis.com/home/item.html?id=709831444a234968966667d84bcc0357) feature service publishes them: 45 lease numbers held by 43 lessees, 14,499 km2 in all, from 2012-12-01 to 2024-12-16. A row is a commercial lease, a research lease, or the export-cable easement that serves one: BOEM dissolves a lease's blocks into one outline but keeps the easement separate, so a lease number can appear more than once. Attributes are the lessee, the lease date and term, the state, the protraction diagram, the planned project names, and links to the lease document and the project's Federal Permitting Dashboard page. Coverage is the Atlantic, the Pacific (5 lease areas off California) and the Gulf of Mexico (1, which BOEM labels `Louisanna/Texas`). Lease outlines only: BOEM also publishes wind planning areas and wind energy areas; those are proposals, and since the January 2025 withdrawal of unleased OCS areas from wind leasing (recited in BOEM's [rescission of its leasing schedule](https://www.federalregister.gov/documents/2025/08/05/2025-14805/rescission-of-renewable-energy-leasing-schedule)) they no longer indicate where leasing will happen next. A companion `-subdivided` GeoParquet cuts the polygons into parts of at most 256 vertices for fast point-in-polygon joins. US Government work, [public domain](https://www.usa.gov/publicdomain/label/1.0/). Not for navigation. See the [agent guide](AGENTS.md) for the join keys and a tested vessel-position recipe.",
   "license": "other",
   "keywords": [
     "offshore wind",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:54:06Z",
+  "updated": "2026-12-04T21:57:42Z",
   "assets": {
     "data": {
       "href": "./boem-wind-lease-areas.parquet",
@@ -309,7 +309,7 @@
     {
       "name": "lease_number",
       "type": "string",
-      "description": "Source column `LEASE_NUMBER`, BOEM's lease identifier such as `OCS-A 0486`. **Not unique**: a lease and its export-cable easement are separate rows with the same number. Use `lease_area_id` as the row key, and this column to join to BOEM's lease documents and to its [Wind Leases block-level service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer)."
+      "description": "Source column `LEASE_NUMBER`, BOEM's lease identifier such as `OCS-A 0486`. Not unique: a lease and its export-cable easement are separate rows with the same number. Use `lease_area_id` as the row key, and this column to join to BOEM's lease documents and to its [Wind Leases block-level service](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Leases__BOEM_/FeatureServer)."
     },
     {
       "name": "lease_area_id",
@@ -429,7 +429,7 @@
     {
       "name": "objectid",
       "type": "int64",
-      "description": "Source column `OBJECTID` ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the feature service's internal row number. Kept so a row can be traced back to the live service, but **not** a stable identifier: ArcGIS renumbers it when a layer is republished. Use `lease_area_id`."
+      "description": "Source column `OBJECTID` ([the layer's own field aliases](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8?f=json)) - the feature service's internal row number. Kept so a row can be traced back to the live service, but not a stable identifier: ArcGIS renumbers it when a layer is republished. Use `lease_area_id`."
     },
     {
       "name": "geometry",

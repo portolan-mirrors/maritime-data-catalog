@@ -13,7 +13,7 @@ CC BY 4.0, so attribute "EMODnet Human Activities, Cogea Srl and national provid
 |---|---|
 | `cable_id` | Unique in this release, and the join key between the line table and the endpoint table. The WFS feature id, which the providers renumber on rebuild. |
 | `source_feature_id` | The provider's own id, where it publishes one (721 rows). Shom's is an INSPIRE identifier. |
-| `provider` | The unit of coverage and of attribute quality. Group by it before you compare anything. |
+| `provider` | The unit of coverage and of attribute quality. Comparisons across providers should group by it first. |
 | `provider_country_iso3` | The publishing agency's country, not the country of the water. |
 
 ## Quirks a query will hit
@@ -25,7 +25,7 @@ CC BY 4.0, so attribute "EMODnet Human Activities, Cogea Srl and national provid
 - `length_km` is derived from the published polyline. 95 routes have two vertices, so
   their length is a straight-line distance.
 - The bbox is global, because the French extracts reach the overseas territories. Filter on
-  `provider` or a bbox if you want European waters only.
+  `provider` or a bbox for European waters only.
 - Dutch cables are absent by the producer's decision.
 - One physical cable can be several rows. Never count rows as cables.
 
@@ -48,7 +48,7 @@ SIGCables' `1`, becomes `coded, not documented`. A null or blank becomes `not st
 
 ## Recipes (tested against this release)
 
-**Nearest cable to a vessel position.** This is the main join for a cable collection: a point is
+Nearest cable to a vessel position. This is the main join for a cable collection: a point is
 never inside a line, so ask for a distance. `ST_Distance_Sphere` takes two points, so project both
 geometries to ETRS89-LAEA (EPSG:3035), where `ST_Distance` returns metres. That projection is
 correct for European waters, which is where this dataset lives; for the French overseas rows, use
@@ -66,7 +66,7 @@ ORDER BY metres
 LIMIT 5;
 ```
 
-**The same question without a projection**, anywhere on Earth. It measures to the nearest vertex of
+The same question without a projection, anywhere on Earth. It measures to the nearest vertex of
 the route rather than to the nearest point on it, so it reads a little long:
 
 ```sql
@@ -81,7 +81,7 @@ SELECT cable_id, name, provider,
 FROM v GROUP BY 1, 2, 3 ORDER BY metres_to_nearest_vertex LIMIT 5;
 ```
 
-**How many cables lie within 5 km of each of several vessel positions?**
+How many cables lie within 5 km of each of several vessel positions:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -99,7 +99,7 @@ LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-
 GROUP BY 1 ORDER BY 1;
 ```
 
-**Cable kilometres by provider and status:**
+Cable kilometres by provider and status:
 
 ```sql
 SELECT provider, status_class, count(*) AS cables, round(sum(length_km), 1) AS km
@@ -107,7 +107,7 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catal
 GROUP BY 1, 2 ORDER BY km DESC LIMIT 12;
 ```
 
-**Join the endpoint table back to the lines:**
+Join the endpoint table back to the lines:
 
 ```sql
 SELECT e.endpoint_role, count(*) AS points, round(avg(c.length_km), 1) AS mean_cable_km
@@ -127,12 +127,12 @@ spans more than 180 degrees of longitude, so nothing crosses the antimeridian an
 needed. The endpoint table is built from the first and last vertex of each route. Tiles:
 
 ```
-(skipped)
+tylertoo tiles emodnet-telecom-cables.parquet emodnet-telecom-cables.pmtiles --layer-name emodnet-telecom-cables --max-zoom 12 --name "EMODnet telecommunication cables (actual routes)" --description "Subsea telecommunication cable routes in European waters from EMODnet Human Activities (Cogea Srl and six national providers)" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --line-visibility 0 --include-property cable_id --include-property provider --include-property provider_country_iso3 --include-property name --include-property description --include-property operator --include-property type_raw --include-property status_raw --include-property status_class --include-property install_year --include-property length_km --include-property n_vertices
 ```
 
 ```
-(skipped)
+tylertoo tiles emodnet-telecom-cables-endpoints.parquet emodnet-telecom-cables-endpoints.pmtiles --layer-name emodnet-telecom-cables-endpoints --max-zoom 12 --name "EMODnet telecommunication cables, route endpoints" --description "First and last vertex of every published telecom cable route, the companion point layer the cable styles take their legend from" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, ES CICA, FR Shom, FR SIGCables / Orange, MT IOI-MOC, UK OGA), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --drop-rate 0 --point-thinning 0.1 --include-property cable_id --include-property source_layer --include-property provider --include-property provider_country_iso3 --include-property name --include-property status_class --include-property length_km --include-property endpoint_role
 ```
 
 The endpoint layer is tiled with `--drop-rate 0 --point-thinning 0.1`, which keeps the coarse zooms
-dense: its z0 tile holds 0 of the 1,512 points.
+dense: its z0 tile holds 728 of the 1,512 points.

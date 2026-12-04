@@ -211,7 +211,7 @@ COLUMNS = [
      f"against a particular platform structure\" ({STRU_DICT}), for example `OCS LEASE`."),
     ("authority_number", "string",
      f"{JOINED}Source column `Authority Number`: \"The unique identifier which was applied against "
-     f"a particular platform structure\" ({STRU_DICT}) - the lease or right-of-way number, for "
+     f"a particular platform structure\" ({STRU_DICT}): the lease or right-of-way number, for "
      "example `G04138`. Joins to BOEM's lease files."),
     ("authority_status", "string",
      f"{JOINED}Source column `Authority Status`: \"The status which was applied against a particular "
@@ -508,12 +508,12 @@ def description(f) -> str:
         f"Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center]({MAPPING_PAGE}) "
         f"`Platforms` geodatabase: {f['standing']:,} that BSEE has not recorded as removed and "
         f"{f['removed']:,} that it has, in {f['complexes']:,} complexes. Each row carries the "
-        f"structure's complex and structure number, its name, install and removal dates, and - "
-        f"joined from BSEE's own [Platform Structures]({STRU_LAYOUT}) table - its structure type "
+        f"structure's complex and structure number, its name, install and removal dates, and, "
+        f"joined from BSEE's own [Platform Structures]({STRU_LAYOUT}) table, its structure type "
         f"(the {len(kinds)} types that occur here, decoded from BSEE's "
         f"[published code list]({STRU_VALUES}): {named} and more), deck, slot and completion "
         f"counts, and its "
-        f"OCS block address. **Gulf of Mexico only**: BOEM publishes Pacific OCS platforms "
+        f"OCS block address. Gulf of Mexico only: BOEM publishes Pacific OCS platforms "
         f"separately and they are not in this collection, so empty water off California means "
         f"'not covered here', not 'no platforms'. BSEE calls the coordinates approximate and "
         f"\"NOT an OFFICIAL record\", and says the data \"is not to be used for navigational "
@@ -532,7 +532,7 @@ def readme_body(f, tiles) -> str:
 
 ## What a row is
 
-One row per **structure**, not per complex: a complex (`complex_id_num`) is
+One row per structure, not per complex: a complex (`complex_id_num`) is
 "a single man-made structure or a group of structures connected by a walkway"
 ([BSEE]({GDB_META})), and each structure within it has its own
 `structure_number`. {f['n']:,} rows in {f['complexes']:,} complexes,
@@ -545,27 +545,27 @@ short strings ('A', '11'), so they do not identify a platform on their own.
 
 ## Coverage, vintage and what is missing
 
-- **Gulf of Mexico federal OCS only.** BSEE's own purpose statement says "Only
+- Gulf of Mexico federal OCS only. BSEE's own purpose statement says "Only
   platforms in the Gulf of Mexico, Federal Outer Continental Shelf (OCS) waters
   are included" ([metadata]({GDB_META})). BOEM/BSEE publish Pacific OCS
   structures through a separate page, [Pacific Platform]({PLATFORM_PAGE.replace('Platform.aspx', 'PacificPlatform.aspx')}),
-  and this collection deliberately names the Gulf limit in its id rather than
+  and this collection names the Gulf limit in its id rather than
   mixing the two. State waters (inside the Submerged Lands Act boundary) are a
   state matter and are not here either.
-- **Both standing and removed structures.** {f['standing']:,} rows
+- Both standing and removed structures are included. {f['standing']:,} rows
   ({eunat.pct(f['standing'], f['n'])}) have no removal date; {f['removed']:,}
   have one, the latest {f['dates'][2]:%Y-%m-%d}. A removal date is a record that
   a removal was reported, not an inspection, and `authority_status` describes the
   lease rather than the structure.
-- **Monthly.** BSEE states a monthly update cadence and this release carries
+- Updates are monthly. BSEE states a monthly update cadence and this release carries
   install dates from {f['dates'][0]:%Y-%m-%d} to {f['dates'][1]:%Y-%m-%d}.
-- **Accuracy.** "Because GIS projection and topology functions can change or
+- On accuracy: "Because GIS projection and topology functions can change or
   generalize coordinates, these GIS files are considered to be approximate and
   are NOT an OFFICIAL record" ([BSEE]({GDB_META})). Reprojecting NAD27 to WGS84
   moved every point by {f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median
   {f['shift'][1]:.0f} m), which is the scale of error to assume before any
-  further processing. **Not for navigation**, in BSEE's words.
-- **Attributes are a join, not a mirror.** The mapping geodatabase publishes
+  further processing. Not for navigation, in BSEE's words.
+- Attributes are a join, not a mirror. The mapping geodatabase publishes
   five attribute columns. Everything from `structure_type_code` onward is joined
   from BSEE's [Platform Structures]({STRU_LAYOUT}) fixed-width dump
   ({f['stru_rows']:,} records) on `complex_id_num` + `structure_number`;
@@ -575,10 +575,10 @@ short strings ('A', '11'), so they do not identify a platform on their own.
   {f['nodate_unmatched']:,} of them are the unmatched rows, so a structure
   missing from the Platform Structures table is one BSEE has not dated either.
   Read the group as "mapped but not yet described".
-- **One install date predates BSEE's own domain.** BSEE documents
+- One install date predates BSEE's own domain. BSEE documents
   `INSTALL_DATE` as running from 1947-01-01; {f['pre1947']:,} row is earlier
-  ({f['dates'][0]:%Y-%m-%d}). It is kept rather than clipped. Do not read the
-  day as exact either: many values fall on the first of a month or of a year.
+  ({f['dates'][0]:%Y-%m-%d}). It is kept rather than clipped. The day should not
+  be read as exact either: many values fall on the first of a month or of a year.
 
 ## Structure types
 
@@ -618,11 +618,11 @@ Technical Data Management Section at `tdm@bsee.gov`.
 
 ## Further reading
 
-- [BSEE/BOEM Data Center mapping files]({MAPPING_PAGE}) - the download page
-- [Platforms FGDC metadata]({GDB_META}) - the data dictionary for the five mapping columns
+- [BSEE/BOEM Data Center mapping files]({MAPPING_PAGE}): the download page
+- [Platforms FGDC metadata]({GDB_META}): the data dictionary for the five mapping columns
 - [Field Definitions for Platform Structures]({STRU_LAYOUT}) and
-  [Field Values for Platform Structures]({STRU_VALUES}) - the joined table's layout and code lists
-- [Platform/Rig ASCII downloads]({PLATFORM_PAGE}) - the rest of BSEE's platform tables
+  [Field Values for Platform Structures]({STRU_VALUES}): the joined table's layout and code lists
+- [Platform/Rig ASCII downloads]({PLATFORM_PAGE}): the rest of BSEE's platform tables
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/traffic-infrastructure.md),
   section "BOEM / BSEE platforms and pipelines"
 - Related here: [`infrastructure/boem-gom-pipelines`](../boem-gom-pipelines/README.md)
@@ -638,7 +638,7 @@ def agents_md(f, tiles) -> str:
 Points, one per offshore structure ({f['n']:,} rows, {f['geom']:,} with geometry,
 all tiled). GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type plus a `bbox`
 covering column for 1.x readers), Hilbert-sorted, zstd, geometry in OGC:CRS84.
-US Government work, no proprietary rights; **not for navigation**.
+US Government work, no proprietary rights; not for navigation.
 
 Data: `{url}`
 Tiles: `{PUBLIC_BASE}/{coll_path(ID)}/{PMTILES.name}` (layer `{ID}`)
@@ -648,7 +648,7 @@ Tiles: `{PUBLIC_BASE}/{coll_path(ID)}/{PMTILES.name}` (layer `{ID}`)
 | Column | Use |
 |---|---|
 | `structure_id` | `complex_id_num`-`structure_number`. Unique ({f['dup_id']} duplicates). Use this as the row key. |
-| `complex_id_num` | BSEE's complex identifier. **Not unique**: {f['complexes']:,} complexes hold {f['n']:,} structures. Joins to other BSEE platform tables. |
+| `complex_id_num` | BSEE's complex identifier. Not unique: {f['complexes']:,} complexes hold {f['n']:,} structures. Joins to other BSEE platform tables. |
 | `structure_number` | Structure within the complex, 1-99. |
 | `authority_number` | Lease or right-of-way number (for example `G04138`); joins to BOEM lease files. |
 | `area_code` + `block_number` | OCS block address, as BSEE and BOEM documents write it. |
@@ -657,20 +657,19 @@ Tiles: `{PUBLIC_BASE}/{coll_path(ID)}/{PMTILES.name}` (layer `{ID}`)
 
 BSEE publishes the geodatabase in NAD27 (EPSG:4267, Clarke 1866). This file is
 CRS84: `ogr2ogr -t_srs EPSG:4326` with PROJ 9.6.2, which moved every point by
-{f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median {f['shift'][1]:.0f} m). If
-you compare against another NAD27 BSEE file, reproject that one too rather than
-assuming the datum difference is noise - it is larger than the width of a
-platform.
+{f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median {f['shift'][1]:.0f} m). A
+comparison against another NAD27 BSEE file needs the same reprojection: the
+shift is larger than the width of a platform, not a rounding error to ignore.
 
 ## Quirks a query will hit
 
-- **{f['removed']:,} of {f['n']:,} rows are removed structures.** Filter
-  `status = 'standing'` for a map of what is in the water now. `status` is
+- {f['removed']:,} of {f['n']:,} rows are removed structures. Filtering on
+  `status = 'standing'` gives a map of what is in the water now. `status` is
   derived from `removal_date` being null; BSEE publishes no status column.
-- **`authority_status` is the lease's status, not the structure's.** A
+- `authority_status` is the lease's status, not the structure's. A
   `TERMIN` lease can carry a standing platform.
-- **{f['unmatched']:,} rows have no attributes beyond the mapping file's five
-  columns**, because BSEE's Platform Structures dump has no record for them.
+- {f['unmatched']:,} rows have no attributes beyond the mapping file's five
+  columns, because BSEE's Platform Structures dump has no record for them.
   Every column from `structure_type_code` onward is null for those rows.
 - `structure_name` is an owner's short label, not an identifier.
 - Coordinates are approximate and BSEE says they are "NOT an OFFICIAL record".
@@ -724,7 +723,7 @@ GROUP BY 1 HAVING count(*) > 4 ORDER BY structures DESC LIMIT 10;
 
 The newest standing structures in one OCS protraction area (Green Canyon, the
 deep-water area south of Louisiana). `area_code` is BSEE's own two-letter area
-code, so this is the cheap way to narrow by place when you do not have a
+code, so this is the cheap way to narrow by place without a
 bounding box:
 
 ```sql
@@ -736,10 +735,10 @@ ORDER BY install_year DESC LIMIT 10;
 
 ## Related collections
 
-- [`infrastructure/boem-gom-pipelines`](../boem-gom-pipelines/AGENTS.md) - the
+- [`infrastructure/boem-gom-pipelines`](../boem-gom-pipelines/AGENTS.md): the
   pipelines and umbilicals that connect these structures, from the same publisher
   and in the same NAD27 source datum.
-- [`infrastructure/boem-wind-lease-areas`](../boem-wind-lease-areas/AGENTS.md) -
+- [`infrastructure/boem-wind-lease-areas`](../boem-wind-lease-areas/AGENTS.md):
   BOEM's offshore wind leases, including the Gulf of Mexico lease areas.
 
 ## How this file was built

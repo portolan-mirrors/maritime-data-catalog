@@ -155,7 +155,7 @@ COLUMNS = [
 
 PT_COLUMNS = [
     ("segment_num", "int64",
-     "The `segment_num` of the pipeline segment this point is an end of. **Not unique**: each "
+     "The `segment_num` of the pipeline segment this point is an end of. Not unique: each "
      "segment contributes two rows. Join to the line file on it."),
     ("endpoint_role", "string",
      "Derived. `start` for the first vertex of the segment as BSEE draws it, `end` for the last. "
@@ -469,14 +469,15 @@ def description(f) -> str:
     return (
         f"{f['n']:,} pipeline, flowline, umbilical and cable segments on the federal Outer "
         f"Continental Shelf of the Gulf of Mexico, from the [BSEE/BOEM Data Center]({MAPPING_PAGE}) "
-        f"`Pipelines` geodatabase: {f['km'][0]:,.0f} km drawn in all, of which the "
+        f"[`Pipelines`]({GDB_URL}) geodatabase: {f['km'][0]:,.0f} km drawn in all, of which the "
         f"{f['active']:,} segments BSEE records as active account for {f['km'][1]:,.0f} km. "
         f"Each row carries BSEE's segment number and right-of-way number, its status, the product "
         f"it carries, its nominal diameter and its operator, each coded column decoded from the "
-        f"code lists in [BSEE's own FGDC metadata]({GDB_META}). **Current and historic**: two "
-        f"thirds of the file is abandoned, removed or out of service, so filter on `status_code` "
-        f"before using it as an obstruction layer. **Gulf of Mexico only**; BOEM publishes "
-        f"[Pacific OCS pipelines]({PACIFIC_PAGE}) separately and they are not here. A companion "
+        f"code lists in [BSEE's own FGDC metadata]({GDB_META}). The file holds current and "
+        f"historic segments alike: two thirds of it is abandoned, removed or out of service, so "
+        f"filter on `status_code` before using it as an obstruction layer. It covers the Gulf of "
+        f"Mexico only; BOEM publishes [Pacific OCS pipelines]({PACIFIC_PAGE}) separately, and "
+        f"those segments are not included here. A companion "
         f"[endpoints file]({PUBLIC_BASE}/{coll_path(ID)}/{PT_PARQUET.name}) carries both ends of "
         f"every segment as points with the segment's attributes, which is what every style in "
         f"this collection draws its legend from. Reprojected from NAD27 to CRS84. BSEE says the "
@@ -497,7 +498,7 @@ def readme_body(f, tiles) -> str:
 
 ## What a row is
 
-One row per **pipeline segment** as BSEE numbers them: `segment_num` is unique
+One row per pipeline segment as BSEE numbers them: `segment_num` is unique
 here ({f['dup_seg']} duplicates), and is the same number BSEE's
 [pipeline permit and right-of-way tables]({PIPELINE_PAGE}) use. {f['n']:,} rows,
 {f['geom']:,} with geometry, all {f['n']:,} in the tiles, drawn with
@@ -511,31 +512,34 @@ tell them apart.
 
 ## Coverage, vintage and what is missing
 
-- **Gulf of Mexico federal OCS only.** BSEE's purpose statement is "Current and
-  historic pipeline locations in the Gulf of Mexico Outer Continental Shelf"
-  ([metadata]({GDB_META})). Pacific OCS pipelines are published through
-  [a separate page]({PACIFIC_PAGE}) and are not in this collection; the id names
-  the Gulf limit so that empty water off California reads as "not covered here".
-- **Current and historic.** Only {f['active']:,} of {f['n']:,} segments
-  ({eunat.pct(f['active'], f['n'])}) are active. An abandoned line is usually
-  still on the seabed; a removed one is not. Both are in the file.
-- **Monthly**, per BSEE's metadata, but the metadata page lags the data file.
-  The FGDC page is dated {f['meta_pub']} and states a feature count of
-  {f['meta_count']:,}; this release holds {f['n']:,} segments. Where the two
-  disagree, the file wins. The exact file date this collection mirrors is in
-  the "Mirrored release" line below.
-- **Accuracy.** As with BSEE's platforms, the geometry is an approximate mapping
-  product, "not to be used for navigational purposes"
-  ([metadata]({GDB_META})). Reprojecting NAD27 to WGS84 moved segment centroids
-  by {f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median {f['shift'][1]:.0f} m).
-- **Gaps in the attributes.** {f['nulls'][0]:,} segments have no size code,
+- The collection covers the Gulf of Mexico federal OCS only. BSEE's purpose
+  statement is "Current and historic pipeline locations in the Gulf of Mexico
+  Outer Continental Shelf" ([metadata]({GDB_META})). Pacific OCS pipelines are
+  published through [a separate page]({PACIFIC_PAGE}) and are not in this
+  collection; the id names the Gulf limit so that empty water off California
+  reads as "not covered here".
+- The file holds current and historic segments together. Only {f['active']:,}
+  of {f['n']:,} segments ({eunat.pct(f['active'], f['n'])}) are active. An
+  abandoned line is usually still on the seabed; a removed one is not. Both
+  are in the file.
+- BSEE updates the source monthly, per its metadata, but the metadata page
+  lags the data file. The FGDC page is dated {f['meta_pub']} and states a
+  feature count of {f['meta_count']:,}; this release holds {f['n']:,}
+  segments. Where the two disagree, the file wins. The exact file date this
+  collection mirrors is in the "Mirrored release" line below.
+- On accuracy: as with BSEE's platforms, the geometry is an approximate
+  mapping product, "not to be used for navigational purposes"
+  ([metadata]({GDB_META})). Reprojecting NAD27 to WGS84 moved segment
+  centroids by {f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median
+  {f['shift'][1]:.0f} m).
+- The attributes have gaps: {f['nulls'][0]:,} segments have no size code,
   {f['nulls'][1]:,} no operator name, {f['nulls'][2]:,} no right-of-way number
-  (expected: those are the lease-term segments), and {f['nulls'][3]:,} no
-  federal-portion length.
-- **Lengths disagree, for a documented reason.** The drawn geometry totals
-  {f['km'][0]:,.0f} km; BSEE's `SEG_LENGTH` column totals {f['km_src']:,.0f} km,
-  because it measures only "the Federal portion of the pipeline segment" and
-  stops at the seaward edge of the state's territorial sea.
+  (expected, since those are the lease-term segments), and {f['nulls'][3]:,}
+  no federal-portion length.
+- Lengths disagree, for a documented reason. The drawn geometry totals
+  {f['km'][0]:,.0f} km; BSEE's `SEG_LENGTH` column totals {f['km_src']:,.0f}
+  km, because it measures only "the Federal portion of the pipeline segment"
+  and stops at the seaward edge of the state's territorial sea.
 
 ## Status
 
@@ -622,11 +626,11 @@ def agents_md(f, tiles) -> str:
                        for g, cs in PROD_GROUPS.items())
     return f"""# Agent guide: BSEE Gulf of Mexico pipelines
 
-Lines, one per BSEE pipeline segment ({f['n']:,} rows, {f['geom']:,} with
-geometry, all tiled), plus a derived endpoints file of {f['pt_n']:,} points.
-GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type plus a `bbox` covering
-column for 1.x readers), Hilbert-sorted, zstd, geometry in OGC:CRS84. US
-Government work, no proprietary rights; **not for navigation**.
+Lines, one per [BSEE]({MAPPING_PAGE}) pipeline segment ({f['n']:,} rows,
+{f['geom']:,} with geometry, all tiled), plus a derived endpoints file of
+{f['pt_n']:,} points. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type
+plus a `bbox` covering column for 1.x readers), Hilbert-sorted, zstd, geometry
+in OGC:CRS84. US Government work, no proprietary rights; not for navigation.
 
 Lines: `{url}`
 Endpoints: `{pt_url}`
@@ -640,38 +644,39 @@ Tiles: `{PUBLIC_BASE}/{coll_path(ID)}/{PMTILES.name}` (layer `{ID}`) and
 | `segment_num` | BSEE's segment number. Unique in the line file ({f['dup_seg']} duplicates); the join key to BSEE's own pipeline permit and ROW tables. |
 | `row_number` | Right-of-way number, null for lease-term segments ({f['nulls'][2]:,} rows). |
 | `endpoint_id` | In the endpoints file: `segment_num`-`start` or `segment_num`-`end`. Unique. |
-| `operator_name` | A label, **not** a key: truncated at 30 characters, with spelling variants. |
+| `operator_name` | A label, not a key: truncated at 30 characters, with spelling variants. |
 
 ## CRS and what it cost
 
 BSEE publishes NAD27 (EPSG:4267, Clarke 1866); this file is CRS84, reprojected
 with `ogr2ogr -t_srs EPSG:4326` under PROJ 9.6.2. Segment centroids moved
 {f['shift'][0]:.0f} to {f['shift'][2]:.0f} m (median {f['shift'][1]:.0f} m). That
-is larger than the corridor you would buffer for a "pipeline nearby" test, so do
-not mix this file with an unprojected NAD27 one.
+is larger than the corridor typically buffered for a "pipeline nearby" test, so
+this file should not be mixed with an unprojected NAD27 one.
 
 ## Quirks a query will hit
 
-- **{f['n'] - f['active']:,} of {f['n']:,} segments are not active.** Filter
+- {f['n'] - f['active']:,} of {f['n']:,} segments are not active. Filter
   `status_code = 'ACT'` for what is in service. An `ABN` (abandoned) line is
   usually still on the seabed; a `REM` (removed) one is not.
-- **Not every row is a pipeline.** BSEE's product codes include umbilicals,
+- Not every row is a pipeline. BSEE's product codes include umbilicals,
   power and communications cables, protective casings and tow routes. Use
-  `prod_group`, or `prod_code` when you need BSEE's own distinctions.
-- **`seg_length_ft` is not the length of the drawn line.** It measures the
+  `prod_group`, or `prod_code` for BSEE's own distinctions.
+- `seg_length_ft` is not the length of the drawn line. It measures the
   federal portion only, stopping at the seaward edge of the state territorial
   sea; `length_km` is the geodesic length of the geometry. The totals differ by
   {abs(f['km'][0] - float(f['km_src'])):,.0f} km across the file.
-- **`diameter_in` is derived.** BSEE's size codes are text, and a code with two
+- `diameter_in` is derived. BSEE's size codes are text, and a code with two
   numbers is a taper; `diameter_in` takes the larger end.
 - The source's `Shape_Length` column (Esri's own length in degrees) is dropped:
   it is an artifact of the geodatabase, not a measurement.
 - Every geometry is a single-part MultiLineString, so expect `MULTILINESTRING`
   from `ST_GeometryType`, not `LINESTRING`.
-- **The collection's temporal extent is BSEE's currentness window**
+- The collection's temporal extent is BSEE's currentness window
   ({f['period'][0]} to {f['period'][1]}), not the age of the pipelines. BSEE
   publishes no install or abandonment date per segment, so there is nothing
-  better to put there; do not read it as "these lines were built in 2026".
+  better to put there; this should not be read as "these lines were built in
+  2026".
 
 ## The product grouping
 

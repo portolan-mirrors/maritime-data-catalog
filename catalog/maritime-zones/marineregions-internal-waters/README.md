@@ -62,7 +62,7 @@ and the layer abstract:
 `pol_type` is constant: every row carries `Internal waters`.
 
 A state can appear more than once, because VLIZ keys the polygon on the territory rather
-than on the state: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Spain (2), Australia (2).
+than on the state: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Australia (2), Spain (2), Ecuador (2).
 
 ## Where this sits among the six
 
@@ -76,7 +76,7 @@ collections as exclusive. The lines between the polygons are
 [derived/maritime-zones-lookup](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md)
 is the flat precedence-resolved table this catalog will build from all six.
 
-`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside — populated on
+`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside. It is populated on
 113 of 113 rows.
 
 ## Coverage, and what absence means
@@ -92,13 +92,14 @@ declaration, mostly from the United Nations
 [DOALOS](https://www.un.org/depts/los/index.htm) repository, per the
 [methodology](https://marineregions.org/eezmethodology.php). So:
 
-- **An absent coast is an absent declaration**, not an absent legal concept. Every state
-  has internal waters landward of its normal baseline in law; this layer only maps the
-  water that straight baselines enclose *seaward* of the coastline.
-- **The claim, not its acceptance.** Several of the largest polygons here rest on
-  baselines that other states formally protest. VLIZ states that it "expresses no opinion
-  about the legal state neither of any country, territory or area nor concerning its
-  delimitation, frontier or borders" and that the data "has no legal value whatsoever".
+- An absent coast reflects an absent declaration, not an absent legal concept. Every
+  state has internal waters landward of its normal baseline in law; this layer only maps
+  the water that straight baselines enclose seaward of the coastline.
+- Several of the largest polygons here rest on baselines that other states formally
+  protest, so this layer maps the claim, not whether other states accept it. VLIZ states
+  that it "expresses no opinion about the legal state neither of any country, territory or
+  area nor concerning its delimitation, frontier or borders" and that the data "has no
+  legal value whatsoever".
 
 6 rows carry no `ISO_TER1` code.
 
@@ -141,17 +142,17 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **Partial coverage by design.** See above. Do not read "not in internal waters" as "on
-  the high side of a baseline".
-- **It nests inside the territorial sea and the EEZ polygons.** “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”
-- **The most detailed geometry in the family for its area:** 4,934,855 vertices
-  over 113 rows, up to 978,506 in one. Use the subdivided companion
-  for point-in-polygon work.
-- **2 of 113 source rows are not valid geometry.**
+- Coverage is partial by design. "Not in internal waters" does not mean "on the high
+  side of a baseline".
+- It nests inside the territorial sea and the EEZ polygons. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”
+- This is the most detailed geometry in the family for its area: 4,934,855
+  vertices over 113 rows, up to 978,506 in one. Use the subdivided
+  companion for point-in-polygon work.
+- 2 of 113 source rows are not valid geometry.
   `ST_MakeValid` repaired each one and only the polygonal parts were kept.
-- **Geometry is split at the antimeridian already** — 2,530 polygon parts, of
+- Geometry is split at the antimeridian already: 2,530 polygon parts, of
   which 0 straddle it.
-- **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
+- `AREA_KM2` is VLIZ's figure, not measured here; an equal-area measurement of the
   same geometry differs by 0.051% on the median row and 0.91% at the 90th percentile, with a worst row at 22.6%, and
   1 row carries a value that rounds to 0.
 - **Not for navigation or for law.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”

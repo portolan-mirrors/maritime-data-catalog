@@ -135,12 +135,12 @@ COLUMNS = [
      "apart they run."),
     ("marine_area_percent", "double",
      "Source column `MAR_PERC`. The share of the site that is marine, 0 to 100, as calculated "
-     "by the EEA. **This is the column that makes the collection a marine subset**, and `0` on "
+     "by the EEA. This is the column that makes the collection a marine subset, and it is `0` on "
      "a large minority of rows: see `is_marine_or_coastal` and the README's \"What the marine "
-     "filter is\" section. A site at `0` is here for its coastline proximity, not for marine "
-     "area."),
+     "filter is\" section. A site at `0` is included for its coastline proximity, without any "
+     "marine area of its own."),
     ("is_marine_or_coastal", "boolean",
-     f"Source column `COAST_MAR`, as a boolean. **True on every row**, because this layer is "
+     f"Source column `COAST_MAR`, as a boolean. True on every row, because this layer is "
      f"the subset EMODnet selected with it. The producer's own definition, verbatim from the "
      f"lineage statement in the [EMODnet metadata record]({RECORD_PAGE}): \"Marine and coastal "
      f"areas are (i) the ones with a marine area percentage higher than 0 (as reported by the "
@@ -148,11 +148,12 @@ COLUMNS = [
      f"coastline or that are within a distance of 1 km from the coastline (using a 1 km inner "
      f"buffer), as by Cogea's calculation. In both cases the COAST_MAR field value=1.\" The "
      f"coastline used is the [EEA coastline for analysis]({EEA_COASTLINE}). The column is kept "
-     f"so the constant is visible rather than implied."),
+     f"so the constant is visible in the data instead of only implied."),
     ("release_date", "date",
      "Source column `RELEASE_DA`. The date of the EEA release in which this site's record last "
-     "changed — a per-site vintage, not the vintage of the dataset. The range and the null count "
-     "are in the README, and they are the honest answer to \"how current is this site\"."),
+     "changed: a per-site vintage, recorded separately from the vintage of the dataset as a "
+     "whole. The range and the null count are in the README, and they are the honest answer to "
+     "\"how current is this site\"."),
     ("date_spa", "date",
      f"Source column `DATE_SPA`. The date the site was classified as a Special Protection Area "
      f"under the [Birds Directive]({BIRDS}), where it has been. Null on the sites that are not "
@@ -162,7 +163,7 @@ COLUMNS = [
      f"Importance under the [Habitats Directive]({HABITATS}), where it has been."),
     ("date_sac", "date",
      f"Source column `DATE_SAC`. The date the site was designated a Special Area of "
-     f"Conservation — the step after SCI, by which the Member State must have put conservation "
+     f"Conservation, the step after SCI, by which the Member State must have put conservation "
      f"measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not "
      f"yet designated; the counts are in the README."),
     *pa.DERIVED_COLUMNS,
@@ -328,9 +329,9 @@ STYLES_META = [
                     "green for `C` (both). The network's own structure, and the first thing to "
                     "know about a site."},
     {"file": "directive.json", "default": False, "title": "Directive",
-     "description": "The same three classes read as law rather than as a code: Birds Directive, "
-                    "Habitats Directive, or both. Use this legend when the audience does not "
-                    "know the A/B/C codes."},
+     "description": "The same three classes, named by the legal directive instead of the code: "
+                    "Birds Directive, Habitats Directive, or both. Use this legend when the "
+                    "audience does not know the A/B/C codes."},
     {"file": "country.json", "default": False, "title": "Member State",
      "description": "The ten Member States with the most marine sites each take a swatch and "
                     "the other twelve share grey, so the legend stays readable. Shows how "
@@ -339,8 +340,8 @@ STYLES_META = [
     {"file": "marine-share.json", "default": False, "title": "Share of the site that is sea",
      "description": "Stepped green by `marine_area_percent`: 0 (a coastal site with no marine "
                     "area, included for its proximity to the coastline), then 1-9%, 10-49%, "
-                    "50-89%, 90-99% and 100%. The style to read before joining vessel positions "
-                    "— the palest band is land."},
+                    "50-89%, 90-99% and 100%. Worth reading before joining vessel positions: "
+                    "the palest band is land."},
     {"file": "area-size.json", "default": False, "title": "Area of the site",
      "description": "Stepped green by geodesic area in square kilometres: under 1, 1-10, "
                     "10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates a one-islet "
@@ -412,7 +413,7 @@ def description(f) -> str:
     t = entry(ID)
     return (
         f"{f['n']:,} [Natura 2000]({N2K}) sites with a marine area or lying within a kilometre "
-        f"of the coast, across {f['countries']} EU Member States — the marine and coastal subset "
+        f"of the coast, across {f['countries']} EU Member States: the marine and coastal subset "
         f"of the European Environment Agency's end-2024 release. Natura 2000 is the EU's "
         f"protected-area network: Special Protection Areas designated under the "
         f"[Birds Directive]({BIRDS}) and Sites of Community Importance and Special Areas of "
@@ -421,12 +422,13 @@ def description(f) -> str:
         f"(`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea "
         f"(`marine_area_percent`) and the designation dates. The join this exists for is \"is "
         f"this vessel inside a European protected site, under which directive, and how much of "
-        f"that site is actually sea\". **{f['marine'][0]:,} sites have no marine area at all** "
-        f"and are included for their coastline proximity, so filter on `marine_area_percent` "
-        f"before treating a match as an at-sea event; the collection carries no information on "
-        f"what any site permits, because Natura 2000 measures are national and are not in this "
-        f"dataset. Geometry is CRS84, with a `{SUBDIV.name}` companion for point-in-polygon "
-        f"joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. "
+        f"that site is actually sea\". {f['marine'][0]:,} sites have no marine area at all "
+        f"and are included for their coastline proximity, so a match should be filtered on "
+        f"`marine_area_percent` before it is treated as an at-sea event. The collection carries "
+        f"no information on what any site permits, because Natura 2000 measures are national "
+        f"and are not in this dataset. Geometry is CRS84, with a `{SUBDIV.name}` companion for "
+        f"point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the "
+        f"quirks. "
         f"[EMODnet metadata record]({RECORD_PAGE}) · [EEA Datahub]({EEA_NATURA}) · "
         f"[Natura 2000 viewer]({VIEWER}) · [licence]({t['license_url']})."
     )
@@ -445,22 +447,23 @@ tiles. They cover {f['area'][3]:,.1f} km² in total, from {f['area'][0]} km² to
 sea by the EEA's own `marine_area_percent`. {f['parts'][1]:,} rows are multi-part polygons, the
 largest with {f['parts'][0]} parts.
 
-The whole layer is {f['verts'][3]:,} vertices — these are coastline-following boundaries, so
+The whole layer is {f['verts'][3]:,} vertices, because these are coastline-following boundaries:
 {f['heavy'][0]:,} sites carry more than 10,000 and the heaviest {f['verts'][0]:,}. That is why
-this collection publishes the `{SUBDIV.name}` companion described under **Files**: it cuts the
+this collection publishes the `{SUBDIV.name}` companion described under Files: it cuts the
 same polygons into {f['sub']['rows']:,} parts of at most {MAX_VERTICES} vertices, so a
 point-in-polygon join reads kilobytes instead of megabytes.
 
 ## Where this release comes from, and why not from the EEA directly
 
-The spatial data is the EEA's. This mirror reads it through **EMODnet Human Activities**, which
-republishes the EEA release as a marine-and-coastal subset with the EEA's marine-area percentage
-and its own coastline calculation attached. The EMODnet metadata record identifies the release as
-`{RELEASE_ID}` — the EEA's **end-2024** release, processed by Cogea on 2026-02-06
+The spatial data is the EEA's. This mirror reads it through [EMODnet Human
+Activities](https://emodnet.ec.europa.eu/), which republishes the EEA release as a
+marine-and-coastal subset with the EEA's marine-area percentage and its own coastline
+calculation attached. The EMODnet metadata record identifies the release as `{RELEASE_ID}`,
+the EEA's end-2024 release, processed by Cogea on 2026-02-06
 ([metadata record]({RECORD_PAGE})).
 
-The reason for the detour is recorded rather than hidden: the EEA's own download hosts,
-`sdi.eea.europa.eu` and `discomap.eea.europa.eu`, returned HTTP 503 with a "Temporary disruption
+The EEA's own download hosts, `sdi.eea.europa.eu` and `discomap.eea.europa.eu`, returned
+HTTP 503 with a "Temporary disruption
 to European Environment Agency online services" page for every request on both 2026-12-03 and
 2026-12-04, including the dataset's catalogue record and the `webdav/datastore/public` file paths.
 The EEA's `www` host was up but its Datahub item pages read their metadata from the failing host.
@@ -476,22 +479,22 @@ attributes, as well as the Cogea's calculation of marine and coastal location of
 
 ## What the marine filter is
 
-Exactly the producer's, quoted from the record's lineage statement: "Marine and coastal areas are
-(i) the ones with a marine area percentage higher than 0 (as reported by the EEA) and (ii) the
-ones that, ev[en if not identified as marine by the EEA], intersect the coastline or that are
-within a distance of 1 km from the coastline (using a 1 km inner buffer), as by Cogea's
-calculation. In both cases the COAST_MAR field value=1." The coastline is the
+This is the producer's own definition, quoted from the record's lineage statement: "Marine and
+coastal areas are (i) the ones with a marine area percentage higher than 0 (as reported by the
+EEA) and (ii) the ones that, ev[en if not identified as marine by the EEA], intersect the
+coastline or that are within a distance of 1 km from the coastline (using a 1 km inner buffer),
+as by Cogea's calculation. In both cases the COAST_MAR field value=1." The coastline is the
 [EEA coastline for analysis]({EEA_COASTLINE}) for continental areas and Eurostat GISCO country
 boundaries for the overseas entities.
 
-So `is_marine_or_coastal` is true on all {f['marine'][3]:,} rows — it is the filter, not a
-discriminator — and the useful column is `marine_area_percent`:
+`is_marine_or_coastal` is true on all {f['marine'][3]:,} rows, since it is the producer's own
+selection filter. The informative column is `marine_area_percent`:
 
 {pa.table(f['by_marine'], ('`marine_area_percent`', 'Sites', 'Total km²'))}
 
-**{f['marine'][0]:,} sites are at 0%**: dunes, lagoon shores, coastal heath and cliff-top bird
+{f['marine'][0]:,} sites are at 0%: dunes, lagoon shores, coastal heath and cliff-top bird
 sites that the EEA does not count as marine at all. {f['marine'][1]:,} sites are wholly marine.
-This collection does **not** clip any site to the coastline, so a coastal site's polygon includes
+This collection does not clip any site to the coastline, so a coastal site's polygon includes
 its land.
 
 ## What is in the data
@@ -510,44 +513,46 @@ The largest sites:
 
 {pa.table(f['biggest'], ('`site_name`', 'MS', 'Type', 'km²', '% marine', 'Vertices'))}
 
-## Vintage: per-site, not per-dataset
+## Vintage recorded per site
 
-`release_date` is the EEA release in which each site's record last changed, so this collection's
-vintage is a distribution rather than a date. The recorded dates run
+`release_date` records the EEA release in which each site's record last changed. Because it is
+recorded per site, this collection has many vintages, one per site, instead of a single release
+date for the whole dataset. The recorded dates run
 {f['dates'][0]:%Y-%m-%d} to {f['dates'][1]:%Y-%m-%d} over {f['dates'][2]:,} sites, with
 {f['n'] - f['dates'][2]:,} sites carrying no release date at all:
 
 {pa.table(f['release_bands'], ('Year of `release_date`', 'Sites'))}
 
-A 2012 release date does not mean a stale site; it means the Member State has not revised that
-site's record since. The EEA's own cadence, verbatim from the record: "Member States update
-Natura 2000 spatial data continuously. The EEA integrates and validates the data, producing one
-release almost once a year."
+A 2012 release date means the Member State has not revised that site's record since 2012. It
+says nothing about the current accuracy of the boundary or attributes. The EEA's own cadence,
+verbatim from the record: "Member States update Natura 2000 spatial data continuously. The EEA
+integrates and validates the data, producing one release almost once a year."
 
 Designation dates: {f['dates'][3]:,} sites carry a `date_spa`
 ({f['spans'][0]:%Y-%m-%d} to {f['spans'][1]:%Y-%m-%d}), {f['dates'][4]:,} a `date_sci`
 ({f['spans'][2]:%Y-%m-%d} to {f['spans'][3]:%Y-%m-%d}) and {f['dates'][5]:,} a `date_sac`
-({f['spans'][4]:%Y-%m-%d} to {f['spans'][5]:%Y-%m-%d}). **{f['dates'][6]:,} sites have a
-`date_sci` but no `date_sac`**: recognised as of Community importance but not yet designated a
+({f['spans'][4]:%Y-%m-%d} to {f['spans'][5]:%Y-%m-%d}). {f['dates'][6]:,} sites have a
+`date_sci` but no `date_sac`: recognised as of Community importance but not yet designated a
 Special Area of Conservation, which is the step at which the Member State must have conservation
 measures in place.
 
 ## Quirks and caveats
 
-- **No United Kingdom.** The UK left the EU on 2020-01-31 and its sites are not in the EEA
-  network any more. For UK marine protected areas use a national source; this collection stops
+- No United Kingdom. The UK left the EU on 2020-01-31 and its sites are not in the EEA
+  network any more. UK marine protected areas require a national source; this collection stops
   at the Channel.
-- **No rules, anywhere in this dataset.** Natura 2000 does not itself prohibit fishing,
+- No rules, anywhere in this dataset. Natura 2000 does not itself prohibit fishing,
   anchoring or transit; each Member State implements conservation measures site by site, and
   none of them are in this data. A vessel inside one of these polygons is inside a designated
-  site, not inside a known restriction. For a dataset that does carry regulations, see the
+  site. Whether that site carries any restriction is decided by national conservation measures,
+  which are not part of this dataset. For a dataset that does carry regulations, see the
   related collections below.
-- **Coastal sites include their land**, as noted above. Join on
+- Coastal sites include their land, as noted above. A join should filter on
   `marine_area_percent > 0` at minimum.
-- **The reported area and the measured area differ.** `source_area_ha / 100` is the Member
+- The reported area and the measured area differ. `source_area_ha / 100` is the Member
   State's reported figure in km² and `area_km2` is measured here from the published boundary.
   They disagree by up to {f['area_gap'][0]:,} km², and {f['area_gap'][1]:,} sites differ by more
-  than 5% — reported areas are often from an earlier boundary version.
+  than 5%; reported areas are often from an earlier boundary version.
 - `site_name` is in the Member State's own language and script and is not transliterated.
 - Three columns say the same thing in three vocabularies: `site_type` (A/B/C),
   `site_type_desc` (the producer's words) and `directive`/`directive_url`. They agree on every
@@ -567,11 +572,11 @@ EMODnet's republication belongs with EMODnet Human Activities via the
 
 ## Further reading
 
-- [Natura 2000]({N2K}) — the network, at DG Environment
-- [Natura 2000 viewer]({VIEWER}) — the EEA's own map, and the Standard Data Form for each
+- [Natura 2000]({N2K}): the network, at DG Environment
+- [Natura 2000 viewer]({VIEWER}): the EEA's own map, and the Standard Data Form for each
   `site_code`
 - [Habitats Directive 92/43/EEC]({HABITATS}) and [Birds Directive 2009/147/EC]({BIRDS})
-- [EMODnet Human Activities metadata record]({RECORD_PAGE}) — the abstract, lineage and licence
+- [EMODnet Human Activities metadata record]({RECORD_PAGE}): the abstract, lineage and licence
   this collection quotes
 - [EEA Datahub]({EEA_NATURA}) and [EEA legal notice]({EEA_LEGAL})
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/protected-areas.md),
@@ -609,28 +614,30 @@ attribute set, or the exact boundary.
 
 ## Quirks a query will hit
 
-- **{f['marine'][0]:,} of {f['n']:,} sites have `marine_area_percent = 0`.** They are in the
-  layer because they touch or come within 1 km of the coastline, not because they are sea.
-  Always filter: `WHERE marine_area_percent > 0`.
-- **`is_marine_or_coastal` is true on every row.** It is the producer's selection flag, so it
-  discriminates nothing here. Do not mistake it for "is marine".
-- **Nothing here says what is allowed.** Natura 2000 conservation measures are national and are
-  not in this dataset. Do not infer a fishing or transit restriction from a match.
+- {f['marine'][0]:,} of {f['n']:,} sites have `marine_area_percent = 0`. They are included in
+  the layer because they touch or lie within 1 km of the coastline. Filtering with
+  `WHERE marine_area_percent > 0` excludes them.
+- `is_marine_or_coastal` is true on every row. It is the producer's selection flag, so it
+  discriminates nothing here and should not be read as an "is marine" flag.
+- Nothing here says what is allowed. Natura 2000 conservation measures are national and are
+  not in this dataset, so a match does not imply a fishing or transit restriction.
 - Sites overlap: an SPA and an SCI covering the same water are two rows, and a `C` site is a
-  third pattern again. Expect several rows per position.
-- **Coastal sites include their land.** A position on a beach can match.
+  third pattern again, so a query typically returns several rows per position.
+- Coastal sites include their land. A position on a beach can match.
 - `release_date` is per site, {f['dates'][0]:%Y-%m-%d} to {f['dates'][1]:%Y-%m-%d}, and null on
-  {f['n'] - f['dates'][2]:,} rows. It is the vintage of that site's record, not of the dataset.
+  {f['n'] - f['dates'][2]:,} rows. It records when that specific site's record last changed; the
+  dataset as a whole has no single vintage.
 - `source_area_ha` is the Member State's reported area and disagrees with the measured
   `area_km2` by up to {f['area_gap'][0]:,} km² on {f['area_gap'][1]:,} sites.
-- `site_name` is in the national language and script (Greek, Swedish, Croatian ...). Compare on
-  `site_code`.
+- `site_name` is in the national language and script (Greek, Swedish, Croatian ...). Matching
+  across datasets should use `site_code`.
 - Null geometry: none. No polygon crosses the antimeridian.
-- **DuckDB measure trap.** The planar predicates (`ST_Contains`, `ST_Intersects`) take this
+- DuckDB measure trap: the planar predicates (`ST_Contains`, `ST_Intersects`) take this
   file's geometry as published, (longitude, latitude). The spheroid measures
-  (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read coordinates as (latitude, longitude) and so
-  need `ST_FlipCoordinates`. `area_km2` and `perimeter_km` here were computed with `pyproj.Geod`
-  and are correct; the trap is for your own measurements.
+  (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read coordinates as (latitude, longitude) and
+  need `ST_FlipCoordinates`. `area_km2` and `perimeter_km` in this file were computed with
+  `pyproj.Geod` and are already correct; the trap applies to any additional measurement computed
+  directly from the geometry.
 
 ## Recipes (run against this release)
 
@@ -655,7 +662,7 @@ GROUP BY a.mmsi, p.site_code
 ORDER BY a.mmsi, p.site_code;
 ```
 
-The same question against the un-subdivided file, when you want the whole attribute row:
+The same question against the un-subdivided file, for the full attribute row:
 
 ```sql
 LOAD spatial;
@@ -677,7 +684,7 @@ GROUP BY 1, 2 ORDER BY marine_km2_est DESC LIMIT 12;
 ```
 
 Sites recognised as of Community importance but not yet designated a Special Area of
-Conservation — the gap where conservation measures may not be in place yet:
+Conservation, the gap where conservation measures may not be in place yet:
 
 ```sql
 SELECT country_code, count(*) AS sites, round(sum(area_km2), 1) AS km2
@@ -686,7 +693,7 @@ WHERE date_sci IS NOT NULL AND date_sac IS NULL AND marine_area_percent > 0
 GROUP BY 1 ORDER BY sites DESC LIMIT 10;
 ```
 
-Wholly marine sites, largest first — the offshore part of the network:
+Wholly marine sites, largest first, the offshore part of the network:
 
 ```sql
 SELECT site_code, site_name, country_code, site_type_desc, round(area_km2, 1) AS km2

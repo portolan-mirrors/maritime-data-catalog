@@ -7,18 +7,20 @@ License: [GEBCO Grid terms of use (public domain)](https://www.gebco.net/data-pr
 ## What one pixel is
 
 One cell of a 15 arc-second grid (0.004167 degrees, about 450 m at
-the equator and narrowing with latitude), holding **elevation in whole metres,
-positive up**. Negative is depth below mean sea level; positive is the height of
+the equator and narrowing with latitude), holding elevation in whole metres,
+positive up. Negative is depth below mean sea level; positive is the height of
 land, or of the ice surface over Greenland and Antarctica. The grid is
-pixel-centre registered and complete. GEBCO's tiles declare a nodata value of
+pixel-centre registered and complete. [GEBCO](https://www.gebco.net/)'s tiles
+declare a nodata value of
 -32,767 and the COG keeps it, but no cell holds it: the minimum
 elevation in the grid is -10,930 m, so every one of the
 3.73 billion cells carries a real elevation.
 
-This is the **ice-surface elevation** variant of GEBCO_2025. GEBCO also
-publishes a sub-ice topography and bathymetry grid, which this catalog does not
-mirror; if you need bedrock under the ice sheets, take it from
-[GEBCO directly](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid).
+This is the ice-surface elevation variant of GEBCO_2025. GEBCO also
+publishes a sub-ice topography and bathymetry grid showing bedrock beneath the
+ice sheets, available from
+[GEBCO directly](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid);
+this catalog does not mirror it.
 
 ## Coverage, computed from the COG
 
@@ -39,33 +41,32 @@ mirror; if you need bedrock under the ice sheets, take it from
 Every row of that table was read back out of the published COG with
 `gdalinfo -json -stats`; none of it is typed by hand.
 
-## Quirks, in the order you will hit them
+## Quirks, in the order they come up
 
-1. **It is a model, not a chart, and never for navigation.** GEBCO's own
-   disclaimer: the grid is supplied as is and must not be used for navigation
-   or any purpose relating to safety at sea. Around a quarter of the ocean
-   floor has been measured at modern resolution; the rest is interpolated or
-   satellite-predicted. The companion
+1. **GEBCO's own disclaimer: the grid is supplied as is and must not be used
+   for navigation or any purpose relating to safety at sea.** Around a quarter
+   of the ocean floor has been measured at modern resolution; the rest is
+   interpolated or satellite-predicted. The companion
    [TID grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid)
-   records the data type behind every cell, and is the only honest way to tell
-   measurement from prediction. This catalog does not mirror it yet.
-2. **15 arc-seconds is coarse where it matters most.** A cell is roughly 450 m
-   across at the equator, so harbour basins, dredged channels, breakwaters and
-   individual shoals are below the grid. A depth read inside a port is a
-   neighbourhood average, not the depth at the berth.
-3. **Positive values are not all land.** Over Greenland and Antarctica they are
-   the ice surface, which can be thousands of metres above the sea floor
-   beneath. See the variant note above.
-4. **Mean sea level is assumed, not computed.** GEBCO states the vertical datum
-   can be assumed to be mean sea level and the horizontal datum WGS84; the grid
-   carries no tidal or geoid correction, so a nominal 3 m depth is not a
-   charted datum depth.
-5. **Zero is a value, not an absence.** Coastlines in the grid are wherever the
-   elevation crosses zero, which will not match the OSM coastline or any
-   national shoreline. Use
+   records the data type behind every cell, and is the way to tell measurement
+   from prediction. This catalog does not mirror the TID grid yet.
+2. 15 arc-seconds is coarse resolution for harbour-scale features. A cell is
+   roughly 450 m across at the equator, so harbour basins, dredged channels,
+   breakwaters and individual shoals fall below the grid. A depth reading
+   inside a port is a neighbourhood average; it does not represent the depth
+   at a specific berth.
+3. Positive values include ice surface as well as land. Over Greenland and
+   Antarctica they represent the ice surface, which can be thousands of
+   metres above the sea floor beneath. See the variant note above.
+4. The vertical datum is assumed to be mean sea level, per GEBCO's own
+   documentation, with WGS84 as the horizontal datum. The grid carries no
+   tidal or geoid correction, so a nominal 3 m depth value is not the same as
+   a charted datum depth.
+5. A cell's elevation crossing zero marks the grid's coastline, which differs
+   from the OSM coastline and from any national shoreline. Use
    [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json)
-   for the land-or-water test and this grid for depth.
-6. **Downloads moved hosts.** GEBCO's files are now in the
+   for a land-or-water test, and this grid for depth.
+6. GEBCO moved its downloads to the
    [CEDA archive](https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025); the
    older `bodc.ac.uk/data/open_download/...` paths return 404. The source asset
    links below point at CEDA.
@@ -89,7 +90,7 @@ is where new soundings are lodged.
 - [Cloud-Optimized GeoTIFF](https://cogeo.org/) and the
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog: [distance to the nearest coastline](../nasa-dist2coast/collection.json),
-  and the planned `derived/depth-bands`, which will polygonize this grid into
+  and the planned `coast-bathymetry/depth-bands`, which will polygonize this grid into
   legend-bearing vector depth classes.
 
 ## Files
@@ -108,8 +109,8 @@ Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
 |---|---|
 | Hypsometric depth and land height (default) | Default. The classic depth map: eight cyan steps from the deepest trenches (below -6000 m) through -4000, -2000, -1000, -200, -50 and -20 m to the palest band for 0 to -20 m, with land in five neutral tans and near-whites above 0, 200, 1000, 2500 and 4000 m. Shallow water reads pale, so port approaches and banks stand out against the open ocean. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the breaks are listed here instead. |
 | Ocean depth only, land transparent | The same eight cyan depth steps, with every cell at or above 0 m left fully transparent. This is the style to put over a basemap: the land comes from the basemap and the ocean from GEBCO, so coastlines stay legible and vessel points drawn on top are not lost against a tan continent. No legend renders for a raster layer. |
-| Shallow water risk: under 20 m | A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m shelf in mid cyan, everything deeper in one dark cyan, land transparent. Amber is the grounding-and-anchoring band, where a deep-draught vessel has no business and an anchored one probably does. Read it as a flag, not a chart: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from mixed-quality soundings, so it will miss individual shoals and wrecks. Never use it for navigation. No legend renders for a raster layer. |
-| Seafloor hillshade (terrain shape) | Greyscale hillshade computed from the elevation band by the tiler, with no colour ramp at all. Reading shape rather than value makes mid-ocean ridges, fracture zones, seamounts, trenches and the shelf break obvious, and it also makes the seams of the compilation obvious: smooth featureless patches are interpolated bathymetry where no survey exists, and the sharp-edged corridors are multibeam survey tracks. That contrast is the most honest view of how much of the ocean floor has actually been measured. No legend renders for a raster layer. |
+| Shallow water risk: under 20 m | A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m shelf in mid cyan, everything deeper in one dark cyan, land transparent. Amber is the grounding-and-anchoring band, where a deep-draught vessel has no business and an anchored one probably does. This style is a coarse warning flag: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from mixed-quality soundings, so it will miss individual shoals and wrecks. Never use it for navigation. No legend renders for a raster layer. |
+| Seafloor hillshade (terrain shape) | Greyscale hillshade computed from the elevation band by the tiler, with no colour ramp at all. Reading shape instead of value makes mid-ocean ridges, fracture zones, seamounts, trenches and the shelf break obvious, and it also makes the seams of the compilation obvious: smooth featureless patches are interpolated bathymetry where no survey exists, and the sharp-edged corridors are multibeam survey tracks. That contrast shows how much of the ocean floor has actually been measured, as against interpolated. No legend renders for a raster layer. |
 | Land and ice-surface elevation only | Only the positive side of the grid, in five steps above 0, 200, 1000, 2500 and 4000 m, with all water transparent. GEBCO is a terrain model of the whole planet, not only the sea floor, and this grid is the ice-surface variant, so Greenland and Antarctica show the top of the ice sheet rather than the rock beneath it. Use this style to confirm that a position reported on land really is on land, and how high up. No legend renders for a raster layer. |
 
 ## Source and license

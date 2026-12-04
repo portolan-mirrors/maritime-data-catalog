@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-Piracy and armed-robbery incidents, and the areas the industry lists as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the one open global incident set with coordinates; the other reporting centres publish reports but forbid redistribution of the underlying data, so they are `link-only` here. The risk-area polygons are published as prose and chart coordinates, not as data, so the collections that carry them are explicitly approximations and say in their README how they were digitised.
+Piracy and armed-robbery incident reports, military danger and restricted zones, and the areas the shipping industry designates as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the only open global incident set with coordinates; the IMB and ReCAAP reporting centres publish reports but forbid redistribution of the underlying data, so their collections are `link-only`. Industry risk-area boundaries are published as prose and chart coordinates rather than as data files, so any polygon version is a digitization; a collection that carries one documents the digitization in its README.
 
 ## Collections
 
@@ -19,8 +19,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -43,11 +43,11 @@ producer's own download page, and a link to the open alternative in this catalog
 
 - [Maritime zones](../maritime-zones/README.md), 10 collections
 - [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
-- [Offshore infrastructure](../infrastructure/README.md), 10 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Offshore infrastructure](../infrastructure/README.md), 11 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

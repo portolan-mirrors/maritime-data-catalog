@@ -390,7 +390,7 @@ def description(f) -> str:
     return (
         f"{f['n']:,} subsea telecommunication cable routes in European waters, from the "
         f"[EMODnet Human Activities]({eh.PORTAL}) dataset `{DATASET}` aggregated by Cogea Srl. "
-        f"These are **actual surveyed routes**, not the schematic great-circle arcs a global cable "
+        f"These are actual surveyed routes, not the schematic great-circle arcs a global cable "
         f"map draws, so they are the right layer for asking whether a vessel is anchoring or "
         f"trawling over a cable. Coverage is a union of six national providers and nothing else: "
         f"{', '.join(f'{p} ({n:,})' for p, n, _, _ in f['by_provider'])}. The routes total "
@@ -433,20 +433,21 @@ honest statement of what this collection covers.
 
 ## Coverage and what is missing
 
-- **Six countries, not Europe.** Germany, Spain, France, Malta and the United Kingdom only. There
-  is no cable where no provider published one, so a gap on the map is a gap in the dataset.
-- **The Netherlands is gone on purpose.** The record states that this version "excludes submarine
+- Coverage is six countries, not all of Europe: Germany, Spain, France, Malta and the United
+  Kingdom only. There is no cable where no provider published one, so a gap on the map is a gap in
+  the dataset.
+- The Netherlands is absent on purpose. The record states that this version "excludes submarine
   cables in Dutch waters, which have been removed from public dissemination by Rijkswaterstaat for
   security reasons related to the protection of critical infrastructure".
-- **France reaches far outside Europe.** The Shom and SIGCables extracts include French overseas
+- France reaches far outside Europe. The Shom and SIGCables extracts include French overseas
   territories, so `provider_country_iso3` = `FRA` rows appear in the Pacific, the Caribbean and the
   Indian Ocean. The collection bbox is global because of them.
-- **The UK layer is not only telecom.** Its `fluid` value is `FIBRE` throughout, but several
+- The UK layer is not only telecom. Its `fluid` value is `FIBRE` throughout, but several
   `pipe_name` values read `... POWER CABLE ...` or `... UMBILICAL`, so the UK rows are platform
   service cables more than carrier trunk cables.
-- **For a global picture**, use the TeleGeography collections in this catalog's `infrastructure`
-  group. Those are schematic routes with worldwide coverage; this one is actual routes with
-  European coverage.
+- For a global picture, the TeleGeography collections in this catalog's `infrastructure` group
+  cover schematic routes with worldwide coverage; this collection holds actual routes with European
+  coverage.
 
 Attribute fill rates, counted in this release: `name` {fill[0]:,}, `description` {fill[1]:,},
 `operator` {fill[2]:,}, `type_raw` {fill[3]:,}, `status_raw` {fill[4]:,},
@@ -466,8 +467,8 @@ neither provider states that it follows a published one, so this catalog groups 
 documented" rather than guessing. [IHO S-57 Appendix A](https://iho.int/en/s-57-appendix-a-use-of-the-object-catalogue)
 defines `STATUS` and `CATCBL` attributes with the same acronyms, and Shom is a hydrographic office,
 but the values present do not read sensibly as telecom cables under that catalogue, so the mapping
-stays unmade. If you know the code list, please
-[open an issue]({mc.REPO}/issues).
+stays unmade. Anyone who knows the code list can report it by
+[opening an issue]({mc.REPO}/issues).
 
 {types}
 
@@ -507,12 +508,13 @@ The z0 endpoint tile holds {ep['z0_features']:,} of the {f['endpoints']:,} point
 
 ## Unfit uses
 
-- **Not a navigation or a works product.** Do not use these routes to plan an anchoring position, a
+- Not a navigation or a works product. Do not use these routes to plan an anchoring position, a
   dredge or a cable crossing. Vertex counts show that many routes are coarse, and no provider
   publishes a positional accuracy. Ask the cable owner and read the national charts.
-- **Do not count cables.** One physical cable can appear as several rows in one provider and again
-  in another, and a trunk cable crossing a border stops at the edge of each provider's extract.
-- **Do not read a null status as in use.** {dict(f['by_status']).get(eh.UNSTATED, 0):,} rows state
+- Do not count cables from these rows. One physical cable can appear as several rows in one
+  provider and again in another, and a trunk cable crossing a border stops at the edge of each
+  provider's extract.
+- Do not read a null status as in use. {dict(f['by_status']).get(eh.UNSTATED, 0):,} rows state
   no status at all.
 
 ## Fixing the data
@@ -555,7 +557,7 @@ CC BY 4.0, so attribute "{ATTRIBUTION}".
 |---|---|
 | `cable_id` | Unique in this release, and the join key between the line table and the endpoint table. The WFS feature id, which the providers renumber on rebuild. |
 | `source_feature_id` | The provider's own id, where it publishes one ({f['fill'][8]:,} rows). Shom's is an INSPIRE identifier. |
-| `provider` | The unit of coverage and of attribute quality. Group by it before you compare anything. |
+| `provider` | The unit of coverage and of attribute quality. Comparisons across providers should group by it first. |
 | `provider_country_iso3` | The publishing agency's country, not the country of the water. |
 
 ## Quirks a query will hit
@@ -567,7 +569,7 @@ CC BY 4.0, so attribute "{ATTRIBUTION}".
 - `length_km` is derived from the published polyline. {f['verts'][3]:,} routes have two vertices, so
   their length is a straight-line distance.
 - The bbox is global, because the French extracts reach the overseas territories. Filter on
-  `provider` or a bbox if you want European waters only.
+  `provider` or a bbox for European waters only.
 - Dutch cables are absent by the producer's decision.
 - One physical cable can be several rows. Never count rows as cables.
 
@@ -582,7 +584,7 @@ SIGCables' `1`, becomes `{eh.CODED}`. A null or blank becomes `{eh.UNSTATED}`.
 
 ## Recipes (tested against this release)
 
-**Nearest cable to a vessel position.** This is the main join for a cable collection: a point is
+Nearest cable to a vessel position. This is the main join for a cable collection: a point is
 never inside a line, so ask for a distance. `ST_Distance_Sphere` takes two points, so project both
 geometries to ETRS89-LAEA (EPSG:3035), where `ST_Distance` returns metres. That projection is
 correct for European waters, which is where this dataset lives; for the French overseas rows, use
@@ -600,7 +602,7 @@ ORDER BY metres
 LIMIT 5;
 ```
 
-**The same question without a projection**, anywhere on Earth. It measures to the nearest vertex of
+The same question without a projection, anywhere on Earth. It measures to the nearest vertex of
 the route rather than to the nearest point on it, so it reads a little long:
 
 ```sql
@@ -615,7 +617,7 @@ SELECT cable_id, name, provider,
 FROM v GROUP BY 1, 2, 3 ORDER BY metres_to_nearest_vertex LIMIT 5;
 ```
 
-**How many cables lie within 5 km of each of several vessel positions?**
+How many cables lie within 5 km of each of several vessel positions:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -633,7 +635,7 @@ LEFT JOIN read_parquet('{url}') c
 GROUP BY 1 ORDER BY 1;
 ```
 
-**Cable kilometres by provider and status:**
+Cable kilometres by provider and status:
 
 ```sql
 SELECT provider, status_class, count(*) AS cables, round(sum(length_km), 1) AS km
@@ -641,7 +643,7 @@ FROM read_parquet('{url}')
 GROUP BY 1, 2 ORDER BY km DESC LIMIT 12;
 ```
 
-**Join the endpoint table back to the lines:**
+Join the endpoint table back to the lines:
 
 ```sql
 SELECT e.endpoint_role, count(*) AS points, round(avg(c.length_km), 1) AS mean_cable_km
@@ -680,9 +682,7 @@ def main() -> int:
     ap.add_argument("--skip-tiles", action="store_true")
     ARGS = ap.parse_args()
     build_parquet()
-    tiles = (build_tiles() if not ARGS.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_features": 0,
-                   "endpoints": {"command": "(skipped)", "z0_features": 0}})
+    tiles = mc.tile_stats(PMTILES, build_tiles, ARGS.skip_tiles)
     f = facts()
     write_styles(f)
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS]

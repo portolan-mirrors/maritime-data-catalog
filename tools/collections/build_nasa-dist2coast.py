@@ -130,8 +130,9 @@ STYLES = [
             "nautical miles, so the painted area approximates waters that cannot be "
             "within any state's exclusive economic zone measured from a mainland coast. "
             "It is a geometric approximation only: real EEZ limits run from baselines "
-            "and islands, and are claimed, not computed. Magenta rather than cyan "
-            "because this reading is about traffic and jurisdiction, not depth. "
+            "and islands, and are claimed, not computed. Magenta distinguishes this "
+            "reading, about traffic and jurisdiction, from the depth-cyan family used "
+            "elsewhere. "
             "No legend renders for a raster layer."
         ),
     },
@@ -144,8 +145,9 @@ STYLES = [
             "The negative half of the grid alone, in five tan steps (0 to -12, -12 to "
             "-50, -50 to -200, -200 to -500 and beyond -500 km), with all sea "
             "transparent. Useful as a sanity check when a position is reported on land: "
-            "the darker the tan, the deeper inland the reported position is, which is a "
-            "strong signal of a bad AIS position rather than a vessel in a port. "
+            "the darker the tan, the deeper inland the reported position is, which "
+            "signals a bad AIS position; a vessel actually in port would not read "
+            "this far inland. "
             "No legend renders for a raster layer."
         ),
     },
@@ -350,18 +352,19 @@ def build(refresh: bool = False) -> None:
         f"Cloud-Optimized GeoTIFF on a {facts['px']:g}-degree grid "
         f"({facts['width']:,} by {facts['height']:,} pixels, "
         f"{facts['pixels'] / 1e6:,.0f} million cells). Values are whole kilometres and "
-        "are **signed**: positive at sea, negative on land, including over land-locked "
+        "are signed: positive at sea, negative on land, including over land-locked "
         "bodies of water. Zero means the cell sits on the coastline.\n\n"
         "NASA's [Ocean Biology Processing Group](https://oceancolor.gsfc.nasa.gov/) "
         "computed the grid with [Generic Mapping Tools](https://www.generic-mapping-tools.org/) "
         "from GMT's intermediate-resolution coastline, which comes from the "
         "[GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/). "
         "Distances were computed on a 0.04-degree grid and then bilinearly interpolated "
-        "to 0.01 degrees, so **the computed distance carries an uncertainty of up to 1 km "
-        "at any given point** and the kilometre values are integers: do not read it as a "
+        "to 0.01 degrees, so the computed distance carries an uncertainty of up to 1 km "
+        "at any given point, and the kilometre values are integers: do not read it as a "
         "precise metre-level distance to shore. It is served here through the "
         "[PacIOOS ERDDAP mirror](https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html) "
-        "because NASA's own documentation page now redirects away.\n\n"
+        "because [NASA's own documentation page](https://oceancolor.gsfc.nasa.gov/docs/distfromcoast/) "
+        "now redirects away.\n\n"
         "For a vessel position this is the cheapest \"how far out is it\" answer in the "
         "catalog: one raster sample, no polygon join. Sample it alongside "
         "[coast-bathymetry/gebco-2025-grid](../gebco-2025-grid/collection.json) for depth "
@@ -465,12 +468,12 @@ def readme_body(f: dict) -> str:
 
 One cell of a {f['px']:g}-degree grid ({f['width']:,} columns by {f['height']:,} rows,
 {f['pixels'] / 1e6:,.0f} million cells, {f['dtype']} pixels), holding the distance in
-**whole kilometres** from that cell to the nearest coastline. The value is
-**signed**: positive at sea, negative on land, zero on the coastline itself.
+whole kilometres from that cell to the nearest coastline. The value is
+signed: positive at sea, negative on land, zero on the coastline itself.
 Land-locked bodies of water count as land, so a vessel reported on the Caspian
 Sea reads as a negative distance.
 
-Computed by NASA's Ocean Biology Processing Group with
+Computed by [NASA](https://oceancolor.gsfc.nasa.gov/)'s Ocean Biology Processing Group with
 [Generic Mapping Tools](https://www.generic-mapping-tools.org/) from GMT's
 intermediate-resolution coastline, itself derived from the
 [GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/).
@@ -493,28 +496,28 @@ intermediate-resolution coastline, itself derived from the
 Every row of that table was read back out of the published COG with
 `gdalinfo -json -stats`; none of it is typed by hand.
 
-## Quirks, in the order you will hit them
+## Quirks, in the order they come up
 
-1. **The values are integers in kilometres.** Nothing finer than 1 km can be
-   read out of this grid, and the producer states an **uncertainty of up to
-   1 km** on top of that, because distances were computed at 0.04 degrees and
+1. The values are integers in kilometres. Nothing finer than 1 km can be
+   read out of this grid, and the producer states an uncertainty of up to
+   1 km on top of that, because distances were computed at 0.04 degrees and
    bilinearly interpolated to 0.01 degrees. Do not use it to decide whether a
    vessel is inside a 12-nautical-mile limit; use the maritime-zones
    collections for that, and this grid for the coarse "how far out" question.
-2. **There is no nodata value, on purpose.** The source netCDF declares
+2. There is no nodata value, on purpose. The source netCDF declares
    `_FillValue = 0` on the `dist` variable, but the grid is complete and 0 km
    is a real value meaning "on the coastline". Honouring that fill value would
    blank a ring of cells all the way around every coast, so the COG carries no
    nodata and every cell is data.
-3. **Negative means land, not missing.** Code that treats the band as an
+3. Negative means land, not missing. Code that treats the band as an
    unsigned distance will read the whole land surface as very large distances.
-4. **The coastline is GMT's intermediate resolution, from 2012.** Harbour
+4. The coastline is GMT's intermediate resolution, from 2012. Harbour
    walls, reclaimed land, new causeways and small islands mapped since then are
    not in it. A berth inside a reclaimed basin can read as a small negative
    number.
-5. **The dataset id says `1deg` and the grid is 0.01 degree.** That mismatch is
+5. The dataset id says `1deg` and the grid is 0.01 degree. That mismatch is
    in the producer's own metadata; the grid really is 0.01 degree.
-6. **Ice shelves follow the GSHHS convention**, so the Antarctic coastline is
+6. Ice shelves follow the GSHHS convention, so the Antarctic coastline is
    the grounding-line-era shoreline in GSHHS, not the current ice front.
 
 ## Where to fix the data upstream
@@ -537,7 +540,7 @@ about the mirror served here to
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog: [GEBCO 2025 grid](../gebco-2025-grid/collection.json) for
   depth, [OSM water polygons](../osm-water-polygons/collection.json) for the
-  land-or-water test, and `derived/distance-fields`, which will stack this band
+  land-or-water test, and `coast-bathymetry/distance-fields`, which will stack this band
   with distance to port.
 """
 
@@ -549,13 +552,13 @@ def agents_md(f: dict, sample_out: str) -> str:
     return f"""# Agent guide: distance to the nearest coastline (NASA OBPG)
 
 Collection id `{m.coll_path(CID)}`. One global single-band COG. No table, no
-join key, no geometry: you sample it at a coordinate.
+join key, no geometry: the collection is sampled at a coordinate.
 
 ## The one thing to get right
 
-The band is **signed kilometres**: positive at sea, negative on land, zero on
-the coastline. Land-locked water counts as land. The band has **no nodata
-value**, so every cell is data; see README quirk 2 for why the source's
+The band holds signed kilometres: positive at sea, negative on land, zero on
+the coastline. Land-locked water counts as land. The band has no nodata
+value, so every cell is data; see README quirk 2 for why the source's
 `_FillValue = 0` was dropped.
 
 Resolution is {f['px']:g} degrees ({f['width']:,} x {f['height']:,} cells) and the
@@ -633,15 +636,16 @@ for (mmsi, lon, lat), d in zip(rows, dists):
 
 `tests/test_raster_samples.py` runs every Python fence on this page against
 the local COG and fails the gates if one stops running or prints nothing, so
-these recipes are tested, not illustrative.
+these recipes reflect real, tested output.
 
 ## What not to do with it
 
 - Do not use it as a jurisdiction test. 12, 24 and 200 nautical mile limits run
   from legal baselines, not from the nearest land, and are claimed rather than
   computed. Use the `maritime-zones` collections.
-- Do not use it for navigation or safety at sea. The producer's own use
-  limitation says the data "is not intended for legal use, since it may contain
+- Do not use it for navigation or safety at sea. The producer's own
+  [use limitation](https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html)
+  says the data "is not intended for legal use, since it may contain
   inaccuracies".
 - Do not interpolate it for sub-kilometre answers. The values are integers and
   were already bilinearly upsampled from a 0.04-degree computation.
@@ -653,7 +657,7 @@ these recipes are tested, not illustrative.
 - [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json):
   the authoritative land-or-water test; this grid's sign is a cheap proxy for
   it, at 0.01 degree resolution.
-- `derived/distance-fields` will carry this band alongside distance to port,
+- `coast-bathymetry/distance-fields` will carry this band alongside distance to port,
   computed from the NGA World Port Index.
 
 ## Provenance
@@ -669,7 +673,7 @@ these recipes are tested, not illustrative.
   previous chunk ended.
 - Read with `scipy.io.netcdf_file` and written to a tiled GeoTIFF with
   rasterio, then `rio cogeo create` with DEFLATE, 512-pixel tiles and
-  average-resampled overviews. The netCDF is **not** read through GDAL: a conda
+  average-resampled overviews. The netCDF is not read through GDAL: a conda
   GDAL install ships the netCDF driver as a separate `libgdal-netcdf` plugin,
   and without it `gdalinfo` cannot open the file at all. No nodata value is
   written (README quirk 2), and the coordinate variables are read as cell edges

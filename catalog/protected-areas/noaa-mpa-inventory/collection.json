@@ -9,7 +9,7 @@
   ],
   "id": "protected-areas/noaa-mpa-inventory",
   "title": "Marine protected areas in US waters (NOAA MPA Inventory)",
-  "description": "981 marine protected area polygons in United States waters, from the [NOAA Marine Protected Areas Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) — the MPA Center's catalogue of federal, state, territorial, local and tribal place-based conservation sites that meet the IUCN definition of a protected area. Each row carries NOAA's own classification: the level of protection (`protection_level`, from `No Access` to `Uniform Multiple Use`), what the site does to commercial and recreational fishing (`fishing_restrictions`), the managing agency, the legal designation, the [IUCN category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), and how much of the site is marine. The join this exists for is \"is this vessel inside a US marine protected area, and what is allowed there\": a fishing vessel working inside a `No Take` site is a different event from the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only (45 state and territory codes, 107 distinct designations); **80 sites have no marine area at all** and are in the inventory for their coastal interface, so filter on `marine_area_percent` before treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a `noaa-mpa-inventory-subdivided.parquet` companion for point-in-polygon joins. **Public domain, and not to be used for navigation.** See the [agent guide](AGENTS.md) for the join recipes and the quirks. [MPA Inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/69506) · [feature service](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) · [use constraints](https://www.fisheries.noaa.gov/inport/item/69506).",
+  "description": "981 marine protected area polygons in United States waters, from the [NOAA Marine Protected Areas Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/), the MPA Center's catalogue of federal, state, territorial, local and tribal place-based conservation sites that meet the IUCN definition of a protected area. Each row carries NOAA's own classification: the level of protection (`protection_level`, from `No Access` to `Uniform Multiple Use`), what the site does to commercial and recreational fishing (`fishing_restrictions`), the managing agency, the legal designation, the [IUCN category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), and how much of the site is marine. The join this exists for is \"is this vessel inside a US marine protected area, and what is allowed there\": a fishing vessel working inside a `No Take` site is a different event from the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only (45 state and territory codes, 107 distinct designations); 80 sites have no marine area at all and are in the inventory for their coastal interface, so filtering on `marine_area_percent` is needed before treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a `noaa-mpa-inventory-subdivided.parquet` companion for point-in-polygon joins. **Public domain, and not to be used for navigation.** See the [agent guide](AGENTS.md) for the join recipes and the quirks. [MPA Inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/69506) · [feature service](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) · [use constraints](https://www.fisheries.noaa.gov/inport/item/69506).",
   "license": "LicenseRef-US-Gov-Public-Domain",
   "keywords": [
     "marine protected areas",
@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T15:56:27Z",
+  "updated": "2026-12-04T22:07:00Z",
   "assets": {
     "data": {
       "href": "./noaa-mpa-inventory.parquet",
@@ -129,7 +129,7 @@
       "href": "./styles/designation.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Legal designation",
-      "description": "The nine most common values of `designation` — National Wildlife Refuge, State Park, State Marine Conservation Area and so on — each take a swatch, and the remaining 100 designations share grey. Shows how much of the inventory is one federal refuge system plus California's and Florida's state networks.",
+      "description": "The nine most common values of `designation` (National Wildlife Refuge, State Park, State Marine Conservation Area and so on) each take a swatch, and the remaining 100 designations share grey. Shows how much of the inventory is one federal refuge system plus California's and Florida's state networks.",
       "roles": [
         "style"
       ],
@@ -361,7 +361,7 @@
     {
       "name": "managing_agency",
       "type": "string",
-      "description": "Source column `Mgmt_Agen`, with surrounding whitespace trimmed and a blank value read as null. The agency that manages the site, spelled out. 94 distinct values; co-managed sites carry several agencies in one string separated by '; ', so match with `LIKE` rather than `=` when you want every site an agency touches."
+      "description": "Source column `Mgmt_Agen`, with surrounding whitespace trimmed and a blank value read as null. The agency that manages the site, spelled out. 94 distinct values; co-managed sites carry several agencies in one string separated by '; ', so a match on `LIKE` rather than `=` returns every site an agency touches."
     },
     {
       "name": "management_plan",
@@ -371,7 +371,7 @@
     {
       "name": "protection_level",
       "type": "string",
-      "description": "Source column `Prot_Lvl`, with surrounding whitespace trimmed and a blank value read as null. The MPA Center's level-of-protection class, and the single most useful column here. Six values occur in this release, strictest first: `No Access` (entry prohibited), `No Impact` (entry allowed, no extraction or alteration at all), `No Take` (no extraction of resources), `Zoned w/No Take Areas` (a multiple-use site containing no-take zones), `Zoned Multiple Use` (zoned, none of the zones no-take) and `Uniform Multiple Use` (one set of rules across the site, extraction allowed). The service's own description of the field is \"Level of protection afforded at the marine protected area site\" ([field descriptions published on the feature service's own layer metadata](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0?f=json)); the class definitions are in the [2014 metadata document](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf). Counts are in the README. **The level is the site's, not the water's**: a `Uniform Multiple Use` site can still forbid fishing under another instrument, and `fishing_restrictions` is the column that says so."
+      "description": "Source column `Prot_Lvl`, with surrounding whitespace trimmed and a blank value read as null. The MPA Center's level-of-protection class, and the single most useful column here. Six values occur in this release, strictest first: `No Access` (entry prohibited), `No Impact` (entry allowed, no extraction or alteration at all), `No Take` (no extraction of resources), `Zoned w/No Take Areas` (a multiple-use site containing no-take zones), `Zoned Multiple Use` (zoned, none of the zones no-take) and `Uniform Multiple Use` (one set of rules across the site, extraction allowed). The service's own description of the field is \"Level of protection afforded at the marine protected area site\" ([field descriptions published on the feature service's own layer metadata](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0?f=json)); the class definitions are in the [2014 metadata document](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf). Counts are in the README. The level belongs to the site, not the water: a `Uniform Multiple Use` site can still forbid fishing under another instrument, and `fishing_restrictions` is the column that says so."
     },
     {
       "name": "protection_focus",
@@ -391,7 +391,7 @@
     {
       "name": "fishing_restrictions",
       "type": "string",
-      "description": "Source column `Fish_Rstr`, with surrounding whitespace trimmed and a blank value read as null. What the site does to fishing, over commercial and recreational fishing separately: eleven values occur, from `No Site Restrictions` through `Commercial Fishing Restricted` and `Commercial and Recreational Fishing Restricted` to `Commercial and Recreational Fishing Prohibited`, plus `Restrictions Unknown`. For a fishing-vessel behaviour question this is the column to read, not `protection_level`. **`Restrictions Unknown` is not 'unrestricted'**: it means the inventory has not recorded the answer."
+      "description": "Source column `Fish_Rstr`, with surrounding whitespace trimmed and a blank value read as null. What the site does to fishing, over commercial and recreational fishing separately: eleven values occur, from `No Site Restrictions` through `Commercial Fishing Restricted` and `Commercial and Recreational Fishing Restricted` to `Commercial and Recreational Fishing Prohibited`, plus `Restrictions Unknown`. For a fishing-vessel behaviour question this is the column to read, not `protection_level`. `Restrictions Unknown` means the inventory has not recorded the answer, not that the site is unrestricted."
     },
     {
       "name": "anchoring_restrictions",
@@ -426,7 +426,7 @@
     {
       "name": "is_iucn_mpa",
       "type": "boolean",
-      "description": "Source column `IUCN_MPA`, with surrounding whitespace trimmed and a blank value read as null. True where the site meets the IUCN definition of a protected area. **True on every row in this release**: the published inventory is the IUCN-MPA subset, as the producer's own download item states (\"NOTE that this data layer represents IUCN MPAs only\", [item page](https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e)). The column is kept so the constant is visible rather than implied, and so a later release that includes non-IUCN sites does not change the schema."
+      "description": "Source column `IUCN_MPA`, with surrounding whitespace trimmed and a blank value read as null. True where the site meets the IUCN definition of a protected area. True on every row in this release: the published inventory is the IUCN-MPA subset, as the producer's own download item states (\"NOTE that this data layer represents IUCN MPAs only\", [item page](https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e)). The column is kept so the constant is visible rather than implied, and so a later release that includes non-IUCN sites does not change the schema."
     },
     {
       "name": "inventory_category",
@@ -451,7 +451,7 @@
     {
       "name": "marine_area_percent",
       "type": "int32",
-      "description": "Source column `MarPercent`, with surrounding whitespace trimmed and a blank value read as null. The share of the site that is marine, 0 to 100, as the producer calculates it. `0` on the sites the inventory includes for their coastal interface rather than for marine area (the count is in the README). Filter on this when you want genuinely marine sites."
+      "description": "Source column `MarPercent`, with surrounding whitespace trimmed and a blank value read as null. The share of the site that is marine, 0 to 100, as the producer calculates it. `0` on the sites the inventory includes for their coastal interface rather than for marine area (the count is in the README). Filtering on this isolates genuinely marine sites."
     },
     {
       "name": "source_no_take_area_km2",
@@ -461,12 +461,12 @@
     {
       "name": "wdpa_id",
       "type": "int64",
-      "description": "Source column `WDPA_Cd`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa), which the inventory records where the site is registered there. The source writes `0` for 'no WDPA record', which this collection reads as null. Use it to line this collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."
+      "description": "Source column `WDPA_Cd`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa), which the inventory records where the site is registered there. The source writes `0` for 'no WDPA record', which this collection reads as null. This column lines the collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."
     },
     {
       "name": "protectedseas_id",
       "type": "string",
-      "description": "Source column `ProSeasID`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [ProtectedSeas Navigator](https://navigatormap.org/) database, where the inventory records one. In this release it equals `site_id` on almost every row; the exceptions and the null count are in the README. Use it to line up with `protected-areas/protectedseas-navigator` when that collection is built."
+      "description": "Source column `ProSeasID`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [ProtectedSeas Navigator](https://navigatormap.org/) database, where the inventory records one. In this release it equals `site_id` on almost every row; the exceptions and the null count are in the README. This column lines the collection up with `protected-areas/protectedseas-navigator` when that collection is built."
     },
     {
       "name": "info_url",

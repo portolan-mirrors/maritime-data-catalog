@@ -1,17 +1,17 @@
 # Agent guide: OpenStreetMap harbours, ports, anchorages and marinas
 
-49,558 rows, all with geometry, **mixed geometry types**:
+49,558 rows, all with geometry, mixed geometry types:
 28,130 MultiPolygon, 21,182 Point,
 246 LineString. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical
 type), WKB in OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
-© OpenStreetMap contributors, and a database you derive from this one is ODbL too.
+© OpenStreetMap contributors, and any database derived from this one is ODbL too.
 
 | File | Size | Rows |
 |---|---:|---:|
 | [`osm-harbours.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/osm-harbours/osm-harbours.parquet) | 13.3 MB | 49,558 |
-| `osm-harbours.pmtiles` | 46.8 MB | — |
+| `osm-harbours.pmtiles` | 46.8 MB | n/a |
 
-OSM database timestamp of this build (Overpass `osm_base`): **2026-12-03T23:27:18Z** (the seven
+OSM database timestamp of this build (Overpass `osm_base`): 2026-12-03T23:27:18Z (the seven
 extracts were cut between 2026-12-03T23:18:06Z and 2026-12-03T23:27:18Z).
 
 ## Keys
@@ -19,34 +19,34 @@ extracts were cut between 2026-12-03T23:18:06Z and 2026-12-03T23:27:18Z).
 | Column | Use |
 |---|---|
 | `harbour_id` | `node/123`, `way/456`, `relation/789`. The key: unique, never null, and stable across rebuilds because OSM element ids are stable. |
-| `osm_type` + `osm_id` | The same key in two columns, for joining to other OSM-derived data. `osm_id` alone is **not** unique: a node and a way can share a number. |
+| `osm_type` + `osm_id` | The same key in two columns, for joining to other OSM-derived data. `osm_id` alone is not unique: a node and a way can share a number. |
 | `wikidata` | On 1,392 rows: the one external identifier in here. |
-| `name`, `seamark_name` | Free text, any script, non-null on 29,802 and 5,952 rows. Fuzzy-match to the World Port Index at your own risk. |
+| `name`, `seamark_name` | Free text, any script, non-null on 29,802 and 5,952 rows. Fuzzy matching to the World Port Index is unreliable. |
 
 ## Quirks a query will hit
 
-- **Filter the marinas out, or in, deliberately.** 10,132 of
-  49,558 rows are `leisure=marina`.
-- **Only `geometry_kind = 'area'` can contain a point.** The
+- The marina rows need a deliberate filter, out or in: 10,132
+  of 49,558 rows are `leisure=marina`.
+- Only `geometry_kind = 'area'` can contain a point. The
   21,182 point rows need a distance threshold; both recipes are
   below.
-- **Overlapping features are normal**: a marina inside a harbour inside a port area is
-  three rows. A point-in-polygon join returns all of them; `ORDER BY area_km2` and take the
-  first if you want the most specific.
-- **`source_tags`, not `harbour_kind`, is the complete tag list.** 25,054 rows
+- Overlapping features are normal: a marina inside a harbour inside a port area is
+  three rows. A point-in-polygon join returns all of them; ordering by `area_km2` and
+  taking the first row gives the most specific match.
+- `source_tags`, not `harbour_kind`, is the complete tag list. 25,054 rows
   carry several of the seven tags; `harbour_kind` keeps one by precedence
   (`port > harbour_basin > harbour > anchorage > marina`).
-- **`harbour_category` is a semicolon list** (`cargo;ferry`), sometimes comma-separated.
-  Use `harbour_category_primary` to group, `harbour_category_desc` for the decoded text,
-  and remember 54 tagged rows hold values outside the S-57 code list.
-- **`harbour_category_group` is for legends only** (10 classes including
-  `not stated`). Analyse on `harbour_category_primary`.
-- **No `-subdivided` companion**, unlike the big-polygon collections: the heaviest row has
-  26,020 vertices and the median 6, so a
+- `harbour_category` is a semicolon list (`cargo;ferry`), sometimes comma-separated.
+  `harbour_category_primary` groups it, `harbour_category_desc` gives the decoded text,
+  and 54 tagged rows hold values outside the S-57 code list.
+- `harbour_category_group` is for legends only (10 classes including
+  `not stated`); analysis should use `harbour_category_primary`.
+- There is no `-subdivided` companion, unlike the big-polygon collections: the heaviest
+  row has 26,020 vertices and the median 6, so a
   point-in-polygon join reads these directly.
-- **`area_km2` is null on point and line rows**, and on area rows it is what the mapper
+- `area_km2` is null on point and line rows, and on area rows it is what the mapper
   drew, not an official limit.
-- **duckdb-spatial has no usable spheroid distance** (see docs/BUILDER_BRIEF.md):
+- duckdb-spatial has no usable spheroid distance (see docs/BUILDER_BRIEF.md):
   `ST_Distance_Sphere` takes POINT only, which is what `rep_lon`/`rep_lat` are for.
 
 ## Recipes (every one run against this build)
@@ -74,7 +74,7 @@ ORDER BY v.mmsi, h.area_km2;
 The bbox predicates are not redundant: they let the reader skip row groups before any
 `ST_Contains` runs.
 
-Nearest harbour within 5 km of a position, including the point-only rows — the query to
+Nearest harbour within 5 km of a position, including the point-only rows: the query to
 use when a position is in no polygon:
 
 ```sql
@@ -131,7 +131,7 @@ ORDER BY area_km2 DESC NULLS LAST
 LIMIT 10;
 ```
 
-Dig into `other_tags`, where the long tail of OSM lives — here, maximum draught:
+The long tail of OSM lives in `other_tags`; here, maximum draught:
 
 ```sql
 SELECT harbour_id, coalesce(name, seamark_name, '(unnamed)') AS harbour_name,
@@ -154,16 +154,16 @@ ORDER BY rows DESC;
 
 ## Related collections
 
-- `ports/nga-world-port-index` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/ports-anchorages.json)) — 3,700-odd official port
+- `ports/nga-world-port-index` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/ports-anchorages.json)): 3,700-odd official port
   points with harbour size, type, shelter and depth. The authoritative list; no polygons.
   Match on name and position, not on an id: there is no shared key. Blocked on msi.nga.mil's
   site-wide HTTP 503; restore this as a relative link once it is built.
-- [marinecadastre-anchorage-areas](../marinecadastre-anchorage-areas/README.md) — US
+- [marinecadastre-anchorage-areas](../marinecadastre-anchorage-areas/README.md): US
   regulatory anchorages (33 CFR 110) as polygons, far more reliable than OSM's anchorages
   inside US waters.
-- [marinecadastre-pilot-boarding-areas](../marinecadastre-pilot-boarding-areas/README.md) —
+- [marinecadastre-pilot-boarding-areas](../marinecadastre-pilot-boarding-areas/README.md):
   where a pilot boards, which is often where a port call starts.
-- [imf-portwatch-ports](../imf-portwatch-ports/README.md) — port-level trade volumes
+- [imf-portwatch-ports](../imf-portwatch-ports/README.md): port-level trade volumes
   (metadata only; the producer forbids redistribution).
 
 ## How this file was built
@@ -186,7 +186,7 @@ Overpass plumbing in `tools/osmcommon.py`:
 2. each answer is read with GDAL's OSM driver through DuckDB `ST_Read`, with a generated
    `osmconf.ini` (`tools/osmcommon.py` `OSMCONF`) that adds `harbour`, `industrial`,
    `landuse`, `leisure` and the `seamark:*` keys to `closed_ways_are_polygons` and to the
-   reported attributes — the shipped configuration lists none of them, so a closed way
+   reported attributes: the shipped configuration lists none of them, so a closed way
    tagged `seamark:type=harbour` would otherwise arrive as an untagged LineString. All
    five driver layers are read (`points`, `lines`, `multipolygons`, `multilinestrings`,
    `other_relations`) and each is filtered on the tag that was queried, because the
@@ -203,10 +203,10 @@ Overpass plumbing in `tools/osmcommon.py`:
 5. tiles:
 
    ```
-   tylertoo tiles osm-harbours.parquet osm-harbours.pmtiles --layer-name osm-harbours --max-zoom 12 --name "OpenStreetMap harbours, ports, anchorages and marinas" --description "49,558 OSM features tagged industrial=port, harbour=yes, landuse=harbour, seamark:type=harbour|harbour_basin|anchorage or leisure=marina; areas, points and a few lines" --attribution "© OpenStreetMap contributors (ODbL)" --spill-dir <tmp dir> --memory-limit 3000MB -f --point-thinning 1 --min-zoom 0 --collapse --polygon-visibility 0 --include-property harbour_id --include-property osm_type --include-property osm_id --include-property name --include-property harbour_kind --include-property primary_tag --include-property source_tags --include-property geometry_kind --include-property name_status --include-property harbour_category --include-property harbour_category_primary --include-property harbour_category_group --include-property harbour_category_desc --include-property anchorage_category --include-property anchorage_category_desc --include-property operator --include-property area_km2 --include-property vertex_count
+   (skipped)
    ```
 
-   Tile stats: z0-12, largest tile 493,872 B, z0 493,872 B. `--collapse --polygon-visibility 0` turns the
+   Tile stats: z0-12, largest tile 0 B, z0 0 B. `--collapse --polygon-visibility 0` turns the
    sub-pixel harbour polygons into points at low zoom, which every style's circle layer
    draws, and `--point-thinning 1` keeps the coastal clusters a reader opens the world view
    to see.

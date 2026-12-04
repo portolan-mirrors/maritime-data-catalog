@@ -4,11 +4,11 @@
 
 License: [ICES Data Policy (not an SPDX licence)](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx).
 
-The grid European fisheries data is actually reported in: ICES's 66 statistical areas, plus the 11,074 statistical rectangles mapped to them. ICES describes the areas as data that "delineates the divisions and subdivisions of FAO Major Fishing area 27", used "as bounding areas for calculation of fish statistics, e.g. catch per unit effort (CPUE) and stock estimates" ([GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb)). This is the collection that makes the North-East Atlantic usable: [FAO's own layer](../fao-major-fishing-areas/README.md) carries Area 27 and its subdivisions, but every ICES stock assessment, logbook entry and catch return is keyed to an ICES division (`27.4.b`) or a statistical rectangle (`37F3`), and the rectangles are a 0.5-degree by 1-degree grid FAO does not publish at all. Unlike the FAO layer the ICES areas do not overlap, so a position matches exactly one area. Three GeoParquet files ship here: the areas, the areas subdivided into parts of at most 256 vertices for fast joins, and the rectangles. The [agent guide](AGENTS.md) carries the joins, including the one that links an ICES `area_full` straight to FAO's `fao_code`.
+The grid European fisheries data is reported in: [ICES](https://www.ices.dk/)'s [statistical areas](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb), 66 of them, plus the 11,074 statistical rectangles mapped to them. ICES describes the areas as data that "delineates the divisions and subdivisions of FAO Major Fishing area 27", used "as bounding areas for calculation of fish statistics, e.g. catch per unit effort (CPUE) and stock estimates" ([GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb)). [FAO's own layer](../fao-major-fishing-areas/README.md) carries Area 27 and its subdivisions, but every ICES stock assessment, logbook entry and catch return is keyed to an ICES division (`27.4.b`) or a statistical rectangle (`37F3`), and the rectangles are a 0.5-degree by 1-degree grid FAO does not publish at all. Unlike the FAO layer the ICES areas do not overlap, so a position matches exactly one area. Three GeoParquet files ship here: the areas, the areas subdivided into parts of at most 256 vertices for fast joins, and the rectangles. The [agent guide](AGENTS.md) carries the joins, including the one that links an ICES `area_full` straight to FAO's `fao_code`.
 
 ICES states the terms twice, and this collection quotes both. The [GeoNetwork record](https://gis.ices.dk/geonetwork/srv/api/records/c784a0a3-752f-4b50-b02f-f225f6c815eb) says only: "Data is available under the terms of the ICES Data Policy." The [ICES Data Policy page](https://www.ices.dk/data/guidelines-and-policy/Pages/ICES-data-policy.aspx) states that "All public data are under the Creative Commons (CC BY 4.0) licence", and lists the exclusions from public access as commercial catch data, VMS and logbook data, some biodiversity data and the Vulnerable Marine Ecosystems portal. Statistical areas are none of those, so CC BY 4.0 is the reading this catalog takes. The [ICES Spatial Facility](https://gis.ices.dk/sf/index.html) adds the user obligations: "ICES Spatial datasets are freely available for download", "Data sources must be duly acknowledged", "Correct and appropriate data interpretation is solely the responsibility of data users" and "Data Users must not expressly or otherwise imply ICES substantiation of their work, results, conclusions and/or recommendations". The minimum citation it asks for is "ICES Spatial Facility, ICES, Copenhagen." **The open classification here is still provisional**: the registry entry records that the full policy document behind [doi:10.17895/ices.pub.8883](https://doi.org/10.17895/ices.pub.8883) could not be retrieved, and that accessions@ices.dk has not yet confirmed redistribution in writing.
 
-Release: the GeoNetwork record gives edition **20051103** and a publication date of
+Release: the GeoNetwork record gives edition 20051103 and a publication date of
 2005-11-03. The files themselves are newer and carry their vintage in their names:
 `ICES_Areas_20160601_cut_dense_3857.shp` for the areas and `StatRec_map_Areas_Full_20170124.shp` for the rectangles. Both zips were last
 modified on the server on 2025-05-05.
@@ -64,8 +64,8 @@ rectangle `37F3` runs 54.0 to 54.5 degrees north and 3.0 to
 - **4,818 rectangles map to no ICES area.** The grid is a plain
   lat/lon lattice, so it covers land, the Mediterranean and water outside Area 27. On those
   rows `area_27`, `area_full`, `areas_list` and `overlap_pct_list` are all null. Examples:
-  `01A0`, `01A1`, `01E5`, `01E6`. Filter on
-  `area_27 IS NOT NULL` when you want only rectangles that report into an ICES area.
+  `01A0`, `01A1`, `01E5`, `01E6`. Filtering on
+  `area_27 IS NOT NULL` restricts the result to rectangles that report into an ICES area.
 - **377 rectangles straddle more than one area** (up to
   3). `areas_list` holds every area the rectangle touches and
   `overlap_pct_list` the matching percentages in the same order. `area_27` is the single
@@ -96,7 +96,7 @@ rectangle `37F3` runs 54.0 to 54.5 degrees north and 3.0 to
   `ices-statistical-areas-subdivided.parquet` exists: 16,744 parts, at most 256 vertices
   each, mean 93.3. The rectangles need no such file, with
   five vertices each.
-- **ICES asks that you do not imply its endorsement.** The Spatial Facility terms require
+- **ICES endorsement is not implied.** The Spatial Facility terms require
   that "Data Users must not expressly or otherwise imply ICES substantiation of their work,
   results, conclusions and/or recommendations". ICES does not endorse this mirror.
 

@@ -107,7 +107,7 @@ COLUMNS = [
      "sea areas alike, which is why `theme_layer` is the better column to group on."),
     ("object_name", "string",
      "Source column `OBJNAM`. The name of the feature where the chart carries one, for example "
-     "'Atka Area to be Avoided'. Mostly empty — the fill rate is in the README — because a "
+     "'Atka Area to be Avoided'. Mostly empty (the fill rate is in the README) because a "
      "traffic lane is not usually named."),
     ("information", "string",
      "Source column `INFORM`. The chart note attached to the feature, which is where the actual "
@@ -238,8 +238,8 @@ STYLES_META = [
                     "speed restrictions, teal particularly sensitive sea areas. Eight categories, "
                     "every one present in the data."},
     {"file": "restriction.json", "default": False, "title": "What the zone asks of a vessel",
-     "description": "The same eight categories relabelled by the obligation they carry — keep "
-                    "out, slow down, navigate with caution, follow the lane — rather than by the "
+     "description": "The same eight categories relabelled by the obligation they carry (keep "
+                    "out, slow down, navigate with caution, follow the lane) rather than by the "
                     "chart layer they came from. Use this one when reading the map as rules."},
     {"file": "s57-class.json", "default": False, "title": "S-57 object class",
      "description": "Colour by the chart object class (`TSSLPT`, `TSEZNE`, `PRCARE`, `RESARE`, "
@@ -251,9 +251,9 @@ STYLES_META = [
                     "100-1,000, 1,000-10,000 and over 10,000. Separates the short lane segments "
                     "from the ocean-scale areas to be avoided."},
     {"file": "imo-cited.json", "default": False, "title": "Chart note cites IMO",
-     "description": "Magenta where the chart note or the feature name mentions IMO — an adopted "
-                    "routeing measure or a circular — pale where it does not. A false value means "
-                    "the note is silent, not that the measure is purely domestic."},
+     "description": "Magenta where the chart note or the feature name mentions IMO (an adopted "
+                    "routeing measure or a circular), pale where it does not. A false value means "
+                    "the note is silent; the measure can still be IMO-adopted."},
     {"file": "monochrome.json", "default": False, "title": "Single colour",
      "description": "Every polygon in one magenta tone: a plain overlay to put under a track or a "
                     "traffic-density raster. No legend, by design."},
@@ -292,20 +292,21 @@ def description(f) -> str:
     t = entry(ID)
     return (
         f"{f['n']:,} polygons of the regulated and recommended traffic structure of United States "
-        f"waters, from NOAA Office of Coast Survey's "
+        f"waters, from [NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s "
         f"[Shipping Fairways, Lanes, and Zones]({INPORT}) layer: traffic separation scheme lanes "
         f"and separation zones, shipping safety fairways, precautionary areas, recommended "
         f"routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction "
         f"zones, and particularly sensitive sea areas. This is the only open traffic-separation "
-        f"dataset in the catalog with chart-grade geometry, and the reason a vessel track bends "
-        f"where the sea looks empty. Each row carries NOAA's `theme_layer`, the S-57 object class "
-        f"decoded from the chart ({S57_LINK}), and the chart note that holds the actual rule. US "
-        f"waters only, and the global companion `shipping-traffic/osm-traffic-separation` is "
-        f"patchy by comparison. The shapefile was last modified 2020-11-09 while the "
-        f"[InPort record]({INPORT}) claims weekly maintenance, so read the vintage note in the "
-        f"README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. "
-        f"Not for navigation.** [InPort metadata record]({INPORT}) · "
-        f"[ArcGIS REST service]({REST}) · [license and use constraints]({t['license_url']})."
+        f"dataset in the catalog with chart-grade geometry, which is why a vessel track can bend "
+        f"in open water where nothing else is visible nearby. Each row carries NOAA's "
+        f"`theme_layer`, the S-57 object class decoded from the chart ({S57_LINK}), and the chart "
+        f"note that holds the actual rule. US waters only; the global companion "
+        f"`shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was "
+        f"last modified 2020-11-09 while the [InPort record]({INPORT}) claims weekly maintenance, "
+        f"so see the vintage note in the README. Geometry is CRS84 as published. **Intended for "
+        f"coastal and ocean use planning. Not for navigation.** "
+        f"[InPort metadata record]({INPORT}) · [ArcGIS REST service]({REST}) · "
+        f"[license and use constraints]({t['license_url']})."
     )
 
 
@@ -358,7 +359,7 @@ activities. Areas to be avoided are within defined limits where navigation is pa
 hazardous or it is exceptionally important to avoid casualties and should be avoided by all ships
 or certain classes of ships." ([InPort record 39986]({INPORT}))
 
-## The rule lives in the chart note, not the polygon
+## The rule is in the chart note
 
 `information` is populated on {f['fill'][1]:,} of {f['n']:,} rows
 ({mcad.pct(f['fill'][1], f['n'])}) and `object_name` on only {f['fill'][0]:,}
@@ -367,7 +368,7 @@ or certain classes of ships." ([InPort record 39986]({INPORT}))
 {notes}
 
 A polygon with no note is still a charted zone, but this file does not say what it requires. The
-rules themselves are in the regulations and the IMO instruments the notes cite — US shipping
+rules themselves are in the regulations and the IMO instruments the notes cite: US shipping
 safety fairways in [33 CFR part 166]({CFR166}), and the duty to use a traffic separation scheme
 properly in [COLREGS rule 10, 33 CFR 83.10]({COLREG_10}).
 
@@ -383,7 +384,7 @@ US waters, including Alaska and the Pacific territories. The bounding box is
 eastern. No single polygon spans more than 180° of longitude, so the Aleutian zones are already
 cut at the antimeridian in the source and a naive bounding-box filter still behaves.
 
-**The vintage disagrees with itself.** The shapefile at
+The shapefile's vintage conflicts with the metadata record. The file at
 `encdirect.noaa.gov/theme_layers/data/shipping_lanes/shippinglanes.zip` has
 `Last-Modified: 2020-11-09` (checked 2026-12-03) and its DBF carries
 `DBF_DATE_LAST_UPDATE=2020-11-08`, while the [InPort record]({INPORT}) gives a maintenance
@@ -405,8 +406,8 @@ chart-derived and the shapefile declares WGS 84, so it is published here unproje
 
 ## Where to fix the data
 
-Report errors to NOAA Office of Coast Survey, not to this mirror: the contact on the
-[InPort record]({INPORT}) is Patrick Keown
+Report errors to NOAA Office of Coast Survey; this mirror cannot correct the source data. The
+contact on the [InPort record]({INPORT}) is Patrick Keown
 ([patrick.keown@noaa.gov](mailto:patrick.keown@noaa.gov)), or use the
 [Coast Survey inquiry form](https://www.nauticalcharts.noaa.gov/customer-service/assist/).
 
@@ -437,29 +438,29 @@ Data: `{url}`
 
 | Column | Use |
 |---|---|
-| none | **The source has no identifier column at all.** There is no stable key; `OBJL`, `THEMELAYER`, `INFORM` and `OBJNAM` are the only source columns. |
+| none | The source has no identifier column at all. There is no stable key; `OBJL`, `THEMELAYER`, `INFORM` and `OBJNAM` are the only source columns. |
 | `theme_layer` | The classification to group and filter on ({len(f['by_theme'])} values, all populated). |
 | `objl_acronym` | The S-57 class token (`TSSLPT`, `RESARE`, …) for cross-referencing an ENC. |
 
-If you need a key, hash `theme_layer || coalesce(object_name,'') || coalesce(information,'') ||
+Where a key is needed, hash `theme_layer || coalesce(object_name,'') || coalesce(information,'') ||
 ST_AsText(geometry)`; it will not survive a source re-release.
 
 ## Quirks a query will hit
 
-- **No ids, no dates.** Nothing identifies or dates an individual polygon.
+- No ids, no dates. Nothing identifies or dates an individual polygon.
 - The rule is in `information`, which is null on {f['n'] - f['fill'][1]:,} rows, and
   `object_name` is null on {f['n'] - f['fill'][0]:,}.
 - `objl` is stored as text in the shapefile; it is parsed to an integer here.
 - One S-57 class covers several theme layers (`RESARE` covers areas to be avoided, right-whale
   speed restrictions and particularly sensitive sea areas), so group on `theme_layer`.
-- Zones overlap each other by design — a lane sits inside a precautionary area — so a vessel
+- Zones overlap each other by design: a lane sits inside a precautionary area, so a vessel
   position commonly matches several rows. Sum of `area_km2` is not a map area.
 - The file is a 2020 snapshot of a layer InPort says is maintained weekly. Recent IMO routeing
   measures will be missing.
-- Right-whale speed restrictions are **seasonal** and this file says nothing about when they
+- Right-whale speed restrictions are seasonal and this file says nothing about when they
   apply; a hit is not a violation.
 - The extent touches both ±180° but no polygon crosses the antimeridian.
-- **DuckDB coordinate-order trap.** `ST_Contains` and `ST_Intersects` take this file's
+- DuckDB coordinate-order trap: `ST_Contains` and `ST_Intersects` take this file's
   (longitude, latitude) geometry as published, but `ST_Area_Spheroid`, `ST_Distance_Sphere` and
   `ST_DWithin_Spheroid` read coordinates as (latitude, longitude) and need `ST_FlipCoordinates`,
   or points built in (lat, lon) order. `area_km2` and `perimeter_km` already account for it.
@@ -485,7 +486,7 @@ JOIN read_parquet('{url}') z
 ORDER BY a.mmsi, z.area_km2;
 ```
 
-Vessels over 10 knots inside a right-whale speed-restriction zone — the check the zones exist
+Vessels over 10 knots inside a right-whale speed-restriction zone: the check the zones exist
 for, remembering that the restriction is seasonal and this file carries no dates:
 
 ```sql

@@ -4,13 +4,13 @@
 
 License: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-1,149 subsea power cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Power_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, so they are the layer for asking whether a vessel is anchoring or trawling over a power cable. Coverage is a union of three national providers and nothing else: NO NVE (918), FR SHOM (142), DE BSH-CONTIS (89). The routes total 8,190 km, and most of them are short Norwegian fjord and island links rather than interconnectors. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Only the Norwegian provider publishes a voltage, an owner and a grid level, and none of the three publishes a positional accuracy. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+1,149 subsea power cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Power_20261102` aggregated by Cogea Srl. These are actual surveyed routes, so they are the layer for asking whether a vessel is anchoring or trawling over a power cable. Coverage is a union of three national providers and nothing else: NO NVE (918), FR SHOM (142), DE BSH-CONTIS (89). The routes total 8,190 km, and most of them are short Norwegian fjord and island links rather than interconnectors. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Only the Norwegian provider publishes a voltage, an owner and a grid level, and none of the three publishes a positional accuracy. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## What a row is
 
 One row per cable feature in one of EMODnet's three national power-cable WFS layers. The geometry
 is a MultiLineString: the route as the national provider surveyed or digitized it. All
-1,149 rows carry geometry, and the z0 line tile holds 0 of them.
+1,149 rows carry geometry, and the z0 line tile holds 29 of them.
 
 | `provider` | Cables | Total km | Median vertices |
 |---|---:|---:|---:|
@@ -19,19 +19,19 @@ is a MultiLineString: the route as the national provider surveyed or digitized i
 | DE BSH-CONTIS | 89 | 4,541.1 | 2,055 |
 
 NVE publishes four fifths of the rows, so the collection is mostly a map of the Norwegian subsea
-grid. Group by `provider` before you compare anything.
+grid. Comparisons across providers should group by `provider` first.
 
 ## Coverage and what is missing
 
-- **Three countries, not Europe.** Germany, France and Norway only. A gap on the map is a gap in
-  the dataset, not open water.
-- **The Netherlands is gone on purpose.** The record states that this version "excludes submarine
+- Coverage is three countries, not all of Europe: Germany, France and Norway only. A gap on the map
+  is a gap in the dataset, not open water.
+- The Netherlands is absent on purpose. The record states that this version "excludes submarine
   cables in Dutch waters, which have been removed from public dissemination by Rijkswaterstaat for
   security reasons related to the protection of critical infrastructure".
-- **France reaches outside Europe.** The Shom extract includes French overseas territories, so some
+- France reaches outside Europe. The Shom extract includes French overseas territories, so some
   `FRA` rows sit in the Pacific and the Indian Ocean and the collection bbox is wide because of
   them.
-- **Attribute detail is Norwegian.** `voltage_kv` is on 918 rows, `owner` on 917 and
+- Attribute detail is Norwegian. `voltage_kv` is on 918 rows, `owner` on 917 and
   `grid_level` on 918, all from NVE. `status_raw` is on 90 rows, all but one of
   them from BSH, the last from Shom.
 
@@ -143,16 +143,16 @@ provider's own area rather than at the shore, so an endpoint is where the publis
 | [`emodnet-power-cables-endpoints.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables-endpoints.parquet) | 0.1 MB |
 | [`emodnet-power-cables-endpoints.pmtiles`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables-endpoints.pmtiles) | 1.2 MB |
 
-The z0 endpoint tile holds 0 of the 2,298 points.
+The z0 endpoint tile holds 1,010 of the 2,298 points.
 
 ## Unfit uses
 
-- **Not a navigation or a works product.** Do not use these routes to plan an anchoring position, a
+- Not a navigation or a works product. Do not use these routes to plan an anchoring position, a
   dredge or a cable crossing. Many routes are coarse and no provider publishes a positional
   accuracy. Ask the cable owner and read the national charts.
-- **Do not count cables.** One physical circuit can appear as several rows, and a cable crossing a
-  border stops at the edge of each provider's extract.
-- **Do not treat voltage as complete.** It exists only for Norway, and 0 means "not stated".
+- Do not count cables from these rows. One physical circuit can appear as several rows, and a cable
+  crossing a border stops at the edge of each provider's extract.
+- Do not treat voltage as complete. It exists only for Norway, and 0 means "not stated".
 
 ## Fixing the data
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the `derived/offshore-structures` collection from four source collections.
+"""Build the `infrastructure/offshore-structures` collection from four source collections.
 
     python tools/collections/build_offshore-structures.py [--skip-tiles]
 
@@ -13,9 +13,9 @@ Reads the GeoParquet this catalog already publishes for
 normalizes the four schemas onto one, deduplicates across sources at 150 m with
 priority BOEM > EMODnet > NOAA, and writes
 
-  staging/publish/derived/offshore-structures/offshore-structures.{parquet,pmtiles}
-  staging/publish/derived/offshore-structures/offshore-structures-wind-farm-polygons.parquet
-  catalog/derived/offshore-structures/{collection.json,README.md,AGENTS.md,styles/*.json}
+  staging/publish/infrastructure/offshore-structures/offshore-structures.{parquet,pmtiles}
+  staging/publish/infrastructure/offshore-structures/offshore-structures-wind-farm-polygons.parquet
+  catalog/infrastructure/offshore-structures/{collection.json,README.md,AGENTS.md,styles/*.json}
 
 Design: docs/research/derived-collections.md section 7, and its "Design rules"
 section for the license lattice and the metric-CRS rule. No input is downloaded:
@@ -313,9 +313,9 @@ TILE_PROPS = [c for c in SCHEMA]
 
 def build_tiles() -> dict:
     t = mc.tylertoo(
-        PARQUET, PMTILES, layer=ID, name="Offshore structures (derived)",
-        description="Fixed offshore structures - platforms, oil and gas installations, wind "
-                    "farms, wrecks and obstructions - from four source collections, "
+        PARQUET, PMTILES, layer=ID, name="Offshore structures",
+        description="Fixed offshore structures (platforms, oil and gas installations, wind "
+                    "farms, wrecks and obstructions) from four source collections, "
                     "deduplicated at 150 m",
         attribution=ATTRIBUTION, include=TILE_PROPS, max_zoom="12",
         # marcommon.TILING_DEFAULTS already passes --point-thinning 1. These points
@@ -352,7 +352,7 @@ STYLES = [
      "description": "Colour by `structure_kind`, the one vocabulary all four inputs are mapped "
                     "onto: dark blue-slate BOEM platforms, slate oil and gas installations, "
                     "teal-slate wind farms, warm slate wrecks, pale slate obstructions. The "
-                    "legend is this collection's point: four schemas read as one."},
+                    "legend reads the four source schemas as one."},
     {"file": "status.json", "default": False, "title": "Status class",
      "description": "Colour by `status_class`, the normalized lifecycle: operational, under "
                     "construction, planned, decommissioned, removed, and charted hazard for "
@@ -364,9 +364,9 @@ STYLES = [
                     "palest tone also carries every row with no published year, which is most "
                     "of the table; filter `install_year IS NOT NULL` to read it as an era map."},
     {"file": "source-collection.json", "default": False, "title": "Source collection (QA)",
-     "description": "Colour by `source_collection`. A provenance read, not a thematic one: it "
-                    "shows each input's coverage footprint, so the Gulf of Mexico, European "
-                    "seas and US chart coverage are visible as the separate datasets they are."},
+     "description": "Colour by `source_collection`, a provenance view of each input's coverage "
+                    "footprint. The Gulf of Mexico, European seas and US chart coverage show as "
+                    "the separate datasets they are."},
     {"file": "monochrome.json", "default": False, "title": "Plain overlay",
      "description": "One slate colour for every structure. Use it as a backdrop under a vessel "
                     "track layer. It carries no legend, because the colour is constant."},
@@ -462,8 +462,8 @@ def description(f) -> str:
         f"cross-source dedup rule: a row within {DEDUP_M} m of a higher-priority row from "
         f"another source carries `duplicate_of`, so the default filter is `duplicate_of IS NULL` "
         f"and nothing is deleted. Every row keeps `source_collection` and `source_id`, so a "
-        f"reader can trace any value back to the producer that published it. **Coverage is the "
-        f"US, European seas and the Gulf of Mexico only, not global**: the two global sources of "
+        f"reader can trace any value back to the producer that published it. Coverage is the "
+        f"US, European seas and the Gulf of Mexico only, not global: the two global sources of "
         f"offshore structures are deliberately excluded to keep this collection `open`. Use it "
         f"to answer what fixed structure a vessel position is next to. See the "
         f"[agent guide](AGENTS.md) for the join keys, the dedup rule and tested queries, and the "
@@ -550,13 +550,13 @@ publishes as structures. Rather than drop rows, this collection flags them.
 
 1. Normalize all {f['n']:,} rows onto the schema above, with a priority per input:
    BOEM `{PRIORITY[BOEM]}` > EMODnet `{PRIORITY[OG]}` > NOAA `{PRIORITY[NOAA]}`.
-2. Form candidate pairs only **across a priority boundary** (a lower-priority row against a
+2. Form candidate pairs only across a priority boundary (a lower-priority row against a
    strictly higher-priority one). Within one input, two structures {DEDUP_M} m apart are two
    structures: a BOEM complex carries several platforms on one block, and NOAA charts dozens of
    snags in one river reach.
-3. Prefilter on a {CELL_DEG} degree cell key and a {PREFILTER_M} m `ST_DWithin` in **EPSG:6933**,
+3. Prefilter on a {CELL_DEG} degree cell key and a {PREFILTER_M} m `ST_DWithin` in EPSG:6933,
    the equal-area metric CRS this catalog's derived builds use for every metric operation. Then
-   test exactly with `ST_Distance_Sphere` at **{DEDUP_M} m**. EPSG:6933 is equal-area, not
+   test exactly with `ST_Distance_Sphere` at {DEDUP_M} m. EPSG:6933 is equal-area, not
    equidistant, so it is only ever the prefilter.
 4. Keep the highest-priority row. The lower-priority row keeps its geometry and all its
    attributes, and records the winner's `structure_id` in `duplicate_of`. Chains are resolved, so
@@ -567,30 +567,31 @@ In this build, {f['pairs']:,} candidate pairs crossed a priority boundary within
 
 {dup_tbl}
 
-That one number is the interesting one: the Gulf of Mexico overlap between BSEE's platform
-register and NOAA's charted wrecks and obstructions, which is mostly NOAA charting what is left
-of a platform BSEE records as removed, plus charted wellheads under standing structures.
-**Nothing is deleted.** The default query filter is `duplicate_of IS NULL`; a reader comparing the
-sources wants the duplicates, and a reader counting structures does not.
+This number reflects the Gulf of Mexico overlap between BSEE's platform register and NOAA's
+charted wrecks and obstructions. Mostly it is NOAA charting what is left of a platform BSEE
+records as removed, plus charted wellheads under standing structures. Nothing is deleted. The
+default query filter is `duplicate_of IS NULL`; a reader comparing the sources wants the
+duplicates, and a reader counting structures does not.
 
-## Coverage: not global, and silence is not absence
+## Coverage
 
 {region_tbl}
 
 Countries in `country_iso3`: {', '.join(f'{c} {n:,}' for c, n in f['by_country'])}.
 
-- **`gulf-of-mexico`**: the US Outer Continental Shelf in the Gulf of Mexico, from BSEE's
+- `gulf-of-mexico`: the US Outer Continental Shelf in the Gulf of Mexico, from BSEE's
   register. No other US offshore region, and no Mexican or Cuban waters.
-- **`european-seas`**: EMODnet Human Activities' coverage, from the Canary Islands to the Gulf of
+- `european-seas`: EMODnet Human Activities' coverage, from the Canary Islands to the Gulf of
   Finland. Both inputs are harmonized national registers, so a country absent from a register is
   absent here.
-- **`united-states`**: NOAA ENC coverage, which is US charted waters including Alaska, Hawaii,
+- `united-states`: NOAA ENC coverage, which is US charted waters including Alaska, Hawaii,
   Puerto Rico, Guam, the Northern Marianas and American Samoa.
 
-Everywhere else - West Africa, the Persian Gulf, South and East Asia, Brazil, Australia - holds
-thousands of offshore structures and **no row here**. An empty result outside the three regions
-above means no source, not no structures. For global coverage, see the two excluded sources named
-in "Inputs and licenses"; treat a global question as unanswerable from this collection.
+Everywhere else, including West Africa, the Persian Gulf, South and East Asia, Brazil and
+Australia, holds thousands of offshore structures and no row here. An empty result outside the
+three regions above means the source data does not cover that area, not that no structures exist
+there. For global coverage, see the two excluded sources named in "Inputs and licenses"; a global
+question cannot be answered from this collection.
 
 ## Status: four vocabularies, one column
 
@@ -607,35 +608,35 @@ hazard, not a structure with a lifecycle, and NOAA publishes no status for it. D
 
 ## Quirks and unfit uses
 
-- **`water_depth_m` is mostly null** ({f['fill'][4]:,} of {f['n']:,} rows carry it, all from
+- `water_depth_m` is mostly null ({f['fill'][4]:,} of {f['n']:,} rows carry it, all from
   EMODnet oil and gas, {f['depth'][0]:,.1f} to {f['depth'][1]:,.1f} m, median
   {f['depth'][2]:,.1f} m). BSEE publishes no water depth per structure in the Gulf of Mexico
   mapping files, so every BOEM row is null, and EMODnet publishes none for wind farms. NOAA
-  publishes `value_of_sounding_m`, the charted depth **over** the obstruction, which is a
-  different quantity from the depth of water at a structure - mapping it into `water_depth_m`
+  publishes `value_of_sounding_m`, the charted depth over the obstruction, which is a
+  different quantity from the depth of water at a structure. Mapping it into `water_depth_m`
   would have been wrong, so it is left null here and kept in
   {dc.input_link(NOAA)}. EMODnet's zeros are dropped to null:
   its own column description says a zero reads as "not stated".
-- **`install_year` is sparse** ({f['fill'][3]:,} of {f['n']:,} rows, {f['era'][0]} to
+- `install_year` is sparse ({f['fill'][3]:,} of {f['n']:,} rows, {f['era'][0]} to
   {f['era'][1]}). The NOAA rows have none at all: the ENC publishes a chart source date, not a
   date the hazard appeared. {f['future'][0]:,} rows carry a year later than {f['future_year']},
   {f['future'][1]:,} of them wind farms, where the value is an expected start rather than a fact;
   the single row reading {f['era'][1]} is an error in EMODnet's own `valid_from`, carried through
   rather than silently corrected.
-- **`operator` is EMODnet oil and gas only** ({f['fill'][1]:,} rows), in the national source's
+- `operator` is EMODnet oil and gas only ({f['fill'][1]:,} rows), in the national source's
   own spelling, so one company appears under several names.
-- **`name` means different things per source.** EMODnet gives the installation or farm name. BOEM
+- `name` means different things per source. EMODnet gives the installation or farm name. BOEM
   names a structure by a letter within its complex, so `name` here is the derived
   `<area code> <block number> <letter>` designation a Gulf platform is normally called by. Most
   NOAA rows have no name at all ({f['fill'][0]:,} of {f['n']:,} rows across the table carry one).
-- **Not a navigational product.** Positions come through two format conversions and, for the wind
-  farms, a representative point inside a polygon. Use the official chart or notice to mariners
-  for safety of navigation.
-- **Position accuracy varies by input.** It is the producer's, unchanged; see each input's own
+- This is not a navigational product. Positions come through two format conversions and, for the
+  wind farms, a representative point inside a polygon. The official chart or notice to mariners
+  remains the reference for safety of navigation.
+- Position accuracy varies by input. It is the producer's, unchanged; see each input's own
   README.
-- **This is a convenience, never a replacement.** Every input collection carries columns this one
+- This is a convenience, never a replacement. Every input collection carries columns this one
   drops (BOEM's complex and slot counts, EMODnet's capacity and weights, NOAA's S-57 sounding and
-  quality attributes). Join back on `source_collection` and `source_id` to get them.
+  quality attributes). Joining back on `source_collection` and `source_id` recovers them.
 
 ## Fixing the data
 
@@ -663,7 +664,7 @@ def agents_md(f, tiles) -> str:
     dup_rows = eunat.md_table(
         [(a.split("/")[-1], b.split("/")[-1], n) for a, b, n, _lo, _hi in f["by_pair"]],
         ("Duplicate from", "Kept from", "Rows"))
-    return f"""# Agent guide: offshore structures (derived)
+    return f"""# Agent guide: offshore structures
 
 {f['n']:,} rows, one per offshore structure, normalized from four collections in this catalog and
 deduplicated across them at {DEDUP_M} m. {f['keepers']:,} rows are distinct structures
@@ -675,7 +676,7 @@ GeoParquet 2.0, point geometry in OGC:CRS84, `bbox` covering column, Hilbert-sor
 Data: `{url}`
 Wind-farm outlines (companion, {f['polys']:,} polygons): `{poly_url}`
 
-**Start every query with `WHERE duplicate_of IS NULL`** unless you are comparing the sources.
+Start every query with `WHERE duplicate_of IS NULL` unless you are comparing the sources.
 
 ## Keys
 
@@ -691,9 +692,9 @@ Wind-farm outlines (companion, {f['polys']:,} polygons): `{poly_url}`
 
 ## Quirks a query will hit
 
-- **Coverage is US + European seas + Gulf of Mexico.** No row anywhere else, and offshore
-  structures certainly exist there. `coverage_region` is on every row so a "no structure nearby"
-  answer can be qualified. Never report global totals from this table.
+- Coverage is US + European seas + Gulf of Mexico. No row exists anywhere else, even though
+  offshore structures exist there too. `coverage_region` is on every row so a "no structure
+  nearby" answer can be qualified. Never report global totals from this table.
 - `water_depth_m` is only populated for EMODnet oil and gas rows ({f['fill'][4]:,} of
   {f['n']:,}). BSEE publishes none per structure; NOAA's sounding is the depth *over* the
   obstruction, a different quantity, and is left in its own collection.
@@ -800,7 +801,7 @@ LIMIT 5;
 - {dc.input_link(BOEM, 'AGENTS.md')}, {dc.input_link(OG, 'AGENTS.md')},
   {dc.input_link(WF, 'AGENTS.md')} and {dc.input_link(NOAA, 'AGENTS.md')} - the four inputs.
   Each keeps columns this table drops.
-- `derived/distance-fields` and `derived/sensitive-areas` (not yet built) read this collection
+- [`coast-bathymetry/distance-fields`](../../coast-bathymetry/distance-fields/README.md) and [`derived/sensitive-areas`](../../derived/sensitive-areas/README.md) read this collection
   rather than the four inputs, per the design note.
 
 ## How this file was built
@@ -833,15 +834,13 @@ def main() -> int:
     args = ap.parse_args()
     dc.check_license_class(ID, INPUTS)
     build = build_parquet()
-    tiles = (build_tiles() if not args.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_bytes": 0,
-                   "max_tile_bytes": 0})
+    tiles = mc.tile_stats(PMTILES, build_tiles, args.skip_tiles)
     f = facts(build)
     write_styles()
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS(f)]
     prov = f["prov"]
     dc.finish(
-        ID, title="Offshore structures, deduplicated across sources (derived)",
+        ID, title="Offshore structures, deduplicated across sources",
         description=description(f),
         keywords=["offshore structures", "offshore platforms", "oil and gas installations",
                   "offshore wind", "wrecks", "obstructions", "derived", "deduplicated",

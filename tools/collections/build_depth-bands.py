@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build `derived/depth-bands`: polygonized isobath bands from GEBCO.
+"""Build `coast-bathymetry/depth-bands`: polygonized isobath bands from GEBCO.
 
     python tools/collections/build_depth-bands.py [--skip-raster] [--skip-tiles]
 
@@ -9,9 +9,9 @@ Reads the COG this catalog already publishes for
 
 and writes
 
-  staging/publish/derived/depth-bands/depth-bands.{parquet,pmtiles}
-  staging/publish/derived/depth-bands/depth-bands-subdivided.parquet
-  catalog/derived/depth-bands/{collection.json,README.md,AGENTS.md,styles/*.json}
+  staging/publish/coast-bathymetry/depth-bands/depth-bands.{parquet,pmtiles}
+  staging/publish/coast-bathymetry/depth-bands/depth-bands-subdivided.parquet
+  catalog/coast-bathymetry/depth-bands/{collection.json,README.md,AGENTS.md,styles/*.json}
 
 Pipeline (docs/research/derived-collections.md section 2, "Build"):
 
@@ -448,18 +448,19 @@ def description(f) -> str:
     shoal_km2 = sum(km2 for c, (n, km2) in by_code.items() if c in ("0_10", "10_20"))
     return (
         f"{f['kept_n']:,} polygonized isobath bands, built here from one input in this "
-        f"catalog, coast-bathymetry/gebco-2025-grid. GEBCO_2025's 15 arc-second elevation "
-        "grid is averaged to 1/120 degree (~900 m), reclassified into seven bands at 0, "
-        "-10, -20, -50, -200, -1000 and -4000 m, generalized (small regions merged, slivers "
-        "under 1 km2 dropped, boundaries simplified to a ~200 m tolerance) and polygonized "
-        "into `band_code`, `band_min_m`, `band_max_m`, a derived `shoal` flag for water "
-        f"shallower than 20 m ({shoal_km2:,.0f} km2 of it), and `area_km2`. A vessel position "
-        "joins this table in one `ST_Intersects` instead of a windowed read of a 3 GB raster. "
-        "**Band edges are a ~900 m, ~200 m-simplified generalization of GEBCO's own "
+        "catalog, coast-bathymetry/gebco-2025-grid. The "
+        "[GEBCO_2025](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) "
+        "15 arc-second elevation grid is averaged to 1/120 degree (~900 m), reclassified into "
+        "seven bands at 0, -10, -20, -50, -200, -1000 and -4000 m, generalized (small regions "
+        "merged, slivers under 1 km2 dropped, boundaries simplified to a ~200 m tolerance) and "
+        "polygonized into `band_code`, `band_min_m`, `band_max_m`, a derived `shoal` flag for "
+        f"water shallower than 20 m ({shoal_km2:,.0f} km2 of it), and `area_km2`. A vessel "
+        "position joins this table in one `ST_Intersects` instead of a windowed read of a 3 GB "
+        "raster. **Band edges are a ~900 m, ~200 m-simplified generalization of GEBCO's own "
         "interpolated model, not a chart: never use this for navigation, draft clearance or "
-        "any purpose touching safety at sea.** See the [agent guide](AGENTS.md) for the join "
-        "keys, the build pipeline and tested queries, and the "
-        f"[design note]({DESIGN}) for why this collection exists."
+        "any purpose touching safety at sea.** The [agent guide](AGENTS.md) has the join keys, "
+        f"the build pipeline and tested queries; the [design note]({DESIGN}) specifies why this "
+        "collection exists."
     )
 
 
@@ -493,7 +494,8 @@ registry: `tools/derived_common.py` computes it from the inputs with the lattice
 [AGENTS.md]({mc.REPO}/blob/main/AGENTS.md)), and the builder fails if the computed class and
 the registry entry disagree.
 
-**GEBCO's own terms are not fully reconciled** (public domain on gebco.net versus a
+**GEBCO's own terms are not fully reconciled** (public domain on
+[gebco.net](https://www.gebco.net/data-products/gridded-bathymetry-data) versus a
 licence-with-attribution reading elsewhere; see
 {dc.input_link(GEBCO)}). This collection carries the GEBCO citation either way:
 {mc.citation(GEBCO)}
@@ -521,7 +523,7 @@ the one polygon in the row). No part crosses the antimeridian: the tiled build (
 file was built") cuts the raster on {TILE_DEG} degree windows whose edges land exactly on
 +/-180, +/-150, ... so no polygon spans the seam.
 
-## Band edges are a generalization, not a chart
+## Generalization limits
 
 - **Resolution.** GEBCO's native grid is 15 arc-seconds (~450 m); this collection averages four
   cells into one at 1/120 degree (~900 m) before classifying, so a band boundary here is a
@@ -530,8 +532,8 @@ file was built") cuts the raster on {TILE_DEG} degree windows whose edges land e
   after validation, and any single polygon part under {MIN_AREA_KM2:.0f} km2 is dropped as a
   sliver (a gdal_sieve pass at {SIEVE_PIXELS} pixels, ~{SIEVE_PIXELS * raster['pixel_km2']:.1f} km2
   at the equator, already removed most speck noise in the raster before vectorizing).
-  **Band edges are therefore generalized to roughly a kilometre and must not be read as a
-  precise isobath.**
+  Band edges are therefore generalized to roughly a kilometre and must not be read as a
+  precise isobath.
 - **Never for navigation.** GEBCO's own disclaimer ({dc.input_link(GEBCO)}) says its grid must
   not be used for navigation or any purpose involving safety at sea; a generalized polygonization
   of that grid inherits the same limit and adds its own generalization on top. Use the official
@@ -549,7 +551,7 @@ file was built") cuts the raster on {TILE_DEG} degree windows whose edges land e
    edges above.
 3. `gdal_sieve.py -st {SIEVE_PIXELS}` merges any contiguous region under {SIEVE_PIXELS} pixels
    into its largest neighbour.
-4. `gdal_polygonize.py` runs **per {TILE_DEG} degree tile** ({raster_tiles_n} tiles, "How this
+4. `gdal_polygonize.py` runs per {TILE_DEG} degree tile ({raster_tiles_n} tiles, "How this
    file was built" has the count that actually produced features), because a single global
    polygonize of seven fractal isobath classes at 900 m is unbounded in time and memory: the
    continental shelves, the mid-ocean ridge system and every trench are genuinely complex at
@@ -581,7 +583,7 @@ the equal-area EPSG:6933 and is the number to use):
 ## Quirks and unfit uses
 
 - **Not for navigation, draft clearance or any safety-at-sea purpose.** Stated three times in
-  this README on purpose: this is the one fact a reader must not miss.
+  this README on purpose.
 - **Land and ice carry no row.** A query that finds nothing here for a position is either on
   land or made an error; it is never "no data available offshore".
 - **The `deep` band's `band_min_m` is the averaged grid's own minimum ({raster['deep_min']:,.0f}
@@ -632,7 +634,9 @@ Data: `{url}`
 Subdivided companion (join-friendly parts, ~256 vertices each, {f['sub_n']:,} rows): `{sub_url}`
 
 **This is not a navigational product.** Band edges are generalized to roughly a kilometre
-(900 m averaging, ~{SIMPLIFY_M:.0f} m simplification) from GEBCO's own interpolated model.
+(900 m averaging, ~{SIMPLIFY_M:.0f} m simplification) from
+[GEBCO](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid)'s own
+interpolated model.
 Use it for draft-feasibility screening and spoof detection, never for passage planning.
 
 ## Keys
@@ -715,7 +719,7 @@ WHERE s.shoal
 
 - {dc.input_link(GEBCO, 'AGENTS.md')}: the sole input and the place to sample an exact elevation
   rather than a band.
-- `derived/distance-fields` (not yet built) carries a `depth_m` band at a coarser 0.02 degree
+- [`coast-bathymetry/distance-fields`](../distance-fields/README.md) carries a `depth_m` band at a coarser 0.02 degree
   resolution; use this collection instead when a legend-bearing polygon, rather than a raster
   sample, is what the join needs.
 
@@ -759,16 +763,13 @@ def main() -> int:
     raster_tiles_kept = tilevec["kept"]
     raster_tiles_seconds = tilevec["seconds"]
 
-    tiles = (build_pmtiles() if not args.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 10, "z0_bytes": 0,
-                   "max_tile_bytes": 0, "z0_features": 0, "z2_features": 0,
-                   "z4_features": 0, "zmax_features": 0})
+    tiles = mc.tile_stats(PMTILES, build_pmtiles, args.skip_tiles)
     write_styles()
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS(f, raster)]
     prov = f["prov"]
     license_class = dc.check_license_class(ID, INPUTS)
     dc.finish(
-        ID, title="Polygonized isobath bands from GEBCO (derived)",
+        ID, title="Depth bands: polygonized isobaths from GEBCO",
         description=description(f),
         keywords=["bathymetry", "depth", "isobath", "gebco", "derived", "draft feasibility",
                   "vessel context", "shoal water"],

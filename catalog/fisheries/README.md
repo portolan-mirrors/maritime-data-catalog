@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-The reporting and management grids fisheries data is published against: FAO major fishing areas, the competence areas of the regional fishery bodies, and the CCAMLR statistical areas for the Southern Ocean. Every fisheries statistic is reported by one of these areas, so this is the group that lets a vessel track be compared with a catch or effort figure.
+The reporting and management areas that fisheries statistics are published against: the [FAO major fishing areas](https://www.fao.org/fishery/en/area/search), the [ICES statistical areas](https://gis.ices.dk/geonetwork/srv/eng/catalog.search#/metadata/c784a0a3-752f-4b50-b02f-f225f6c815eb) for the Northeast Atlantic, and the competence areas of the regional fishery bodies. Catch and effort figures are reported per area, so joining a vessel position to an area code is what links a track to published fisheries statistics.
 
 ## Collections
 
@@ -18,8 +18,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -41,11 +41,11 @@ producer's own download page, and a link to the open alternative in this catalog
 
 - [Maritime zones](../maritime-zones/README.md), 10 collections
 - [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
-- [Offshore infrastructure](../infrastructure/README.md), 10 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Offshore infrastructure](../infrastructure/README.md), 11 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

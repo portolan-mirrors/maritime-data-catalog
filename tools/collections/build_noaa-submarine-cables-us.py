@@ -74,7 +74,7 @@ COLUMNS = [
 ]
 DERIVED = [
     ("has_identity", "boolean", "Derived. True where any of `short_name`, `cable_system` or `owner` is populated; false where the row carries only a geometry, `status` and `region`."),
-    ("geometry", "geometry", "Derived. MultiPolygon (WKB, OGC:CRS84) reprojected from the source's NAD83 (EPSG:4269) coordinates with `ST_Transform(..., always_xy := true)` to OGC:CRS84 (the NAD83-to-WGS84 shift is below this data's own positional accuracy; see docs/research/cables.md), run through `ST_MakeValid`. **This source is polygon geometry, a correction from the registry's stated `line` type** (see the module docstring); each polygon is the charted cable corridor NOAA buffers around a surveyed or reported cable route, not the cable's exact position."),
+    ("geometry", "geometry", "Derived. MultiPolygon (WKB, OGC:CRS84) reprojected from the source's NAD83 (EPSG:4269) coordinates with `ST_Transform(..., always_xy := true)` to OGC:CRS84 (the NAD83-to-WGS84 shift is below this data's own positional accuracy; see docs/research/cables.md), run through `ST_MakeValid`. This source is polygon geometry, a correction from the registry's stated `line` type (see the module docstring); each polygon is the charted cable corridor NOAA buffers around a surveyed or reported cable route, not the cable's exact position."),
     ("bbox", "struct", "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."),
 ]
 
@@ -313,13 +313,15 @@ def fill(text: str, f: dict) -> str:
 
 def description(f) -> str:
     return (
-        f"NOAA Office for Coastal Management's charted submarine cable corridors in US waters: "
+        f"Charted submarine cable corridors in US waters from the [NOAA Office for Coastal "
+        f"Management](https://marinecadastre.gov/)'s [Submarine Cables]({PAGE}) product: "
         f"{f['n']:,} polygons compiled from NOAA Electronic Navigational Charts, FCC filings, Notices to "
         f"Mariners, the North American Submarine Cable Association (NASCA), USACE and BOEM records, "
         f"covering data through 2024-09-30. Each polygon is the charted corridor around a cable, not a line "
-        f"following its exact route; most rows carry no owner, cable system or status text. Use it to flag "
-        f"a US-waters vessel position near a charted cable corridor (a commercial-safe, public-domain US "
-        f"alternative to the globally broader but non-commercial TeleGeography cable map). Read "
+        f"following its exact route; most rows carry no owner, cable system or status text. The data flags "
+        f"a US-waters vessel position near a charted cable corridor and is a commercial-safe, public-domain "
+        f"US alternative to the globally broader but non-commercial "
+        f"[TeleGeography](https://www.submarinecablemap.com/) cable map. See "
         f"[AGENTS.md](AGENTS.md) for the join recipe and for a correction to this product's documented "
         f"geometry type."
     )
@@ -337,17 +339,17 @@ def readme_body(f, tiles, sub) -> str:
 
 docs/research/cables.md and this catalog's registry describe the NOAA/MarineCadastre submarine cables
 product as line geometry. The file actually downloaded from `{URL}` is a GeoPackage whose single layer,
-`SubmarineCable`, is **MultiPolygon**, not LineString: {f['n']:,} charted cable-corridor polygons, not cable
+`SubmarineCable`, is MultiPolygon, not LineString: {f['n']:,} charted cable-corridor polygons, not cable
 routes drawn as lines. This collection's registry entry (`tools/sources.d/cables.json`) has been corrected
-to `"geometry": "polygon"`. One practical consequence: because the geometry is polygon, this collection's
-map styles use ordinary `fill-color` `match` expressions, which the Portolan browser already derives a real
-legend from (docs/research/styles-plan.md "Legend mechanics"); the companion point layer that a line-only
-cable collection needs for a legend is not needed here.
+to `"geometry": "polygon"`. Because the geometry is polygon, this collection's map styles use ordinary
+`fill-color` `match` expressions, which the Portolan browser already derives a real legend from
+(docs/research/styles-plan.md "Legend mechanics"); the companion point layer that a line-only cable
+collection needs for a legend is not needed here.
 
 ## What a row is
 
-One charted submarine cable corridor polygon, through data dated **2024-09-30** per the
-[InPort record]({PAGE}). The file keeps **all {f['n']:,} rows**; {f['valid_n']:,} of them are valid
+One charted submarine cable corridor polygon, through data dated 2024-09-30 per the
+[InPort record]({PAGE}). The file keeps all {f['n']:,} rows; {f['valid_n']:,} of them are valid
 geometry after `ST_MakeValid` (all of them, in this release).
 
 | `region` | Rows |
@@ -370,7 +372,7 @@ as "not reported", not as "inactive".
 
 ## Quirks
 
-- **"Gulf of America"** is NOAA's current label (as downloaded) for the region long called the Gulf of
+- "Gulf of America" is NOAA's current label (as downloaded) for the region long called the Gulf of
   Mexico; this collection keeps the producer's own text unchanged.
 - The product's CRS is NAD83 (EPSG:4269); this collection reprojects to OGC:CRS84 with `ST_Transform(..., always_xy := true)` (the `always_xy` flag matters: duckdb-spatial's default axis handling for an EPSG-labeled geographic source CRS does not match this catalog's lon/lat coordinate order).
   The InPort record and docs/research/cables.md both describe the NAD83-to-WGS84 shift as negligible at this
@@ -388,8 +390,8 @@ as "not reported", not as "inactive".
 recursive quadrant split on the bounding box (the same approach PostGIS's `ST_Subdivide` uses), targeting
 at most {SUBDIVIDE_MAX_VERTICES} vertices per part; the largest part actually written in this file has
 {sub['max_part_vertices']:,} vertices. Every attribute column is kept unchanged on every part, for
-{sub['n_parts']:,} total rows. `objectid` is **not unique** in this file. Use the subdivided file for a
-point-in-polygon join over many AIS points, and the plain file for anything that needs one row per cable
+{sub['n_parts']:,} total rows. `objectid` is not unique in this file. The subdivided file is for a
+point-in-polygon join over many AIS points, and the plain file is for anything that needs one row per cable
 corridor.
 
 ## Fixing the data
@@ -413,11 +415,12 @@ def agents_md(f, tiles, sub) -> str:
     return f"""# Agent guide: NOAA submarine cables (US)
 
 One row per charted submarine cable corridor polygon in US waters ({f['n']:,} rows, all with geometry, all
-reaching the tiles). NOAA Office for Coastal Management, data through 2024-09-30. GeoParquet, WKB
+reaching the tiles). [NOAA Office for Coastal Management](https://marinecadastre.gov/), data through
+2024-09-30. GeoParquet, WKB
 MultiPolygon geometry in OGC:CRS84 (reprojected from the source NAD83/EPSG:4269 with `ST_Transform`, run
 through `ST_MakeValid`), a `bbox` covering column, Hilbert-sorted, zstd. Public domain (US Government work).
 
-**Geometry correction**: this product is polygon, not line as docs/research/cables.md and the prior registry
+Geometry correction: this product is polygon, not line as docs/research/cables.md and the prior registry
 entry stated; see README "Correction to this product's documented geometry type".
 
 Data: `{url}`
@@ -427,7 +430,7 @@ Subdivided companion (point-in-polygon joins): `{sub_url}`
 
 | Column | Use |
 |---|---|
-| `objectid` | The GeoPackage's own FID. Unique in the plain file; **repeated** in the subdivided file (group by it to reassemble one corridor). |
+| `objectid` | The GeoPackage's own FID. Unique in the plain file; repeated in the subdivided file (group by it to reassemble one corridor). |
 | `region` | Always populated; 7 values, see README. |
 | `status`, `owner`, `cable_system`, `short_name` | Sparse; most rows are null (see README "What a row is"). |
 

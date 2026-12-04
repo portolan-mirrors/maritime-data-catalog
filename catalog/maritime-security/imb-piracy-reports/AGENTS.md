@@ -10,9 +10,9 @@ join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset. To see current incidents, open the
-[live piracy map](https://icc-ccs.org/map/) directly, or request a report
+This collection cannot be queried with DuckDB or any other tool: there is no
+`data` asset. Current incidents are on the
+[live piracy map](https://icc-ccs.org/map/), and reports can be requested
 from the [Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/).
 
 ## Schema & field notes
@@ -33,8 +33,8 @@ collection is built.
 
 ## Related collections
 
-- [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json) — public-domain NGA
-  Anti-Shipping Activity Messages; the catalog's actual joinable piracy and
+- [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json): public-domain NGA
+  Anti-Shipping Activity Messages, the catalog's actual joinable piracy and
   maritime-crime point layer.
-- [maritime-security/recaap-incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json) — the
+- [maritime-security/recaap-incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/recaap-incidents/collection.json): the
   regional (Asia) counterpart to this global pointer, also link-only.

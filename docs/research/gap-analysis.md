@@ -363,7 +363,7 @@ noted in the dossier. Retry msi.nga.mil periodically.
   Label with low confidence — coverage is uneven by country.
 - Tier 2. Confidence: high on counts, low on completeness.
 
-### 14. `derived/depth-bands`
+### 14. `coast-bathymetry/depth-bands`
 
 - Covered in detail in
   [derived-collections.md](derived-collections.md) §2; listed here for

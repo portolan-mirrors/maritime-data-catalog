@@ -1,14 +1,14 @@
 # Agent guide: GEBCO 2025 global bathymetry and elevation grid
 
 Collection id `coast-bathymetry/gebco-2025-grid`. One global single-band COG. No table, no
-join key, no geometry: you sample it at a coordinate.
+join key, no geometry: the collection is sampled at a coordinate.
 
 ## The one thing to get right
 
-The band is **elevation in metres, positive up**. Water is negative. If you
-want depth as a positive number, negate it. A positive value means land or ice
-surface, which for a vessel position means the position is wrong, the vessel is
-in a basin too small for the grid, or it is on a lake.
+The band holds elevation in metres, positive up. Water is negative. Negate the
+value to express depth as a positive number. A positive value means land or
+ice surface, which for a vessel position means the position is wrong, the
+vessel is in a basin too small for the grid, or it is on a lake.
 
 The grid is 15 arc-seconds (0.004167 degrees), so a sample is an
 area average over roughly 450 x 450 m at the equator. Do not treat it as a
@@ -71,7 +71,7 @@ echo "142.2 11.35" | gdallocationinfo -valonly -geoloc \
 
 ## Classifying a vessel position by depth
 
-The bands below are the ones the planned `derived/depth-bands` collection will
+The bands below are the ones the planned `coast-bathymetry/depth-bands` collection will
 polygonize, so using them here keeps the two consistent.
 
 ```python
@@ -121,12 +121,12 @@ for (mmsi, lon, lat), z in zip(rows, depths):
 
 `tests/test_raster_samples.py` runs every Python fence on this page against
 the local COG and fails the gates if one stops running or prints nothing, so
-these recipes are tested, not illustrative.
+these recipes reflect real, tested output.
 
 ## What not to do with it
 
-- Never for navigation, passage planning or any safety-at-sea purpose. That is
-  the producer's own instruction, not a hedge added here.
+- Never for navigation, passage planning or any safety-at-sea purpose. GEBCO
+  issues that instruction itself.
 - Do not read it as a charted depth: no tidal or datum reduction is applied.
 - Do not infer "no data" from a smooth area. Smoothness means interpolated. No
   cell is nodata, so nothing in this grid marks a gap in measurement; the TID
@@ -140,7 +140,7 @@ these recipes are tested, not illustrative.
   distance from shore, the other cheap raster sample for a vessel position.
 - [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json):
   the land-or-water test this grid should not be used for.
-- `derived/depth-bands` (planned) will polygonize this grid into vector depth
+- [`coast-bathymetry/depth-bands`](../depth-bands/README.md) polygonizes this grid into vector depth
   classes, which, unlike a raster, can carry a legend in the data browser.
 
 ## Provenance
@@ -148,7 +148,7 @@ these recipes are tested, not illustrative.
 - Downloaded from the CEDA archive: the 8 loose 90-by-90-degree
   GeoTIFF tiles of the ice-surface elevation variant, under
   `https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/`.
-  GEBCO also offers them bundled as `https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip`; the builder fetches the loose
+  [GEBCO](https://www.gebco.net/) also offers them bundled as `https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip`; the builder fetches the loose
   tiles because that zip stream repeatedly died mid-transfer from this host,
   while the tiles answer with `accept-ranges` and resume.
 - `gdalbuildvrt` over the tiles, then `rio cogeo create` with DEFLATE,

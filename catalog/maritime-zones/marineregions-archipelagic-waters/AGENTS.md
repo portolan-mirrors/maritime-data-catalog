@@ -2,7 +2,7 @@
 
 23 MultiPolygon rows, all with geometry. GeoParquet 2.0 (Parquet-native
 `GEOMETRY` logical type), WKB in OGC:CRS84, a `bbox` covering column, Hilbert-sorted,
-zstd. CC BY 4.0: attribute VLIZ.
+zstd. CC BY 4.0: attribute [VLIZ](https://www.marineregions.org/).
 
 ## Read this first: the data is held, not published
 
@@ -40,7 +40,7 @@ To run them now, clone the repository and run
 
 - **23 rows, 2,483,103 vertices.** The row count tempts a naive
   spatial join; don't. `marineregions-archipelagic-waters-subdivided.parquet` holds 22,951 pieces of at most
-  256 vertices with the same keys, repeated per piece —
+  256 vertices with the same keys, repeated per piece;
   `DISTINCT` or `GROUP BY` the key after joining.
 - **A match here is also a match in the territorial sea and EEZ polygons**, and possibly
   in internal waters. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Use the precedence internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas.

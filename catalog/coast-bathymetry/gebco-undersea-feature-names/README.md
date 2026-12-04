@@ -4,13 +4,13 @@
 
 License: [No formal license; citation required (same caveat as gebco-2025-grid)](https://www.gebco.net/data-products/undersea-feature-names).
 
-The IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN): 2,645 named seafloor features (seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the IHO Data Centre for Digital Bathymetry (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, not point-in-polygon) when no maritime zone, port or protected area applies. Read the [AGENTS.md](AGENTS.md) guide for the nearest-feature recipe.
+The [IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) (SCUFN): 2,645 named seafloor features (seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the [IHO Data Centre for Digital Bathymetry](https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry) (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, not point-in-polygon) when no maritime zone, port or protected area applies. Read the [AGENTS.md](AGENTS.md) guide for the nearest-feature recipe.
 
 ## What a row is
 
 One named undersea feature from the gazetteer, as a point (or, for 83 of the 2,645 rows,
 a MultiPoint of up to 12 points mapping one name to several charted peaks or low points in a
-chain). The file keeps **all 2,645 rows** the FeatureServer returned on retrieval.
+chain). The file keeps all 2,645 rows the FeatureServer returned on retrieval.
 
 The GEBCO [dataset page](https://www.gebco.net/data-products/undersea-feature-names) describes the gazetteer as maintained by the "GEBCO Sub-Committee on
 Undersea Feature Names (SCUFN)", which reviews and ratifies name proposals; the page does not state how
@@ -44,12 +44,12 @@ classes. The 15 most common:
 | `plateau` | 43 |
 | `abyssal plain` | 36 |
 | `valley` | 30 |
-| `hole` | 20 |
+| `escarpment` | 20 |
 
 ## Multi-point features
 
 2,562 rows (96.9%) carry exactly one point. 83 rows carry
-2 to 12 points under one name — most often a chain of seamounts, knolls or hills charted as
+2 to 12 points under one name, most often a chain of seamounts, knolls or hills charted as
 several peaks. `point_count` and `is_multi_point` are derived from the geometry at build time.
 
 ## Quirks
@@ -60,7 +60,8 @@ several peaks. `point_count` and `is_multi_point` are derived from the geometry 
 - Positions come from SCUFN's own gazetteer entries, at whatever precision the original name proposal
   used; treat as approximate, not survey-grade.
 - The license position is unresolved: GEBCO requires the citation below but states no formal license
-  on this page or on NCEI's hosting page. Treat this collection the same as `coast-bathymetry/gebco-2025-grid`,
+  on this page or on [NCEI's hosting page](https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry).
+  Treat this collection the same as `coast-bathymetry/gebco-2025-grid`,
   whose grid-licence caveat is the same open question.
 
 ## Fixing the data

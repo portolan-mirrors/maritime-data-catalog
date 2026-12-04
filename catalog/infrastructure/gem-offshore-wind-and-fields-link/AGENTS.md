@@ -1,4 +1,4 @@
-# AGENTS.md — infrastructure/gem-offshore-wind-and-fields-link
+# AGENTS.md: infrastructure/gem-offshore-wind-and-fields-link
 
 ## Overview
 
@@ -34,9 +34,9 @@ FROM read_parquet(
 ```
 
 Both file paths follow this catalog's own `PUBLIC_BASE` convention, applied
-to the sibling catalog's bucket; confirm the exact asset file names on the
-sibling catalog's own collection pages before running these in production,
-since this session read the pages but did not download the files.
+to the sibling catalog's bucket. Confirm the exact asset file names on the
+sibling catalog's own collection pages before running these in production;
+they have not been verified against a downloaded file from this builder.
 
 ## Schema & field notes
 
@@ -57,5 +57,5 @@ catalog's own published files, not against anything in this repository.
 ## Related collections
 
 - `renewables-and-other-power/wind` and `oil-and-gas/oil-gas-extraction` in
-  [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog) —
+  [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog):
   the actual data.

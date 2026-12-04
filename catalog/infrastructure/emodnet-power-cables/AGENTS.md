@@ -59,7 +59,7 @@ A translation of NVE's Norwegian terms by this catalog, not a decode of a publis
 
 ## Recipes (tested against this release)
 
-**Nearest power cable to a vessel position.** A point is never inside a line, so ask for a
+Nearest power cable to a vessel position. A point is never inside a line, so ask for a
 distance. `ST_Distance_Sphere` takes two points, so project both geometries to ETRS89-LAEA
 (EPSG:3035), where `ST_Distance` returns metres. That projection is correct for European waters,
 which is where nearly all of this dataset lives:
@@ -76,7 +76,7 @@ ORDER BY metres
 LIMIT 5;
 ```
 
-**The same question without a projection**, anywhere on Earth. It measures to the nearest vertex of
+The same question without a projection, anywhere on Earth. It measures to the nearest vertex of
 the route rather than to the nearest point on it, so it reads a little long:
 
 ```sql
@@ -91,7 +91,7 @@ SELECT cable_id, name, provider,
 FROM v GROUP BY 1, 2, 3 ORDER BY metres_to_nearest_vertex LIMIT 5;
 ```
 
-**How many power cables lie within 5 km of each of several vessel positions?**
+How many power cables lie within 5 km of each of several vessel positions:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -110,7 +110,7 @@ LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-
 GROUP BY 1 ORDER BY 1;
 ```
 
-**Cable kilometres by grid level, for the Norwegian rows:**
+Cable kilometres by grid level, for the Norwegian rows:
 
 ```sql
 SELECT grid_level_desc, count(*) AS cables, round(sum(length_km), 1) AS km,
@@ -120,7 +120,7 @@ WHERE grid_level_desc IS NOT NULL
 GROUP BY 1 ORDER BY km DESC;
 ```
 
-**Join the endpoint table back to the lines:**
+Join the endpoint table back to the lines:
 
 ```sql
 SELECT e.endpoint_role, count(*) AS points, round(avg(c.length_km), 1) AS mean_cable_km
@@ -141,14 +141,14 @@ of longitude, so nothing crosses the antimeridian. The endpoint table is built f
 last vertex of each route. Tiles:
 
 ```
-(skipped)
+tylertoo tiles emodnet-power-cables.parquet emodnet-power-cables.pmtiles --layer-name emodnet-power-cables --max-zoom 12 --name "EMODnet subsea power cables (actual routes)" --description "Subsea power cable routes in European waters from EMODnet Human Activities (Cogea Srl, with BSH, Shom and NVE)" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --line-visibility 0 --include-property cable_id --include-property provider --include-property provider_country_iso3 --include-property name --include-property owner --include-property voltage_kv --include-property grid_level --include-property grid_level_desc --include-property status_raw --include-property status_class --include-property commissioned_year --include-property length_km --include-property n_vertices
 ```
 
 ```
-(skipped)
+tylertoo tiles emodnet-power-cables-endpoints.parquet emodnet-power-cables-endpoints.pmtiles --layer-name emodnet-power-cables-endpoints --max-zoom 12 --name "EMODnet subsea power cables, route endpoints" --description "First and last vertex of every published power cable route, the companion point layer the cable styles take their legend from" --attribution "EMODnet Human Activities, Cogea Srl and national providers (DE BSH-CONTIS, FR Shom, NO NVE), CC BY 4.0" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --drop-rate 0 --point-thinning 0.1 --include-property cable_id --include-property source_layer --include-property provider --include-property provider_country_iso3 --include-property name --include-property status_class --include-property voltage_kv --include-property grid_level_desc --include-property length_km --include-property endpoint_role
 ```
 
 The endpoint layer is tiled with `--drop-rate 0 --point-thinning 0.1`, which keeps the coarse zooms
-dense: its z0 tile holds 0 of the 2,298 points.
+dense: its z0 tile holds 1,010 of the 2,298 points.
 A cable shorter than a z0 pixel, about 156 km on the ground, cannot be drawn at that zoom at all,
 which is why the point layer carries the world view.

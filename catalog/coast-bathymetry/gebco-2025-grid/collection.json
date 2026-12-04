@@ -10,7 +10,7 @@
   ],
   "id": "coast-bathymetry/gebco-2025-grid",
   "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second)",
-  "description": "The GEBCO_2025 Grid: a continuous global terrain model at 15 arc-second intervals (about 450 m at the equator), as one 3.27 GB Cloud-Optimized GeoTIFF of 86,400 by 43,200 cells (3.73 billion of them). Values are **elevation in whole metres, positive up**: negative is depth below mean sea level, positive is height of land or, over Greenland and Antarctica, of the ice surface. The grid runs from -10,930 m to 8,627 m.\n\nGEBCO is compiled by the [GEBCO Bathymetric Compilation Group](https://www.gebco.net/) under the [Nippon Foundation-GEBCO Seabed 2030](https://seabed2030.org/) project, from multibeam and single-beam surveys, regional compilations and satellite-derived bathymetry. **It is an interpolated model, not a chart.** Only about a quarter of the sea floor has been measured at modern resolution; everywhere else the surface is predicted, and the companion [Type Identifier (TID) grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) is what tells you which is which. GEBCO's own disclaimer says the grid must not be used for navigation or for any purpose involving safety at sea.\n\nFor a vessel position this answers \"how deep is the water here\" with one raster sample: shallow enough to anchor, deep enough for a laden tanker, or on land and therefore a bad position. Pair it with [coast-bathymetry/nasa-dist2coast](../nasa-dist2coast/collection.json) for distance from shore. The [agent guide](AGENTS.md) has the sampling recipes, the ice-surface caveat and the limits of a 15 arc-second grid in shallow water.",
+  "description": "The [GEBCO_2025 Grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid): a continuous global terrain model at 15 arc-second intervals (about 450 m at the equator), as one 3.27 GB Cloud-Optimized GeoTIFF of 86,400 by 43,200 cells (3.73 billion of them). Values are elevation in whole metres, positive up: negative is depth below mean sea level, positive is height of land or, over Greenland and Antarctica, of the ice surface. The grid runs from -10,930 m to 8,627 m.\n\nGEBCO is compiled by the [GEBCO Bathymetric Compilation Group](https://www.gebco.net/) under the [Nippon Foundation-GEBCO Seabed 2030](https://seabed2030.org/) project, from multibeam and single-beam surveys, regional compilations and satellite-derived bathymetry. Only about a quarter of the sea floor has been measured at modern resolution; everywhere else the surface is predicted, and the companion [Type Identifier (TID) grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) records which cells are measured and which are predicted. GEBCO's own disclaimer says the grid must not be used for navigation or for any purpose involving safety at sea.\n\nFor a vessel position this answers \"how deep is the water here\" with one raster sample: shallow enough to anchor, deep enough for a laden tanker, or on land and therefore a bad position. Pair it with [coast-bathymetry/nasa-dist2coast](../nasa-dist2coast/collection.json) for distance from shore. The [agent guide](AGENTS.md) has the sampling recipes, the ice-surface caveat and the limits of a 15 arc-second grid in shallow water.",
   "license": "other",
   "keywords": [
     "bathymetry",
@@ -82,7 +82,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T15:58:55Z",
+  "updated": "2026-12-04T21:54:32Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -111,7 +111,7 @@
       "href": "./styles/shallow-water-risk.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Shallow water risk: under 20 m",
-      "description": "A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m shelf in mid cyan, everything deeper in one dark cyan, land transparent. Amber is the grounding-and-anchoring band, where a deep-draught vessel has no business and an anchored one probably does. Read it as a flag, not a chart: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from mixed-quality soundings, so it will miss individual shoals and wrecks. Never use it for navigation. No legend renders for a raster layer.",
+      "description": "A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m shelf in mid cyan, everything deeper in one dark cyan, land transparent. Amber is the grounding-and-anchoring band, where a deep-draught vessel has no business and an anchored one probably does. This style is a coarse warning flag: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from mixed-quality soundings, so it will miss individual shoals and wrecks. Never use it for navigation. No legend renders for a raster layer.",
       "roles": [
         "style"
       ],
@@ -122,7 +122,7 @@
       "href": "./styles/seafloor-hillshade.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Seafloor hillshade (terrain shape)",
-      "description": "Greyscale hillshade computed from the elevation band by the tiler, with no colour ramp at all. Reading shape rather than value makes mid-ocean ridges, fracture zones, seamounts, trenches and the shelf break obvious, and it also makes the seams of the compilation obvious: smooth featureless patches are interpolated bathymetry where no survey exists, and the sharp-edged corridors are multibeam survey tracks. That contrast is the most honest view of how much of the ocean floor has actually been measured. No legend renders for a raster layer.",
+      "description": "Greyscale hillshade computed from the elevation band by the tiler, with no colour ramp at all. Reading shape instead of value makes mid-ocean ridges, fracture zones, seamounts, trenches and the shelf break obvious, and it also makes the seams of the compilation obvious: smooth featureless patches are interpolated bathymetry where no survey exists, and the sharp-edged corridors are multibeam survey tracks. That contrast shows how much of the ocean floor has actually been measured, as against interpolated. No legend renders for a raster layer.",
       "roles": [
         "style"
       ],

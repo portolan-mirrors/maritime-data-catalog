@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Depth bands",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/depth-bands"
+  },
+  "sources": {
+    "depth-bands": {
+      "type": "vector",
+      "url": "pmtiles://../depth-bands.pmtiles",
+      "attribution": "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025)."
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "fill-color": "#4a4f57",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "line-color": "#4a4f57",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "circle-color": "#4a4f57",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.75
+      }
+    }
+  ]
+}

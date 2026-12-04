@@ -64,10 +64,11 @@ def main() -> int:
     )
     body = f"""## What this is
 
-A pointer, not a mirror. The [ReCAAP Information Sharing Centre](https://www.recaap.org/)
-(ReCAAP ISC), based in Singapore, is the intergovernmental body set up under
-the Regional Cooperation Agreement on Combating Piracy and Armed Robbery
-against Ships in Asia. It publishes weekly, monthly, quarterly,
+This collection points to the [ReCAAP Information Sharing Centre](https://www.recaap.org/)
+(ReCAAP ISC) and mirrors none of its data. ReCAAP ISC, based in Singapore,
+is the intergovernmental body set up under the Regional Cooperation
+Agreement on Combating Piracy and Armed Robbery against Ships in Asia. It
+publishes weekly, monthly, quarterly,
 half-yearly, annual and special [incident reports](https://www.recaap.org/reports),
 spanning an archive from 2006 to the present (the most recent report seen
 on 2026-12-03 covered 24-30 November 2026), as PDFs, with no API or
@@ -82,7 +83,7 @@ broad license *to* ReCAAP ISC over anything a visitor submits to the site,
 not a license *from* it over its own publications. There is no public API
 or structured dataset to request.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record and a link to ReCAAP ISC's own
 [reports page](https://www.recaap.org/reports). No GeoParquet, no PMTiles,
@@ -103,9 +104,8 @@ with a distinct reporting area.
 
 ## Caveats
 
-- Reports are PDFs, not a time series a machine can join to vessel points;
-  a derived incident layer would need manual digitization and ReCAAP ISC's
-  permission.
+- Reports are PDFs. Turning them into a time series a machine can join to
+  vessel points would need manual digitization and ReCAAP ISC's permission.
 - Coverage is Asia only (Bangladesh, India, Indonesia, Malaysia, Myanmar,
   Philippines, Singapore, Sri Lanka, Thailand, Vietnam and other member
   states); do not treat this pointer as a global piracy source.
@@ -122,10 +122,10 @@ GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset. To see current incidents, open ReCAAP ISC's
-[reports page](https://www.recaap.org/reports) directly and read the PDF
-for the period you need.
+This collection cannot be queried with DuckDB or any other tool: there is
+no `data` asset. Current incidents are on ReCAAP ISC's
+[reports page](https://www.recaap.org/reports), as a PDF for each
+reporting period.
 
 ## Schema & field notes
 
@@ -145,10 +145,10 @@ collection is built.
 
 ## Related collections
 
-- [maritime-security/nga-asam]({rel('nga-asam')}) — public-domain NGA
-  Anti-Shipping Activity Messages; the catalog's actual joinable piracy and
+- [maritime-security/nga-asam]({rel('nga-asam')}): public-domain NGA
+  Anti-Shipping Activity Messages, the catalog's actual joinable piracy and
   maritime-crime point layer.
-- [maritime-security/imb-piracy-reports]({rel('imb-piracy-reports')}) — the
+- [maritime-security/imb-piracy-reports]({rel('imb-piracy-reports')}): the
   global counterpart to this regional pointer, also link-only.
 """
     (mc.catalog_dir(CID) / "AGENTS.md").write_text(agents)

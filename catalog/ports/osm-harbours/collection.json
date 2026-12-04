@@ -9,7 +9,7 @@
   ],
   "id": "ports/osm-harbours",
   "title": "OpenStreetMap harbours, ports, anchorages and marinas",
-  "description": "49,558 harbours, port areas, charted anchorages and marinas, extracted from [OpenStreetMap](https://www.openstreetmap.org/copyright) by tag. One row is one OSM element — 28,130 areas, 21,182 points and 246 lines — keyed on `harbour_id` (`way/456`, `node/123`, `relation/789`), which is stable because OSM element ids are.\n\nIt is the only source of **port-area polygons worldwide**. The World Port Index, `ports/nga-world-port-index` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/ports-anchorages.json)), gives you a point per port and nothing to be inside of; the [US anchorage areas](../marinecadastre-anchorage-areas/README.md) give you polygons in US waters only. Here, 7,978 rows are commercial port areas, 26,496 harbours, 4,690 charted anchorages, 262 harbour basins and 10,132 leisure marinas — filter `harbour_kind <> 'marina'` if you are working on commercial shipping.\n\nThe price of the coverage is evenness. These polygons are hand-drawn by volunteers, so a container terminal in Rotterdam and a fishing jetty in the Pacific are both one row with the same tag, drawn to different standards; the mapped area is whatever the mapper drew, not an official port limit; and only 29,802 rows carry a `name`. Each row carries its own `osm_timestamp` and `osm_version`, so you can see how stale it is, and `other_tags` keeps every OSM tag this catalog did not promote to a column.\n\nThe seven tags queried, with the OSM wiki's definition of each and the tags deliberately left out, are in the [README](README.md); the join recipes — inside a port area, nearest harbour within 5 km — are in the [agent guide](AGENTS.md). Licensed under the ODbL: share-alike, and credit © OpenStreetMap contributors.",
+  "description": "49,558 harbours, port areas, charted anchorages and marinas, extracted from [OpenStreetMap](https://www.openstreetmap.org/copyright) by tag. One row is one OSM element: 28,130 areas, 21,182 points and 246 lines, keyed on `harbour_id` (`way/456`, `node/123`, `relation/789`), which is stable because OSM element ids are.\n\nThis is the only source of port-area polygons worldwide. The World Port Index, `ports/nga-world-port-index` (not yet built; [registry entry](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/tools/sources.d/ports-anchorages.json)), has a point per port and no polygon to join against; the [US anchorage areas](../marinecadastre-anchorage-areas/README.md) cover polygons in US waters only. Here, 7,978 rows are commercial port areas, 26,496 harbours, 4,690 charted anchorages, 262 harbour basins and 10,132 leisure marinas. Filter `harbour_kind <> 'marina'` for commercial shipping.\n\nThe coverage is uneven because these polygons are hand-drawn by volunteers: a container terminal in Rotterdam and a fishing jetty in the Pacific are both one row with the same tag, drawn to different standards. The mapped area is whatever the mapper drew, not an official port limit, and only 29,802 rows carry a `name`. Each row carries its own `osm_timestamp` and `osm_version`, recording how recently it was edited, and `other_tags` keeps every OSM tag this catalog did not promote to a column.\n\nThe seven tags queried, with the OSM wiki's definition of each and the tags deliberately left out, are in the [README](README.md). The join recipes, inside a port area, nearest harbour within 5 km, are in the [agent guide](AGENTS.md). Licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/): share-alike, credit © OpenStreetMap contributors.",
   "license": "ODbL-1.0",
   "keywords": [
     "ports",
@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:02:03Z",
+  "updated": "2026-12-04T22:07:46Z",
   "assets": {
     "data": {
       "href": "./osm-harbours.parquet",
@@ -75,8 +75,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 13271139,
-      "file:checksum": "1220244c9f2b3d322543b6530e6cf30d1e1e5533a8adb5c667d30a5bf65d9b2ba4fa",
+      "file:size": 13270270,
+      "file:checksum": "122023b5237bab59d33ca82bfd9da7d94e3fb5c973c2aa941da741e8e2d1b9148149",
       "table:primary_geometry": "geometry",
       "table:row_count": 49558
     },
@@ -97,7 +97,7 @@
       "href": "./styles/harbour-kind.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "What kind of harbour (5 classes)",
-      "description": "The default. Dark amber for a commercial port area (`industrial=port` or `landuse=harbour`), mid amber for a harbour (`seamark:type=harbour` or `harbour=yes`), gold for a harbour basin, light gold for a charted anchorage, pale gold for a leisure marina. `harbour_kind` is derived: it collapses the seven OSM tags this collection is built from into the five things a row can be, most specific commercial reading first. Read it first, because the marinas outnumber everything else and are usually not what a commercial-shipping question is about.",
+      "description": "The default. Dark amber for a commercial port area (`industrial=port` or `landuse=harbour`), mid amber for a harbour (`seamark:type=harbour` or `harbour=yes`), gold for a harbour basin, light gold for a charted anchorage, pale gold for a leisure marina. `harbour_kind` is derived: it collapses the seven OSM tags this collection is built from into the five things a row can be, most specific commercial reading first. This is the style to check first, because marinas outnumber everything else and are usually not relevant to a commercial-shipping question.",
       "roles": [
         "style",
         "default"
@@ -109,7 +109,7 @@
       "href": "./styles/harbour-category.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Charted harbour category (CATHAF)",
-      "description": "The nautical-chart category from `seamark:harbour:category`, decoded against the S-57 CATHAF list on the OSM wiki's [Seamarks/Harbours](https://wiki.openstreetmap.org/wiki/Seamarks/Harbours) page: marina, fishing, ferry, container, cargo, tanker and so on, capped at the 8 most common with \"other category\" and \"not stated\" classes so the legend stays readable. This is the only column that says what a port actually handles, and most rows do not carry it — the \"not stated\" class is the honest majority.",
+      "description": "The nautical-chart category from `seamark:harbour:category`, decoded against the S-57 CATHAF list on the OSM wiki's [Seamarks/Harbours](https://wiki.openstreetmap.org/wiki/Seamarks/Harbours) page: marina, fishing, ferry, container, cargo, tanker and so on, capped at the 8 most common with \"other category\" and \"not stated\" classes so the legend stays readable. This is the only column that says what a port handles, and most rows do not carry it; the \"not stated\" class is the majority.",
       "roles": [
         "style"
       ],
@@ -320,7 +320,7 @@
     {
       "name": "harbour_id",
       "type": "string",
-      "description": "Derived by this catalog, and the key to join on: the OSM element type and id as `node/123`, `way/456` or `relation/789`. OSM element ids are stable over time (an element keeps its id until it is deleted), so unlike most derived keys in this catalog this one survives a rebuild. Unique and never null across all 49,558 rows (checked at build time). Beware the one trap: a node id and a way id can be the same number, which is why the type is part of the key."
+      "description": "Derived by this catalog, and the key to join on: the OSM element type and id as `node/123`, `way/456` or `relation/789`. OSM element ids are stable over time (an element keeps its id until it is deleted), so unlike most derived keys in this catalog this one survives a rebuild. Unique and never null across all 49,558 rows (checked at build time). One trap: a node id and a way id can be the same number, which is why the type is part of the key."
     },
     {
       "name": "osm_type",
@@ -345,17 +345,17 @@
     {
       "name": "osm_timestamp",
       "type": "timestamp",
-      "description": "When the element was last edited, from Overpass `out meta`. Oldest 2006-09-19, newest 2026-12-03. This is per-feature currency, which a crowd-mapped dataset needs and few published port datasets have: use it to tell a port area edited last month from one last touched in 2009."
+      "description": "When the element was last edited, from Overpass `out meta`. Oldest 2006-09-19, newest 2026-12-03. This is per-feature currency, which a crowd-mapped dataset needs and few published port datasets have: it distinguishes a port area edited last month from one last touched in 2009."
     },
     {
       "name": "geometry_kind",
       "type": "string",
-      "description": "Derived: `area` 28,130, `point` 21,182, `line` 246. `area` is a closed way or a multipolygon (or one of the 12 `type=site` relations, whose polygon members are kept), `point` a node, `line` an open way wrongly carrying a harbour tag. **Only `area` rows support a point-in-polygon test**; the `point` rows need a distance threshold. See the [agent guide](AGENTS.md) for both recipes."
+      "description": "Derived: `area` 28,130, `point` 21,182, `line` 246. `area` is a closed way or a multipolygon (or one of the 12 `type=site` relations, whose polygon members are kept), `point` a node, `line` an open way wrongly carrying a harbour tag. Only `area` rows support a point-in-polygon test; the `point` rows need a distance threshold instead. Both recipes are in the [agent guide](AGENTS.md)."
     },
     {
       "name": "harbour_kind",
       "type": "string",
-      "description": "Derived by this catalog: the seven queried tags collapsed into the five things a row can be — `port` (`industrial=port` or `landuse=harbour`), `harbour_basin`, `harbour` (`seamark:type=harbour` or `harbour=yes`), `anchorage`, `marina` — taking the most specific commercial reading where a feature carries several. Counts: `harbour` 26,496, `marina` 10,132, `port` 7,978, `anchorage` 4,690, `harbour_basin` 262. The default map styles on it. Never null."
+      "description": "Derived by this catalog: the seven queried tags collapsed into the five things a row can be, `port` (`industrial=port` or `landuse=harbour`), `harbour_basin`, `harbour` (`seamark:type=harbour` or `harbour=yes`), `anchorage`, `marina`, taking the most specific commercial reading where a feature carries several. Counts: `harbour` 26,496, `marina` 10,132, `port` 7,978, `anchorage` 4,690, `harbour_basin` 262. The default map styles on it. Never null."
     },
     {
       "name": "primary_tag",
@@ -375,7 +375,7 @@
     {
       "name": "name_en",
       "type": "string",
-      "description": "Source tag `name:en`. Non-null on 2,132 rows only — do not rely on it."
+      "description": "Source tag `name:en`. Non-null on 2,132 rows only, too sparse to rely on."
     },
     {
       "name": "seamark_name",
@@ -400,17 +400,17 @@
     {
       "name": "harbour",
       "type": "string",
-      "description": "Source tag [`harbour`](https://wiki.openstreetmap.org/wiki/Key:harbour), kept verbatim — \"general harbour tag\". `yes` on 5,245 rows. Other values (118) appear where a feature was pulled in by a different tag; they were not queried for and are not complete."
+      "description": "Source tag [`harbour`](https://wiki.openstreetmap.org/wiki/Key:harbour), kept verbatim, the wiki's \"general harbour tag\". `yes` on 5,245 rows. Other values (118) appear where a feature was pulled in by a different tag; they were not queried for and are not complete."
     },
     {
       "name": "leisure",
       "type": "string",
-      "description": "Source tag `leisure`, kept verbatim. `marina` on 32,053 rows — [the wiki](https://wiki.openstreetmap.org/wiki/Tag:leisure=marina): “A facility for mooring leisure yachts and motor boats.”"
+      "description": "Source tag `leisure`, kept verbatim. `marina` on 32,053 rows; [the wiki](https://wiki.openstreetmap.org/wiki/Tag:leisure=marina) defines it as “A facility for mooring leisure yachts and motor boats.”"
     },
     {
       "name": "seamark_type",
       "type": "string",
-      "description": "Source tag [`seamark:type`](https://wiki.openstreetmap.org/wiki/Key:seamark:type), kept verbatim: \"Defines the type of seamarks and other navigation aids for marine charts.\" This collection queried three of its values — `harbour`, `harbour_basin` and `anchorage` — and their counts are `harbour` 25,525, `anchorage` 4,703, `harbour_basin` 263, `small_craft_facility` 85, `berth` 66, `mooring` 60, `sea_area` 37, `harbor` 34, `building` 11, `platform` 10, `restricted_area` 8, `marina` 5, `floating_dock` 2, `shoreline_construction` 2, `dock` 2, `minor_berth` 1, `landmark` 1, `beacon_lateral` 1, `yes` 1, `buoy_lateral` 1, `light_major` 1, `terminal` 1, `recommended_track` 1, `no` 1, `port` 1, `cable_submarine` 1, `buoy_special_purpose` 1, `coastguard_station` 1, `naval` 1, `tanker` 1, `light_minor` 1, `seabed_area` 1. Other values appear only where such a feature also carries one of the queried tags."
+      "description": "Source tag [`seamark:type`](https://wiki.openstreetmap.org/wiki/Key:seamark:type), kept verbatim: \"Defines the type of seamarks and other navigation aids for marine charts.\" This collection queried three of its values, `harbour`, `harbour_basin` and `anchorage`, and their counts are `harbour` 25,525, `anchorage` 4,703, `harbour_basin` 263, `small_craft_facility` 85, `berth` 66, `mooring` 60, `sea_area` 37, `harbor` 34, `building` 11, `platform` 10, `restricted_area` 8, `marina` 5, `floating_dock` 2, `shoreline_construction` 2, `dock` 2, `coastguard_station` 1, `light_minor` 1, `yes` 1, `beacon_lateral` 1, `seabed_area` 1, `terminal` 1, `light_major` 1, `buoy_lateral` 1, `minor_berth` 1, `landmark` 1, `no` 1, `naval` 1, `tanker` 1, `port` 1, `cable_submarine` 1, `buoy_special_purpose` 1, `recommended_track` 1. Other values appear only where such a feature also carries one of the queried tags."
     },
     {
       "name": "harbour_category",
@@ -425,7 +425,7 @@
     {
       "name": "harbour_category_desc",
       "type": "string",
-      "description": "Derived by decoding **every** value of `harbour_category` against the S-57 CATHAF code list published on the OSM wiki's [Seamarks/Harbours](https://wiki.openstreetmap.org/wiki/Seamarks/Harbours) page (the cited code list; `tools/osmcommon.py` `CATHAF` holds the copy used), joined with ` | `. A value outside the code list decodes to nothing rather than to a guess: 54 of 24,445 tagged rows carry only uncoded values (OSM free text such as `commercial` or `harbour`), and this column is null there while `harbour_category` keeps the raw string."
+      "description": "Derived by decoding every value of `harbour_category` against the S-57 CATHAF code list published on the OSM wiki's [Seamarks/Harbours](https://wiki.openstreetmap.org/wiki/Seamarks/Harbours) page (the cited code list; `tools/osmcommon.py` `CATHAF` holds the copy used), joined with ` | `. A value outside the code list decodes to nothing rather than to a guess: 54 of 24,445 tagged rows carry only uncoded values (OSM free text such as `commercial` or `harbour`), and this column is null there while `harbour_category` keeps the raw string."
     },
     {
       "name": "harbour_category_group",
@@ -460,17 +460,17 @@
     {
       "name": "other_tags",
       "type": "string",
-      "description": "Every other OSM tag on the element, as GDAL's hstore text (`\"key\"=>\"value\",...`), on 23,389 rows. Kept because OSM's value is in the long tail: `berth`, `maxdraught`, `cargo`, `addr:country` (on 463 rows), `ref:*` identifiers and local scheme tags are all in here. Parse it with DuckDB `str_split` or `regexp_extract`; the [agent guide](AGENTS.md) has a recipe."
+      "description": "Every other OSM tag on the element, as GDAL's hstore text (`\"key\"=>\"value\",...`), on 23,389 rows. Kept because OSM's value is in the long tail: `berth`, `maxdraught`, `cargo`, `addr:country` (on 463 rows), `ref:*` identifiers and local scheme tags are all in here. DuckDB `str_split` or `regexp_extract` parses it; the [agent guide](AGENTS.md) has a recipe."
     },
     {
       "name": "area_km2",
       "type": "double",
-      "description": "Derived by this catalog for `area` rows only, with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`): the **mapped** area, which is whatever the mapper drew, not an official port boundary. Non-null on 28,130 rows, from 0.000001 to 468.1 km² (median 0.0151), 12,345 km² in all. Null on the point and line rows."
+      "description": "Derived by this catalog for `area` rows only, with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`): the mapped area, which is whatever the mapper drew, not an official port boundary. Non-null on 28,130 rows, from 0.000001 to 468.1 km² (median 0.0151), 12,345 km² in all. Null on the point and line rows."
     },
     {
       "name": "vertex_count",
       "type": "int32",
-      "description": "Derived: `ST_NPoints` of the geometry. Median 6, 26,020 at most — small enough that this collection ships **no** `-subdivided` companion, unlike the EEZ and fishing-area collections. A point-in-polygon join reads these polygons directly."
+      "description": "Derived: `ST_NPoints` of the geometry. Median 6, 26,020 at most, small enough that this collection ships no `-subdivided` companion, unlike the EEZ and fishing-area collections. A point-in-polygon join reads these polygons directly."
     },
     {
       "name": "rep_lon",

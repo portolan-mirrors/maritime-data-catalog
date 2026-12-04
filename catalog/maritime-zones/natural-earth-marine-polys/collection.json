@@ -9,7 +9,7 @@
   ],
   "id": "maritime-zones/natural-earth-marine-polys",
   "title": "Natural Earth marine polygons (1:10m)",
-  "description": "Natural Earth's named marine areas for small-scale maps: 306 polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) (`ne_10m_geography_marine_polys`, version 5.1.0). Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name in up to 25 languages. Use it for the coarse answer to \"what sea or ocean is this point in\": a label join, not a legal or hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the 9 largest polygons for fast point-in-polygon joins.",
+  "description": "[Natural Earth](https://www.naturalearthdata.com/)'s named marine areas for small-scale maps: 306 polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) (`ne_10m_geography_marine_polys`, version 5.1.0). Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name in up to 25 languages. It supports a coarse label join answering which sea or ocean a point is in; it does not provide a legal or hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the 9 largest polygons for fast point-in-polygon joins.",
   "license": "other",
   "keywords": [
     "seas",
@@ -65,7 +65,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:45:10Z",
+  "updated": "2026-12-04T22:05:11Z",
   "assets": {
     "data": {
       "href": "./natural-earth-marine-polys.parquet",

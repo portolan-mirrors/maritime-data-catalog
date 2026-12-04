@@ -1,6 +1,7 @@
 # Agent guide: GEBCO undersea feature names
 
-One row per named seafloor feature in the IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN)
+One row per named seafloor feature in the
+[IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) (SCUFN)
 (2,645 rows, retrieved from the [Undersea Features FeatureServer](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/ArcGIS/rest/services/Undersea_Features/FeatureServer) layer 0 on the
 date in this file's `updated` field). GeoParquet, WKB MultiPoint geometry in OGC:CRS84 (the service
 reports EPSG:4326, longitude/latitude; no reprojection), run through `ST_MakeValid`, a `bbox` covering
@@ -18,7 +19,7 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bat
 
 ## Quirks a query will hit
 
-- Geometry is **MultiPoint**, not Point: 83 of 2,645 rows carry more than one vertex.
+- Geometry is MultiPoint, not Point: 83 of 2,645 rows carry more than one vertex.
   `ST_Centroid(geometry)` collapses a row to a single point for a nearest-feature join; for the 1-point rows
   this is the point itself.
 - This is a point gazetteer, not a coverage raster: a "nearest named feature" answer can legitimately be

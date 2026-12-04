@@ -8,7 +8,7 @@
   ],
   "id": "derived/mmsi-mid-flag-states",
   "title": "MMSI Maritime Identification Digits to flag state",
-  "description": "A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: 294 Maritime Identification Digits (MID) allocations covering 292 distinct MIDs and 231 ISO 3166-1 alpha-3 codes, read from the ITU's own live allocation database ([GLAD](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)). `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. **It has no geometry, no tiles and no map styles**, which is why it sits in `derived` rather than in a theme group. The flag state is the registry a vessel broadcasts: it is not ownership, not the operator, and it is spoofable. See the [agent guide](AGENTS.md) for the join and its traps.",
+  "description": "A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: 294 Maritime Identification Digits (MID) allocations covering 292 distinct MIDs and 231 ISO 3166-1 alpha-3 codes, read from the [ITU](https://www.itu.int/)'s own live allocation database ([GLAD](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)). `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. The table has no geometry, no tiles and no map styles, which is why it sits in `derived` rather than in a theme group. A vessel's flag state is the registry it broadcasts, not its ownership or operator, and it can be spoofed. See the [agent guide](AGENTS.md) for the join and its traps.",
   "license": "other",
   "keywords": [
     "MMSI",
@@ -73,13 +73,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T09:19:38Z",
+          "2026-12-04T21:53:54Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-04T09:19:38Z",
+  "updated": "2026-12-04T21:53:54Z",
   "assets": {
     "data": {
       "href": "./mmsi-mid-flag-states.parquet",
@@ -136,7 +136,7 @@
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Derived: products built here"
+      "title": "Cross-theme aggregates"
     },
     {
       "rel": "self",
@@ -204,7 +204,7 @@
     {
       "name": "mid",
       "type": "string",
-      "description": "Source column `MID` in the [ITU GLAD allocation table](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx). Three decimal digits, zero-padded, stored as a string so the leading digit survives. Range in this release: `201` to `775`; 292 distinct values. The MID is the first three digits of a nine-digit MMSI, and it denotes the administration with jurisdiction over the station ([ITU-R M.585-10](https://www.itu.int/rec/R-REC-M.585/en), Annex 1, Section 1). **Not unique in this table**: `306` (Netherlands (Kingdom of the) - Bonaire, Sint Eustatius and Saba; Netherlands (Kingdom of the) - Curaçao; Netherlands (Kingdom of the) - Sint Maarten (Dutch part)) carry more than one allocation, so a join on `mid` can multiply rows. See `administrations_for_mid`."
+      "description": "Source column `MID` in the [ITU GLAD allocation table](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx). Three decimal digits, zero-padded, stored as a string so the leading digit survives. Range in this release: `201` to `775`; 292 distinct values. The MID is the first three digits of a nine-digit MMSI, and it denotes the administration with jurisdiction over the station ([ITU-R M.585-10](https://www.itu.int/rec/R-REC-M.585/en), Annex 1, Section 1). Not unique in this table: `306` (Netherlands (Kingdom of the) - Bonaire, Sint Eustatius and Saba; Netherlands (Kingdom of the) - Curaçao; Netherlands (Kingdom of the) - Sint Maarten (Dutch part)) carry more than one allocation, so a join on `mid` can multiply rows. See `administrations_for_mid`."
     },
     {
       "name": "iso3",
@@ -219,7 +219,7 @@
     {
       "name": "country_name",
       "type": "string",
-      "description": "Derived. The ISO 3166-1 English short name of the entity in `iso3` ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)), not the ITU's wording. Use it for display; use `itu_administration` when you must reproduce what the ITU published."
+      "description": "Derived. The ISO 3166-1 English short name of the entity in `iso3` ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)), not the ITU's wording. Use it for display; use `itu_administration` to reproduce what the ITU published verbatim."
     },
     {
       "name": "sovereign_iso3",

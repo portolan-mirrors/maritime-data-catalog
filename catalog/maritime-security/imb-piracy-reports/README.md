@@ -6,10 +6,11 @@
 
 ## What this is
 
-A pointer, not a mirror. The [ICC International Maritime Bureau (IMB) Piracy
-Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/), based
-in Kuala Lumpur with an office in London, has operated a 24-hour, free
-piracy and armed-robbery reporting service for ship masters since 1992. Its
+This collection points to the [ICC International Maritime Bureau (IMB)
+Piracy Reporting Centre](https://icc-ccs.org/imb-piracy-reporting-centre-2/)
+and mirrors none of its data. The Centre, based in Kuala Lumpur with an
+office in London, has operated a 24-hour, free piracy and armed-robbery
+reporting service for ship masters since 1992. Its
 [live piracy map](https://icc-ccs.org/map/) plots attempted attacks,
 boarded vessels, vessels fired upon, hijackings and suspicious-vessel
 sightings for the current year, with archived maps for prior years, and the
@@ -26,7 +27,7 @@ reuse of incident records was found on the site, and there is no public API
 or structured download. The terms do permit linking to the ICC CCS website
 without prior written consent, which is what this collection does.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record, a link to the live map, and a link to
 the Piracy Reporting Centre's own page. No GeoParquet, no PMTiles, no

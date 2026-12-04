@@ -38,18 +38,18 @@ To run them now, clone the repository and run
 
 ## Quirks a query will hit
 
-- **These polygons are rings: the 12 NM zone is cut out.** A position inside 12 NM does
-  not match. 212 of 220 rows are measurably non-convex. For "within
-  24 NM of the coast" you must union this collection with
+- These polygons are rings: the 12 NM zone is cut out. A position inside 12 NM does
+  not match. 212 of 220 rows are measurably non-convex. A query for
+  "within 24 NM of the coast" must union this collection with
   `marineregions-territorial-sea-12nm`.
-- **It also nests inside the EEZ polygon.** “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Resolve with the
+- It also nests inside the EEZ polygon. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Resolve with the
   precedence internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas.
-- **Use the subdivided companion for point-in-polygon joins.** The full file holds
+- Use the subdivided companion for point-in-polygon joins. The full file holds
   3,895,741 vertices, up to 1,336,097 in one row; `marineregions-contiguous-zone-24nm-subdivided.parquet` holds
   27,253 pieces of at most 256 vertices
-  with the same keys, repeated per piece — `DISTINCT` or `GROUP BY` after joining.
-- **`pol_type` is constant** (`24NM`): do not filter on it.
-- **`sovereign_group` is for legends only** (9 sovereigns plus `Other`).
+  with the same keys, repeated per piece. `DISTINCT` or `GROUP BY` after joining.
+- `pol_type` is constant (`24NM`): it does not need a filter.
+- `sovereign_group` is for legends only (9 sovereigns plus `Other`).
 
 ## Recipes (every one run against this build)
 

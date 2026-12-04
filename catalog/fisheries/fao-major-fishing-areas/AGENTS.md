@@ -24,8 +24,8 @@ vertices each)
 ## Quirks a query will hit
 
 - **The levels overlap.** A point matches up to one row per level
-  (370 rows for 19 major areas). Always state the level you
-  want: `WHERE area_level = 'MAJOR'`, or `WHERE is_leaf`, or take `max(area_level_rank)`.
+  (370 rows for 19 major areas). Each query needs an
+  explicit level: `WHERE area_level = 'MAJOR'`, `WHERE is_leaf`, or `max(area_level_rank)`.
 - 17 rows have `status = 'draft'` and are not endorsed by
   CWP. Add `AND status = 'endorsed'` when the result feeds a statistic.
 - `name_en` is null on 5 rows. Use `coalesce(name_en, fao_code)` for a label.
@@ -48,8 +48,8 @@ GROUP BY ALL
 ORDER BY min(area_level_rank), status;
 ```
 
-Label sample vessel positions with their FAO major area. This is the join the collection
-exists for. `WHERE area_level = 'MAJOR'` keeps it to one row per position:
+Label sample vessel positions with their FAO major area, the main join this collection
+supports. `WHERE area_level = 'MAJOR'` keeps it to one row per position:
 
 ```sql
 INSTALL spatial; LOAD spatial;

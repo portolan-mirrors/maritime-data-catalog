@@ -4,7 +4,7 @@
 
 License: [US Government work (public domain)](https://www.marinecadastre.gov/about/disclaimer.html).
 
-168 pilot boarding areas in United States waters — the patches of water where a pilot transfers to or from a ship — published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/) for 159 named pilot stations. Each row carries the station name and the source document's own words for where the boarding happens; this catalog parses the distance, the true bearing and the quoted position out of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. For AIS work these polygons explain a signature that otherwise looks like trouble: a deep-draft vessel slowing to a near-stop a few miles off the coast, then getting under way again, is usually embarking a pilot, and a port call effectively begins here rather than at the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [dataset page on data.gov](https://catalog.data.gov/dataset/pilot-boarding-areas) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
+168 pilot boarding areas in United States waters, the locations where a pilot transfers to or from a ship, published by [NOAA Office for Coastal Management](https://marinecadastre.gov/data/) on [MarineCadastre.gov](https://marinecadastre.gov/data/) for 159 named pilot stations. Each row carries the station name and the source document's own words for where the boarding happens; this catalog parses the distance, the true bearing and the quoted position out of that text into `offset_distance_nm`, `offset_bearing_deg` and `has_cited_position`. A deep-draft vessel slowing to a near-stop a few miles off the coast and then getting under way again is usually embarking or disembarking a pilot. These polygons mark that location, and a port call is often considered to begin here, before the vessel reaches the berth. US waters only, from Attu Island to the US Virgin Islands. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [dataset page on data.gov](https://catalog.data.gov/dataset/pilot-boarding-areas) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
 
 ## What a row is
 
@@ -18,7 +18,7 @@ point-in-polygon join needs no `*-subdivided` companion and none is published.
 The stations with more than one boarding area: Saint Thomas Island (4), Kuskokwim Bay (2), Long Beach (2), Miami (2), Port Angeles (2), Saint George Island (2), Saint Paul Island (2). A station has several when different
 approaches, drafts or weather call for different boarding places, so `station_name` is not a key.
 
-## The description is the real definition
+## The description is authoritative
 
 The polygon is a digitisation; the authority is the sentence in `description`. How tightly those
 sentences pin the place:
@@ -61,17 +61,17 @@ The largest and smallest areas, with the start of their descriptions:
 
 US waters only. The bounding box is -178.080, 13.439 to
 177.622, 71.342, which spans the antimeridian because the layer reaches
-both Attu Island (Alaska, east longitude) and Guam; no single polygon crosses it, so a naive
-bounding-box filter over the Pacific still behaves.
+both Attu Island (Alaska, east longitude) and Guam. No single polygon crosses it, so a
+bounding-box filter across the Pacific still returns correct results.
 
-The zip was last modified **2026-07-06** (checked 2026-12-03), which makes this the freshest of
+The zip was last modified 2026-07-06 (checked 2026-12-03), the most recently modified of
 the three MarineCadastre layers in this catalog. The layer carries no per-row date: there is no
 column for when a boarding area was established or last revised, so a row cannot be aged.
 
 Pilotage itself is regulated by the states for most waters and federally for the Great Lakes
-([46 CFR part 401](https://www.ecfr.gov/current/title-46/chapter-II/subchapter-B/part-401)); the pilot associations listed by the
+([46 CFR part 401](https://www.ecfr.gov/current/title-46/chapter-II/subchapter-B/part-401)). The pilot associations listed by the
 [American Pilots' Association](https://www.americanpilots.org/) are the operational authority for where their pilots
-actually board, and they can change a boarding place without this layer changing.
+board, and they can change a boarding place without this layer changing.
 
 ## Accuracy and fitness
 
@@ -113,10 +113,10 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | Area of the boarding area (default) | Stepped amber by area in square kilometres: under 0.5, 0.5-2, 2-8, 8-30, 30-100 and over 100. Size is the clearest signal in a layer with only two source attributes, and it separates a tight boarding circle from an offshore boarding ground. |
-| How the description defines it | Dark amber where the source text gives a distance and a true bearing from a named feature, mid amber where it gives a distance only, pale amber where it only says 'north of' or 'in the vicinity of'. A map of how exactly the boarding place is specified. |
+| How the description defines it | Dark amber where the source text gives a distance and a true bearing from a named feature, mid amber where it gives a distance only, and pale amber where it only says 'north of' or 'in the vicinity of'. |
 | Offset distance in the description | Stepped amber by the distance in nautical miles the description puts between the boarding place and its reference feature: under 1, 1-2, 2-4, 4-8 and over 8 nm. Areas whose description gives no distance are grey. |
 | Description quotes a position | Darker amber where the description quotes a latitude and longitude in degrees and minutes, pale where it names a feature without coordinates. The darker polygons are the ones a reader can check against the source text. |
-| Single colour | Every polygon in one amber tone: a plain overlay to put under a track. No legend, by design. |
+| Single colour | Every polygon in one amber tone, as a plain overlay to put under a track. This style has no legend. |
 
 ## Source and license
 

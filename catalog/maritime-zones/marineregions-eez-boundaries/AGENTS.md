@@ -35,30 +35,32 @@ To run them now, clone the repository and run
 | `line_id` | VLIZ's identifier of the line. Unique, never null. Not an MRGID: it does not resolve in the gazetteer. |
 | `mrgid_eez1`, `mrgid_eez2` | MRGIDs of the EEZ polygons either side of the line; join to `marineregions-eez.mrgid`. `mrgid_eez2` is null on the one-sided lines. |
 | `mrgid_ter1`, `mrgid_sov1`, `mrgid_ter2`, `mrgid_sov2` | Gazetteer ids of the territories and sovereigns, resolvable at `https://marineregions.org/mrgid/<mrgid>`. |
-| `iso3`, `sovereign_iso3`, `iso3_2`, `sovereign_iso3_2` | **Derived here**, looked up from the EEZ layer by MRGID, because this layer publishes no ISO codes. Filled on 2,254 / 2,327 / 824 / 850 of 2,349 rows. |
+| `iso3`, `sovereign_iso3`, `iso3_2`, `sovereign_iso3_2` | Derived here, looked up from the EEZ layer by MRGID, because this layer publishes no ISO codes. Filled on 2,254 / 2,327 / 824 / 850 of 2,349 rows. |
 | `mrgid_jreg` | MRGID of the joint-regime area, on 22 rows. |
 
 ## Quirks a query will hit
 
-- **`doc_date` = 1899-12-31 is a placeholder** on 2 rows, not a date. Use
+- `doc_date` = 1899-12-31 is a placeholder on 2 rows, not a date. Use
   `doc_year`, which is null there, or filter `doc_date > DATE '1900-01-01'`.
-- **A line can be VLIZ's construction rather than a state's claim.** `origin` in
+- A line can be VLIZ's construction rather than a state's claim. `origin` in
   (`Median`, `Buffer`) and `line_type` = `Connection line` are drawn by VLIZ to close the
-  polygons. Check `origin` before describing a line as a boundary someone agreed to.
-- **One-sided lines:** 1,463 rows have no `territory2` and
+  polygons. `origin` should be checked before describing a line as a boundary someone
+  agreed to.
+- One-sided lines: 1,463 rows have no `territory2` and
   1,468 no `eez2`, because a baseline or an outer limit has one party.
-- **`is_unsettled` is derived** from the four `Unsettled*` `line_type` values. It is
+- `is_unsettled` is derived from the four `Unsettled*` `line_type` values. It is
   VLIZ's editorial judgement, not a legal finding.
-- **Distance queries need care.** `ST_Distance` on CRS84 returns degrees.
-  `ST_Distance_Spheroid` in DuckDB takes two **points**, not a point and a line, and
-  returns NaN on some of these lines. Rank with `ST_Distance`, then convert the winner
-  with `ST_ClosestPoint` and `ST_Distance_Sphere`, as the recipe below does.
-- **Use the subdivided companion for nearest-line work**: the full file holds
+- Distance queries need care. `ST_Distance` on CRS84 returns degrees.
+  `ST_Distance_Spheroid` in DuckDB takes two points, not a point and a line, and
+  returns NaN on some of these lines. Ranking is done with `ST_Distance`, then the
+  winner is converted with `ST_ClosestPoint` and `ST_Distance_Sphere`, as the recipe
+  below does.
+- The subdivided companion is the one for nearest-line work: the full file holds
   880,969 vertices and up to 50,662 in one row, so a 200 NM limit
   is read whole on every probe. `marineregions-eez-boundaries-subdivided.parquet` holds 13,363 pieces of at
-  most 256 vertices and repeats a line's keys per piece —
-  `DISTINCT` or take the minimum per `line_id`.
-- **No style here produces a legend** (line geometry). See the style descriptions.
+  most 256 vertices and repeats a line's keys per piece,
+  so `DISTINCT` or the minimum per `line_id` is needed.
+- No style here produces a legend (line geometry). See the style descriptions.
 
 ## Recipes (every one run against this build)
 
@@ -67,7 +69,7 @@ it? This is the collection's main use.
 
 The nearest piece is found with `ST_Distance` in degrees, then the answer is converted to
 metres through `ST_ClosestPoint` and `ST_Distance_Sphere`. Two DuckDB details force that
-shape: `ST_Distance_Spheroid` takes two **points**, not a point and a line, and it returns
+shape: `ST_Distance_Spheroid` takes two points, not a point and a line, and it returns
 NaN on some of these geometries, while `ST_Distance_Sphere` is defined for all of them
 (at the cost of a spherical rather than ellipsoidal earth, about 0.2% on a short
 distance). The `&&` bounding-box filter plus the subdivided companion is what makes it

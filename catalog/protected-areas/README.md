@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-Where fishing, anchoring or transit is restricted for conservation: marine protected areas, Ramsar wetlands, UNESCO marine World Heritage sites and the regional inventories. The best-known global set, the [World Database on Protected Areas](https://www.protectedplanet.net/), forbids redistribution, so it is here as a `link-only` collection: the metadata and a link to the producer's own download, and a pointer to the open alternatives in this group. Read each collection's license line before you use it; this is the group where the terms vary most.
+Areas where fishing, anchoring or transit is restricted for conservation: marine protected areas, Ramsar wetlands, UNESCO marine World Heritage sites and regional inventories such as the [NOAA MPA Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) for US waters and [Natura 2000](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/ac911c34-1692-4642-a031-87bcb5822158) for European seas. The largest global set, the [World Database on Protected Areas](https://www.protectedplanet.net/), forbids redistribution and is carried as a `link-only` collection: metadata, a link to the producer's own download, and pointers to the open alternatives in this group. License terms vary more here than in any other group; each collection's license line states its terms.
 
 ## Collections
 
@@ -20,8 +20,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -44,12 +44,12 @@ producer's own download page, and a link to the open alternative in this catalog
 ## The other groups
 
 - [Maritime zones](../maritime-zones/README.md), 10 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
-- [Offshore infrastructure](../infrastructure/README.md), 10 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Offshore infrastructure](../infrastructure/README.md), 11 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

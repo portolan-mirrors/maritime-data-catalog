@@ -8,7 +8,7 @@
   ],
   "id": "maritime-zones/marineregions-eez-boundaries",
   "title": "Maritime Boundaries (EEZ boundary lines), Marine Regions v12",
-  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe 2,349 maritime boundary lines of the world: the polyline half of version 12 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). Where the [EEZ collection](../marineregions-eez/README.md) gives the areas, this gives the edges, and it says **what kind of edge each one is**: straight baselines, 200 NM outer limits, treaty lines, court rulings, joint-regime lines, median lines VLIZ calculated where no treaty exists, and 80 lines VLIZ marks unsettled because the boundary is contested. VLIZ documents all 15 values of `LINE_TYPE` on its [line types page](https://marineregions.org/eezlinetype.php), and this collection carries that table verbatim in `line_type_desc`.\n\nTwo things make it worth joining to a vessel position. **Distance to a boundary**: how close is this ship to the edge of the zone it is in, which is a different and often more useful question than which zone it is in. **Which edges are disputed**: filter `is_unsettled` and you have the world's contested maritime boundaries as geometry, 80 rows covering 18,013 km of line in the twelve longest alone.\n\nCaveats worth knowing before use. The geometry is lines, so no map style here produces a legend in the data browser. `DOC_DATE` carries a 1899-12-31 placeholder on 2 rows, so `doc_year` is derived with those nulled. `ORIGIN` separates lines VLIZ holds from lines VLIZ computed, which is the closest thing to a precision flag in the data. And the layer publishes no ISO codes, so `iso3` and `sovereign_iso3` are looked up here from the EEZ layer by MRGID. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
+  "description": "**Metadata only, for now: the GeoParquet, the subdivided companion and the PMTiles are built but not published.** Marine Regions is CC BY 4.0, which permits redistribution, but VLIZ asks users not to make its products downloadable elsewhere, and this catalog has not yet asked VLIZ whether it may publish a subdivided, re-keyed derivative. Until there is an answer from info@marineregions.org, download the data from [Marine Regions](https://www.marineregions.org/downloads.php).\n\nThe 2,349 maritime boundary lines of the world: the polyline half of version 12 of the [Marine Regions](https://www.marineregions.org/downloads.php) Maritime Boundaries Geodatabase, published by the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). Where the [EEZ collection](../marineregions-eez/README.md) gives the areas, this gives the edges, with the kind of edge each one is: straight baselines, 200 NM outer limits, treaty lines, court rulings, joint-regime lines, median lines VLIZ calculated where no treaty exists, and 80 lines VLIZ marks unsettled because the boundary is contested. VLIZ documents all 15 values of `LINE_TYPE` on its [line types page](https://marineregions.org/eezlinetype.php), and this collection carries that table verbatim in `line_type_desc`.\n\nJoining this collection to a vessel position answers two different questions. Distance to a boundary gives how close a ship is to the edge of the zone it is in, which is often more useful than which zone it is in. Filtering `is_unsettled` gives the world's contested maritime boundaries as geometry: 80 rows, covering 18,013 km of line in the twelve longest alone.\n\nCaveats worth knowing before use. The geometry is lines, so no map style here produces a legend in the data browser. `DOC_DATE` carries a 1899-12-31 placeholder on 2 rows, so `doc_year` is derived with those nulled. `ORIGIN` separates lines VLIZ holds from lines VLIZ computed, which is the closest thing to a precision flag in the data. And the layer publishes no ISO codes, so `iso3` and `sovereign_iso3` are looked up here from the EEZ layer by MRGID. Join keys, caveats and tested DuckDB recipes are in the [agent guide](AGENTS.md). “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”",
   "license": "CC-BY-4.0",
   "keywords": [
     "maritime zones",
@@ -68,13 +68,13 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:09:49Z",
+  "updated": "2026-12-04T22:37:14Z",
   "assets": {
     "style-line-type": {
       "href": "./styles/line-type.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Type of line (LINE_TYPE)",
-      "description": "VLIZ's own 15-value `LINE_TYPE`, grouped by colour family: indigo for the three kinds of baseline, teal for the 12 and 200 NM outer limits, green for treaty and court-ruling boundaries, amber for joint regimes and unilateral claims, violet for median lines VLIZ calculated, red for the four unsettled types, grey for connection lines. The red lines are the contested ones and the point of the style. This collection is lines, and the data browser derives a legend only from a `match` or `step` colour on a fill or circle layer, so **no legend appears for this style**; the colours are documented here instead.",
+      "description": "VLIZ's own 15-value `LINE_TYPE`, grouped by colour family: indigo for the three kinds of baseline, teal for the 12 and 200 NM outer limits, green for treaty and court-ruling boundaries, amber for joint regimes and unilateral claims, violet for median lines VLIZ calculated, red for the four unsettled types, grey for connection lines. The red lines mark the contested boundaries. This collection is lines, and the data browser derives a legend only from a `match` or `step` colour on a fill or circle layer, so no legend appears for this style; the colours are documented here instead.",
       "roles": [
         "style",
         "default"
@@ -298,7 +298,7 @@
     {
       "name": "line_class",
       "type": "string",
-      "description": "Derived by this catalog, **not** VLIZ's: the 15 `line_type` values grouped into six — `baseline` 1,221, `connection` 353, `agreed boundary` 333, `calculated boundary` 215, `outer limit` 147, `unsettled` 80. Baselines are where a state measures from, outer limits are the 12 and 200 NM lines, agreed boundaries come from a treaty, a court or a joint-regime agreement, calculated boundaries are VLIZ's median lines, unsettled covers the four `Unsettled*` types, and connection lines bridge gaps. Use it to filter; cite `line_type` when you report."
+      "description": "Derived by this catalog, not VLIZ's: the 15 `line_type` values grouped into six (`baseline` 1,221, `connection` 353, `agreed boundary` 333, `calculated boundary` 215, `outer limit` 147, `unsettled` 80). Baselines are where a state measures from, outer limits are the 12 and 200 NM lines, agreed boundaries come from a treaty, a court or a joint-regime agreement, calculated boundaries are VLIZ's median lines, unsettled covers the four `Unsettled*` types, and connection lines bridge gaps. This column is for filtering; `line_type` is the one to cite when reporting."
     },
     {
       "name": "is_unsettled",
@@ -338,7 +338,7 @@
     {
       "name": "territory2",
       "type": "string",
-      "description": "Source column `TERRITORY2`: the territory on the other side of the line. Null on 1,463 rows, which are the baselines and outer limits — a line with only one side."
+      "description": "Source column `TERRITORY2`: the territory on the other side of the line. Null on 1,463 rows, which are the baselines and outer limits, lines with only one side."
     },
     {
       "name": "sovereign2",
@@ -393,7 +393,7 @@
     {
       "name": "doc_date",
       "type": "date",
-      "description": "Source column `DOC_DATE`: the date of the document the line comes from, a treaty, a baseline declaration or a court judgment. Range in this file 1899-12-31 to 2023-10-09. **2 rows carry 1899-12-31**, which is a placeholder for “no date”, not a real date; filter it out before computing anything from this column."
+      "description": "Source column `DOC_DATE`: the date of the document the line comes from, a treaty, a baseline declaration or a court judgment. Range in this file 1899-12-31 to 2023-10-09. 2 rows carry 1899-12-31, which is a placeholder for “no date”, not a real date; it should be filtered out before computing anything from this column."
     },
     {
       "name": "doc_year",
@@ -403,7 +403,7 @@
     {
       "name": "source1",
       "type": "string",
-      "description": "Source column `SOURCE1`: the document or dataset the line came from, in VLIZ's own words — usually a treaty title or a baseline declaration, for example “Treaty between the Government of Australia and the Government of the Republic of Indonesia establishing an exclusive economic zone boundary and certain seabed boundaries, 14 March 1997”. Never null here."
+      "description": "Source column `SOURCE1`: the document or dataset the line came from, in VLIZ's own words, usually a treaty title or a baseline declaration, for example “Treaty between the Government of Australia and the Government of the Republic of Indonesia establishing an exclusive economic zone boundary and certain seabed boundaries, 14 March 1997”. Never null here."
     },
     {
       "name": "url1",
@@ -438,12 +438,12 @@
     {
       "name": "joint_reg",
       "type": "string",
-      "description": "Source column `JOINT_REG`: the name of that joint regime. Filled on 22 rows, 20 distinct names — areas two or more states agreed to administer together rather than divide."
+      "description": "Source column `JOINT_REG`: the name of that joint regime. Filled on 22 rows, 20 distinct names, for areas two or more states agreed to administer together rather than divide."
     },
     {
       "name": "length_km",
       "type": "double",
-      "description": "Source column `LENGTH_KM`, the length VLIZ publishes, in kilometres: 0.0 to 15,673.5, median 34.7, 655,983 in total. Not described in VLIZ's attribute table, and the projection VLIZ measured on is not stated. The figure is not independently verified: DuckDB's `ST_Length_Spheroid` returns NaN on 0 of the 2,338 rows with a non-zero length, and differs from VLIZ by a median 51.3% on the rest, which is a tool limitation rather than a measurement, so measure your own length if it matters. Rows with `length_km` = 0 exist: they are very short connection segments."
+      "description": "Source column `LENGTH_KM`, the length VLIZ publishes, in kilometres: 0.0 to 15,673.5, median 34.7, 655,983 in total. Not described in VLIZ's attribute table, and the projection VLIZ measured on is not stated. The figure is not independently verified: DuckDB's `ST_Length_Spheroid` returns NaN on 0 of the 2,338 rows with a non-zero length, and differs from VLIZ by a median 51.3% on the rest, which is a tool limitation rather than a measurement; an independent length measurement can be taken where this matters. Rows with `length_km` = 0 exist: they are very short connection segments."
     },
     {
       "name": "vertex_count",

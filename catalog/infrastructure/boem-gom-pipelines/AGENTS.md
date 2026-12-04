@@ -1,10 +1,10 @@
 # Agent guide: BSEE Gulf of Mexico pipelines
 
-Lines, one per BSEE pipeline segment (15,592 rows, 15,592 with
-geometry, all tiled), plus a derived endpoints file of 31,184 points.
-GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type plus a `bbox` covering
-column for 1.x readers), Hilbert-sorted, zstd, geometry in OGC:CRS84. US
-Government work, no proprietary rights; **not for navigation**.
+Lines, one per [BSEE](https://www.data.boem.gov/Main/Mapping.aspx) pipeline segment (15,592 rows,
+15,592 with geometry, all tiled), plus a derived endpoints file of
+31,184 points. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type
+plus a `bbox` covering column for 1.x readers), Hilbert-sorted, zstd, geometry
+in OGC:CRS84. US Government work, no proprietary rights; not for navigation.
 
 Lines: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines.parquet`
 Endpoints: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines-endpoints.parquet`
@@ -18,38 +18,39 @@ Tiles: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastr
 | `segment_num` | BSEE's segment number. Unique in the line file (0 duplicates); the join key to BSEE's own pipeline permit and ROW tables. |
 | `row_number` | Right-of-way number, null for lease-term segments (10,390 rows). |
 | `endpoint_id` | In the endpoints file: `segment_num`-`start` or `segment_num`-`end`. Unique. |
-| `operator_name` | A label, **not** a key: truncated at 30 characters, with spelling variants. |
+| `operator_name` | A label, not a key: truncated at 30 characters, with spelling variants. |
 
 ## CRS and what it cost
 
 BSEE publishes NAD27 (EPSG:4267, Clarke 1866); this file is CRS84, reprojected
 with `ogr2ogr -t_srs EPSG:4326` under PROJ 9.6.2. Segment centroids moved
 1 to 30 m (median 10 m). That
-is larger than the corridor you would buffer for a "pipeline nearby" test, so do
-not mix this file with an unprojected NAD27 one.
+is larger than the corridor typically buffered for a "pipeline nearby" test, so
+this file should not be mixed with an unprojected NAD27 one.
 
 ## Quirks a query will hit
 
-- **12,654 of 15,592 segments are not active.** Filter
+- 12,654 of 15,592 segments are not active. Filter
   `status_code = 'ACT'` for what is in service. An `ABN` (abandoned) line is
   usually still on the seabed; a `REM` (removed) one is not.
-- **Not every row is a pipeline.** BSEE's product codes include umbilicals,
+- Not every row is a pipeline. BSEE's product codes include umbilicals,
   power and communications cables, protective casings and tow routes. Use
-  `prod_group`, or `prod_code` when you need BSEE's own distinctions.
-- **`seg_length_ft` is not the length of the drawn line.** It measures the
+  `prod_group`, or `prod_code` for BSEE's own distinctions.
+- `seg_length_ft` is not the length of the drawn line. It measures the
   federal portion only, stopping at the seaward edge of the state territorial
   sea; `length_km` is the geodesic length of the geometry. The totals differ by
   3,114 km across the file.
-- **`diameter_in` is derived.** BSEE's size codes are text, and a code with two
+- `diameter_in` is derived. BSEE's size codes are text, and a code with two
   numbers is a taper; `diameter_in` takes the larger end.
 - The source's `Shape_Length` column (Esri's own length in degrees) is dropped:
   it is an artifact of the geodatabase, not a measurement.
 - Every geometry is a single-part MultiLineString, so expect `MULTILINESTRING`
   from `ST_GeometryType`, not `LINESTRING`.
-- **The collection's temporal extent is BSEE's currentness window**
+- The collection's temporal extent is BSEE's currentness window
   (2026-03-02 to 2026-04-01), not the age of the pipelines. BSEE
   publishes no install or abandonment date per segment, so there is nothing
-  better to put there; do not read it as "these lines were built in 2026".
+  better to put there; this should not be read as "these lines were built in
+  2026".
 
 ## The product grouping
 

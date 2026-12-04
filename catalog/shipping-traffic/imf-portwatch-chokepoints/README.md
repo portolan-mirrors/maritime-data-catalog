@@ -6,11 +6,11 @@
 
 ## What this is
 
-A pointer, not a mirror. [IMF PortWatch](https://portwatch.imf.org/), built
-with the UN Global Platform, tracks vessel traffic through the world's
-major shipping chokepoints (canals, straits and narrow passages such as the
-Panama Canal, Suez Canal, Strait of Hormuz and Strait of Malacca). Its
-public
+This collection points to chokepoint data without mirroring it.
+[IMF PortWatch](https://portwatch.imf.org/), built with the UN Global
+Platform, tracks vessel traffic through the world's major shipping
+chokepoints (canals, straits and narrow passages such as the Panama Canal,
+Suez Canal, Strait of Hormuz and Strait of Malacca). Its public
 [FeatureServer](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0)
 held exactly 28 chokepoint points when queried with `returnCountOnly` on
 2026-12-03, sharing the ports item's schema (vessel counts by ship type,
@@ -29,7 +29,7 @@ carries no geometry, no row count and no `table:columns` for the same
 reason given for
 [ports/imf-portwatch-ports](../../ports/imf-portwatch-ports/README.md).
 
-## What you get here
+## Contents
 
 Metadata and links only: this record and a link to the producer's public
 FeatureServer, which anyone can query directly under the IMF's terms. No

@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/noaa-wrecks-obstructions",
   "title": "Charted wrecks and obstructions in US waters (NOAA ENC Direct)",
-  "description": "72,445 charted wreck and obstruction points in United States waters, read from NOAA Office of Coast Survey's [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/) service: 17,871 wrecks and 54,574 obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, and the coded ones (category of wreck, water level effect, quality and technique of sounding, vertical datum) are decoded into companion `*_desc` columns from [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf). The point is the hazard flag for a vessel position: a track that slows, stops or diverts beside a charted wreck usually has a reason. **Not for navigation** — use the official ENC. A usage band is a scale range, not an area, so one physical wreck charted at several scales appears once per band: [see the agent guide](AGENTS.md) for the dedupe recipe. [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/70439) · [license and disclaimer](https://nauticalcharts.noaa.gov/data/data-licensing.html).",
+  "description": "72,445 charted wreck and obstruction points in United States waters, read from [NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s [ENC Direct to GIS](https://nauticalcharts.noaa.gov/learn/encdirect/) service: 17,871 wrecks and 54,574 obstructions, taken from all six S-57 usage bands (overview to berthing) of the NOAA Electronic Navigational Chart suite. Every S-57 attribute the service exposes is kept, and the coded ones (category of wreck, water level effect, quality and technique of sounding, vertical datum) are decoded into companion `*_desc` columns from [IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf). A vessel track that slows, stops or diverts near a charted wreck is often doing so because of it, which is why this collection exists as a hazard flag. Not for navigation; use the official ENC. A usage band is a scale range, not an area, so one physical wreck charted at several scales appears once per band: [see the agent guide](AGENTS.md) for the dedupe recipe. [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/70439) · [license and disclaimer](https://nauticalcharts.noaa.gov/data/data-licensing.html).",
   "license": "CC0-1.0",
   "keywords": [
     "wrecks",
@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:44:28Z",
+  "updated": "2026-12-04T22:43:11Z",
   "assets": {
     "data": {
       "href": "./noaa-wrecks-obstructions.parquet",
@@ -107,7 +107,7 @@
       "href": "./styles/water-level.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Water level effect",
-      "description": "Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, always-dry ones palest. The practical hazard reading — an awash wreck threatens any hull.",
+      "description": "Colour by the S-57 WATLEV attribute, decoded: submerged features darkest, always-dry ones palest. This is the practical hazard reading: an awash wreck threatens any hull.",
       "roles": [
         "style"
       ],

@@ -4,7 +4,7 @@
     python3 tools/collections/build_marineregions-eez-boundaries.py [--refresh]
 
 Reads the VLIZ Marine Regions WFS layer `MarineRegions:eez_boundaries` (Maritime
-Boundaries, version 12, 2023 — the polyline half of the EEZ download) into
+Boundaries, version 12, 2023: the polyline half of the EEZ download) into
 sources/marine-regions/eez_boundaries.json and writes the GeoParquet, its subdivided
 companion and PMTiles into staging/publish/, plus the collection metadata, README, agent
 guide and styles into catalog/.
@@ -48,8 +48,8 @@ RELATED = ["marineregions-eez", "marineregions-territorial-sea-12nm",
 # Said in full on the default style, and in one clause on the rest: a reader meets the
 # full explanation once, and an agent reading any single asset still learns the fact.
 NO_LEGEND = ("This collection is lines, and the data browser derives a legend only from a "
-             "`match` or `step` colour on a fill or circle layer, so **no legend appears for "
-             "this style**; the colours are documented here instead.")
+             "`match` or `step` colour on a fill or circle layer, so no legend appears for "
+             "this style; the colours are documented here instead.")
 NO_LEGEND_SHORT = "A line layer, so no legend appears; the colours are documented here."
 
 # Every branch below was verified against the built file first:
@@ -81,8 +81,8 @@ STYLES = [
                     "three kinds of baseline, teal for the 12 and 200 NM outer limits, green for "
                     "treaty and court-ruling boundaries, amber for joint regimes and unilateral "
                     "claims, violet for median lines VLIZ calculated, red for the four unsettled "
-                    "types, grey for connection lines. The red lines are the contested ones and "
-                    "the point of the style. " + NO_LEGEND},
+                    "types, grey for connection lines. The red lines mark the contested "
+                    "boundaries. " + NO_LEGEND},
     {"file": "line-class.json", "default": False, "title": "What kind of line it is (grouped)",
      "description": "The same 15 types collapsed into six classes this catalog derives: baseline, "
                     "outer limit, agreed boundary, calculated boundary, unsettled, connection. "
@@ -133,13 +133,13 @@ def columns(f) -> list[dict]:
              "are not defined by a treaty or agreement between coastal states…”. Never null, "
              "because every value in `line_type` is in VLIZ's table."),
             ("line_class", "string",
-             "Derived by this catalog, **not** VLIZ's: the 15 `line_type` values grouped into "
-             f"six — {', '.join(f'`{k}` {v:,}' for k, v in f['line_classes'])}. Baselines are "
+             "Derived by this catalog, not VLIZ's: the 15 `line_type` values grouped into "
+             f"six ({', '.join(f'`{k}` {v:,}' for k, v in f['line_classes'])}). Baselines are "
              "where a state measures from, outer limits are the 12 and 200 NM lines, agreed "
              "boundaries come from a treaty, a court or a joint-regime agreement, calculated "
              "boundaries are VLIZ's median lines, unsettled covers the four `Unsettled*` types, "
-             "and connection lines bridge gaps. Use it to filter; cite `line_type` when you "
-             "report."),
+             "and connection lines bridge gaps. This column is for filtering; `line_type` is the "
+             "one to cite when reporting."),
             ("is_unsettled", "boolean",
              "Derived by this catalog: true for the four `Unsettled*` line types, which VLIZ uses "
              "where a boundary “is being contested by its neighbour/contradictory to claims made "
@@ -167,7 +167,7 @@ def columns(f) -> list[dict]:
              f"`MRGID_SOV1`. Filled on {f['sov_iso3_n']:,} of {f['rows']:,} rows."),
             ("territory2", "string",
              "Source column `TERRITORY2`: the territory on the other side of the line. Null on "
-             f"{f['territory2_null']:,} rows, which are the baselines and outer limits — a line "
+             f"{f['territory2_null']:,} rows, which are the baselines and outer limits, lines "
              "with only one side."),
             ("sovereign2", "string", "Source column `SOVEREIGN2`: the state on the other side."),
             ("mrgid_ter2", "int32", "Source column `MRGID_TER2`, the gazetteer id of `territory2`."),
@@ -198,16 +198,16 @@ def columns(f) -> list[dict]:
             ("doc_date", "date",
              "Source column `DOC_DATE`: the date of the document the line comes from, a treaty, a "
              f"baseline declaration or a court judgment. Range in this file {f['date_min']} to "
-             f"{f['date_max']}. **{mr.rows_carry(f['sentinel'])} 1899-12-31**, which is a "
-             "placeholder for “no date”, not a real date; filter it out before computing "
-             "anything from this column."),
+             f"{f['date_max']}. {mr.rows_carry(f['sentinel'])} 1899-12-31, which is a "
+             "placeholder for “no date”, not a real date; it should be filtered out before "
+             "computing anything from this column."),
             ("doc_year", "int32",
              "Derived by this catalog: the year of `doc_date`, null where `doc_date` is the "
              "1899-12-31 placeholder, so a time filter or a style can use it without special "
              f"cases. Range {f['year_min']}–{f['year_max']}."),
             ("source1", "string",
              "Source column `SOURCE1`: the document or dataset the line came from, in VLIZ's own "
-             "words — usually a treaty title or a baseline declaration, for example "
+             "words, usually a treaty title or a baseline declaration, for example "
              f"“{f['source1_example']}”. Never null here."),
             ("url1", "string", "Source column `URL1`: a link to that document, where VLIZ has one."),
             ("source2", "string",
@@ -222,15 +222,16 @@ def columns(f) -> list[dict]:
              f"where it delimits one. Filled on {f['jreg_n']:,} rows."),
             ("joint_reg", "string",
              f"Source column `JOINT_REG`: the name of that joint regime. Filled on "
-             f"{f['joint_reg_n']:,} rows, {f['joint_reg_distinct']:,} distinct names — areas two "
-             "or more states agreed to administer together rather than divide."),
+             f"{f['joint_reg_n']:,} rows, {f['joint_reg_distinct']:,} distinct names, for areas "
+             "two or more states agreed to administer together rather than divide."),
             ("length_km", "double",
              "Source column `LENGTH_KM`, the length VLIZ publishes, in kilometres: "
              f"{f['len_min']:,} to {f['len_max']:,.1f}, median {f['len_median']:,.1f}, "
              f"{f['len_sum']:,.0f} in total. Not described in VLIZ's attribute table, and the "
              "projection VLIZ measured on is not stated. The figure is "
-             f"{f['len_agreement']}, so measure your own length if it matters. Rows with "
-             "`length_km` = 0 exist: they are very short connection segments."),
+             f"{f['len_agreement']}; an independent length measurement can be taken where this "
+             "matters. Rows with `length_km` = 0 exist: they are very short connection "
+             "segments."),
             ("vertex_count", "int32",
              "Derived by this catalog: `ST_NPoints` of the repaired geometry. "
              f"{f['vertex_sum']:,} vertices in all, up to {f['vertex_max']:,} in one row."),
@@ -445,18 +446,17 @@ def description(f) -> str:
         f"of the [Marine Regions]({mr.DOWNLOADS}) Maritime Boundaries Geodatabase, published by "
         "the [Flanders Marine Institute (VLIZ)](https://www.marineregions.org/). Where the "
         "[EEZ collection](../marineregions-eez/README.md) gives the areas, this gives the edges, "
-        f"and it says **what kind of edge each one is**: {f['line_types'][0][0].lower()}s, 200 NM "
+        f"with the kind of edge each one is: {f['line_types'][0][0].lower()}s, 200 NM "
         "outer limits, treaty lines, court rulings, joint-regime lines, median lines VLIZ "
         f"calculated where no treaty exists, and {f['unsettled']:,} lines VLIZ marks unsettled "
         f"because the boundary is contested. VLIZ documents all {len(f['line_types'])} values of "
         f"`LINE_TYPE` on its [line types page]({mr.DICT_LINE}), and this collection carries that "
         "table verbatim in `line_type_desc`.\n\n"
-        "Two things make it worth joining to a vessel position. **Distance to a boundary**: how "
-        "close is this ship to the edge of the zone it is in, which is a different and often more "
-        "useful question than which zone it is in. **Which edges are disputed**: filter "
-        f"`is_unsettled` and you have the world's contested maritime boundaries as geometry, "
-        f"{f['unsettled']:,} rows covering {sum(r[4] for r in f['unsettled_rows']):,.0f} km of "
-        "line in the twelve longest alone.\n\n"
+        "Joining this collection to a vessel position answers two different questions. Distance "
+        "to a boundary gives how close a ship is to the edge of the zone it is in, which is often "
+        "more useful than which zone it is in. Filtering `is_unsettled` gives the world's "
+        f"contested maritime boundaries as geometry: {f['unsettled']:,} rows, covering "
+        f"{sum(r[4] for r in f['unsettled_rows']):,.0f} km of line in the twelve longest alone.\n\n"
         "Caveats worth knowing before use. The geometry is lines, so no map style here produces a "
         f"legend in the data browser. `DOC_DATE` carries a 1899-12-31 placeholder on "
         f"{f['sentinel']:,} rows, so `doc_year` is derived with those nulled. `ORIGIN` separates "
@@ -513,10 +513,9 @@ Grouped into the six classes this catalog derives, for filtering:
 
 ### The unsettled lines
 
-{f['unsettled']:,} rows are one of the four `Unsettled*` types. This is the most useful
-thing in the collection that no other open global dataset carries: a geometry of the
-world's contested maritime boundaries, with VLIZ's reason for calling each one contested.
-The longest:
+{f['unsettled']:,} rows are one of the four `Unsettled*` types: a geometry of the world's
+contested maritime boundaries, with VLIZ's reason for calling each one contested. The
+longest:
 
 | `line_name` | `line_type` | `territory1` | `territory2` | km |
 |---|---|---|---|---:|
@@ -529,8 +528,8 @@ about its own sources, not as a legal finding.
 
 ### Joint regimes
 
-{f['joint_reg_n']:,} rows delimit a joint regime — an area two or more states agreed to
-administer together instead of dividing — across {f['joint_reg_distinct']:,} named
+{f['joint_reg_n']:,} rows delimit a joint regime (an area two or more states agreed to
+administer together instead of dividing), across {f['joint_reg_distinct']:,} named
 regimes:
 
 | `joint_reg` | Lines | km |
@@ -545,11 +544,11 @@ The [methodology page]({mr.METHODOLOGY}) is what makes `origin` readable. `Media
 are VLIZ's: "the boundary between nations was calculated by Marine Regions and defined as
 the Median Line … achieved by drawing Thiessen polygons rooted on points along both the
 straight and normal baselines". `Buffer` lines are the 12, 24 and 200 NM limits generated
-from a baseline. `Connection line` rows — a `line_type`, not an origin — exist because
+from a baseline. `Connection line` rows (a `line_type`, not an origin) exist because
 "there is an unavoidable mismatch between the median lines calculated by Marine Regions
 and those published by or retrieved from points from third parties", and polygons cannot
 be closed without them. So a line here can be a treaty, or it can be a line VLIZ drew to
-make the polygons close. `origin` and `line_type` together tell you which.
+make the polygons close. `origin` and `line_type` together show which.
 
 Every row carries `source1` and, on {f['rows'] - f['url1_null']:,} rows, a `url1` to the
 document.
@@ -566,25 +565,25 @@ By document date, with the {f['sentinel']:,} placeholder rows excluded:
 
 ## Quirks
 
-- **Lines, so no legend.** The data browser derives a legend only from a `match` or
+- Lines, so no legend. The data browser derives a legend only from a `match` or
   `step` colour on a fill or circle layer. All five styles here are line styles and none
   produces one; each description says so. A companion point layer of boundary midpoints
   was considered and left out: it would carry a legend but invent geometry that is not
   VLIZ's.
-- **`doc_date` has a 1899-12-31 placeholder** on {f['sentinel']:,} rows. Use `doc_year`,
+- `doc_date` has a 1899-12-31 placeholder on {f['sentinel']:,} rows. Use `doc_year`,
   which is null there.
-- **`length_km` is VLIZ's figure, and this catalog could not check it.** It is
+- `length_km` is VLIZ's figure, and this catalog could not check it. It is
   {f['len_agreement']}. Unlike the area figures in the polygon collections, which were
   verified against an equal-area measurement, this one is taken on trust.
-- **No ISO codes in the source.** `iso3`, `sovereign_iso3`, `iso3_2` and
+- No ISO codes in the source. `iso3`, `sovereign_iso3`, `iso3_2` and
   `sovereign_iso3_2` are derived by looking the MRGIDs up in the EEZ layer, and are
   filled on {f['iso3_n']:,}, {f['sov_iso3_n']:,}, {f['iso3_2_n']:,} and
   {f['sov_iso3_2_n']:,} rows of {f['rows']:,}.
-- **One-sided lines.** {f['territory2_null']:,} rows have no `territory2`: a baseline or
-  an outer limit has only one party.
-- **{f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.**
+- One-sided lines: {f['territory2_null']:,} rows have no `territory2`, because a
+  baseline or an outer limit has only one party.
+- {f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry.
   `ST_MakeValid` repaired each and only the linear parts were kept.
-- **Geometry is split at the antimeridian already** — {f['parts']:,} line parts, of which
+- Geometry is split at the antimeridian already: {f['parts']:,} line parts, of which
   {f['straddling']} straddle it, though {f['wide_rows']:,} rows have parts on both sides.
 - **These are boundaries, not navigational aids.** VLIZ: {mr.TERMS_WORDS}
 
@@ -616,30 +615,32 @@ zstd. CC BY 4.0: attribute VLIZ.
 | `line_id` | VLIZ's identifier of the line. Unique, never null. Not an MRGID: it does not resolve in the gazetteer. |
 | `mrgid_eez1`, `mrgid_eez2` | MRGIDs of the EEZ polygons either side of the line; join to `marineregions-eez.mrgid`. `mrgid_eez2` is null on the one-sided lines. |
 | `mrgid_ter1`, `mrgid_sov1`, `mrgid_ter2`, `mrgid_sov2` | Gazetteer ids of the territories and sovereigns, resolvable at `{mr.GAZETTEER}<mrgid>`. |
-| `iso3`, `sovereign_iso3`, `iso3_2`, `sovereign_iso3_2` | **Derived here**, looked up from the EEZ layer by MRGID, because this layer publishes no ISO codes. Filled on {f['iso3_n']:,} / {f['sov_iso3_n']:,} / {f['iso3_2_n']:,} / {f['sov_iso3_2_n']:,} of {f['rows']:,} rows. |
+| `iso3`, `sovereign_iso3`, `iso3_2`, `sovereign_iso3_2` | Derived here, looked up from the EEZ layer by MRGID, because this layer publishes no ISO codes. Filled on {f['iso3_n']:,} / {f['sov_iso3_n']:,} / {f['iso3_2_n']:,} / {f['sov_iso3_2_n']:,} of {f['rows']:,} rows. |
 | `mrgid_jreg` | MRGID of the joint-regime area, on {f['jreg_n']:,} rows. |
 
 ## Quirks a query will hit
 
-- **`doc_date` = 1899-12-31 is a placeholder** on {f['sentinel']:,} rows, not a date. Use
+- `doc_date` = 1899-12-31 is a placeholder on {f['sentinel']:,} rows, not a date. Use
   `doc_year`, which is null there, or filter `doc_date > DATE '1900-01-01'`.
-- **A line can be VLIZ's construction rather than a state's claim.** `origin` in
+- A line can be VLIZ's construction rather than a state's claim. `origin` in
   (`Median`, `Buffer`) and `line_type` = `Connection line` are drawn by VLIZ to close the
-  polygons. Check `origin` before describing a line as a boundary someone agreed to.
-- **One-sided lines:** {f['territory2_null']:,} rows have no `territory2` and
+  polygons. `origin` should be checked before describing a line as a boundary someone
+  agreed to.
+- One-sided lines: {f['territory2_null']:,} rows have no `territory2` and
   {f['eez2_null']:,} no `eez2`, because a baseline or an outer limit has one party.
-- **`is_unsettled` is derived** from the four `Unsettled*` `line_type` values. It is
+- `is_unsettled` is derived from the four `Unsettled*` `line_type` values. It is
   VLIZ's editorial judgement, not a legal finding.
-- **Distance queries need care.** `ST_Distance` on CRS84 returns degrees.
-  `ST_Distance_Spheroid` in DuckDB takes two **points**, not a point and a line, and
-  returns NaN on some of these lines. Rank with `ST_Distance`, then convert the winner
-  with `ST_ClosestPoint` and `ST_Distance_Sphere`, as the recipe below does.
-- **Use the subdivided companion for nearest-line work**: the full file holds
+- Distance queries need care. `ST_Distance` on CRS84 returns degrees.
+  `ST_Distance_Spheroid` in DuckDB takes two points, not a point and a line, and
+  returns NaN on some of these lines. Ranking is done with `ST_Distance`, then the
+  winner is converted with `ST_ClosestPoint` and `ST_Distance_Sphere`, as the recipe
+  below does.
+- The subdivided companion is the one for nearest-line work: the full file holds
   {f['vertex_sum']:,} vertices and up to {f['vertex_max']:,} in one row, so a 200 NM limit
   is read whole on every probe. `{SUBDIV.name}` holds {f['sub']['pieces']:,} pieces of at
-  most {f['sub']['max_vertices_requested']} vertices and repeats a line's keys per piece —
-  `DISTINCT` or take the minimum per `line_id`.
-- **No style here produces a legend** (line geometry). See the style descriptions.
+  most {f['sub']['max_vertices_requested']} vertices and repeats a line's keys per piece,
+  so `DISTINCT` or the minimum per `line_id` is needed.
+- No style here produces a legend (line geometry). See the style descriptions.
 
 ## Recipes (every one run against this build)
 
@@ -648,7 +649,7 @@ it? This is the collection's main use.
 
 The nearest piece is found with `ST_Distance` in degrees, then the answer is converted to
 metres through `ST_ClosestPoint` and `ST_Distance_Sphere`. Two DuckDB details force that
-shape: `ST_Distance_Spheroid` takes two **points**, not a point and a line, and it returns
+shape: `ST_Distance_Spheroid` takes two points, not a point and a line, and it returns
 NaN on some of these geometries, while `ST_Distance_Sphere` is defined for all of them
 (at the cost of a spherical rather than ellipsoidal earth, about 0.2% on a short
 distance). The `&&` bounding-box filter plus the subdivided companion is what makes it

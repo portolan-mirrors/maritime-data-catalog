@@ -1,0 +1,177 @@
+{
+  "version": 8,
+  "name": "Depth bands, hypsometric",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/depth-bands"
+  },
+  "sources": {
+    "depth-bands": {
+      "type": "vector",
+      "url": "pmtiles://../depth-bands.pmtiles",
+      "attribution": "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025)."
+    }
+  },
+  "layers": [
+    {
+      "id": "band",
+      "type": "fill",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "band_code"
+          ],
+          "deep",
+          "#09253a",
+          "1000_4000",
+          "#13426b",
+          "200_1000",
+          "#1c6fa5",
+          "50_200",
+          "#3f8ec4",
+          "20_50",
+          "#7cbbe0",
+          "10_20",
+          "#b3dcf0",
+          "0_10",
+          "#e3f3fb",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "band-outline",
+      "type": "line",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "band_code"
+          ],
+          "deep",
+          "#09253a",
+          "1000_4000",
+          "#13426b",
+          "200_1000",
+          "#1c6fa5",
+          "50_200",
+          "#3f8ec4",
+          "20_50",
+          "#7cbbe0",
+          "10_20",
+          "#b3dcf0",
+          "0_10",
+          "#e3f3fb",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "band-dot",
+      "type": "circle",
+      "source": "depth-bands",
+      "source-layer": "depth-bands",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "band_code"
+          ],
+          "deep",
+          "#09253a",
+          "1000_4000",
+          "#13426b",
+          "200_1000",
+          "#1c6fa5",
+          "50_200",
+          "#3f8ec4",
+          "20_50",
+          "#7cbbe0",
+          "10_20",
+          "#b3dcf0",
+          "0_10",
+          "#e3f3fb",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "band_code"
+          ],
+          "deep",
+          "rgba(255,255,255,0.85)",
+          "1000_4000",
+          "rgba(255,255,255,0.85)",
+          "200_1000",
+          "rgba(255,255,255,0.85)",
+          "50_200",
+          "rgba(20,20,20,0.6)",
+          "20_50",
+          "rgba(20,20,20,0.6)",
+          "10_20",
+          "rgba(20,20,20,0.6)",
+          "0_10",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 License: [US Government work; use constraint "For coastal and ocean planning."; access constraints none](https://www.marinecadastre.gov/about/disclaimer.html).
 
-679 designated anchorage polygons in United States waters, as the US Coast Guard designates them in [33 CFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) and NOAA Office for Coastal Management publishes them on [MarineCadastre.gov](https://marinecadastre.gov/data/). Each row carries the regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the producer's one-word `anchorage_type`, the water body and state, and the date the designation took effect. The join this exists for is "is this vessel sitting in a designated anchorage, and which one": an AIS track that stops for hours inside one of these polygons is anchored legally, and the same stop outside one is worth a second look. Covers US waters only (170 named locations from Maine to Guam); some inland lakes are excluded, and MarineCadastre's maintenance frequency for the layer is 'None Planned', so read the vintage note in the [README](README.md) before using it as current law. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48849) · [33 CFR 110 on eCFR](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
+679 designated anchorage polygons in United States waters, as the [US Coast Guard](https://www.uscg.mil/) designates them in [33 CFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) and NOAA Office for Coastal Management publishes them on [MarineCadastre.gov](https://marinecadastre.gov/data/). Each row carries the regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the producer's one-word `anchorage_type`, the water body and state, and the date the designation took effect. The join this exists for is "is this vessel sitting in a designated anchorage, and which one": an AIS track that stops for hours inside one of these polygons is anchored legally, and the same stop outside one is worth a second look. Covers US waters only (170 named locations from Maine to Guam); some inland lakes are excluded, and MarineCadastre's maintenance frequency for the layer is 'None Planned', so read the vintage note in the [README](README.md) before using it as current law. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [MarineCadastre data registry](https://marinecadastre.gov/data/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48849) · [33 CFR 110 on eCFR](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).
 
 ## What a row is
 
@@ -39,14 +39,14 @@ By the producer's `anchorage_type`:
 | restricted | 13 | 73.0 | 0.475 |
 | small craft | 6 | 0.9 | 0.139 |
 | emergency | 4 | 62.5 | 7.198 |
-| (null) | 4 | 1.2 | 0.177 |
 | quarantine | 4 | 13.5 | 3.73 |
+| (null) | 4 | 1.2 | 0.177 |
 | security zone | 1 | 0.7 | 0.657 |
 | dead ship | 1 | 0.4 | 0.419 |
 | safety zone | 1 | 27.4 | 27.444 |
 
-The producer publishes no definition for these words. What does have a legal definition is the
-subpart of 33 CFR 110 the citation falls in, which this collection derives:
+The producer publishes no definition for these words. The subpart of 33 CFR 110 the citation
+falls in does carry a legal definition, and this collection derives it:
 
 | `cfr_subpart` | Polygons |
 |---|---:|
@@ -55,16 +55,16 @@ subpart of 33 CFR 110 the citation falls in, which this collection derives:
 | (null, not a part 110 citation) | 34 |
 
 Not every polygon in this "anchorage" layer is designated under part 110. The citations break
-down by CFR part as follows — part 166 is shipping safety fairways and fairway anchorages, 165 is
-regulated navigation areas, 150 is deepwater ports:
+down by CFR part as follows: part 166 is shipping safety fairways and fairway anchorages, 165 is
+regulated navigation areas, and 150 is deepwater ports:
 
 | `cfr_part` | Polygons | Sections gone from title 33 |
 |---|---:|---:|
 | 110 | 645 | 0 |
 | 166 | 28 | 0 |
 | (null) | 4 | 0 |
-| 165 | 1 | 0 |
 | 150 | 1 | 0 |
+| 165 | 1 | 0 |
 
 [33 CFR 110.1(a)](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) says of subpart A: "The areas described in subpart A of this part are
 designated as special anchorage areas for the purposes of rule 30 (33 CFR 83.30) and rule 35
@@ -101,19 +101,19 @@ The ten locations with the most polygons, and the largest anchorages:
 | Sabine Pass Inshore | Sabine Pass, LA | fairway | 187.9 |
 | Freeport Harbor | Freeport Harbor, TX | fairway | 154.7 |
 
-## Vintage: the most important caveat
+## Vintage
 
-The shipped GeoPackage was generated from the Code of Federal Regulations of **2022-11-17** and
+The shipped GeoPackage was generated from the Code of Federal Regulations of 2022-11-17 and
 published 2023-10; the zip has not changed since (Last-Modified 2023-10-26, checked 2026-12-03),
-and the [InPort record](https://www.fisheries.noaa.gov/inport/item/48849) gives the maintenance frequency as "None Planned". The CFR has
-had four years to move on, and nothing in the file says whether it did. This builder checks every
-cited section against the live
+and the [InPort record](https://www.fisheries.noaa.gov/inport/item/48849) gives the maintenance frequency as "None Planned". Four years
+have passed since that edition, and nothing in the file itself says whether the regulation changed
+in that time. This builder checks every cited section against the live
 [eCFR structure for title 33](https://www.ecfr.gov/api/versioner/v1/structure/2026-01-01/title-33.json) (the 2026-01-01 edition, which lists
 4,693 sections in title 33, 169 of
 them in part 110) and records the answer in `cfr_section_current`:
 
 - 655 distinct paragraph citations across 162 distinct sections.
-- **Every section cited in the data still exists** in the 2026-01-01 edition of title 33, so `cfr_section_current` is true on all 679 rows. That is the reassuring half of the answer.
+- Every section cited in the data still exists in the 2026-01-01 edition of title 33, so `cfr_section_current` is true on all 679 rows.
 - `cfr_section_current` being true means the section *number* still exists, not that its text or
   its boundary is unchanged, and this check cannot see a boundary that was amended in place. For
   current law, read [eCFR part 110](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110).
@@ -126,7 +126,7 @@ Other gaps: `code_federal_regulations` is null on 4 rows, `anchorage_type` on
 
 MarineCadastre's use constraint for the layer is "For coastal and ocean planning" and its access
 constraint is "None" ([InPort record](https://www.fisheries.noaa.gov/inport/item/48849)). The geometry was built from the CFR text plus
-electronic and raster navigational charts. **Do not navigate with it**: the polygon is a
+electronic and raster navigational charts. Do not navigate with it: the polygon is a
 digitisation of a legal description, and the controlling document is the regulation, not this file.
 Positions are published in NAD83 and converted here to CRS84, a shift of about a metre.
 

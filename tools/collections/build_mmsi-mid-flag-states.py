@@ -291,7 +291,7 @@ def columns(f: dict) -> list[dict]:
             f"string so the leading digit survives. Range in this release: `{f['mid_range'][0]}` to "
             f"`{f['mid_range'][1]}`; {f['mids']:,} distinct values. The MID is the first three digits of a nine-digit "
             f"MMSI, and it denotes the administration with jurisdiction over the station "
-            f"([ITU-R M.585-10]({M585_PAGE}), Annex 1, Section 1). **Not unique in this table**: {shared} carry more "
+            f"([ITU-R M.585-10]({M585_PAGE}), Annex 1, Section 1). Not unique in this table: {shared} carry more "
             "than one allocation, so a join on `mid` can multiply rows. See `administrations_for_mid`.")},
         {"name": "iso3", "type": "string", "description": (
             f"Derived. ISO 3166-1 alpha-3 code of the country or territory the MID is allocated to "
@@ -308,8 +308,8 @@ def columns(f: dict) -> list[dict]:
             "([ports/un-locode](../../ports/un-locode/README.md), column `country`).")},
         {"name": "country_name", "type": "string", "description": (
             f"Derived. The ISO 3166-1 English short name of the entity in `iso3` ([ISO 3166]({ISO_PAGE})), not the "
-            "ITU's wording. Use it for display; use `itu_administration` when you must reproduce what the ITU "
-            "published.")},
+            "ITU's wording. Use it for display; use `itu_administration` to reproduce what the ITU published "
+            "verbatim.")},
         {"name": "sovereign_iso3", "type": "string", "description": (
             "Derived. ISO 3166-1 alpha-3 code of the sovereign state whose administration holds the allocation. Equal "
             f"to `iso3` on the {f['n'] - f['territories']:,} rows that are not a territory, and the parent state's "
@@ -357,14 +357,15 @@ def description(f: dict) -> str:
     return (
         f"A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: "
         f"{f['n']:,} Maritime Identification Digits (MID) allocations covering {f['mids']:,} distinct MIDs and "
-        f"{f['iso3']:,} ISO 3166-1 alpha-3 codes, read from the ITU's own live allocation database "
-        f"([GLAD]({GLAD_URL}), the table embedded by the ITU's [Table of Maritime Identification Digits]({ITU_PAGE}))."
+        f"{f['iso3']:,} ISO 3166-1 alpha-3 codes, read from the [ITU](https://www.itu.int/)'s own live allocation "
+        f"database ([GLAD]({GLAD_URL}), the table embedded by the ITU's [Table of Maritime Identification "
+        f"Digits]({ITU_PAGE}))."
         f" `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a "
         f"country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the "
         f"territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. "
-        f"**It has no geometry, no tiles and no map styles**, which is why it sits in `derived` rather than in a "
-        f"theme group. The flag state is the registry a vessel broadcasts: it is not ownership, not the operator, "
-        f"and it is spoofable. See the [agent guide](AGENTS.md) for the join and its traps."
+        f"The table has no geometry, no tiles and no map styles, which is why it sits in `derived` rather than in "
+        f"a theme group. A vessel's flag state is the registry it broadcasts, not its ownership or operator, and "
+        f"it can be spoofed. See the [agent guide](AGENTS.md) for the join and its traps."
     )
 
 
@@ -387,7 +388,7 @@ One MID allocation: a three-digit code and the administration the ITU has alloca
 
 Examples from the data: {sample}.
 
-The table has **{f['n']:,} rows** for {f['mids']:,} distinct MIDs: a GLAD row listing several MIDs against one
+The table has {f['n']:,} rows for {f['mids']:,} distinct MIDs: a GLAD row listing several MIDs against one
 administration becomes one row per MID here, and
 {'one MID is' if len(f['shared']) == 1 else f"{len(f['shared'])} MIDs are"} listed against more than one
 administration (below).
@@ -408,8 +409,8 @@ The ITU allocates MIDs in blocks and the first digit goes with a part of the wor
 GLAD table publishes a digit-to-region rule, so this collection publishes `mid_first_digit` and leaves the naming
 of regions to the reader.
 
-Countries and territories with the most MIDs — a large open register needs several, because one MID allows only a
-million MMSIs:
+Countries and territories with the most MIDs (a large open register needs several, because one MID allows only a
+million MMSIs):
 
 | `iso3` | Name | MIDs | Which |
 |---|---|---:|---|
@@ -425,8 +426,8 @@ Territory rows keep both codes, so a query can count by territory or by sovereig
 
 - **`mid` is not unique.** {shared}
   A join on `mid` alone multiplies those rows. Filter `administrations_for_mid = 1` to be safe.
-- **The flag state is not the owner.** It is the registry the vessel broadcasts in its identity. It does not tell
-  you who owns the ship, who operates it, where it is managed or where it trades. Open registers
+- **The flag state is not the owner.** It is the registry the vessel broadcasts in its identity. It does not name
+  who owns the ship, who operates it, where it is managed or where it trades. Open registers
   ({f['most_mids'][0][1]}, with {f['most_mids'][0][2]} MIDs) exist precisely so that ownership and flag diverge.
 - **An MMSI can be wrong.** AIS transponders are configured by hand and MMSIs are mistyped, shared, reused and
   deliberately spoofed. A three-digit prefix outside this table is not a country; it is usually a
@@ -445,20 +446,20 @@ Territory rows keep both codes, so a query can count by territory or by sovereig
 ## Why the ITU GLAD table and not USCG NAVCEN
 
 The registry entry asked for the [USCG NAVCEN mirror]({NAVCEN_URL}), because a US federal work is unambiguously
-public domain. NAVCEN answered **HTTP {navcen}** to this builder's own fetch, as it did to the research pass on
+public domain. NAVCEN answered HTTP {navcen} to this builder's own fetch, as it did to the research pass on
 2026-12-03, with the plain client string this catalog uses. The builder records that status on every run.
 
-The fallback the registry named — transcribing from the
-[ITU-R M.585-10 PDF]({M585_URL}) Annex — **does not work**: M.585-10 defines the MMSI formats and refers the
-reader to the Preface of ITU List VIIA and to RR No. 19 Section VI for the allocations themselves. It contains no
-MID table. The allocation table is published by the ITU as a live database, GLAD, which is what the ITU's own
-[Table of Maritime Identification Digits]({ITU_PAGE}) page embeds, and that is what this builder reads. The result
-is a better source than the mirror: it is first-party and current rather than a copy of unknown age.
+The fallback the registry named, transcribing from the [ITU-R M.585-10 PDF]({M585_URL}) Annex, does not work:
+M.585-10 defines the MMSI formats and refers the reader to the Preface of ITU List VIIA and to RR No. 19 Section
+VI for the allocations themselves. It contains no MID table. The allocation table is published by the ITU as a
+live database, GLAD, which is what the ITU's own [Table of Maritime Identification Digits]({ITU_PAGE}) page
+embeds, and that is what this builder reads. The result is a better source than the mirror: it is first-party and
+current rather than a copy of unknown age.
 
 Cross-check against an independent list: the English Wikipedia article
 [Maritime identification digits](https://en.wikipedia.org/wiki/Maritime_identification_digits) yields
 {f['wiki_n']:,} MIDs. Every one of them is in this table ({len(f['wiki_only'])} are not), and this table holds
-{f['wiki_missing']:,} more — consistent with the ITU table being the complete and current one. Wikipedia is used
+{f['wiki_missing']:,} more, consistent with the ITU table being the complete and current one. Wikipedia is used
 only for this count; no value in the published data comes from it.
 
 ## Fixing the data
@@ -466,13 +467,13 @@ only for this count; no value in the published data comes from it.
 MID allocations are made by the ITU Radiocommunication Bureau on request from an administration; they cannot be
 corrected by a third party. A wrong or missing allocation is a matter for the administration and the ITU
 ([ITU-R M.585]({M585_PAGE})). An ISO 3166-1 code that this catalog has resolved wrongly, or an administration name
-this catalog has mapped to the wrong country, **is** a bug here: report it on the
+this catalog has mapped to the wrong country, is a bug here: report it on the
 [issue tracker](https://github.com/portolan-mirrors/maritime-data-catalog/issues).
 
 ## Further reading
 
 - [ITU Table of Maritime Identification Digits]({ITU_PAGE}) and the [GLAD allocation table]({GLAD_URL}) it embeds
-- [Recommendation ITU-R M.585]({M585_PAGE}), "Assignment and use of identities in the maritime mobile service" —
+- [Recommendation ITU-R M.585]({M585_PAGE}), "Assignment and use of identities in the maritime mobile service":
   what an MMSI is and what each form of it identifies
 - [ISO 3166 country codes]({ISO_PAGE}), the source of the alpha-2 and alpha-3 codes
 - [USCG NAVCEN MID page]({NAVCEN_URL}) (HTTP {navcen} to automated fetch)
@@ -487,9 +488,9 @@ def agents_md(f: dict, navcen: str) -> str:
     shared_mids = ", ".join(f"'{m}'" for m, _ in f["shared"]) or "'000'"
     return f"""# Agent guide: MMSI Maritime Identification Digits to flag state
 
-A **non-spatial** reference table: {f['n']:,} rows, one per MID allocation, {f['mids']:,} distinct MIDs,
-{f['iso3']:,} ISO 3166-1 alpha-3 codes. Plain Parquet with zstd compression — **no geometry column, no `bbox`
-column, no Hilbert sort, no PMTiles and no map styles**, because a flag state is an attribute of a vessel and not
+A non-spatial reference table: {f['n']:,} rows, one per MID allocation, {f['mids']:,} distinct MIDs,
+{f['iso3']:,} ISO 3166-1 alpha-3 codes. Plain Parquet with zstd compression, no geometry column, no `bbox`
+column, no Hilbert sort, no PMTiles and no map styles, because a flag state is an attribute of a vessel and not
 a place. Sorted by `mid`. {PARQUET.stat().st_size:,} bytes.
 
 Data: `{url}`
@@ -498,16 +499,16 @@ Data: `{url}`
 
 | Column | Use |
 |---|---|
-| `mid` | The join key: `substr(mmsi, 1, 3)`. Three characters, **not unique** (see below). |
+| `mid` | The join key: `substr(mmsi, 1, 3)`. Three characters, not unique (see below). |
 | `iso3` | ISO 3166-1 alpha-3. The join key to every other collection here that names a country. |
 | `iso2` | ISO 3166-1 alpha-2. Joins to `country` in [ports/un-locode](../../ports/un-locode/AGENTS.md). |
 | `sovereign_iso3` | The flag state including its dependencies; group on this to count a fleet by state. |
 
 ## Quirks a query will hit
 
-- `mid` is **not** a primary key: {'one MID is' if len(f['shared']) == 1 else str(len(f['shared'])) + ' MIDs are'} allocated to more than one administration
+- `mid` is not a primary key: {'one MID is' if len(f['shared']) == 1 else str(len(f['shared'])) + ' MIDs are'} allocated to more than one administration
   ({shared_mids}), so a naive join multiplies vessel rows. `administrations_for_mid = 1` filters them out.
-- `mid` is a **string**, not an integer: `substr(mmsi, 1, 3)` gives a string, and MMSIs and MIDs keep leading
+- `mid` is a string, not an integer: `substr(mmsi, 1, 3)` gives a string, and MMSIs and MIDs keep leading
   digits that an integer cast would be happy to lose. Store MMSI as text, or use `lpad(mmsi::VARCHAR, 9, '0')`.
 - `iso3` is null on {f['null_iso3']:,} rows in this release; do not assume it is populated.
 - Not every nine-digit MMSI has a MID in position 1-3. Per [ITU-R M.585-10]({M585_PAGE}): a coast station is
@@ -519,7 +520,7 @@ Data: `{url}`
 
 ## Recipes (all tested against this release)
 
-Resolve a batch of MMSIs to a flag state — the one join this collection exists for:
+Resolve a batch of MMSIs to a flag state, the one join this collection exists for:
 
 ```sql
 WITH ais(mmsi) AS (
@@ -536,7 +537,7 @@ ORDER BY a.mmsi;
 
 The last MMSI returns nulls: `123` is allocated to nobody, which is what an unresolvable prefix looks like.
 
-Resolve only real ship stations, and never multiply a row — the safe form for a large AIS table:
+Resolve only real ship stations without multiplying a row, the safe form for a large AIS table:
 
 ```sql
 WITH ais(mmsi) AS (
@@ -606,7 +607,7 @@ MIDs into one row per MID, resolves the ITU administration name to ISO 3166-1 wi
 (`COPY ... (FORMAT parquet, COMPRESSION zstd)`), ordered by `mid`.
 
 There is no `gpio sort hilbert` step and no `tylertoo` step: both need geometry. The builder also records what
-[USCG NAVCEN]({NAVCEN_URL}) answers on each run — HTTP {navcen} this time — because the registry named NAVCEN as
+[USCG NAVCEN]({NAVCEN_URL}) answers on each run (HTTP {navcen} this time), because the registry named NAVCEN as
 the intended source and it has been refusing automated fetches.
 
 Cross-check at build time: Wikipedia's independently maintained MID list holds {f['wiki_n']:,} MIDs, all of which

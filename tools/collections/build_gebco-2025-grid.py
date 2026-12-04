@@ -6,8 +6,8 @@ depth below mean sea level, positive values are land and ice-surface height.
 Built from GEBCO's own eight 90-by-90-degree GeoTIFF tiles on the CEDA archive,
 not from a third-party mirror, so the bytes trace to the producer.
 
-This COG is the input for the planned `derived/depth-bands` and
-`derived/distance-fields` collections.
+This COG is the input for the planned `coast-bathymetry/depth-bands` and
+`coast-bathymetry/distance-fields` collections.
 """
 from __future__ import annotations
 
@@ -109,9 +109,9 @@ STYLES = [
             "A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m "
             "shelf in mid cyan, everything deeper in one dark cyan, land transparent. "
             "Amber is the grounding-and-anchoring band, where a deep-draught vessel has no "
-            "business and an anchored one probably does. Read it as a flag, not a chart: "
-            "the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from "
-            "mixed-quality soundings, so it will miss individual shoals and wrecks. "
+            "business and an anchored one probably does. This style is a coarse warning "
+            "flag: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated "
+            "from mixed-quality soundings, so it will miss individual shoals and wrecks. "
             "Never use it for navigation. "
             "No legend renders for a raster layer."
         ),
@@ -123,12 +123,12 @@ STYLES = [
         "params": {"algorithm": "hillshade"},
         "description": (
             "Greyscale hillshade computed from the elevation band by the tiler, with no "
-            "colour ramp at all. Reading shape rather than value makes mid-ocean ridges, "
+            "colour ramp at all. Reading shape instead of value makes mid-ocean ridges, "
             "fracture zones, seamounts, trenches and the shelf break obvious, and it also "
             "makes the seams of the compilation obvious: smooth featureless patches are "
             "interpolated bathymetry where no survey exists, and the sharp-edged corridors "
-            "are multibeam survey tracks. That contrast is the most honest view of how much "
-            "of the ocean floor has actually been measured. "
+            "are multibeam survey tracks. That contrast shows how much of the ocean floor "
+            "has actually been measured, as against interpolated. "
             "No legend renders for a raster layer."
         ),
     },
@@ -227,24 +227,26 @@ def build(refresh: bool = False) -> None:
     m.write_style_files(m.catalog_dir(CID), styles)
 
     description = (
-        f"The GEBCO_2025 Grid: a continuous global terrain model at "
+        f"The [GEBCO_2025 Grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid): "
+        f"a continuous global terrain model at "
         f"{facts['arcsec']:.0f} arc-second intervals (about 450 m at the equator), "
         f"as one {facts['bytes'] / 1e9:,.2f} GB Cloud-Optimized GeoTIFF of "
         f"{facts['width']:,} by {facts['height']:,} cells "
-        f"({facts['pixels'] / 1e9:,.2f} billion of them). Values are **elevation in "
-        "whole metres, positive up**: negative is depth below mean sea level, positive "
+        f"({facts['pixels'] / 1e9:,.2f} billion of them). Values are elevation in "
+        "whole metres, positive up: negative is depth below mean sea level, positive "
         "is height of land or, over Greenland and Antarctica, of the ice surface. The "
         f"grid runs from {facts['min']:,.0f} m to {facts['max']:,.0f} m.\n\n"
         "GEBCO is compiled by the "
         "[GEBCO Bathymetric Compilation Group](https://www.gebco.net/) under the "
         "[Nippon Foundation-GEBCO Seabed 2030](https://seabed2030.org/) project, from "
         "multibeam and single-beam surveys, regional compilations and satellite-derived "
-        "bathymetry. **It is an interpolated model, not a chart.** Only about a quarter "
+        "bathymetry. Only about a quarter "
         "of the sea floor has been measured at modern resolution; everywhere else the "
         "surface is predicted, and the companion "
         "[Type Identifier (TID) grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) "
-        "is what tells you which is which. GEBCO's own disclaimer says the grid must "
-        "not be used for navigation or for any purpose involving safety at sea.\n\n"
+        "records which cells are measured and which are predicted. GEBCO's own disclaimer "
+        "says the grid must not be used for navigation or for any purpose involving "
+        "safety at sea.\n\n"
         "For a vessel position this answers \"how deep is the water here\" with one "
         "raster sample: shallow enough to anchor, deep enough for a laden tanker, or on "
         "land and therefore a bad position. Pair it with "
@@ -330,18 +332,20 @@ def readme_body(f: dict) -> str:
     return f"""## What one pixel is
 
 One cell of a {f['arcsec']:.0f} arc-second grid ({f['px']:.6f} degrees, about 450 m at
-the equator and narrowing with latitude), holding **elevation in whole metres,
-positive up**. Negative is depth below mean sea level; positive is the height of
+the equator and narrowing with latitude), holding elevation in whole metres,
+positive up. Negative is depth below mean sea level; positive is the height of
 land, or of the ice surface over Greenland and Antarctica. The grid is
-pixel-centre registered and complete. GEBCO's tiles declare a nodata value of
+pixel-centre registered and complete. [GEBCO](https://www.gebco.net/)'s tiles
+declare a nodata value of
 {f['nodata']:,.0f} and the COG keeps it, but no cell holds it: the minimum
 elevation in the grid is {f['min']:,.0f} m, so every one of the
 {f['pixels'] / 1e9:,.2f} billion cells carries a real elevation.
 
-This is the **ice-surface elevation** variant of GEBCO_2025. GEBCO also
-publishes a sub-ice topography and bathymetry grid, which this catalog does not
-mirror; if you need bedrock under the ice sheets, take it from
-[GEBCO directly](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid).
+This is the ice-surface elevation variant of GEBCO_2025. GEBCO also
+publishes a sub-ice topography and bathymetry grid showing bedrock beneath the
+ice sheets, available from
+[GEBCO directly](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid);
+this catalog does not mirror it.
 
 ## Coverage, computed from the COG
 
@@ -362,33 +366,32 @@ mirror; if you need bedrock under the ice sheets, take it from
 Every row of that table was read back out of the published COG with
 `gdalinfo -json -stats`; none of it is typed by hand.
 
-## Quirks, in the order you will hit them
+## Quirks, in the order they come up
 
-1. **It is a model, not a chart, and never for navigation.** GEBCO's own
-   disclaimer: the grid is supplied as is and must not be used for navigation
-   or any purpose relating to safety at sea. Around a quarter of the ocean
-   floor has been measured at modern resolution; the rest is interpolated or
-   satellite-predicted. The companion
+1. **GEBCO's own disclaimer: the grid is supplied as is and must not be used
+   for navigation or any purpose relating to safety at sea.** Around a quarter
+   of the ocean floor has been measured at modern resolution; the rest is
+   interpolated or satellite-predicted. The companion
    [TID grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid)
-   records the data type behind every cell, and is the only honest way to tell
-   measurement from prediction. This catalog does not mirror it yet.
-2. **15 arc-seconds is coarse where it matters most.** A cell is roughly 450 m
-   across at the equator, so harbour basins, dredged channels, breakwaters and
-   individual shoals are below the grid. A depth read inside a port is a
-   neighbourhood average, not the depth at the berth.
-3. **Positive values are not all land.** Over Greenland and Antarctica they are
-   the ice surface, which can be thousands of metres above the sea floor
-   beneath. See the variant note above.
-4. **Mean sea level is assumed, not computed.** GEBCO states the vertical datum
-   can be assumed to be mean sea level and the horizontal datum WGS84; the grid
-   carries no tidal or geoid correction, so a nominal 3 m depth is not a
-   charted datum depth.
-5. **Zero is a value, not an absence.** Coastlines in the grid are wherever the
-   elevation crosses zero, which will not match the OSM coastline or any
-   national shoreline. Use
+   records the data type behind every cell, and is the way to tell measurement
+   from prediction. This catalog does not mirror the TID grid yet.
+2. 15 arc-seconds is coarse resolution for harbour-scale features. A cell is
+   roughly 450 m across at the equator, so harbour basins, dredged channels,
+   breakwaters and individual shoals fall below the grid. A depth reading
+   inside a port is a neighbourhood average; it does not represent the depth
+   at a specific berth.
+3. Positive values include ice surface as well as land. Over Greenland and
+   Antarctica they represent the ice surface, which can be thousands of
+   metres above the sea floor beneath. See the variant note above.
+4. The vertical datum is assumed to be mean sea level, per GEBCO's own
+   documentation, with WGS84 as the horizontal datum. The grid carries no
+   tidal or geoid correction, so a nominal 3 m depth value is not the same as
+   a charted datum depth.
+5. A cell's elevation crossing zero marks the grid's coastline, which differs
+   from the OSM coastline and from any national shoreline. Use
    [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json)
-   for the land-or-water test and this grid for depth.
-6. **Downloads moved hosts.** GEBCO's files are now in the
+   for a land-or-water test, and this grid for depth.
+6. GEBCO moved its downloads to the
    [CEDA archive](https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025); the
    older `bodc.ac.uk/data/open_download/...` paths return 404. The source asset
    links below point at CEDA.
@@ -412,7 +415,7 @@ is where new soundings are lodged.
 - [Cloud-Optimized GeoTIFF](https://cogeo.org/) and the
   [STAC raster extension](https://github.com/stac-extensions/raster)
 - In this catalog: [distance to the nearest coastline](../nasa-dist2coast/collection.json),
-  and the planned `derived/depth-bands`, which will polygonize this grid into
+  and the planned `coast-bathymetry/depth-bands`, which will polygonize this grid into
   legend-bearing vector depth classes.
 """
 
@@ -423,14 +426,14 @@ def agents_md(f: dict, sample_out: str) -> str:
     return f"""# Agent guide: GEBCO 2025 global bathymetry and elevation grid
 
 Collection id `{m.coll_path(CID)}`. One global single-band COG. No table, no
-join key, no geometry: you sample it at a coordinate.
+join key, no geometry: the collection is sampled at a coordinate.
 
 ## The one thing to get right
 
-The band is **elevation in metres, positive up**. Water is negative. If you
-want depth as a positive number, negate it. A positive value means land or ice
-surface, which for a vessel position means the position is wrong, the vessel is
-in a basin too small for the grid, or it is on a lake.
+The band holds elevation in metres, positive up. Water is negative. Negate the
+value to express depth as a positive number. A positive value means land or
+ice surface, which for a vessel position means the position is wrong, the
+vessel is in a basin too small for the grid, or it is on a lake.
 
 The grid is {f['arcsec']:.0f} arc-seconds ({f['px']:.6f} degrees), so a sample is an
 area average over roughly 450 x 450 m at the equator. Do not treat it as a
@@ -485,7 +488,7 @@ echo "142.2 11.35" | gdallocationinfo -valonly -geoloc \\
 
 ## Classifying a vessel position by depth
 
-The bands below are the ones the planned `derived/depth-bands` collection will
+The bands below are the ones the planned `coast-bathymetry/depth-bands` collection will
 polygonize, so using them here keeps the two consistent.
 
 ```python
@@ -535,12 +538,12 @@ for (mmsi, lon, lat), z in zip(rows, depths):
 
 `tests/test_raster_samples.py` runs every Python fence on this page against
 the local COG and fails the gates if one stops running or prints nothing, so
-these recipes are tested, not illustrative.
+these recipes reflect real, tested output.
 
 ## What not to do with it
 
-- Never for navigation, passage planning or any safety-at-sea purpose. That is
-  the producer's own instruction, not a hedge added here.
+- Never for navigation, passage planning or any safety-at-sea purpose. GEBCO
+  issues that instruction itself.
 - Do not read it as a charted depth: no tidal or datum reduction is applied.
 - Do not infer "no data" from a smooth area. Smoothness means interpolated. No
   cell is nodata, so nothing in this grid marks a gap in measurement; the TID
@@ -554,7 +557,7 @@ these recipes are tested, not illustrative.
   distance from shore, the other cheap raster sample for a vessel position.
 - [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json):
   the land-or-water test this grid should not be used for.
-- `derived/depth-bands` (planned) will polygonize this grid into vector depth
+- [`coast-bathymetry/depth-bands`](../depth-bands/README.md) polygonizes this grid into vector depth
   classes, which, unlike a raster, can carry a legend in the data browser.
 
 ## Provenance
@@ -562,7 +565,7 @@ these recipes are tested, not illustrative.
 - Downloaded from the CEDA archive: the {f['tiles']} loose 90-by-90-degree
   GeoTIFF tiles of the ice-surface elevation variant, under
   `{TILE_BASE}/`.
-  GEBCO also offers them bundled as `{ZIP_URL}`; the builder fetches the loose
+  [GEBCO](https://www.gebco.net/) also offers them bundled as `{ZIP_URL}`; the builder fetches the loose
   tiles because that zip stream repeatedly died mid-transfer from this host,
   while the tiles answer with `accept-ranges` and resume.
 - `gdalbuildvrt` over the tiles, then `rio cogeo create` with DEFLATE,

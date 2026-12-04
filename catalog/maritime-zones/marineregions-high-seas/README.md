@@ -45,7 +45,7 @@ access constraint.
 
 ## What a row is
 
-**There is one row.** It is the whole high seas, as one MultiPolygon. The WFS reported
+This layer holds one row: the whole high seas, as one MultiPolygon. The WFS reported
 `numberMatched` = 1 for layer `MarineRegions:high_seas` at build time, and
 one feature was read, so nothing was dropped: this layer genuinely holds a single
 feature, unlike its five siblings.
@@ -59,7 +59,7 @@ feature, unlike its five siblings.
 | `part_count` | 21 |
 | `vertex_count` | 503,180 |
 
-VLIZ's definition:
+[VLIZ](https://www.marineregions.org/)'s definition:
 
 > “The area of the seas that is not included in the exclusive economic zone, in the territorial sea or in the internal waters of a State, or in the archipelagic waters of an archipelagic State.”
 
@@ -71,7 +71,7 @@ The [methodology page](https://marineregions.org/eezmethodology.php) adds one th
 High Seas and Extended Continental Shelves layers "are based on version 11 of the
 Maritime Boundaries dataset", while the EEZ, territorial sea, contiguous zone, internal
 waters and archipelagic waters in this catalog are version 12. So this polygon is the
-complement of a **slightly older** set of EEZs than the ones in
+complement of a slightly older set of EEZs than the ones in
 [marineregions-eez](../marineregions-eez/README.md), and a position within a few hundred
 metres of an EEZ outer limit can in principle match both or neither.
 
@@ -88,14 +88,14 @@ The high seas are not contiguous. 21 parts, the largest six by area:
 | -6.6 to 10.3 | 64.4 to 77.0 | 3,855 |
 | 157.3 to 174.9 | -11.8 to 3.2 | 6,086 |
 
-The first two span the full longitude range because they encircle a pole — the main body
-reaches the Antarctic coast, and the Arctic body reaches the North Pole — not because
+The first two span the full longitude range because they encircle a pole (the main body
+reaches the Antarctic coast, and the Arctic body reaches the North Pole), not because
 they straddle the antimeridian. The build checked every part and found
 0 straddling it: where the high seas meet ±180° the polygon is already
 cut there, because this catalog reads VLIZ's standard -180..180 variant and never the
 `_0_360` one.
 
-The small parts are the high-seas **enclaves**: water outside every EEZ but surrounded
+The small parts are the high-seas enclaves: water outside every EEZ but surrounded
 by it. They are where flag-state-only jurisdiction applies in the middle of otherwise
 national seas, and they are the reason this collection is worth joining to at all.
 
@@ -117,24 +117,25 @@ is the flat precedence-resolved table this catalog will build from all six.
 361 million km² figure. Measured here on a cylindrical equal-area projection, the same
 geometry comes to 222,496,551.0 km².
 
-The source row is **not valid geometry** (`ST_IsValid` is false: ring self-touches where
+The source row is not valid geometry (`ST_IsValid` is false: ring self-touches where
 parts meet). `ST_MakeValid` repaired it, the result was reduced to its polygonal parts,
 and 503,180 of the source's 503,203 vertices survive with the
 planar area unchanged.
 
 ## Quirks
 
-- **One row.** Every style is monochrome and no legend can be derived; see
-  [Map styles](#map-styles) below, and the three descriptions, which say so.
-- **Built from version 11 EEZs.** See above. The siblings here are version 12.
-- **Join against the subdivided companion, not this file.** One
-  503,180-vertex geometry defeats bbox pruning entirely; the companion has
+- Every style is monochrome and no legend can be derived, since this collection holds
+  one row; see [Map styles](#map-styles) below, and the three descriptions, which say so.
+- This polygon is built from version 11 EEZs, as noted above; the siblings here are
+  version 12.
+- Join against the subdivided companion, not this file: the one
+  503,180-vertex geometry defeats bbox pruning entirely, while the companion has
   4,436 pieces of at most 256 vertices.
-- **Better still, do not join at all.** "High seas" is the complement of the EEZ layer,
-  so an anti-join against [marineregions-eez](../marineregions-eez/README.md) is cheaper,
-  and its answer agrees with that collection exactly, because it uses the same v12
-  polygons this one does not. The [agent guide](AGENTS.md) gives both forms.
-- **The polygon includes the Southern Ocean to the Antarctic coast**, where no EEZ is
+- Better still, an anti-join against [marineregions-eez](../marineregions-eez/README.md)
+  is cheaper than joining this file directly, since "High seas" is the complement of the
+  EEZ layer. Its answer also agrees with that collection exactly, because it uses the
+  same v12 polygons this one does not. The [agent guide](AGENTS.md) gives both forms.
+- The polygon includes the Southern Ocean to the Antarctic coast, where no EEZ is
   claimed under the Antarctic Treaty System, and the central Arctic Ocean.
 - **Not for navigation or for law.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”
 
@@ -169,7 +170,7 @@ None. This collection carries no data assets; see the license notice above and t
 | Style | What it shows |
 |---|---|
 | The high seas (default) | The one feature in deep indigo at moderate opacity, with a thin outline. This collection holds a single global polygon, so no `match` or `step` style is possible and the data browser can derive no legend: there is exactly one class. Read it as “where no state's EEZ reaches”. |
-| Low-opacity wash | The same feature at low opacity and with no outline, for laying under vessel tracks, traffic density or another collection without hiding them. The enclaves surrounded by EEZ — the Banana Hole, the Peanut Hole, the Donut Hole in the Bering Sea — are easiest to pick out in this style. No legend, as above. |
+| Low-opacity wash | The same feature at low opacity and with no outline, for laying under vessel tracks, traffic density or another collection without hiding them. The enclaves surrounded by EEZ (the Banana Hole, the Peanut Hole, the Donut Hole in the Bering Sea) are easiest to pick out in this style. No legend, as above. |
 | Edge of national jurisdiction | Almost no fill and a bright, heavy outline, which turns the collection into a map of the outer limit of every EEZ in the world seen from the other side. Pair it with the EEZ collection's own styles. No legend, as above. |
 
 ## Source and license

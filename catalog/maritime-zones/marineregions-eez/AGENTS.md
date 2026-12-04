@@ -39,22 +39,23 @@ To run them now, clone the repository and run
 
 ## Quirks a query will hit
 
-- **A position can match several rows.** 35
+- A position can match several rows. 35
   overlapping claims and 21 joint regimes
-  overlap their neighbours. `claimant_count > 1` on 56 rows.
-- **These polygons include the inner zones.** “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Use the precedence
-  internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas across the sibling collections, not this one alone.
-- **Use the subdivided companion for point-in-polygon joins.** The full file has
+  overlap their neighbours; `claimant_count > 1` on 56 rows.
+- These polygons include the inner zones. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” The precedence
+  internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas should be applied across the sibling collections, not this one alone.
+- The subdivided companion is the one for point-in-polygon joins. The full file has
   10,187,894 vertices; `marineregions-eez-subdivided.parquet` has 112,924 pieces of at most
   256 vertices with the same keys, so a bbox filter
-  actually prunes. The companion repeats a zone's keys once per piece: `DISTINCT` or
-  `GROUP BY` the key after a join.
-- **`sovereign_group` is for legends only.** It collapses 157 sovereigns
-  into 9 plus `Other`. Analyse on `sovereign1` or `sovereign_iso3`.
-- **`area_km2` is VLIZ's figure**, not measured here, and differs from an equal-area
-  measurement by 0.008% on the median row and 0.16% at the 90th percentile, with a worst row at 35.9%. Compute your own if it matters.
+  actually prunes. The companion repeats a zone's keys once per piece, so `DISTINCT` or
+  `GROUP BY` on the key is needed after a join.
+- `sovereign_group` is for legends only. It collapses 157 sovereigns
+  into 9 plus `Other`. Analysis should use `sovereign1` or `sovereign_iso3`.
+- `area_km2` is VLIZ's figure, not measured here, and differs from an equal-area
+  measurement by 0.008% on the median row and 0.16% at the 90th percentile, with a worst row at 35.9%. An independent measurement can be computed where
+  this matters.
 - Zones are split at ±180°, so `ST_XMin`/`ST_XMax` of a row such as Russia span the
-  world; filter on parts, not on the row bbox, if that matters to you.
+  world; filtering on parts rather than on the row bbox matters in that case.
 
 ## Recipes (every one run against this build)
 

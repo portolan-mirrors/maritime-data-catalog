@@ -6,8 +6,8 @@
   ],
   "id": "ports",
   "title": "Ports, harbours and anchorages",
-  "description": "Where a vessel stops: port and harbour points and polygons, designated anchorage areas, and named anchorages derived from vessel behaviour. A port call in an AIS track is a position inside one of these, so the shapes matter as much as the names. The public-domain [NGA World Port Index](https://msi.nga.mil/Publications/WPI) is the global spine; OpenStreetMap adds harbour geometry under the share-alike ODbL, and the Global Fishing Watch anchorages are non-commercial.",
-  "updated": "2026-12-04T12:10:24Z",
+  "description": "Port and harbour points and polygons, designated anchorage areas, pilot boarding areas, the UN/LOCODE place-code table, and a berth/anchorage/fairway partition of port waters. A port call in an AIS track is a position inside one of these areas, which is why the group carries polygons and not only points. The public-domain [NGA World Port Index](https://msi.nga.mil/Publications/WPI) is the global reference; [OpenStreetMap](https://www.openstreetmap.org/copyright) contributes harbour geometry under the share-alike ODbL, [MarineCadastre](https://marinecadastre.gov/) contributes the US regulatory areas, and the Global Fishing Watch anchorages carry non-commercial terms.",
+  "updated": "2026-12-04T22:41:53Z",
   "links": [
     {
       "rel": "root",
@@ -74,6 +74,12 @@
       "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./port-approaches/collection.json",
+      "type": "application/json",
+      "title": "Port approaches: berth, anchorage and fairway partition"
     },
     {
       "rel": "child",

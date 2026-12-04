@@ -128,12 +128,12 @@ def columns(f) -> list[dict]:
             "Source column `y`, the integer latitude of the same cell corner (correlation with "
             f"`bbox.ymin` {f['cell_fit'][1]}). Range {f['chunk_x_range'][2]} to "
             f"{f['chunk_x_range'][3]}. With `chunk_x` it identifies the cell, and up to "
-            f"{f['cell_rows_max']:,} rows share one cell — the small-island archipelagos."},
+            f"{f['cell_rows_max']:,} rows share one cell, the small-island archipelagos."},
         {"name": "area_km2", "type": "double", "description":
             "Derived by this catalog: the piece's area in square kilometres, measured with "
             f"`ST_Area` on a cylindrical equal-area projection (`{op.CEA}`). The producer "
             f"publishes no area. Range {f['area_min']:.6f} to {f['area_max']:,.1f} km², median "
-            f"{f['area_median']:,.4f}, {f['area_sum']:,.0f} km² in total — close to the "
+            f"{f['area_median']:,.4f}, {f['area_sum']:,.0f} km² in total, close to the "
             "148.9 million km² of the Earth's land surface, short of it by the ice sheets the "
             "producer ships separately and by inland water, which is cut out of these polygons. "
             "A 1-degree cell is about 12 300 km² at the equator, which is the ceiling for a "
@@ -146,8 +146,8 @@ def columns(f) -> list[dict]:
         {"name": "geometry", "type": "geometry", "description":
             "The land piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from "
             f"`{SPEC['shp']}` through GDAL (which applies the `.prj` axis order, latitude first, "
-            "so coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` — "
-            f"{f['source_invalid']:,} of {f['source_rows']:,} source rows needed it. Already cut "
+            "so coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` "
+            f"({f['source_invalid']:,} of {f['source_rows']:,} source rows needed it). Already cut "
             f"at +/-180 by the producer: {f['parts']:,} polygon parts, {f['straddling']} "
             "straddling the antimeridian (checked at build time; the build fails if any does)."},
         {"name": "bbox", "type": "struct", "description":
@@ -176,16 +176,16 @@ def description(f) -> str:
         "two shapefiles in the same release. One row is one piece of land inside one 1-degree "
         f"cell ({f['cells']:,} cells carry land), because the producer cuts the big polygons "
         "into chunks.\n\n"
-        "**Which of the two do you want?** For an at-sea flag on a vessel position, use the "
-        "water collection and test for a match. Use this one when you need the land side as its "
+        "**Which of the two is the right one?** For an at-sea flag on a vessel position, use the "
+        "water collection and test for a match. Use this one when the land side is needed as its "
         f"own indexed table: nearest-land distance, a land mask to subtract, or a "
         f"\"which positions are implausibly inland\" check on an AIS feed. The companion "
         f"`{SUBDIV.name}` ({f['sub']['pieces']:,} pieces of at most {op.MAX_VERTICES} vertices) "
         "is the file to join against.\n\n"
         "The same two caveats as its sibling apply, in the producer's words: the chunks "
         f"\"{oc.OSMDATA_OVERLAP_WORDS[1:-1]}\", so a position near a cell edge matches more than "
-        "one row; and the data is cut from the coastline only, so inland water is simply absent "
-        "— a vessel on a lake is in neither collection. Licensed under the ODbL: share-alike, "
+        "one row; and the data is cut from the coastline only, so inland water is simply absent, "
+        "with a vessel on a lake in neither collection. Licensed under the ODbL, share-alike, "
         f"and credit {oc.ATTRIBUTION}."
     )
 
@@ -198,18 +198,18 @@ def readme_body(f, tiles) -> str:
 
 One piece of land, inside one 1-degree cell. {f['rows']:,} rows, all {f['with_geom']:,}
 with geometry, all {f['rows']:,} tiled, from {f['source_rows']:,} features in the source
-shapefile — nothing dropped. No name, no country, no ISO code: the source has two columns,
+shapefile, nothing dropped. No name, no country, no ISO code: the source has two columns,
 `x` and `y`, and everything else here is derived and labelled as such.
 
 This collection is **tier 3 and deliberately lean**: it is the complement of
 [osm-water-polygons](../osm-water-polygons/README.md), from the same rings and the same
 release, so most readers need one of the two, not both.
 
-| You want | Use |
+| Question | Use |
 |---|---|
 | "is this vessel at sea?" | [osm-water-polygons](../osm-water-polygons/README.md), test for a match |
 | "is this position on land?" (ports, berths, AIS noise, geocoding a bad fix) | this collection |
-| "how far offshore is it?" | [nasa-dist2coast](../nasa-dist2coast/README.md) — a raster, far cheaper than a distance to these polygons |
+| "how far offshore is it?" | [nasa-dist2coast](../nasa-dist2coast/README.md), a raster, far cheaper than a distance to these polygons |
 | "the coastline as a line" | `ST_Boundary` of either file; see the [agent guide](AGENTS.md) |
 | "is it in a lake or a river?" | neither: inland water is out of scope here |
 
@@ -244,7 +244,7 @@ The heaviest pieces:
   {f['margin'][0]}″ and at most {f['margin'][1]}″ past its own cell, about
   {f['margin'][2]} km at the equator. Of {f['overlap'][1]} points tested on a cell's
   eastern edge, {f['overlap'][0]} fall in more than one row (up to {f['overlap'][2]}).
-  `SELECT DISTINCT` or `GROUP BY` your own key.
+  `SELECT DISTINCT` or `GROUP BY` the join key.
 - **Most rows are tiny.** The median piece is {f['area_median']:,.4f} km²: rocks, skerries
   and islets. Anything that counts rows rather than area is counting islets.
 - **Inland water is cut out, lakes are not polygons here.** The data is the coastline
@@ -268,8 +268,8 @@ this mirror.
 
 ## Further reading
 
-- [Land polygons dataset page]({SPEC['page']}) — the producer's own description and every variant
-- [Water polygons]({oc.POLYGON_SOURCES[WATER]['page']}) — the other side of the same rings
+- [Land polygons dataset page]({SPEC['page']}): the producer's own description and every variant
+- [Water polygons]({oc.POLYGON_SOURCES[WATER]['page']}): the other side of the same rings
 - [Coastline processing]({oc.OSMDATA}processing/coastline.html) and [OSMCoastline]({oc.OSMCOASTLINE})
 - [`natural=coastline` in the OSM wiki]({oc.COASTLINE_WIKI})
 - [osmdata.openstreetmap.de licence]({oc.OSMDATA_LICENSE_PAGE}) and [openstreetmap.org/copyright]({oc.COPYRIGHT})
@@ -286,13 +286,13 @@ def agents_md(f, tiles) -> str:
 {f['rows']:,} MultiPolygon rows, all with geometry: the land side of the OSM coastline, cut
 into 1-degree pieces. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB in
 OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
-{oc.ATTRIBUTION}, and a database you derive from this one is ODbL too.
+{oc.ATTRIBUTION}, and a database derived from this one is ODbL too.
 
 | File | Size | Rows |
 |---|---:|---:|
 | [`{PARQUET.name}`]({url}) | {PARQUET.stat().st_size / 1e6:,.1f} MB | {f['rows']:,} |
 | [`{SUBDIV.name}`]({sub}) | {SUBDIV.stat().st_size / 1e6:,.1f} MB | {f['sub']['pieces']:,} |
-| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | — |
+| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | n/a |
 
 ## Keys
 
@@ -315,7 +315,7 @@ OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
   vertices and up to {f['vertex_max']:,} in one row; the companion holds
   {f['sub']['pieces']:,} parts of at most {op.MAX_VERTICES} vertices with the same keys.
 - **{f['rows']:,} rows, median area {f['area_median']:,.4f} km².** Most rows are islets;
-  weight by `area_km2` if you are summarising.
+  weight by `area_km2` when summarising.
 - **Already split at +/-180** ({f['parts']:,} parts, {f['straddling']} straddling).
 - **No temporal columns.** The release is the whole file's: `maritime:source_release` in
   collection.json.
@@ -370,7 +370,7 @@ LIMIT 10;
 ```
 
 The coastline as a line layer, per piece (its cell edges are in there too, and are not
-coast — see the water collection's agent guide for the caveat):
+coast; see the water collection's agent guide for the caveat):
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -391,9 +391,9 @@ SELECT (SELECT count(DISTINCT polygon_id) FROM read_parquet('{sub}')) AS pieces_
 
 ## Related collections
 
-- [osm-water-polygons](../osm-water-polygons/README.md) — the sea side of the same rings.
-- [nasa-dist2coast](../nasa-dist2coast/README.md) — distance to the nearest coastline.
-- [gebco-2025-grid](../gebco-2025-grid/README.md) — depth, and elevation on land.
+- [osm-water-polygons](../osm-water-polygons/README.md): the sea side of the same rings.
+- [nasa-dist2coast](../nasa-dist2coast/README.md): distance to the nearest coastline.
+- [gebco-2025-grid](../gebco-2025-grid/README.md): depth, and elevation on land.
 
 {op.how_built(ID, SPEC['shp'], SPEC, f, tiles)}
 

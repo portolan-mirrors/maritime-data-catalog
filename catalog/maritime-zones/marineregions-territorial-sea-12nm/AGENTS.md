@@ -38,17 +38,17 @@ To run them now, clone the repository and run
 
 ## Quirks a query will hit
 
-- **This polygon is also inside the EEZ polygon.** “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Resolve with the
+- This polygon is also inside the EEZ polygon. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Resolve with the
   precedence internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas across the sibling collections.
-- **Use the subdivided companion for point-in-polygon joins.** The full file holds
+- Use the subdivided companion for point-in-polygon joins. The full file holds
   4,437,963 vertices and up to 1,238,622 in one row;
   `marineregions-territorial-sea-12nm-subdivided.parquet` holds 40,368 pieces of at most
   256 vertices carrying the same keys. The companion
   repeats a belt's keys once per piece, so `DISTINCT` or `GROUP BY` after joining.
-- **`pol_type` is constant** (`12NM`). Do not build a filter on it.
-- **`sovereign_group` is for legends only** — 9 sovereigns plus `Other`.
+- `pol_type` is constant (`12NM`). It does not need a filter.
+- `sovereign_group` is for legends only: 9 sovereigns plus `Other`.
   Analyse on `sovereign1` or `sovereign_iso3`.
-- **No overlapping claims in this layer**, unlike the EEZ layer, so one position normally
+- No overlapping claims in this layer, unlike the EEZ layer, so one position normally
   yields one row. Adjacent belts do share boundary lines, so a position exactly on a
   boundary can match two.
 

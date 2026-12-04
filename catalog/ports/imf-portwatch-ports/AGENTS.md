@@ -1,25 +1,26 @@
-# AGENTS.md — ports/imf-portwatch-ports
+# AGENTS.md: ports/imf-portwatch-ports
 
 ## Overview
 
-This collection carries **no data**. It documents the IMF PortWatch ports
+This collection carries no data. It documents the IMF PortWatch ports
 database and links to its public FeatureServer, because the IMF's
 copyright terms require written permission for systematic copying or
 downloading. There is no GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset in this catalog. The source is a public ArcGIS REST endpoint
-you can query yourself, under the IMF's terms:
+This collection has no `data` asset, so DuckDB and other query tools have
+nothing to read here. The source is a public ArcGIS REST endpoint that can
+be queried directly, under the IMF's terms:
 
 ```
 https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0/query?where=1=1&outFields=*&f=geojson
 ```
 
-Querying the producer's own endpoint directly is not the same as this
-catalog redistributing a copy; whether *your* reuse of the result needs IMF
-permission is between you and the IMF.
+Querying the producer's endpoint directly differs from this catalog
+redistributing a copy. Whether a particular reuse of the results needs IMF
+permission is a question for the IMF, not something this documentation
+settles.
 
 ## Schema & field notes
 
@@ -43,8 +44,8 @@ that collection is built.
 
 ## Related collections
 
-- [ports/nga-world-port-index](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json) —
-  public-domain NGA World Port Index; the catalog's actual joinable global
-  ports point layer.
-- [ports/un-locode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) — UN/LOCODE codes, for resolving an
+- [ports/nga-world-port-index](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/nga-world-port-index/collection.json): public-domain
+  NGA World Port Index, the catalog's actual joinable global ports point
+  layer.
+- [ports/un-locode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json): UN/LOCODE codes, for resolving an
   AIS Message 5 destination string to a location.

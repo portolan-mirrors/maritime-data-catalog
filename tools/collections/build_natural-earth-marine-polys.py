@@ -338,14 +338,14 @@ def fill(text: str, f: dict) -> str:
 
 def description(f, ver) -> str:
     return (
-        f"Natural Earth's named marine areas for small-scale maps: {f['n']:,} polygons (oceans, seas, gulfs, "
-        f"bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors]({PAGE}) "
-        f"(`ne_10m_geography_marine_polys`, version {ver}). Each row carries the producer's own `name`, "
-        f"`featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name "
-        f"in up to {len(LANGS)} languages. Use it for the coarse answer to \"what sea or ocean is this point "
-        f"in\": a label join, not a legal or hydrographic boundary (see the quirks in "
-        f"[AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the "
-        f"{f['n_over_trigger']} largest polygons for fast point-in-polygon joins."
+        f"[Natural Earth](https://www.naturalearthdata.com/)'s named marine areas for small-scale maps: "
+        f"{f['n']:,} polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain "
+        f"[Natural Earth 1:10m physical vectors]({PAGE}) (`ne_10m_geography_marine_polys`, version {ver}). "
+        f"Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a "
+        f"Wikidata item where one exists, and the name in up to {len(LANGS)} languages. It supports a "
+        f"coarse label join answering which sea or ocean a point is in; it does not provide a legal or "
+        f"hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` "
+        f"GeoParquet splits the {f['n_over_trigger']} largest polygons for fast point-in-polygon joins."
     )
 
 
@@ -406,7 +406,7 @@ on Natural Earth's other layers, but the producer gives no written definition fo
   the CRS84 range because they encircle a pole, not because of an unsplit dateline crossing.
 - **Coarse generalisation.** This is a 1:10m small-scale layer: boundaries between adjoining seas follow no
   hydrographic or legal standard and are not fit for a legal determination of which sea a position is in.
-  Use [maritime-zones](../README.md) collections for anything requiring a legal boundary.
+  The [maritime-zones](../README.md) collections provide a legal boundary where one is required.
 - `wikidataid` is null on {f['wd_null']:,} of {f['n']:,} rows.
 
 ## The subdivided companion
@@ -416,17 +416,18 @@ on Natural Earth's other layers, but the producer gives no written definition fo
 one of those with a recursive quadrant split on the bounding box (the same approach PostGIS's
 `ST_Subdivide` uses), targeting at most {SUBDIVIDE_MAX_VERTICES} vertices per part; where a polygon's own
 shape (a long, thin channel, for example) does not divide evenly across bounding-box quadrants, a part can
-end up larger, and the largest part actually written in this file has {sub['max_part_vertices']:,} vertices
--- still a large reduction from the {f['max_vertices']:,}-vertex original. Every attribute column is kept
+end up larger, and the largest part actually written in this file has {sub['max_part_vertices']:,} vertices,
+still a large reduction from the {f['max_vertices']:,}-vertex original. Every attribute column is kept
 unchanged on every part, for {sub['n_parts']:,} total rows. `ne_id` is **not unique** in this file; group by
-it to reassemble one feature. Use the subdivided file for a point-in-polygon join over many points, and the
-plain file for anything that needs one row per named sea.
+it to reassemble one feature. The subdivided file suits a point-in-polygon join over many points; the plain
+file suits anything that needs one row per named sea.
 
 ## Fixing the data
 
 Natural Earth takes corrections through its [issue tracker and forum](https://www.naturalearthdata.com/issues/)
 and the [GitHub repository](https://github.com/nvkelso/natural-earth-vector). Fixes reach this catalog on
-Natural Earth's next release. Do not file data corrections against this mirror.
+Natural Earth's next release. This mirror does not accept data corrections directly; they go to Natural
+Earth through the channels above.
 
 ## Further reading
 
@@ -459,18 +460,19 @@ Subdivided companion (point-in-polygon joins): `{sub_url}`
 
 ## Quirks a query will hit
 
-- `scalerank`, `min_label`, `max_label` are undocumented by the producer; do not build logic on a stated
-  meaning, only on the observed behaviour in the README.
-- `name` is null on {f['name_null']:,} rows; fall back to `label`, then `namealt` (README "Naming columns").
+- `scalerank`, `min_label` and `max_label` are undocumented by the producer. The README describes their
+  observed behaviour in this layer, which is the basis for any downstream logic.
+- `name` is null on {f['name_null']:,} rows; `label`, then `namealt`, serve as fallbacks (README "Naming
+  columns").
 - The Arctic Ocean and Southern Ocean rows are single rings that touch both -180 and 180 longitude by
   design (they encircle a pole); a naive bbox filter across the antimeridian will miss or double-count them
   unless it treats `bbox.xmin = -180 AND bbox.xmax = 180` as "spans everything in longitude", not as a bug.
-- This layer is 1:10m generalised: do not use it as a legal sea-boundary source.
+- This layer is 1:10m generalised and does not serve as a legal sea-boundary source.
 
 ## Recipes (all tested against this release)
 
-Which named sea area is a point in (point-in-polygon; use the subdivided file so a bad index does not force
-a full scan):
+Which named sea area a point is in (point-in-polygon; the subdivided file avoids a full scan when the index
+is poor):
 
 ```sql
 INSTALL spatial; LOAD spatial;

@@ -67,13 +67,13 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:00:42Z",
+  "updated": "2026-12-04T22:36:41Z",
   "assets": {
     "style-polygon-type": {
       "href": "./styles/polygon-type.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Type of claim (POL_TYPE)",
-      "description": "Indigo for a settled 200 NM zone, crimson for an overlapping claim, amber for a joint regime. VLIZ's own `POL_TYPE`, and the first thing to read: an overlapping claim means two or more states claim the same water, so a vessel position there matches more than one row.",
+      "description": "Indigo for a settled 200 NM zone, crimson for an overlapping claim, amber for a joint regime, from VLIZ's own `POL_TYPE` column. An overlapping claim means two or more states claim the same water, so a vessel position there matches more than one row.",
       "roles": [
         "style",
         "default"
@@ -85,7 +85,7 @@
       "href": "./styles/contested.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Settled or contested",
-      "description": "The same column read as two classes: indigo where one state's 200 NM claim stands alone, crimson where the area is an overlapping claim or a joint regime. Crimson is reserved catalog-wide for maritime security; it is borrowed here because a contested boundary is the one thing on this map a reader must not miss.",
+      "description": "The same column read as two classes: indigo where one state's 200 NM claim stands alone, crimson where the area is an overlapping claim or a joint regime. Crimson is reserved catalog-wide for maritime security and is used here to flag a contested boundary.",
       "roles": [
         "style"
       ],
@@ -96,7 +96,7 @@
       "href": "./styles/sovereign.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Sovereign state (nine largest, rest grouped)",
-      "description": "One indigo step per sovereign for the nine states with the most EEZ area in this file, pale violet for everything else. `SOVEREIGN1` has about 150 distinct values, which would make a legend no one can read, so this styles the derived `sovereign_group` column instead. Use `sovereign1` for analysis.",
+      "description": "One indigo step per sovereign for the nine states with the most EEZ area in this file, pale violet for everything else. `SOVEREIGN1` has about 150 distinct values, too many for a readable legend, so this styles the derived `sovereign_group` column instead. `sovereign1` is the column for analysis.",
       "roles": [
         "style"
       ],
@@ -118,7 +118,7 @@
       "href": "./styles/outline-complexity.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Outline complexity (vertices per zone)",
-      "description": "Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, 20 000-99 999, and 100 000 or more. A quality-control read, and the argument for the subdivided companion file: the heaviest outlines here carry hundreds of thousands of vertices.",
+      "description": "Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, 20 000-99 999, and 100 000 or more. A quality-control read: the heaviest outlines here carry hundreds of thousands of vertices, which is the reason for the subdivided companion file.",
       "roles": [
         "style"
       ],
@@ -129,7 +129,7 @@
       "href": "./styles/monochrome.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Plain overlay",
-      "description": "Every zone in one low-opacity indigo with a crisper outline, for use as a backdrop under vessel tracks or another collection. No legend, by design.",
+      "description": "Every zone in one low-opacity indigo with a crisper outline, with no legend, for use as a backdrop under vessel tracks or another collection.",
       "roles": [
         "style"
       ],

@@ -5,9 +5,9 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
   "id": "derived",
-  "title": "Derived: products built here",
-  "description": "Products this catalog computes from the others: the flat `maritime-zones-lookup` table that answers 'which zone is this position in' in one join, the multi-band distance raster, polygonized depth bands and shipping corridors, a port-approach partition that tells at-berth from at-anchor from inbound, one deduplicated table of offshore structures, the sensitive and risk-area layers, an H3 context grid, and the MMSI flag-state lookup. Each collection lists every input and its license, and carries the most restrictive class of its inputs. Non-commercial inputs are kept out of `maritime-zones-lookup` on purpose, so the featured layer stays usable by anyone. The design for the whole group is in [docs/research/derived-collections.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md).",
-  "updated": "2026-12-04T12:10:24Z",
+  "title": "Cross-theme aggregates",
+  "description": "Collections computed from inputs in several of this catalog's themes, where no single theme fits: `sensitive-areas`, one polygon table of zones a vessel position can be screened against (protected areas, platform safety zones, cable corridors, restricted areas, from seven collections); `mmsi-mid-flag-states`, the MMSI Maritime Identification Digits to flag-state lookup; and the planned `maritime-zones-lookup`, one flat subdivided polygon table over the zone collections. Aggregates computed from one theme's inputs live in that theme: see `coast-bathymetry/depth-bands`, `coast-bathymetry/distance-fields`, `ports/port-approaches` and `infrastructure/offshore-structures`. Each collection here lists every input with its license and carries the most restrictive license class of its inputs; non-commercial inputs are excluded from `maritime-zones-lookup`. The design notes are in [docs/research/derived-collections.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md).",
+  "updated": "2026-12-04T22:41:53Z",
   "links": [
     {
       "rel": "root",
@@ -25,37 +25,37 @@
       "rel": "self",
       "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/catalog.json",
       "type": "application/json",
-      "title": "Derived: products built here"
+      "title": "Cross-theme aggregates"
     },
     {
       "rel": "icon",
       "href": "../_assets/icons/derived.png",
       "type": "image/png",
-      "title": "Derived: products built here icon"
+      "title": "Cross-theme aggregates icon"
     },
     {
       "rel": "describedby",
       "href": "./README.md",
       "type": "text/markdown",
-      "title": "Derived: products built here README"
+      "title": "Cross-theme aggregates README"
     },
     {
       "rel": "agents",
       "href": "./AGENTS.md",
       "type": "text/markdown",
-      "title": "Derived: products built here agent guide"
+      "title": "Cross-theme aggregates agent guide"
     },
     {
       "rel": "via",
       "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
       "type": "text/html",
-      "title": "Derived: products built here (source)"
+      "title": "Cross-theme aggregates (source)"
     },
     {
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/catalog.json",
       "type": "text/html",
-      "title": "Derived: products built here in the Portolan data browser"
+      "title": "Cross-theme aggregates in the Portolan data browser"
     },
     {
       "rel": "vcs",
@@ -80,30 +80,6 @@
       "href": "./mmsi-mid-flag-states/collection.json",
       "type": "application/json",
       "title": "MMSI Maritime Identification Digits to flag state"
-    },
-    {
-      "rel": "child",
-      "href": "./offshore-structures/collection.json",
-      "type": "application/json",
-      "title": "Offshore structures, deduplicated across sources (derived)"
-    },
-    {
-      "rel": "child",
-      "href": "./depth-bands/collection.json",
-      "type": "application/json",
-      "title": "Polygonized isobath bands from GEBCO (derived)"
-    },
-    {
-      "rel": "child",
-      "href": "./distance-fields/collection.json",
-      "type": "application/json",
-      "title": "Multi-band distance and depth COG (derived)"
-    },
-    {
-      "rel": "child",
-      "href": "./port-approaches/collection.json",
-      "type": "application/json",
-      "title": "Port approaches: berth, anchorage and fairway partition (derived, no WPI yet)"
     },
     {
       "rel": "child",

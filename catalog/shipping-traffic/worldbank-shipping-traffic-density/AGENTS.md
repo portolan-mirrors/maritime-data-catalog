@@ -1,19 +1,20 @@
 # Agent guide: global shipping traffic density (World Bank / IMF)
 
 Collection id `shipping-traffic/worldbank-shipping-traffic-density`. Six global single-band COGs. No table, no
-join key, no geometry: you sample them at a coordinate.
+join key, no geometry: these are sampled at a coordinate.
 
 ## The two things to get right
 
-1. **The AIS basis is January 2015 to February 2021.** Never present a figure
-   from this collection as current traffic. Anything that changed routing after
-   February 2021 is absent, and any derived product inherits the cut-off.
-2. **A pixel is a relative intensity, not a rate and not a vessel count.** The
+1. The AIS basis is January 2015 to February 2021. A figure from this
+   collection should never be presented as current traffic. Anything that
+   changed routing after February 2021 is absent, and any derived product
+   inherits the cut-off.
+2. A pixel is a relative intensity, not a rate and not a vessel count. The
    producer calls it a count of AIS positions, but the magnitudes do not
    reconcile with a literal message tally (README quirk 2 shows the
-   arithmetic), and no scale factor is recorded in the files. Compare cells and
-   layers by ratio. Do not divide a value by anything and call the result
-   traffic per day, and do not report an absolute total. The grid also mixes
+   arithmetic), and no scale factor is recorded in the files. Cells and
+   layers should be compared by ratio, never divided to produce a traffic-per-day
+   figure, and never reported as an absolute total. The grid also mixes
    moving and stationary vessels, so anchorages score as high as lanes.
 
 ## The assets
@@ -33,8 +34,8 @@ shares the same grid, so the six can be stacked cell for cell.
 ## Vessel groupings, in the producer's own words
 
 From `readme_ddh.txt` in the World Bank download, "Types of ships in each
-category". Note that `oil-and-gas` is **structures and drilling units**, not
-tankers: tankers are in `commercial`.
+category". `oil-and-gas` is structures and drilling units; tankers are
+classified under `commercial`.
 
 | Asset key | AIS ship types |
 |---|---|
@@ -53,7 +54,7 @@ tankers: tankers are in `commercial`.
 | Size | 71,999 x 33,998 |
 | Pixel size | 0.005 degrees (about 500 m at the equator) |
 | Pixel type | Int32 |
-| Nodata | 2,147,483,647 (signed 32-bit maximum; **not** zero) |
+| Nodata | 2,147,483,647 (signed 32-bit maximum, not zero) |
 | Latitude coverage | about 85 N to 85 S, no further |
 | Overviews | 7 levels |
 
@@ -117,7 +118,7 @@ echo "1.26 51.05" | gdallocationinfo -valonly -geoloc \
 
 The pattern the derived collections use: read positions with DuckDB, sample
 with rasterio, carry the count back as a column, and compare against a
-threshold you choose and state.
+stated threshold.
 
 ```python
 import duckdb, rasterio

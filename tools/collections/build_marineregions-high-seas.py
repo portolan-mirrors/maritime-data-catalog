@@ -55,7 +55,7 @@ COLUMNS = [
      "spells it."),
     ("zone_kind", "string",
      "Derived, constant `high_seas`. The vocabulary `derived/maritime-zones-lookup` uses, so this "
-     f"row can be unioned with its five sibling collections. Precedence: {mr.PRECEDENCE} — a "
+     f"row can be unioned with its five sibling collections. Precedence: {mr.PRECEDENCE}; a "
      "position matching any other zone is not high seas, whatever this polygon says at its edge."),
     ("source", "string",
      "Source column `SOURCE`: the URL VLIZ gives for the method used to build the polygon. The "
@@ -68,15 +68,15 @@ COLUMNS = [
     ("part_count", "int32",
      "Derived by this catalog: `ST_NumGeometries` of the repaired geometry, {parts}. The high seas "
      "are not contiguous: the polygon is one Pacific-Atlantic-Indian body, an Arctic body, and a "
-     "set of enclaves — the doughnut holes left where EEZs do not meet, such as the Banana Hole "
-     "and the Peanut Hole — all carried in one row."),
+     "set of enclaves (the doughnut holes left where EEZs do not meet, such as the Banana Hole "
+     "and the Peanut Hole), all carried in one row."),
     ("vertex_count", "int32",
      "Derived by this catalog: `ST_NPoints` of the repaired geometry, {vertices}, in a single row. "
      f"This is why the `{ID}-subdivided` companion exists: a point-in-polygon probe against this "
      "row reads every vertex, and against the companion it reads one 256-vertex piece."),
     ("geometry", "geometry",
      "The high-seas polygon, WKB MultiPolygon in OGC:CRS84, as VLIZ served it in EPSG:4326 from "
-     f"the WFS layer `{mr.layer(ID)['typename']}`. The source row is **not valid** "
+     f"the WFS layer `{mr.layer(ID)['typename']}`. The source row is not valid "
      "(`ST_IsValid` is false: ring self-touches at the seams between {parts} parts); it is "
      "repaired with `ST_MakeValid` and reduced to its polygonal parts, which leaves "
      "{vertices} of {source_vertices} vertices and the same planar area. Longitudes are in "
@@ -100,8 +100,8 @@ STYLES = [
     {"file": "wash.json", "default": False, "title": "Low-opacity wash",
      "description": "The same feature at low opacity and with no outline, for laying under vessel "
                     "tracks, traffic density or another collection without hiding them. The "
-                    "enclaves surrounded by EEZ — the Banana Hole, the Peanut Hole, the Donut Hole "
-                    "in the Bering Sea — are easiest to pick out in this style. No legend, as "
+                    "enclaves surrounded by EEZ (the Banana Hole, the Peanut Hole, the Donut Hole "
+                    "in the Bering Sea) are easiest to pick out in this style. No legend, as "
                     "above."},
     {"file": "edge.json", "default": False, "title": "Edge of national jurisdiction",
      "description": "Almost no fill and a bright, heavy outline, which turns the collection into a "
@@ -205,17 +205,17 @@ def description(f) -> str:
         "“all parts of the sea that are not included in the exclusive economic zone, in the "
         "territorial sea or in the internal waters of a State, or in the archipelagic waters of "
         "an archipelagic State”.\n\n"
-        f"**One row.** `MRGID` {f['mrgid']}, `name` “{f['name']}”, "
-        f"{f['area']:,} km² — about {f['area_pct']}% of the ocean — held as a MultiPolygon of "
+        f"This is one row: `MRGID` {f['mrgid']}, `name` “{f['name']}”, "
+        f"{f['area']:,} km², about {f['area_pct']}% of the ocean, held as a MultiPolygon of "
         f"{f['parts']:,} parts and {f['vertices']:,} vertices. The parts are the great "
         "Pacific-Atlantic-Indian body, an Arctic body, and the enclaves that remain where "
         "neighbouring EEZs fail to meet: the Banana Hole in the Norwegian Sea, the Peanut Hole in "
-        "the Sea of Okhotsk, the Donut Hole in the Bering Sea and a dozen smaller ones. Those "
-        "enclaves are the interesting part of this collection, and they are invisible in a world "
-        "view.\n\n"
+        "the Sea of Okhotsk, the Donut Hole in the Bering Sea and a dozen smaller ones. These "
+        "enclaves are small and easy to miss at world-map scale, but they are where this "
+        "collection matters most for a join.\n\n"
         "For a vessel position this is the complement of the five national-zone collections, so "
         "the cheapest correct test is “did the point match nothing else?” rather than a join "
-        f"against this polygon. Note that VLIZ's EEZ polygons include the inner zones "
+        f"against this polygon. VLIZ's EEZ polygons include the inner zones "
         f"({mr.EEZ_DEVIATION}), so the EEZ layer alone is enough to decide. Because the row is a "
         f"single half-million-vertex geometry, a `-subdivided` companion of "
         f"{f['sub']['pieces']:,} pieces is built beside it, and it is the file to join against. "
@@ -231,7 +231,7 @@ def readme_body(f, tiles) -> str:
 
 ## What a row is
 
-**There is one row.** It is the whole high seas, as one MultiPolygon. The WFS reported
+This layer holds one row: the whole high seas, as one MultiPolygon. The WFS reported
 `numberMatched` = {f['hits']:,} for layer `{mr.layer(ID)['typename']}` at build time, and
 one feature was read, so nothing was dropped: this layer genuinely holds a single
 feature, unlike its five siblings.
@@ -245,7 +245,7 @@ feature, unlike its five siblings.
 | `part_count` | {f['parts']:,} |
 | `vertex_count` | {f['vertices']:,} |
 
-VLIZ's definition:
+[VLIZ](https://www.marineregions.org/)'s definition:
 
 > {mr.layer(ID)['definition']}
 
@@ -257,7 +257,7 @@ The [methodology page]({mr.METHODOLOGY}) adds one thing the sources page does no
 High Seas and Extended Continental Shelves layers "are based on version 11 of the
 Maritime Boundaries dataset", while the EEZ, territorial sea, contiguous zone, internal
 waters and archipelagic waters in this catalog are version 12. So this polygon is the
-complement of a **slightly older** set of EEZs than the ones in
+complement of a slightly older set of EEZs than the ones in
 [marineregions-eez](../marineregions-eez/README.md), and a position within a few hundred
 metres of an EEZ outer limit can in principle match both or neither.
 
@@ -269,14 +269,14 @@ The high seas are not contiguous. {f['parts']:,} parts, the largest six by area:
 |---|---|---:|
 {parts}
 
-The first two span the full longitude range because they encircle a pole — the main body
-reaches the Antarctic coast, and the Arctic body reaches the North Pole — not because
+The first two span the full longitude range because they encircle a pole (the main body
+reaches the Antarctic coast, and the Arctic body reaches the North Pole), not because
 they straddle the antimeridian. The build checked every part and found
 {f['straddling']} straddling it: where the high seas meet ±180° the polygon is already
 cut there, because this catalog reads VLIZ's standard -180..180 variant and never the
 `_0_360` one.
 
-The small parts are the high-seas **enclaves**: water outside every EEZ but surrounded
+The small parts are the high-seas enclaves: water outside every EEZ but surrounded
 by it. They are where flag-state-only jurisdiction applies in the middle of otherwise
 national seas, and they are the reason this collection is worth joining to at all.
 
@@ -288,24 +288,25 @@ national seas, and they are the reason this collection is worth joining to at al
 361 million km² figure. Measured here on a cylindrical equal-area projection, the same
 geometry comes to {f['measured']:,} km².
 
-The source row is **not valid geometry** (`ST_IsValid` is false: ring self-touches where
+The source row is not valid geometry (`ST_IsValid` is false: ring self-touches where
 parts meet). `ST_MakeValid` repaired it, the result was reduced to its polygonal parts,
 and {f['vertices']:,} of the source's {f['source_vertices']:,} vertices survive with the
 planar area unchanged.
 
 ## Quirks
 
-- **One row.** Every style is monochrome and no legend can be derived; see
-  [Map styles](#map-styles) below, and the three descriptions, which say so.
-- **Built from version 11 EEZs.** See above. The siblings here are version 12.
-- **Join against the subdivided companion, not this file.** One
-  {f['vertices']:,}-vertex geometry defeats bbox pruning entirely; the companion has
+- Every style is monochrome and no legend can be derived, since this collection holds
+  one row; see [Map styles](#map-styles) below, and the three descriptions, which say so.
+- This polygon is built from version 11 EEZs, as noted above; the siblings here are
+  version 12.
+- Join against the subdivided companion, not this file: the one
+  {f['vertices']:,}-vertex geometry defeats bbox pruning entirely, while the companion has
   {f['sub']['pieces']:,} pieces of at most {f['sub']['max_vertices_requested']} vertices.
-- **Better still, do not join at all.** "High seas" is the complement of the EEZ layer,
-  so an anti-join against [marineregions-eez](../marineregions-eez/README.md) is cheaper,
-  and its answer agrees with that collection exactly, because it uses the same v12
-  polygons this one does not. The [agent guide](AGENTS.md) gives both forms.
-- **The polygon includes the Southern Ocean to the Antarctic coast**, where no EEZ is
+- Better still, an anti-join against [marineregions-eez](../marineregions-eez/README.md)
+  is cheaper than joining this file directly, since "High seas" is the complement of the
+  EEZ layer. Its answer also agrees with that collection exactly, because it uses the
+  same v12 polygons this one does not. The [agent guide](AGENTS.md) gives both forms.
+- The polygon includes the Southern Ocean to the Antarctic coast, where no EEZ is
   claimed under the Antarctic Treaty System, and the central Arctic Ocean.
 - **Not for navigation or for law.** VLIZ: {mr.TERMS_WORDS}
 
@@ -331,9 +332,10 @@ def agents_md(f, tiles) -> str:
              (PMTILES.name, PMTILES.stat().st_size, None)]
     return f"""# Agent guide: High seas (Marine Regions v2)
 
-**One row**, a MultiPolygon of {f['parts']:,} parts and {f['vertices']:,} vertices.
-GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB in OGC:CRS84, a `bbox`
-covering column, zstd. CC BY 4.0: attribute VLIZ.
+This collection holds one row, a MultiPolygon of {f['parts']:,} parts and
+{f['vertices']:,} vertices. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB
+in OGC:CRS84, a `bbox` covering column, zstd. CC BY 4.0: attribute
+[VLIZ](https://www.marineregions.org/).
 {mr.held_agents_block(ID, files)}
 
 ## Keys
@@ -348,18 +350,18 @@ ISO code, because the high seas have none.
 
 ## Quirks a query will hit
 
-- **One row, {f['vertices']:,} vertices.** `read_parquet` plus `ST_Intersects` against
-  this file reads the entire geometry for every probe. Use
+- This collection holds one row of {f['vertices']:,} vertices. `read_parquet` plus
+  `ST_Intersects` against this file reads the entire geometry for every probe. Use
   `{SUBDIV.name}` ({f['sub']['pieces']:,} pieces of at most
   {f['sub']['max_vertices_requested']} vertices) or, better, the anti-join below.
-- **The row's bbox is the world**, so a bbox filter prunes nothing here.
-- **This polygon is the complement of version 11 EEZs**, while
+- The row's bbox is the world, so a bbox filter prunes nothing here.
+- This polygon is the complement of version 11 EEZs, while
   `marineregions-eez` is version 12 ([methodology]({mr.METHODOLOGY})). Near an outer
   limit the two can disagree by a sliver. Prefer the anti-join when the answer must be
   consistent with the EEZ collection.
-- **The high seas are not contiguous**: {f['parts']:,} parts, including enclaves fully
+- The high seas are not contiguous: {f['parts']:,} parts, including enclaves fully
   surrounded by EEZ. Do not assume a single outer ring.
-- **No categorical column exists**, so no `match` or `step` style and no legend. The
+- No categorical column exists, so no `match` or `step` style and no legend. The
   three shipped styles differ only in opacity and stroke, and say so.
 
 ## Recipes (every one run against this build)
@@ -399,7 +401,7 @@ SELECT mrgid, name, zone_kind, area_km2, part_count, vertex_count
 FROM read_parquet('{url}');
 ```
 
-The enclaves, smallest first — the parts of the high seas worth knowing about:
+The enclaves, smallest first, are the parts of the high seas worth knowing about:
 
 ```sql
 SELECT round(ST_XMin(g), 2) AS xmin, round(ST_XMax(g), 2) AS xmax,

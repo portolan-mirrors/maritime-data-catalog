@@ -316,7 +316,7 @@ STYLES = [
      "description": "Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the "
                     "approved forms (approved by a national agency, customs, a facilitation body, a "
                     "standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey "
-                    "is 'recognised location' (the commonest value by far - name checked against a gazetteer, "
+                    "is 'recognised location' (the commonest value by far, name checked against a gazetteer, "
                     "nothing more), yellow 'not verified since date of entry', blue a national request, magenta a "
                     "user request not officially approved, red 'will be removed from the next issue'."},
     {"file": "country.json", "default": False, "title": "The twelve countries with the most entries",
@@ -325,7 +325,7 @@ STYLES = [
                     "the fastest way to see it: the listed twelve hold most of the table."},
     {"file": "plain.json", "default": False, "title": "Every location, one colour",
      "description": "Every location as one small dark teal dot, no classification. Use it to read the shape of "
-                    "the coverage itself - where UN/LOCODE is dense and where it is empty - without a colour "
+                    "the coverage itself, where UN/LOCODE is dense and where it is empty, without a colour "
                     "scheme competing for attention. A single-colour layer carries no legend by design."},
 ]
 
@@ -531,7 +531,7 @@ def columns(f: dict) -> list[dict]:
             "Derived. One label per row for mapping and grouping: the first of "
             f"{', '.join('`' + c + '`' for c in f['class_order'])} that applies, in that order, which puts the "
             "maritime reading first because that is what this catalog is for. A location that is both a port and "
-            "an airport is `maritime port` here; use the boolean columns when you need all of a row's functions.")},
+            "an airport is `maritime port` here; the boolean columns give every function set on a row.")},
     ]
     fdesc = function_code_descriptions()
     cols += [
@@ -572,14 +572,14 @@ def columns(f: dict) -> list[dict]:
             f"19xx, below 70 = 20xx). Range in this release: {f['month_range'][0]} to {f['month_range'][1]}. It is "
             f"the UNECE edition the entry was last touched in, not the date the place came into existence.")},
         {"name": "coordinates_ddmm", "type": "string", "description": (
-            f"Source column `Coordinates` in the improved file. **Not UNECE's original coordinate.** In UNECE's "
-            f"own release this field holds the official position in `DDMM[N/S] DDDMM[W/E]` degrees-and-minutes "
-            f"form; the mirror rewrites it to the coordinate it finally chose, in the same format, so on the "
-            f"{f['ddmm_differs']:,} rows where `coordinate_source` is not `official` this is a re-encoding of an "
-            f"OpenStreetMap, Wikidata or borrowed coordinate rather than anything UNECE published "
-            f"([the script that writes it]({MIRROR_GENSCRIPT})). It is kept because it is the form UNECE users "
-            f"recognise; for a position use `longitude` and `latitude`, and for UNECE's original go to the "
-            f"mirror's [code-list.csv]({RAW}/code-list.csv) or to [UNECE]({UNECE_PUBS}).")},
+            f"Source column `Coordinates` in the improved file. In UNECE's own release this field holds the "
+            f"official position in `DDMM[N/S] DDDMM[W/E]` degrees-and-minutes form; the mirror rewrites it to the "
+            f"coordinate it finally chose, in the same format, so on the {f['ddmm_differs']:,} rows where "
+            f"`coordinate_source` is not `official` this value is a re-encoding of an OpenStreetMap, Wikidata or "
+            f"borrowed coordinate, not UNECE's own published figure ([the script that writes it]({MIRROR_GENSCRIPT})). "
+            f"It is kept because it is the form UNECE users recognise; for a position use `longitude` and "
+            f"`latitude`, and for UNECE's original coordinate go to the mirror's "
+            f"[code-list.csv]({RAW}/code-list.csv) or to [UNECE]({UNECE_PUBS}).")},
         {"name": "longitude", "type": "double", "description": (
             f"Derived. Decimal degrees east, OGC:CRS84, from the first half of the source column "
             f"`CoordinatesDecimal` (which is `lat,lon`, latitude first). Range in this release "
@@ -596,8 +596,8 @@ def columns(f: dict) -> list[dict]:
             f"[OpenStreetMap]({OSM_COPYRIGHT}) data under [ODbL]({ODBL}); `wikidata` = from "
             f"[Wikidata]({WIKIDATA}) under [CC0]({CC0}); `other_locode` = the coordinate of a different "
             f"UN/LOCODE entry was reused; `none` = no coordinate was found, and the row carries no geometry. "
-            f"Counts: {sources}. **This is the column that decides the licence of a row's position** - see the "
-            "licence section of the README.")},
+            f"Counts: {sources}. **This is the column that decides the licence of a row's position; see the "
+            "licence section of the README.**")},
         {"name": "coordinate_source_url", "type": "string", "description": (
             "Derived. The OpenStreetMap or Wikidata URL the coordinate came from, verbatim from the source column "
             "`Source` where it is a URL; null otherwise. It identifies the exact OSM node, way or relation, or "
@@ -611,9 +611,9 @@ def columns(f: dict) -> list[dict]:
             f"number, between the coordinate this row publishes and the alternative the mirror compared it "
             f"against (the Nominatim result when the official coordinate was kept, the official coordinate when a "
             f"replacement was used). Present on {f['disagree'][0]:,} rows; median {f['disagree'][1]:.0f} km, 90th "
-            f"percentile {f['disagree'][2]:.0f} km, maximum {f['disagree'][3]:,} km. **It is a disagreement "
-            "measure, not an error bar**: a large value means the two sources name different places, and does not "
-            "say which is right. Null where there was nothing to compare - see `coordinate_note`.")},
+            f"percentile {f['disagree'][2]:.0f} km, maximum {f['disagree'][3]:,} km. It measures disagreement "
+            "between the two sources compared: a large value means they name different places, and does not say "
+            "which one is right. Null where there was nothing to compare; see `coordinate_note`.")},
         {"name": "coordinate_note", "type": "string", "description": (
             f"Derived. Where the source column `Distance` holds a sentinel rather than a number, that sentinel "
             f"verbatim, so the reason no comparison exists is not lost: {notes}. Null where "
@@ -623,7 +623,7 @@ def columns(f: dict) -> list[dict]:
             f"[parents.csv]({RAW}/parents.csv), which exists because UN/LOCODE itself records no hierarchy: the "
             f"mirror's README gives `DEBHQ` (Bahrenfeld) having parent `DEHAM` (Hamburg) as the case it solves "
             f"([README]({MIRROR_README})). Present on {f['parents']:,} rows. Use it to collapse a city's many "
-            f"terminal codes onto one place before counting. `parents.csv` records **more than one** parent for "
+            f"terminal codes onto one place before counting. `parents.csv` records more than one parent for "
             f"{f['multi_parent']:,} LOCODEs; this column keeps all of them, comma-separated and sorted, rather "
             "than choosing one, so split on `,` before joining it back.")},
         {"name": "country_class", "type": "string", "description": (
@@ -634,11 +634,11 @@ def columns(f: dict) -> list[dict]:
             "twelve can change when UNECE publishes.")},
         {"name": "geometry", "type": "geometry", "description": (
             f"Derived. Point (WKB, OGC:CRS84, longitude then latitude) built with `ST_Point` from the source "
-            f"column `CoordinatesDecimal`. **Null on {f['no_geom']:,} of {f['n']:,} rows** "
-            f"({pct(f['no_geom'], f['n'])}), which are the locations no source could place; those rows are kept, "
+            f"column `CoordinatesDecimal`. Null on {f['no_geom']:,} of {f['n']:,} rows "
+            f"({pct(f['no_geom'], f['n'])}), the locations no source could place; those rows are kept, "
             f"per this catalog's rule that no source row is dropped, and they do not reach the tiles. The point is "
-            "the location UNECE or the mirror identifies, usually a town or city centre, **not a berth, a "
-            "terminal or a port entrance**: do not use it to decide whether a vessel is alongside.")},
+            "the location UNECE or the mirror identifies, usually a town or city centre rather than a berth, a "
+            "terminal or a port entrance. Do not use it to decide whether a vessel is alongside.")},
         {"name": "bbox", "type": "struct", "description": (
             "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats "
             "the coordinates. Null where the geometry is null. A bbox filter on it lets a reader skip most row "
@@ -685,13 +685,13 @@ mix itself ([README]({MIRROR_README})), and it applies per column and, for the c
 
 | Part of the table | Licence | Holder |
 |---|---|---|
-| The code list: `locode`, `name`, `status`, `function`, `subdivision`, `iata`, `remarks`, `date_yymm` | [CC BY 4.0]({CCBY}) | UNECE — but see the conflict below |
+| The code list: `locode`, `name`, `status`, `function`, `subdivision`, `iata`, `remarks`, `date_yymm` | [CC BY 4.0]({CCBY}) | UNECE (see the conflict below) |
 | Coordinates where `coordinate_source = 'openstreetmap'` ({f['source_counts'].get('openstreetmap', 0):,} rows) | [ODbL 1.0]({ODBL}) | © [OpenStreetMap contributors]({OSM_COPYRIGHT}), via [Nominatim]({NOMINATIM}) |
 | Coordinates where `coordinate_source = 'wikidata'` ({f['source_counts'].get('wikidata', 0):,} rows) | [CC0 1.0]({CC0}) | [Wikidata]({WIKIDATA}) |
 | Everything else the mirror adds (`parents.csv`, the alias list) | [CC0 1.0]({CC0}) | the mirror; "No attribution to this repo is needed" |
 
-Because the ODbL coordinates are mixed into the same file, **treat the whole file as ODbL unless you drop the
-`openstreetmap` rows**: a database derived from it must be released under the same terms. Filtering
+Because the ODbL coordinates are mixed into the same file, **treat the whole file as ODbL unless the
+`openstreetmap` rows are dropped**: a database derived from it must be released under the same terms. Filtering
 `coordinate_source <> 'openstreetmap'` leaves {f['n'] - f['source_counts'].get('openstreetmap', 0):,} rows whose
 positions carry no share-alike obligation, at the cost of the coverage the mirror exists to provide.
 
@@ -703,8 +703,8 @@ could not establish which applies to the code list". This catalog has not resolv
 the maintainer's list in
 [docs/HANDOFF.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/HANDOFF.md). Until
 UNECE answers in writing, this collection is built from the mirror and classed `share-alike`, which is the
-mirror's own published position rather than a reading of UNECE's terms by this catalog. If you need certainty
-about the code list itself, ask UNECE.
+mirror's own published position rather than a reading of UNECE's terms by this catalog. Anyone needing certainty
+about the code list itself should ask UNECE.
 
 Neither UNECE nor the mirror endorses this republication.
 
@@ -714,9 +714,9 @@ One UN/LOCODE entry: a two-letter country code, a three-character location code,
 saying what the place does and how well the entry is verified. `NLRTM` is
 {rtm[1]} at {rtm[2]:.4f}, {rtm[3]:.4f}, function `{rtm[4]}`.
 
-A UN/LOCODE is **not** a port. It is a location code used in trade documents, and UNECE assigns them to towns,
-villages, airports, rail yards, postal exchange offices, border crossings and offshore installations as well as
-to seaports. Of {f['n']:,} rows, {f['ports']:,} ({pct(f['ports'], f['n'])}) carry the maritime-port function.
+UN/LOCODE is a location code used in trade documents. UNECE assigns codes to towns, villages, airports, rail
+yards, postal exchange offices, border crossings and offshore installations, as well as to seaports. Of
+{f['n']:,} rows, {f['ports']:,} ({pct(f['ports'], f['n'])}) carry the maritime-port function.
 What a row is for, one label per row, maritime reading first:
 
 | `function_class` | Rows |
@@ -735,8 +735,8 @@ this release.
 
 ## Coverage, and where the coordinates come from
 
-{f['with_geom']:,} of {f['n']:,} rows ({pct(f['with_geom'], f['n'])}) have a coordinate — the number the mirror
-exists to raise, against roughly 80% in UNECE's own list. The remaining {f['no_geom']:,} rows are kept with a
+{f['with_geom']:,} of {f['n']:,} rows ({pct(f['with_geom'], f['n'])}) have a coordinate. Raising that share is
+the reason the mirror exists; UNECE's own list places roughly 80% of its locations. The remaining {f['no_geom']:,} rows are kept with a
 null geometry, because this catalog drops no source row, and they do not reach the tiles. Of the maritime ports,
 {f['ports_geom']:,} of {f['ports']:,} are placed.
 
@@ -744,9 +744,9 @@ null geometry, because this catalog drops no source row, and they do not reach t
 |---|---:|---:|
 {srcs}
 
-`coordinate_disagreement_km` records how far the two sources the mirror compared were apart, for the
-{f['disagree'][0]:,} rows where a comparison was possible. It is a disagreement measure, not an error bar: a big
-number means the sources name different places, not that this one is wrong by that much.
+`coordinate_disagreement_km` records how far apart the two sources the mirror compared were, for the
+{f['disagree'][0]:,} rows where a comparison was possible. It measures disagreement between sources: a big
+number means the sources name different places, and it does not indicate that this one is wrong by that much.
 
 | Disagreement (km) | Rows |
 |---|---:|
@@ -767,34 +767,34 @@ Country coverage is very uneven. The twelve largest hold {f['top12_share']:,} of
 
 ## Quirks
 
-- **A LOCODE is a place, not a berth.** The point is a town or city centre. `NLRTM` is one point for the whole
-  port of Rotterdam. Use it to resolve a declared destination, never to decide whether a vessel is alongside;
-  for that, join to a port-area or anchorage collection in this group.
-- **`coordinates_ddmm` is not UNECE's original coordinate.** The mirror rewrites that field to the coordinate it
-  finally chose, in UNECE's degrees-and-minutes format, so on the {f['ddmm_differs']:,} rows whose coordinate is
-  not `official` it re-encodes an OpenStreetMap or Wikidata position. UNECE's own value is in the mirror's
-  [code-list.csv]({RAW}/code-list.csv).
-- **`status = 'RL'` is not approval.** It is the commonest value ({f['status_counts'].get('RL', 0):,} rows) and
-  means only that the name was checked against a gazetteer. The `A*` codes are the approved forms.
-- **Functions are incomplete.** The mirror's [notes]({MIRROR_LOCATIONS}) give Port Tampa (`USPOT`) as a place
-  with "Port" in its name and only the rail function set. A missing `1` is weak evidence that somewhere is not a
-  port.
-- **`XZ` is not a country.** UN/LOCODE uses it for "Installations in International Waters", {f['xz']:,} rows here,
-  mostly named offshore oil and gas fields: {xz}. They have no `iso3`, and `remarks` often names the country the
-  field lies off.
-- **Several LOCODEs can share a point.** Where `coordinate_source = 'other_locode'`
+- A LOCODE marks a place, usually a town or city centre, rather than a berth. `NLRTM` is one point for the
+  whole port of Rotterdam. Use it to resolve a declared destination; join to a port-area or anchorage collection
+  in this group to decide whether a vessel is alongside.
+- `coordinates_ddmm` holds the coordinate the mirror finally chose, in UNECE's degrees-and-minutes format, rather
+  than UNECE's original value. On the {f['ddmm_differs']:,} rows whose coordinate is not `official` it re-encodes
+  an OpenStreetMap or Wikidata position. UNECE's own value is in the mirror's [code-list.csv]({RAW}/code-list.csv).
+- `status = 'RL'` means the name was checked against a gazetteer, nothing more. It is the commonest value
+  ({f['status_counts'].get('RL', 0):,} rows) and does not indicate approval. The `A*` codes are the approved
+  forms.
+- Functions are often incomplete. The mirror's [notes]({MIRROR_LOCATIONS}) give Port Tampa (`USPOT`) as a place
+  with "Port" in its name and only the rail function set, so a missing `1` is weak evidence that somewhere is
+  not a port.
+- `XZ` is UN/LOCODE's own code for "Installations in International Waters", {f['xz']:,} rows here, mostly named
+  offshore oil and gas fields: {xz}. It has no ISO equivalent, so these rows carry no `iso3`, and `remarks` often
+  names the country the field lies off.
+- Several LOCODEs can share a point. Where `coordinate_source = 'other_locode'`
   ({f['source_counts'].get('other_locode', 0):,} rows) the mirror reused another entry's coordinate outright.
-- **Entries marked for removal are still here.** `change_desc = 'to be removed'` and `status = 'XX'` mark entries
-  UNECE intends to drop, and the mirror deliberately keeps some deleted codes because they are still in use. A
+- Entries marked for removal are still included. `change_desc = 'to be removed'` and `status = 'XX'` mark entries
+  UNECE intends to drop; the mirror deliberately keeps some deleted codes because they remain in use, so a
   destination string can legitimately hold a dead code.
-- **UNECE's subdivision codes lag ISO 3166-2**, so `subdivision_name` resolves on {f['subdiv'][1]:,} of the
+- UNECE's subdivision codes lag ISO 3166-2, so `subdivision_name` resolves on {f['subdiv'][1]:,} of the
   {f['subdiv'][0]:,} rows that carry a code.
 
 ## Fixing the data
 
 Corrections to the code list itself go to UNECE, which maintains UN/LOCODE with UN/CEFACT and publishes twice a
 year; the [download and submission page]({UNECE_MANUAL}) is the route in, and a request normally comes through a
-national body. Corrections to a **coordinate** belong either in
+national body. Corrections to a coordinate belong either in
 [OpenStreetMap]({OSM_COPYRIGHT}), where the mirror will pick them up on its next run, or in the mirror's
 [issue tracker]({MIRROR}/issues) when the mirror has chosen the wrong place. Fixes reach this catalog when the
 mirror rebuilds. Do not file data corrections against this mirror-of-a-mirror; file problems with the conversion,
@@ -803,10 +803,10 @@ the decoding or the documentation on the
 
 ## Further reading
 
-- [improved-un-locodes README]({MIRROR_README}) — what the mirror changes and why, and its licence statement
-- [improved-un-locodes ATTRIBUTION.txt]({MIRROR_ATTRIB}) — the UNECE licence conflict in UNECE's own words
-- [improved-un-locodes datapackage.json]({MIRROR_DATAPKG}) — the field descriptions quoted in `table:columns`
-- [Determining locations]({MIRROR_LOCATIONS}) — the mirror's own account of how unreliable each UN/LOCODE field is
+- [improved-un-locodes README]({MIRROR_README}): what the mirror changes and why, and its licence statement
+- [improved-un-locodes ATTRIBUTION.txt]({MIRROR_ATTRIB}): the UNECE licence conflict in UNECE's own words
+- [improved-un-locodes datapackage.json]({MIRROR_DATAPKG}): the field descriptions quoted in `table:columns`
+- [Determining locations]({MIRROR_LOCATIONS}): the mirror's own account of how unreliable each UN/LOCODE field is
 - [UN/LOCODE publications]({UNECE_PUBS}) and [UNECE's UN/LOCODE page]({UNECE_ABOUT})
 - [ODbL 1.0]({ODBL}) and [the OpenStreetMap copyright page]({OSM_COPYRIGHT})
 - This catalog's
@@ -826,9 +826,9 @@ geometry (locations no source could place; kept, and absent from the tiles). {f[
 maritime-port function. GeoParquet 2.0, WKB point geometry in OGC:CRS84 (longitude, latitude), a `bbox` covering
 column, Hilbert-sorted, zstd. {PARQUET.stat().st_size:,} bytes.
 
-Built from the coordinates-improved mirror [cristan/improved-un-locodes]({MIRROR}), **not** from UNECE directly.
-Licence is mixed and `share-alike`: the ODbL coordinates make the file ODbL unless you drop
-`coordinate_source = 'openstreetmap'`. The README has the table.
+Built from the coordinates-improved mirror [cristan/improved-un-locodes]({MIRROR}), which supplies coordinates
+UNECE's own release omits. Licence is mixed and `share-alike`: the ODbL coordinates make the file ODbL unless
+rows with `coordinate_source = 'openstreetmap'` are dropped. The README has the table.
 
 Data: `{url}`
 
@@ -844,30 +844,30 @@ Data: `{url}`
 
 ## Quirks a query will hit
 
-- The geometry is a **town or city centre**, not a berth, terminal or port entrance. Never use it to decide
+- The geometry is a town or city centre, not a berth, terminal or port entrance. It should not be used to decide
   whether a vessel is in port; use it to resolve where a vessel says it is going.
-- `geometry`, `longitude` and `latitude` are **null on {f['no_geom']:,} rows**. Add
+- `geometry`, `longitude` and `latitude` are null on {f['no_geom']:,} rows. Add
   `WHERE geometry IS NOT NULL` to any spatial query, or they silently vanish from a join and quietly stay in a
   count.
 - An AIS destination field is free text. A bare `NLRTM` resolves; `NL RTM`, `ROTTERDAM`, `>NLRTM`,
   `RTM VIA SUEZ` and `FOR ORDERS` do not. Normalise before joining, then fall back to `name_wo_diacritics`.
   There is a recipe for both below.
-- `coordinates_ddmm` is **not** UNECE's original coordinate on the {f['ddmm_differs']:,} rows whose coordinate is
-  not `official`; the mirror re-encodes its own choice into UNECE's format.
+- `coordinates_ddmm` holds the mirror's own re-encoded choice, not UNECE's original coordinate, on the
+  {f['ddmm_differs']:,} rows whose coordinate is not `official`.
 - `coordinate_disagreement_km` is a disagreement between sources, not an error bar. Null on the rows where
   nothing could be compared; `coordinate_note` says why.
 - `function` is positional, not a set of codes: position 1 is the maritime port flag. Use `is_port` and the other
-  booleans, or `function_desc`, rather than searching the string — `'1'` also matches nothing useful elsewhere in
-  it.
-- `status = 'RL'` ({f['status_counts'].get('RL', 0):,} rows) means the name was checked against a gazetteer, not
-  that the entry was approved.
+  booleans, or `function_desc`, rather than searching the string, since `'1'` also matches nothing useful
+  elsewhere in it.
+- `status = 'RL'` ({f['status_counts'].get('RL', 0):,} rows) means the name was checked against a gazetteer; it
+  does not mean the entry was approved.
 - Latitude and longitude order: the geometry is (lon, lat), and DuckDB spatial's `ST_Distance_Sphere` wants
   (lat, lon), so flip with `ST_FlipCoordinates`.
 
 ## Recipes (all tested against this release)
 
-Resolve AIS declared destinations — the join this collection exists for. The `CASE` is the part people forget:
-real destination strings are dirty.
+Resolve AIS declared destinations, the join this collection exists for. Real destination strings are dirty, so
+the cleanup `CASE` below matters as much as the join itself.
 
 ```sql
 WITH ais(mmsi, destination) AS (
@@ -915,7 +915,7 @@ WHERE iso3 = 'NLD' AND is_port AND geometry IS NOT NULL
 ORDER BY name;
 ```
 
-Nearest coded location to a vessel position — useful for guessing an unstated destination. DuckDB spatial's
+Nearest coded location to a vessel position, useful for guessing an unstated destination. DuckDB spatial's
 `ST_Distance_Sphere` takes (latitude, longitude), so flip the stored point:
 
 ```sql
@@ -929,7 +929,7 @@ ORDER BY km
 LIMIT 5;
 ```
 
-The share-alike-free subset, when ODbL is a problem — note what it costs:
+The share-alike-free subset, for when ODbL is a problem, and what dropping those rows costs:
 
 ```sql
 SELECT coordinate_source, count(*) AS rows,

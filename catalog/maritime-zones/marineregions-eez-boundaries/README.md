@@ -97,10 +97,9 @@ Grouped into the six classes this catalog derives, for filtering:
 
 ### The unsettled lines
 
-80 rows are one of the four `Unsettled*` types. This is the most useful
-thing in the collection that no other open global dataset carries: a geometry of the
-world's contested maritime boundaries, with VLIZ's reason for calling each one contested.
-The longest:
+80 rows are one of the four `Unsettled*` types: a geometry of the world's
+contested maritime boundaries, with VLIZ's reason for calling each one contested. The
+longest:
 
 | `line_name` | `line_type` | `territory1` | `territory2` | km |
 |---|---|---|---|---:|
@@ -124,8 +123,8 @@ about its own sources, not as a legal finding.
 
 ### Joint regimes
 
-22 rows delimit a joint regime — an area two or more states agreed to
-administer together instead of dividing — across 20 named
+22 rows delimit a joint regime (an area two or more states agreed to
+administer together instead of dividing), across 20 named
 regimes:
 
 | `joint_reg` | Lines | km |
@@ -157,11 +156,11 @@ The [methodology page](https://marineregions.org/eezmethodology.php) is what mak
 are VLIZ's: "the boundary between nations was calculated by Marine Regions and defined as
 the Median Line … achieved by drawing Thiessen polygons rooted on points along both the
 straight and normal baselines". `Buffer` lines are the 12, 24 and 200 NM limits generated
-from a baseline. `Connection line` rows — a `line_type`, not an origin — exist because
+from a baseline. `Connection line` rows (a `line_type`, not an origin) exist because
 "there is an unavoidable mismatch between the median lines calculated by Marine Regions
 and those published by or retrieved from points from third parties", and polygons cannot
 be closed without them. So a line here can be a treaty, or it can be a line VLIZ drew to
-make the polygons close. `origin` and `line_type` together tell you which.
+make the polygons close. `origin` and `line_type` together show which.
 
 Every row carries `source1` and, on 2,349 rows, a `url1` to the
 document.
@@ -192,25 +191,25 @@ By document date, with the 2 placeholder rows excluded:
 
 ## Quirks
 
-- **Lines, so no legend.** The data browser derives a legend only from a `match` or
+- Lines, so no legend. The data browser derives a legend only from a `match` or
   `step` colour on a fill or circle layer. All five styles here are line styles and none
   produces one; each description says so. A companion point layer of boundary midpoints
   was considered and left out: it would carry a legend but invent geometry that is not
   VLIZ's.
-- **`doc_date` has a 1899-12-31 placeholder** on 2 rows. Use `doc_year`,
+- `doc_date` has a 1899-12-31 placeholder on 2 rows. Use `doc_year`,
   which is null there.
-- **`length_km` is VLIZ's figure, and this catalog could not check it.** It is
+- `length_km` is VLIZ's figure, and this catalog could not check it. It is
   not independently verified: DuckDB's `ST_Length_Spheroid` returns NaN on 0 of the 2,338 rows with a non-zero length, and differs from VLIZ by a median 51.3% on the rest, which is a tool limitation rather than a measurement. Unlike the area figures in the polygon collections, which were
   verified against an equal-area measurement, this one is taken on trust.
-- **No ISO codes in the source.** `iso3`, `sovereign_iso3`, `iso3_2` and
+- No ISO codes in the source. `iso3`, `sovereign_iso3`, `iso3_2` and
   `sovereign_iso3_2` are derived by looking the MRGIDs up in the EEZ layer, and are
   filled on 2,254, 2,327, 824 and
   850 rows of 2,349.
-- **One-sided lines.** 1,463 rows have no `territory2`: a baseline or
-  an outer limit has only one party.
-- **4 of 2,349 source rows are not valid geometry.**
+- One-sided lines: 1,463 rows have no `territory2`, because a
+  baseline or an outer limit has only one party.
+- 4 of 2,349 source rows are not valid geometry.
   `ST_MakeValid` repaired each and only the linear parts were kept.
-- **Geometry is split at the antimeridian already** — 2,995 line parts, of which
+- Geometry is split at the antimeridian already: 2,995 line parts, of which
   0 straddle it, though 11 rows have parts on both sides.
 - **These are boundaries, not navigational aids.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”
 
@@ -241,7 +240,7 @@ None. This collection carries no data assets; see the license notice above and t
 
 | Style | What it shows |
 |---|---|
-| Type of line (LINE_TYPE) (default) | VLIZ's own 15-value `LINE_TYPE`, grouped by colour family: indigo for the three kinds of baseline, teal for the 12 and 200 NM outer limits, green for treaty and court-ruling boundaries, amber for joint regimes and unilateral claims, violet for median lines VLIZ calculated, red for the four unsettled types, grey for connection lines. The red lines are the contested ones and the point of the style. This collection is lines, and the data browser derives a legend only from a `match` or `step` colour on a fill or circle layer, so **no legend appears for this style**; the colours are documented here instead. |
+| Type of line (LINE_TYPE) (default) | VLIZ's own 15-value `LINE_TYPE`, grouped by colour family: indigo for the three kinds of baseline, teal for the 12 and 200 NM outer limits, green for treaty and court-ruling boundaries, amber for joint regimes and unilateral claims, violet for median lines VLIZ calculated, red for the four unsettled types, grey for connection lines. The red lines mark the contested boundaries. This collection is lines, and the data browser derives a legend only from a `match` or `step` colour on a fill or circle layer, so no legend appears for this style; the colours are documented here instead. |
 | What kind of line it is (grouped) | The same 15 types collapsed into six classes this catalog derives: baseline, outer limit, agreed boundary, calculated boundary, unsettled, connection. Read it as a provenance map: how much of the world's maritime delimitation is agreed, how much VLIZ computed, and how much is in dispute. A line layer, so no legend appears; the colours are documented here. |
 | How the line was produced (ORIGIN) | VLIZ's `ORIGIN`: Database for a line held in the Marine Regions database, Link for one linked from a source document, Median for a line VLIZ calculated as a median, Buffer for one generated by buffering a baseline, External for one taken from an outside dataset. A quality-control read: buffered and calculated lines are VLIZ's own construction, not a state's claim. A line layer, so no legend appears; the colours are documented here. |
 | Line length (km) | Five dark-to-light bands on VLIZ's `LENGTH_KM`: under 10 km, 10-49, 50-199, 200-999, and 1 000 km and over. Most rows are short baseline segments; the long ones are 200 NM outer limits. A line layer, so no legend appears; the colours are documented here. |

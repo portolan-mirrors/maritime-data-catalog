@@ -166,6 +166,24 @@ def coll_path(collection_id: str) -> str:
     return f"{entry(collection_id)['group']}/{collection_id}"
 
 
+def tile_stats(pmtiles: Path, build_fn, skip: bool) -> dict[str, Any]:
+    """Run a builder's tile step, or reuse its cached stats.
+
+    A real tile build returns stats (feature counts per zoom, tile sizes) that
+    the generated docs quote. A --skip-tiles run used to substitute zeros,
+    which then overwrote the real numbers in README/AGENTS. This helper caches
+    the stats next to the PMTiles file on every real build, and a skip run
+    loads the cache. No cache means the numbers cannot be known, so the tiles
+    are rebuilt even when skip is requested.
+    """
+    cache = Path(str(pmtiles) + ".stats.json")
+    if skip and pmtiles.exists() and cache.exists():
+        return json.loads(cache.read_text())
+    stats = build_fn()
+    cache.write_text(json.dumps(stats, indent=1))
+    return stats
+
+
 def unbuilt_ref(collection_id: str, registry_file: str) -> str:
     """A reference to a collection that is not built yet.
 

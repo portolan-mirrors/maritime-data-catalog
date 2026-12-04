@@ -15,7 +15,7 @@ this catalog, and carries `source_collection` and `source_id` to say which row o
 |---|---|---|---|
 | [`protected-areas/noaa-mpa-inventory`](../../protected-areas/noaa-mpa-inventory/README.md) | NOAA National Marine Protected Areas Center | [US Government work, public domain](https://www.fisheries.noaa.gov/inport/item/69506) | `open` |
 | [`protected-areas/eea-natura2000-marine`](../../protected-areas/eea-natura2000-marine/README.md) | European Environment Agency | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
-| [`derived/offshore-structures`](../../derived/offshore-structures/README.md) | Portolan maritime-data-catalog | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md) | Portolan maritime-data-catalog | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [`infrastructure/noaa-submarine-cables-us`](../../infrastructure/noaa-submarine-cables-us/README.md) | NOAA Office for Coastal Management | [US Government work, public domain (17 U.S.C. 105)](https://www.marinecadastre.gov/about/disclaimer.html) | `open` |
 | [`infrastructure/emodnet-telecom-cables`](../../infrastructure/emodnet-telecom-cables/README.md) | Cogea Srl for EMODnet Human Activities | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [`infrastructure/emodnet-power-cables`](../../infrastructure/emodnet-power-cables/README.md) | Cogea Srl for EMODnet Human Activities | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` |
@@ -27,16 +27,16 @@ registry: `tools/derived_common.py` computes it from the inputs with the lattice
 [AGENTS.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/AGENTS.md)), raises on a `link-only` input, and the builder
 fails if the computed class and the registry entry disagree.
 
-**Three inputs the design considered are deliberately left out.**
+Three inputs the design considered are deliberately left out.
 `protected-areas/protectedseas-navigator` is not built: it is blocked on the ProtectedSeas
 written-permission question recorded in `docs/HANDOFF.md`, and it is the only input that
 would make MPA coverage here global rather than US+EU. `infrastructure/boem-gom-pipelines`,
 though built, is not read this release: `pipeline_corridor` is a value in this collection's
-`sensitivity_kind` vocabulary with **no row in this build** (reserved, the way
-`derived/port-approaches` reserves `inner_approach`/`approach`), to be appended later without
+`sensitivity_kind` vocabulary with no row in this build (reserved, the way
+`ports/port-approaches` reserves `inner_approach`/`approach`), to be appended later without
 renumbering anything. `infrastructure/emodnet-oil-gas-installations` and
 `infrastructure/emodnet-wind-farms` are not read directly: this collection reads
-[`derived/offshore-structures`](../../derived/offshore-structures/README.md) instead, which already normalizes and deduplicates those two plus
+[`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md) instead, which already normalizes and deduplicates those two plus
 BOEM platforms and NOAA wrecks/obstructions (`duplicate_of IS NULL` only; `wreck` and
 `obstruction` rows are excluded, since a charted hazard is a navigation hazard, not a place a
 vessel is told to avoid loitering near).
@@ -46,13 +46,13 @@ Input versions pinned into this build (`maritime:input_versions` in
 
 - [`protected-areas/noaa-mpa-inventory`](../../protected-areas/noaa-mpa-inventory/README.md): **feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release**
 - [`protected-areas/eea-natura2000-marine`](../../protected-areas/eea-natura2000-marine/README.md): **EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)**
-- [`derived/offshore-structures`](../../derived/offshore-structures/README.md): **rebuilt when an input changes; carries derived_at and input_versions**
+- [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md): **rebuilt when an input changes; carries derived_at and input_versions**
 - [`infrastructure/noaa-submarine-cables-us`](../../infrastructure/noaa-submarine-cables-us/README.md): **data through 2024-09-30; file 2025-02-19**
 - [`infrastructure/emodnet-telecom-cables`](../../infrastructure/emodnet-telecom-cables/README.md): **2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)**
 - [`infrastructure/emodnet-power-cables`](../../infrastructure/emodnet-power-cables/README.md): **2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)**
 - [`maritime-security/marinecadastre-danger-zones-restricted-areas`](../../maritime-security/marinecadastre-danger-zones-restricted-areas/README.md): **zip Last-Modified 2022-10-27**
 
-Built at `2026-12-04T15:55:56Z` (`maritime:derived_at`). Rebuild it whenever an input is
+Built at `2026-12-04T22:30:44Z` (`maritime:derived_at`). Rebuild it whenever an input is
 rebuilt; nothing here is fetched from a producer.
 
 ## What a row is
@@ -69,11 +69,11 @@ One row per sensitive area, as one of seven sources defines it:
 
 | Input (`source_collection`) | `sensitivity_kind` | Rows |
 |---|---:|---:|
-| derived/offshore-structures | platform_safety_zone | 8,934 |
-| derived/offshore-structures | wind_farm | 1,231 |
 | infrastructure/emodnet-power-cables | cable_corridor | 1,149 |
 | infrastructure/emodnet-telecom-cables | cable_corridor | 756 |
 | infrastructure/noaa-submarine-cables-us | cable_corridor | 2,817 |
+| infrastructure/offshore-structures | platform_safety_zone | 8,934 |
+| infrastructure/offshore-structures | wind_farm | 1,231 |
 | maritime-security/marinecadastre-danger-zones-restricted-areas | restricted_area | 422 |
 | protected-areas/eea-natura2000-marine | mpa | 4,418 |
 | protected-areas/noaa-mpa-inventory | mpa | 985 |
@@ -90,9 +90,9 @@ non-overlapping total):
 | wind_farm | 146,254.1 | 1,231 |
 | platform_safety_zone | 6,972.1 | 8,934 |
 
-**No priority-difference partition.** Unlike `derived/port-approaches`, this collection does
-not erase one kind's geometry under another's. A vessel loitering over a cable inside an MPA
-has two independent reasons to be flagged, and overlaps are real and left in the data;
+This collection applies no priority-difference partition. Unlike `ports/port-approaches`, it
+does not erase one kind's geometry under another's. A vessel loitering over a cable inside an
+MPA has two independent reasons to be flagged, and overlaps are real and left in the data;
 `sensitive_id` is still a unique, stable key (checked at build time).
 
 ## Buffers: computed here vs. a producer's own polygon
@@ -101,7 +101,7 @@ has two independent reasons to be flagged, and overlaps are real and left in the
 463.0 m, 500.0 m):
 
 - **Platform / installation safety zones** (8,934 rows): a
-  500 m buffer in EPSG:6933 around each [`derived/offshore-structures`](../../derived/offshore-structures/README.md) point
+  500 m buffer in EPSG:6933 around each [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md) point
   with `structure_kind` `platform` or `oil_gas_installation`
   (`duplicate_of IS NULL`). 500 m is the maximum a coastal State may
   declare under
@@ -117,8 +117,8 @@ has two independent reasons to be flagged, and overlaps are real and left in the
   publishes a charted corridor polygon, not a line (see that collection's own README).
 - **Wind farms with no published outline** (631 of 1,231
   rows): the same 500 m buffer as a platform, around the
-  [`derived/offshore-structures`](../../derived/offshore-structures/README.md) representative point. **This almost certainly understates a
-  working farm's true extent**, which is normally many times larger than one platform's
+  [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md) representative point. This almost certainly understates a
+  working farm's true extent, which is normally many times larger than one platform's
   safety zone; it is the best available approximation when no outline exists, documented
   rather than silently shipped. The remaining 600 wind-farm rows carry
   EMODnet's own farm outline (from `offshore-structures-wind-farm-polygons.parquet`) and are not
@@ -140,7 +140,7 @@ has two independent reasons to be flagged, and overlaps are real and left in the
   corridors - all from US federal sources.
 - **`eu`**: Natura 2000 marine sites and EMODnet's telecom/power cable corridors - European
   seas, EMODnet Human Activities' own coverage.
-- **`gom`**: BOEM Gulf of Mexico platform safety zones, via [`derived/offshore-structures`](../../derived/offshore-structures/README.md).
+- **`gom`**: BOEM Gulf of Mexico platform safety zones, via [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/README.md).
 
 Everywhere else holds MPAs, cables and platforms this collection has **no row for at all**.
 The single biggest gap is global MPA coverage: WDPA is `link-only` (no data to mirror), and
@@ -153,8 +153,8 @@ this collection alone.
 ## `protection_level`: each producer's own field, not one scale
 
 Populated only for `mpa` and `restricted_area` rows (5,825 of 20,712 total), and
-even there it is **not cross-walked to one vocabulary** - it is each producer's own field,
-carried under one column name:
+even there it is not cross-walked to one vocabulary: it is each producer's own field, carried
+under one column name:
 
 | `sensitivity_kind` | Value | Rows |
 |---|---:|---:|
@@ -172,10 +172,10 @@ carried under one column name:
 | restricted_area | Danger Area | 5 |
 | restricted_area | Prohibited Area | 3 |
 | restricted_area | Restricted Airspace | 2 |
+| restricted_area | Test Area | 1 |
 | restricted_area | Naval Operations Area | 1 |
 | restricted_area | Missile Testing Area | 1 |
 | restricted_area | Torpedo Testing Area | 1 |
-| restricted_area | Test Area | 1 |
 
 [`protected-areas/noaa-mpa-inventory`](../../protected-areas/noaa-mpa-inventory/README.md) publishes its own `protection_level`, an access-restriction scale
 (No Take, No Access, Uniform Multiple Use, Zoned Multiple Use, Zoned w/No Take Areas, No
@@ -203,13 +203,13 @@ a geometric safety margin this catalog computed has no legal protection level to
 - **Overlaps are real, not an error.** See "No priority-difference partition" above.
 - **`iso3` is the publishing or charting jurisdiction, not a sovereignty claim** over the
   position; for that, join the `maritime-zones` collections.
-- **This is a convenience, never a replacement.** Every input keeps columns this table drops
+- **This table is a convenience over the inputs; it does not replace them.** Every input keeps columns this table drops
   (NOAA's full MPA metadata, EMODnet's cable system and voltage, offshore-structures'
   `status_class` and `install_year`). Join back on `source_collection` and `source_id`.
 
 ## Fixing the data
 
-Nothing here is fixable here. An error in a value is an error in one of the seven inputs:
+Nothing here can be fixed directly. An error in a value is an error in one of the seven inputs:
 follow `source_collection` to that collection's README, which names the producer's own
 reporting route. An error in the buffering, the antimeridian split or the coverage story is a
 bug in `tools/collections/build_sensitive-areas.py` and belongs in this catalog's

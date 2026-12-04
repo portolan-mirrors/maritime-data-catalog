@@ -7,7 +7,7 @@ Reads the GeoParquet this catalog already publishes for
 
   protected-areas/noaa-mpa-inventory             (US MPAs, with a published protection_level)
   protected-areas/eea-natura2000-marine          (EU Natura 2000 marine sites)
-  derived/offshore-structures                     (platforms, oil/gas installations, wind farms;
+  infrastructure/offshore-structures                     (platforms, oil/gas installations, wind farms;
                                                      duplicate_of IS NULL only)
   infrastructure/noaa-submarine-cables-us         (US charted cable CORRIDOR polygons, pass through)
   infrastructure/emodnet-telecom-cables           (EU telecom cable lines, buffered 0.25 nm)
@@ -39,14 +39,14 @@ if a source collection is stale, rebuild it first.
    - `infrastructure/boem-gom-pipelines`, though built, is left out of this build:
      the registry's `pipeline_corridor` value in `sensitivity_kind` is therefore a
      RESERVED value with no row in this release (parallel to how
-     `derived/port-approaches` reserves `inner_approach`/`approach` for its missing
+     `ports/port-approaches` reserves `inner_approach`/`approach` for its missing
      WPI input). Appending pipelines later is additive: a new `pipeline_corridor`
      value, no renumbering.
    - `infrastructure/emodnet-oil-gas-installations` and
      `infrastructure/emodnet-wind-farms` are not read directly: this build follows
-     the design note under offshore-structures ("derived/distance-fields and
+     the design note under offshore-structures ("coast-bathymetry/distance-fields and
      derived/sensitive-areas ... should read it rather than its four sources") and
-     reads `derived/offshore-structures` instead, which already normalizes and
+     reads `infrastructure/offshore-structures` instead, which already normalizes and
      deduplicates those two plus BOEM and NOAA wrecks/obstructions. Only the
      `platform` and `oil_gas_installation` rows feed `platform_safety_zone`;
      `wreck` and `obstruction` rows are excluded (a charted hazard is not a place a
@@ -54,7 +54,7 @@ if a source collection is stale, rebuild it first.
      already served by `infrastructure/noaa-wrecks-obstructions`).
 2. **No priority-difference partition.** The sketch says "union per
    sensitivity_kind; priority-difference so overlaps resolve", the same partition
-   `derived/port-approaches` performs. That is right where a position needs
+   `ports/port-approaches` performs. That is right where a position needs
    EXACTLY one zone_kind (berth vs. anchorage vs. fairway are mutually exclusive
    readings of one position). It is wrong here: a vessel loitering over a cable
    inside an MPA has TWO independent reasons to be flagged, and a
@@ -66,7 +66,7 @@ if a source collection is stale, rebuild it first.
 3. **Antimeridian: split only the five rows that actually cross it, not every
    multi-island row.** AGENTS.md "Built for the join" requires geometry split at
    the antimeridian. A naive per-feature `ST_Dump` into single polygons (the
-   pattern `derived/port-approaches` and `derived/depth-bands` use) is wrong here:
+   pattern `ports/port-approaches` and `coast-bathymetry/depth-bands` use) is wrong here:
    four NOAA MPA rows are archipelago-scale refuges with thousands of islands
    (Alaska Maritime National Wildlife Refuge alone dumps to over 20,000 parts),
    and dumping every part would turn one named area into thousands of rows
@@ -82,7 +82,7 @@ if a source collection is stale, rebuild it first.
    Take, No Access, Uniform Multiple Use, ...) and Natura 2000's `site_type_desc`
    (a legal designation: SPA, SCI, both) measure different things, and Natura
    2000 publishes nothing analogous to NOAA's scale to cross-walk against (unlike
-   `derived/offshore-structures`'s `status_class`, where all four inputs describe
+   `infrastructure/offshore-structures`'s `status_class`, where all four inputs describe
    the same concept). `protection_level` therefore carries each producer's own
    field, named consistently, documented per source, not forced onto one scale
    that would misrepresent one of them.
@@ -438,7 +438,7 @@ def build_parquet() -> dict:
     # Subdivided companion (AGENTS.md "Built for the join"): the large MPAs (US national marine
     # monuments run to hundreds of thousands of km2) need the ~256-vertex pieces for a fast
     # point-in-polygon join over AIS-scale point counts; cheap to generate for every row, same
-    # pattern as derived/depth-bands and derived/port-approaches.
+    # pattern as coast-bathymetry/depth-bands and ports/port-approaches.
     sub_unsorted = TMP / "sub-unsorted.parquet"
     con.execute(f"""
         COPY (
@@ -658,13 +658,13 @@ registry: `tools/derived_common.py` computes it from the inputs with the lattice
 [AGENTS.md]({mc.REPO}/blob/main/AGENTS.md)), raises on a `link-only` input, and the builder
 fails if the computed class and the registry entry disagree.
 
-**Three inputs the design considered are deliberately left out.**
+Three inputs the design considered are deliberately left out.
 `protected-areas/protectedseas-navigator` is not built: it is blocked on the ProtectedSeas
 written-permission question recorded in `docs/HANDOFF.md`, and it is the only input that
 would make MPA coverage here global rather than US+EU. `infrastructure/boem-gom-pipelines`,
 though built, is not read this release: `pipeline_corridor` is a value in this collection's
-`sensitivity_kind` vocabulary with **no row in this build** (reserved, the way
-`derived/port-approaches` reserves `inner_approach`/`approach`), to be appended later without
+`sensitivity_kind` vocabulary with no row in this build (reserved, the way
+`ports/port-approaches` reserves `inner_approach`/`approach`), to be appended later without
 renumbering anything. `infrastructure/emodnet-oil-gas-installations` and
 `infrastructure/emodnet-wind-farms` are not read directly: this collection reads
 {dc.input_link(OFFSHORE)} instead, which already normalizes and deduplicates those two plus
@@ -694,9 +694,9 @@ non-overlapping total):
 
 {area_tbl}
 
-**No priority-difference partition.** Unlike `derived/port-approaches`, this collection does
-not erase one kind's geometry under another's. A vessel loitering over a cable inside an MPA
-has two independent reasons to be flagged, and overlaps are real and left in the data;
+This collection applies no priority-difference partition. Unlike `ports/port-approaches`, it
+does not erase one kind's geometry under another's. A vessel loitering over a cable inside an
+MPA has two independent reasons to be flagged, and overlaps are real and left in the data;
 `sensitive_id` is still a unique, stable key (checked at build time).
 
 ## Buffers: computed here vs. a producer's own polygon
@@ -721,8 +721,8 @@ has two independent reasons to be flagged, and overlaps are real and left in the
   publishes a charted corridor polygon, not a line (see that collection's own README).
 - **Wind farms with no published outline** ({f['wf_point_n']:,} of {kinds['wind_farm']:,}
   rows): the same {PLATFORM_SAFETY_M:,.0f} m buffer as a platform, around the
-  {dc.input_link(OFFSHORE)} representative point. **This almost certainly understates a
-  working farm's true extent**, which is normally many times larger than one platform's
+  {dc.input_link(OFFSHORE)} representative point. This almost certainly understates a
+  working farm's true extent, which is normally many times larger than one platform's
   safety zone; it is the best available approximation when no outline exists, documented
   rather than silently shipped. The remaining {f['wf_outline_n']:,} wind-farm rows carry
   EMODnet's own farm outline (from `{OFFSHORE}-wind-farm-polygons.parquet`) and are not
@@ -753,8 +753,8 @@ this collection alone.
 ## `protection_level`: each producer's own field, not one scale
 
 Populated only for `mpa` and `restricted_area` rows ({f['fill'][1]:,} of {f['n']:,} total), and
-even there it is **not cross-walked to one vocabulary** - it is each producer's own field,
-carried under one column name:
+even there it is not cross-walked to one vocabulary: it is each producer's own field, carried
+under one column name:
 
 {eunat.md_table([(k2, v, n) for k2, v, n in f['protection_level_by_kind']], ('`sensitivity_kind`', 'Value', 'Rows'))}
 
@@ -784,13 +784,13 @@ a geometric safety margin this catalog computed has no legal protection level to
 - **Overlaps are real, not an error.** See "No priority-difference partition" above.
 - **`iso3` is the publishing or charting jurisdiction, not a sovereignty claim** over the
   position; for that, join the `maritime-zones` collections.
-- **This is a convenience, never a replacement.** Every input keeps columns this table drops
+- **This table is a convenience over the inputs; it does not replace them.** Every input keeps columns this table drops
   (NOAA's full MPA metadata, EMODnet's cable system and voltage, offshore-structures'
   `status_class` and `install_year`). Join back on `source_collection` and `source_id`.
 
 ## Fixing the data
 
-Nothing here is fixable here. An error in a value is an error in one of the seven inputs:
+Nothing here can be fixed directly. An error in a value is an error in one of the seven inputs:
 follow `source_collection` to that collection's README, which names the producer's own
 reporting route. An error in the buffering, the antimeridian split or the coverage story is a
 bug in `tools/collections/build_sensitive-areas.py` and belongs in this catalog's
@@ -959,7 +959,7 @@ def main() -> int:
                   "derived", "vessel context"],
         columns=cols, styles_meta=STYLES, readme=readme_body(f, tiles),
         agents=agents_md(f, tiles), parquet=PARQUET, pmtiles=PMTILES, bbox=f["bbox"],
-        # A single instant, like derived/port-approaches and derived/depth-bands: none of the
+        # A single instant, like ports/port-approaches and coast-bathymetry/depth-bands: none of the
         # seven inputs' own temporal extents are meaningful once merged into one safety-margin
         # layer, so the build time is the only honest value. (Those two builders append a
         # malformed "...ZT00:00:00Z" suffix to derived_at; prov["derived_at"] is already a

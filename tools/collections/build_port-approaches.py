@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the `derived/port-approaches` collection, WITHOUT the World Port Index.
+"""Build the `ports/port-approaches` collection, WITHOUT the World Port Index.
 
     python tools/collections/build_port-approaches.py [--skip-tiles]
 
@@ -11,9 +11,9 @@ Reads the GeoParquet this catalog already publishes for
 
 partitions them by priority into a single non-overlapping-by-tier table, and writes
 
-  staging/publish/derived/port-approaches/port-approaches.{parquet,pmtiles}
-  staging/publish/derived/port-approaches/port-approaches-subdivided.parquet
-  catalog/derived/port-approaches/{collection.json,README.md,AGENTS.md,styles/*.json}
+  staging/publish/ports/port-approaches/port-approaches.{parquet,pmtiles}
+  staging/publish/ports/port-approaches/port-approaches-subdivided.parquet
+  catalog/ports/port-approaches/{collection.json,README.md,AGENTS.md,styles/*.json}
 
 Design: docs/research/derived-collections.md section 4.
 
@@ -305,7 +305,7 @@ def build_tiles() -> dict:
         PARQUET, PMTILES, layer=ID, name="Port approaches (derived)",
         description="Berth, anchorage and fairway partition around the world's ports and US "
                     "waters, built here from OSM harbours, MarineCadastre anchorages and NOAA "
-                    "fairways - DEGRADED BUILD, no World Port Index rings yet",
+                    "fairways. Degraded build: no World Port Index rings yet.",
         attribution=ATTRIBUTION, include=TILE_PROPS, max_zoom="12",
         # Port and anchorage polygons are far under one pixel at a world zoom; collapse them
         # to points there (as ports/osm-harbours does) so the low zooms stay dense per
@@ -335,20 +335,20 @@ AREA_RAMP = [(0.05, "#5a1f0a"), (0.5, "#8a3410"), (5, "#c9741f"), (50, "#e0ab66"
 STYLES = [
     {"file": "zone-kind.json", "default": True, "title": "Zone kind (berth, anchor, fairway)",
      "description": "Default. `match` on `zone_kind`: rust for `port_area` (the berth), amber "
-                    "for `anchorage`, cooling to slate-teal for `fairway` - warmest at the berth, "
-                    "coolest in open water, per the design note. **DEGRADED BUILD**: only these "
-                    "three values occur; `inner_approach` and `approach`, the World Port Index "
-                    "ring zones, are reserved but empty until NGA's service returns (see "
-                    "AGENTS.md)."},
+                    "for `anchorage`, cooling to slate-teal for `fairway`, warmest at the berth "
+                    "and coolest in open water, per the design note. This is a degraded build: "
+                    "only these three values occur; `inner_approach` and `approach`, the World "
+                    "Port Index ring zones, are reserved but empty until NGA's service returns "
+                    "(see AGENTS.md)."},
     {"file": "geometry-origin.json", "default": False, "title": "Source collection (provenance)",
      "description": "`match` on `geometry_origin`: slate for OpenStreetMap (worldwide coverage, "
                     "share-alike), amber for MarineCadastre anchorages (US only), warm slate for "
-                    "NOAA fairways (US only). Shows the coverage footprint each input actually "
-                    "has: everywhere OSM mapped a polygon, versus US waters only for the other "
+                    "NOAA fairways (US only). Shows the coverage footprint each input has: "
+                    "everywhere OSM mapped a polygon, versus US waters only for the other "
                     "two."},
     {"file": "area-size.json", "default": False, "title": "Polygon size (km²)",
      "description": "`step` on `area_km2`, the same rust-to-slate ramp as the default style, "
-                    "pale for the smallest berth polygon through to the largest fairway zone - a "
+                    "pale for the smallest berth polygon through to the largest fairway zone, a "
                     "provenance read on how fragmented the partition is after the priority-"
                     "difference step."},
     {"file": "name-presence.json", "default": False, "title": "Named or unnamed"},
@@ -424,12 +424,12 @@ def description(f) -> str:
         f"{f['n']:,} polygons that partition the water around every OSM-mapped port and US "
         "waters into `port_area`, `anchorage` or `fairway`, so a vessel position answers "
         "\"is this at berth, at anchor, or in a fairway\" with one `ST_Intersects`, built here "
-        "from three collections in this catalog. **DEGRADED BUILD: the NGA World Port Index "
-        "input is unavailable** (msi.nga.mil has returned HTTP 503 site-wide since at least "
+        "from three collections in this catalog. This is a degraded build: the NGA World Port "
+        "Index input is unavailable (msi.nga.mil has returned HTTP 503 site-wide since at least "
         "2026-12-03); the two WPI-ring zone kinds, `inner_approach` and `approach`, are reserved "
         "in the schema but carry no rows yet, and `wpi_port_number` / `harbor_size` / `radius_km` "
-        "are null on every row. **WPI approach rings will be appended, not inserted, when NGA's "
-        "service returns** (the registry entry tracks this). What ships now: "
+        "are null on every row. WPI approach rings will be appended, not inserted, when NGA's "
+        "service returns (the registry entry tracks this). What ships now: "
         f"{by_zone.get('port_area', (0,0))[0]:,} `port_area` polygons from OSM harbour/port/marina "
         f"mapping, {by_zone.get('anchorage', (0,0))[0]:,} `anchorage` polygons (OSM-mapped "
         f"anchorages plus US 33 CFR 110 anchorage grounds), and {by_zone.get('fairway', (0,0))[0]:,} "
@@ -456,7 +456,7 @@ def readme_body(f, tiles) -> str:
     origin_zone_tbl = eunat.md_table(
         [(f"`{o}`", f"`{z}`", n) for o, z, n in f["by_origin_zone"]],
         ("`geometry_origin`", "`zone_kind`", "Rows"))
-    versions = "\n".join(f"- {dc.input_link(cid)}: **{f['prov']['input_versions'][mc.coll_path(cid)]}**"
+    versions = "\n".join(f"- {dc.input_link(cid)}: {f['prov']['input_versions'][mc.coll_path(cid)]}"
                          for cid in INPUTS)
     wpi_notice = mc.unbuilt_ref(WPI, WPI_REGISTRY_FILE)
     return f"""
@@ -469,18 +469,19 @@ catalog, and carries `geometry_origin` to say which:
 
 {inputs_tbl}
 
-The World Port Index, {wpi_notice}, is the design's fourth input and is **not** read by this
-build: see "DEGRADED BUILD" above and in AGENTS.md.
+The World Port Index, {wpi_notice}, is the design's fourth input and is not read by this
+build: see "Degraded build: no World Port Index" below and in AGENTS.md.
 
-OSM's ODbL licence makes this collection `share-alike`: `tools/derived_common.py` computes the
-class from the inputs with the lattice `open` < `share-alike` < `noncommercial` < `link-only`
-(most restrictive wins, per [AGENTS.md]({mc.REPO}/blob/main/AGENTS.md)), and the builder fails if
-the computed class and the registry entry disagree. **Share-alike, and it is a real cost**: OSM
-port-area polygons ({rows[OSM]:,} of the {f['n']:,} rows here) are the only global source of
-port-area geometry; without them this layer would degrade further, to concentric circles around
-point centroids with no way to say "at berth". You may copy, distribute and adapt this
-collection, you must credit OpenStreetMap, and a database you derive from it must be released
-under the ODbL as well. OSM's own wording
+[OpenStreetMap](https://www.openstreetmap.org/copyright)'s ODbL licence makes this collection
+`share-alike`: `tools/derived_common.py` computes the class from the inputs with the lattice
+`open` < `share-alike` < `noncommercial` < `link-only` (most restrictive wins, per
+[AGENTS.md]({mc.REPO}/blob/main/AGENTS.md)), and the builder fails if the computed class and the
+registry entry disagree. **Share-alike, and it is a real cost**: OSM port-area polygons
+({rows[OSM]:,} of the {f['n']:,} rows here) are the only global source of port-area geometry;
+without them this layer would degrade further, to concentric circles around point centroids with
+no way to say "at berth". The ODbL permits copying, distributing and adapting this collection,
+requires credit to OpenStreetMap, and requires that a database derived from it also be released
+under the ODbL. OSM's own wording
 ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)):
 
 > OpenStreetMap® is open data, licensed under the Open Data Commons Open Database License
@@ -506,7 +507,7 @@ higher-priority one overlaps them.
 
 {origin_zone_tbl}
 
-**The priority-difference, exactly** (dossier section 4, step 4, degraded to three tiers):
+The priority-difference step works as follows (dossier section 4, step 4, degraded to three tiers):
 
 1. Normalize OSM `area` polygons tagged anything but `anchorage` (port, harbour, harbour basin,
    marina) to `zone_kind='port_area'`, priority 1; OSM `area` polygons tagged `anchorage`, plus
@@ -526,73 +527,74 @@ higher-priority one overlaps them.
    EPSG:6933 (this group's equal-area metric CRS; `ST_Transform` always labelled source
    `'OGC:CRS84'`, never `'EPSG:4326'`, per AGENTS.md's axis-order rule), and assign `approach_id`.
 
-**What this does not resolve**: overlap *within* one tier. `port_area` rows are not differenced
-against each other, so a marina polygon inside a harbour-basin polygon inside a port polygon — a
-documented OSM quirk ({dc.input_link(OSM)} "Quirks") — still produces more than one `port_area`
+What this does not resolve is overlap *within* one tier. `port_area` rows are not differenced
+against each other, so a marina polygon inside a harbour-basin polygon inside a port polygon (a
+documented OSM quirk, see {dc.input_link(OSM)} "Quirks") still produces more than one `port_area`
 row at the same point. The partition is exact *across* `zone_kind`, not within one.
 
 Geometry is polygon, OGC:CRS84, `ST_MakeValid`, one simple polygon per row
 ({f['invalid']} invalid after the pipeline; 0 expected). No row spans more than 180 degrees of
 longitude (checked at build time), so nothing here straddles the antimeridian.
 
-## DEGRADED BUILD: no World Port Index, read this first
+## Degraded build: no World Port Index
 
-The design (`derived-collections.md` section 4) specifies a FOURTH input, {wpi_notice}, which
+The design (`derived-collections.md` section 4) specifies a fourth input, {wpi_notice}, which
 supplies two things this build does not have:
 
-- **Harbor-size rings.** WPI gives every port a `harbor_size` (large/medium/small) and this
+- Harbor-size rings. WPI gives every port a `harbor_size` (large/medium/small) and this
   collection was designed to buffer each port centroid into concentric rings
-  (`zone_kind='inner_approach'` and `'approach'`) at a radius keyed to that size. **No ring exists
-  in this build.** `zone_kind`, `harbor_size` and `radius_km` are reserved columns: the two ring
-  values are valid `zone_kind` values that occur in **zero rows here**, and `harbor_size` /
-  `radius_km` are **null on every row**.
-- **The port join.** WPI's `wpi_port_number` was meant to tie every OSM and MarineCadastre
-  polygon back to its nearest named port within 25 km. **`wpi_port_number` is null on every row
-  of this build.** `port_name` instead carries whatever name the row's own source publishes
-  (OSM `name`/`seamark:name`, the 33 CFR 110 anchorage name, or the NOAA ENC object name), which
-  is a weaker, per-source name rather than an authoritative port name.
+  (`zone_kind='inner_approach'` and `'approach'`) at a radius keyed to that size. No ring exists
+  in this build. `zone_kind`, `harbor_size` and `radius_km` are reserved columns: the two ring
+  values are valid `zone_kind` values that occur in zero rows here, and `harbor_size` /
+  `radius_km` are null on every row.
+- The port join. WPI's `wpi_port_number` was meant to tie every OSM and MarineCadastre
+  polygon back to its nearest named port within 25 km. `wpi_port_number` is null on every row
+  of this build. `port_name` instead carries whatever name the row's own source publishes
+  (OSM `name`/`seamark:name`, the 33 CFR 110 anchorage name, or the NOAA ENC object name), a
+  weaker, per-source name rather than an authoritative port name.
 
 msi.nga.mil has returned HTTP 503 on every WPI endpoint, site-wide, since at least 2026-12-03
 (re-checked at this build's run time); see the registry entry's `notes` for the verification
-history. **WPI approach areas will be appended when NGA's service returns.** That rebuild adds
+history. WPI approach areas will be appended when NGA's service returns. That rebuild adds
 rows and fills the three reserved columns; it does not renumber `approach_id` on any row this
 build already ships, because `inner_approach` / `approach` are appended as new rows, never
 inserted into the middle of the existing priority order.
 
 ## Coverage is uneven, and by design
 
-- **`port_area` and the OSM half of `anchorage` are worldwide** (wherever OSM mapped a polygon;
+- `port_area` and the OSM half of `anchorage` are worldwide (wherever OSM mapped a polygon;
   density follows the mapper community, exactly as {dc.input_link(OSM)} documents for itself).
-- **The MarineCadastre half of `anchorage`, and every `fairway` row, are US waters only.**
+- The MarineCadastre half of `anchorage`, and every `fairway` row, are US waters only.
   `country_iso3` is `USA` on those rows and null on the OSM-origin rows (OSM carries no reliable
   country code on most harbour polygons). A null `country_iso3` is not "unknown country"; it is
   "this row's source does not publish one".
-- Outside the OSM mapper community's reach and outside US waters, this collection has **no**
+- Outside the OSM mapper community's reach and outside US waters, this collection has no
   `anchorage` or `fairway` row at all. An empty query result there means no source, not no
   anchorages or fairways; see {dc.input_link(NOAA_FW)} and {dc.input_link(MC_ANCH)} for their own
   coverage statements.
 
 ## Quirks and unfit uses
 
-- **DEGRADED BUILD** (see above): no `inner_approach` / `approach` rings, `wpi_port_number` /
-  `harbor_size` / `radius_km` null on every row, `port_name` per-source rather than authoritative.
-- **`port_area` can still overlap itself.** The priority-difference only resolves overlap across
+- This is a degraded build (see "Degraded build: no World Port Index" above): no
+  `inner_approach` / `approach` rings, `wpi_port_number` / `harbor_size` / `radius_km` null on
+  every row, `port_name` per-source rather than authoritative.
+- `port_area` can still overlap itself. The priority-difference only resolves overlap across
   `zone_kind` tiers, not within `port_area`; see "What a row is" above.
-- **`approach_id` for MarineCadastre and NOAA rows is a surrogate**, built from a deterministic
+- `approach_id` for MarineCadastre and NOAA rows is a surrogate, built from a deterministic
   row ordering over this build's input files (`marinecadastre:<n>`, `noaa:<n>`), because neither
   source publishes a persistent per-polygon id. It is stable only as far as a rebuild preserves
   that ordering; the OSM-origin half of `approach_id` (`osm:<harbour_id>`) is fully stable,
   because OSM element ids are.
-- **Only area-geometry OSM rows are included.** `ports/osm-harbours` also carries point and line
+- Only area-geometry OSM rows are included. `ports/osm-harbours` also carries point and line
   rows for the same tags (a harbour mapped as a single node, for instance); those have no extent
   to partition with and are left out of this collection entirely. Query {dc.input_link(OSM)}
   directly for those.
-- **Not a navigational product.** These are OSM, 33 CFR 110 and ENC-derived polygons through a
-  partition step, not a chart. Use the official chart or notice to mariners for navigation.
+- This is not a navigational product. These are OSM, 33 CFR 110 and ENC-derived polygons through
+  a partition step, not a chart. Use the official chart or notice to mariners for navigation.
 
 ## Fixing the data
 
-Nothing here is fixable here. An error in a polygon's shape or name is an error in one of the
+Nothing here is directly fixable. An error in a polygon's shape or name is an error in one of the
 three inputs: follow `geometry_origin` to {dc.input_link(OSM)}, {dc.input_link(MC_ANCH)} or
 {dc.input_link(NOAA_FW)} for that source's own reporting route. An error in the
 priority-difference, the surrogate ids or the WPI omission is a bug in
@@ -616,7 +618,7 @@ def agents_md(f, tiles) -> str:
     url = f"{mc.PUBLIC_BASE}/{mc.coll_path(ID)}/{PARQUET.name}"
     sub_url = f"{mc.PUBLIC_BASE}/{mc.coll_path(ID)}/{SUBDIV.name}"
     wpi_notice = mc.unbuilt_ref(WPI, WPI_REGISTRY_FILE)
-    return f"""# Agent guide: port approaches (derived)
+    return f"""# Agent guide: port approaches
 
 {f['n']:,} rows, one per partitioned zone polygon, built here from `ports/osm-harbours`,
 `ports/marinecadastre-anchorage-areas` and `shipping-traffic/noaa-shipping-fairways-lanes`.
@@ -627,7 +629,7 @@ attribute "{ATTRIBUTION}".
 Data: `{url}`
 Subdivided companion (join-friendly parts, ~256 vertices each, {f['sub_n']:,} rows): `{sub_url}`
 
-**DEGRADED BUILD, read this first**: the World Port Index input, {wpi_notice}, is unavailable
+This is a degraded build: the World Port Index input, {wpi_notice}, is unavailable
 (msi.nga.mil HTTP 503 site-wide). `zone_kind` only ever holds `port_area`, `anchorage` or
 `fairway` in this build; `inner_approach` and `approach` are reserved values that occur in zero
 rows. `wpi_port_number`, `harbor_size` and `radius_km` are null on every row. A future rebuild
@@ -649,16 +651,16 @@ published are stable across that rebuild.
 
 ## Quirks a query will hit
 
-- **No `inner_approach` / `approach` rows** (see "DEGRADED BUILD" above). Do not filter
+- No `inner_approach` / `approach` rows (this is a degraded build, see above). Do not filter
   `zone_kind IN (...)` expecting those two values to ever match in this build.
-- **`port_area` can overlap itself.** The priority-difference only guarantees a partition
+- `port_area` can overlap itself. The priority-difference only guarantees a partition
   *across* `zone_kind`, never within `port_area` (a marina inside a harbour-basin inside a port
   area, from OSM, is still three overlapping `port_area` rows). `ST_Intersects` against
   `zone_kind='port_area'` can return more than one row.
-- **US-only coverage for `anchorage` rows sourced from MarineCadastre, and for every `fairway`
-  row.** Outside US waters those two `geometry_origin` values never occur; only OSM-origin
+- US-only coverage for `anchorage` rows sourced from MarineCadastre, and for every `fairway`
+  row. Outside US waters those two `geometry_origin` values never occur; only OSM-origin
   `anchorage` rows exist worldwide.
-- **OSM point and line harbour records are not here at all** — only `geometry_kind='area'` rows
+- OSM point and line harbour records are not here at all, only `geometry_kind='area'` rows
   of `ports/osm-harbours` were partitioned. Join that collection directly for a point-only
   harbour.
 
@@ -703,9 +705,9 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 ## Related collections
 
 - {dc.input_link(OSM, 'AGENTS.md')}, {dc.input_link(MC_ANCH, 'AGENTS.md')} and
-  {dc.input_link(NOAA_FW, 'AGENTS.md')} — the three inputs. Each keeps columns this table drops,
+  {dc.input_link(NOAA_FW, 'AGENTS.md')}: the three inputs. Each keeps columns this table drops,
   and the OSM point/line harbour rows this table cannot partition.
-- `derived/sensitive-areas` and `derived/distance-fields` do not yet read this collection; a
+- `derived/sensitive-areas` and `coast-bathymetry/distance-fields` do not yet read this collection; a
   future revision of each should, per the design note, once the WPI gap is closed.
 
 ## How this file was built
@@ -715,7 +717,7 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 `ST_Dump`, runs the priority-difference (`port_area` > `anchorage` > `fairway`, `ST_Difference`
 prefiltered by `ST_Intersects`), dumps again, computes `area_km2` in EPSG:6933, and writes
 GeoParquet 2.0 with `gpio sort hilbert --add-bbox --geoparquet-version 2.0 --compression zstd`.
-The license class is computed by `tools/derived_common.py` from the three inputs actually read
+The license class is computed by `tools/derived_common.py` from the three inputs that were read
 (not the fourth, unavailable one) and checked against the registry entry. Tiles:
 
 ```
@@ -725,7 +727,7 @@ The license class is computed by `tools/derived_common.py` from the three inputs
 Largest tile {tiles['max_tile_bytes']:,} bytes, z0 tile {tiles['z0_bytes']:,} bytes, zooms
 z{tiles['zmin']}-z{tiles['zmax']}. z0 holds {tiles['z0_features']:,} of the {f['n']:,} rows, z2
 {tiles['z2_features']:,}, z4 {tiles['z4_features']:,}, z{tiles['zmax']} carries
-{tiles['zmax_features']:,} distinct `approach_id` values — the coarse zooms are kept dense on
+{tiles['zmax_features']:,} distinct `approach_id` values. The coarse zooms are kept dense on
 purpose, per BUILDER_BRIEF, so the world view reads as a necklace of port dots rather than an
 empty ocean.
 """
@@ -803,16 +805,13 @@ def main() -> int:
     args = ap.parse_args()
     dc.check_license_class(ID, INPUTS)
     build = build_parquet()
-    tiles = (build_tiles() if not args.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_bytes": 0,
-                   "max_tile_bytes": 0, "z0_features": 0, "z2_features": 0,
-                   "z4_features": 0, "zmax_features": 0})
+    tiles = mc.tile_stats(PMTILES, build_tiles, args.skip_tiles)
     f = facts(build)
     write_styles()
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS(f)]
     prov = f["prov"]
     dc.finish(
-        ID, title="Port approaches: berth, anchorage and fairway partition (derived, no WPI yet)",
+        ID, title="Port approaches: berth, anchorage and fairway partition",
         description=description(f),
         keywords=["ports", "anchorages", "fairways", "vessel context", "derived", "partition",
                   "berth", "degraded build"],

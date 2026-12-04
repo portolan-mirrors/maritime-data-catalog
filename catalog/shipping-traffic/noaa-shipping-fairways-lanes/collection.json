@@ -9,7 +9,7 @@
   ],
   "id": "shipping-traffic/noaa-shipping-fairways-lanes",
   "title": "Shipping fairways, lanes and zones in US waters (NOAA)",
-  "description": "332 polygons of the regulated and recommended traffic structure of United States waters, from NOAA Office of Coast Survey's [Shipping Fairways, Lanes, and Zones](https://www.fisheries.noaa.gov/inport/item/39986) layer: traffic separation scheme lanes and separation zones, shipping safety fairways, precautionary areas, recommended routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction zones, and particularly sensitive sea areas. This is the only open traffic-separation dataset in the catalog with chart-grade geometry, and the reason a vessel track bends where the sea looks empty. Each row carries NOAA's `theme_layer`, the S-57 object class decoded from the chart ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)), and the chart note that holds the actual rule. US waters only, and the global companion `shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was last modified 2020-11-09 while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) claims weekly maintenance, so read the vintage note in the README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. Not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/39986) · [ArcGIS REST service](https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer) · [license and use constraints](https://www.fisheries.noaa.gov/inport/item/39986).",
+  "description": "332 polygons of the regulated and recommended traffic structure of United States waters, from [NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s [Shipping Fairways, Lanes, and Zones](https://www.fisheries.noaa.gov/inport/item/39986) layer: traffic separation scheme lanes and separation zones, shipping safety fairways, precautionary areas, recommended routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction zones, and particularly sensitive sea areas. This is the only open traffic-separation dataset in the catalog with chart-grade geometry, which is why a vessel track can bend in open water where nothing else is visible nearby. Each row carries NOAA's `theme_layer`, the S-57 object class decoded from the chart ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)), and the chart note that holds the actual rule. US waters only; the global companion `shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was last modified 2020-11-09 while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) claims weekly maintenance, so see the vintage note in the README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. Not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/39986) · [ArcGIS REST service](https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer) · [license and use constraints](https://www.fisheries.noaa.gov/inport/item/39986).",
   "license": "other",
   "keywords": [
     "traffic separation schemes",
@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:45:56Z",
+  "updated": "2026-12-04T22:07:02Z",
   "assets": {
     "data": {
       "href": "./noaa-shipping-fairways-lanes.parquet",
@@ -109,7 +109,7 @@
       "href": "./styles/restriction.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "What the zone asks of a vessel",
-      "description": "The same eight categories relabelled by the obligation they carry — keep out, slow down, navigate with caution, follow the lane — rather than by the chart layer they came from. Use this one when reading the map as rules.",
+      "description": "The same eight categories relabelled by the obligation they carry (keep out, slow down, navigate with caution, follow the lane) rather than by the chart layer they came from. Use this one when reading the map as rules.",
       "roles": [
         "style"
       ],
@@ -142,7 +142,7 @@
       "href": "./styles/imo-cited.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Chart note cites IMO",
-      "description": "Magenta where the chart note or the feature name mentions IMO — an adopted routeing measure or a circular — pale where it does not. A false value means the note is silent, not that the measure is purely domestic.",
+      "description": "Magenta where the chart note or the feature name mentions IMO (an adopted routeing measure or a circular), pale where it does not. A false value means the note is silent; the measure can still be IMO-adopted.",
       "roles": [
         "style"
       ],
@@ -300,7 +300,7 @@
     {
       "name": "object_name",
       "type": "string",
-      "description": "Source column `OBJNAM`. The name of the feature where the chart carries one, for example 'Atka Area to be Avoided'. Mostly empty — the fill rate is in the README — because a traffic lane is not usually named."
+      "description": "Source column `OBJNAM`. The name of the feature where the chart carries one, for example 'Atka Area to be Avoided'. Mostly empty (the fill rate is in the README) because a traffic lane is not usually named."
     },
     {
       "name": "information",

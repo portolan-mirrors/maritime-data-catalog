@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/catalog.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
-The fixed things in the water: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and wrecks and obstructions. A vessel loitering near one of these is a different event from a vessel loitering in open water. Coverage is regional for the authoritative sources (EMODnet for Europe, BOEM for the Gulf of Mexico, NOAA for US waters); the global cable map is non-commercial, and OpenStreetMap fills gaps under the ODbL.
+Fixed offshore structures: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and charted wrecks and obstructions, plus one table that merges and deduplicates the structure layers across sources. Proximity to a fixed structure distinguishes service traffic and hazards from open-water activity. Coverage follows the authoritative regional sources: [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) for European seas, [BOEM](https://www.data.boem.gov/) for the US Gulf of Mexico, and [NOAA](https://www.nauticalcharts.noaa.gov/) for US waters. The global cable map (TeleGeography) is non-commercial and not mirrored here.
 
 ## Collections
 
@@ -11,6 +11,7 @@ The fixed things in the water: oil and gas platforms, wind farms, submarine tele
 | [NOAA submarine cables (US waters)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/collection.json) | [NOAA OCM Submarine Cables (MarineCadastre)](https://www.fisheries.noaa.gov/inport/item/66190) | [US Government work, public domain (17 U.S.C. 105)](https://www.marinecadastre.gov/about/disclaimer.html) | `open` | 2,816 | [README](noaa-submarine-cables-us/README.md) · [agent guide](noaa-submarine-cables-us/AGENTS.md) |
 | [Subsea telecommunication cables in European waters (EMODnet Human Activities)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/collection.json) | [EMODnet Human Activities, Cables, Telecommunication, Actual Routes](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de) | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` | 756 | [README](emodnet-telecom-cables/README.md) · [agent guide](emodnet-telecom-cables/AGENTS.md) |
 | [Subsea power cables in European waters (EMODnet Human Activities)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/collection.json) | [EMODnet Human Activities, Cables, Power, Actual Routes](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` | 1,149 | [README](emodnet-power-cables/README.md) · [agent guide](emodnet-power-cables/AGENTS.md) |
+| [Offshore structures, deduplicated across sources](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/collection.json) | [Offshore structures, deduplicated across sources (derived here)](https://github.com/portolan-mirrors/maritime-data-catalog) | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` | 82,610 | [README](offshore-structures/README.md) · [agent guide](offshore-structures/AGENTS.md) |
 | [Charted wrecks and obstructions in US waters (NOAA ENC Direct)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-wrecks-obstructions/collection.json) | [NOAA ENC Direct to GIS, charted wrecks and obstructions](https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html) | [CC0 1.0 Universal Public Domain Dedication, per NOAA Office of Coast Survey data licensing](https://nauticalcharts.noaa.gov/data/data-licensing.html) | `open` | 72,445 | [README](noaa-wrecks-obstructions/README.md) · [agent guide](noaa-wrecks-obstructions/AGENTS.md) |
 | [Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/collection.json) | [BOEM/BSEE Gulf of Mexico platforms](https://www.data.boem.gov/Main/Mapping.aspx) | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html) | `open` | 7,317 | [README](boem-gom-platforms/README.md) · [agent guide](boem-gom-platforms/AGENTS.md) |
 | [Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/collection.json) | [BOEM/BSEE Gulf of Mexico pipelines](https://www.data.boem.gov/Main/Mapping.aspx) | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html) | `open` | 15,592 | [README](boem-gom-pipelines/README.md) · [agent guide](boem-gom-pipelines/AGENTS.md) |
@@ -26,8 +27,8 @@ PMTiles file for maps, and several map styles. Open one in the
 
 ## Licenses
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -45,6 +46,7 @@ producer's own download page, and a link to the open alternative in this catalog
 | [NOAA submarine cables (US waters)](noaa-submarine-cables-us/README.md) | infrastructure | [US Government work, public domain (17 U.S.C. 105)](https://www.marinecadastre.gov/about/disclaimer.html) | `open` |
 | [Subsea telecommunication cables in European waters (EMODnet Human Activities)](emodnet-telecom-cables/README.md) | infrastructure | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Subsea power cables in European waters (EMODnet Human Activities)](emodnet-power-cables/README.md) | infrastructure | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| [Offshore structures, deduplicated across sources](offshore-structures/README.md) | infrastructure | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Charted wrecks and obstructions in US waters (NOAA ENC Direct)](noaa-wrecks-obstructions/README.md) | infrastructure | [CC0 1.0 Universal Public Domain Dedication, per NOAA Office of Coast Survey data licensing](https://nauticalcharts.noaa.gov/data/data-licensing.html) | `open` |
 | [Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM)](boem-gom-platforms/README.md) | infrastructure | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/platform_meta.html) | `open` |
 | [Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)](boem-gom-pipelines/README.md) | infrastructure | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html) | `open` |
@@ -57,11 +59,11 @@ producer's own download page, and a link to the open alternative in this catalog
 
 - [Maritime zones](../maritime-zones/README.md), 10 collections
 - [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 5 collections
+- [Ports, harbours and anchorages](../ports/README.md), 6 collections
 - [Shipping traffic](../shipping-traffic/README.md), 3 collections
 - [Maritime security](../maritime-security/README.md), 3 collections
 - [Fishing areas](../fisheries/README.md), 2 collections
-- [Coast and bathymetry](../coast-bathymetry/README.md), 5 collections
-- [Derived: products built here](../derived/README.md), 6 collections
+- [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
+- [Cross-theme aggregates](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for every collection and every license.

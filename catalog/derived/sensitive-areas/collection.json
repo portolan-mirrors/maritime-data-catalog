@@ -60,13 +60,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T15:55:56Z",
-          "2026-12-04T15:55:56Z"
+          "2026-12-04T22:30:44Z",
+          "2026-12-04T22:30:44Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T15:55:56Z",
+  "updated": "2026-12-04T22:30:45Z",
   "assets": {
     "data": {
       "href": "./sensitive-areas.parquet",
@@ -75,8 +75,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 326513534,
-      "file:checksum": "1220a7a3fd203e7743736f99966c99f81dc9d5ef8fae67ec9d2abd15e461aee9396a",
+      "file:size": 326512841,
+      "file:checksum": "12206e982413e5d88131a12df2bfce8872bb743861507171d53c3b62a8517c95bf13",
       "table:primary_geometry": "geometry",
       "table:row_count": 20712
     },
@@ -135,8 +135,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4537,
-      "file:checksum": "1220cd38ba0f78c198e176dda82079dcbcce178b2779c96af109ed8aeb9c48fb1db6"
+      "file:size": 4565,
+      "file:checksum": "12207dfce9cc5ffb4e067c3868c8266939dcc6cf76a7a93b2eda438a00db318c2444"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -166,8 +166,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 375599360,
-      "file:checksum": "12201a0cef4c074751f486056cfcb7da27eca4a89b2f0682210d32e3439b900ec69c",
+      "file:size": 375610591,
+      "file:checksum": "12200a01f01f9907222519af9baedce3167963e03288e4ccee9d12aa523bf7eb8f89",
       "description": "The same rows, exploded to ~256-vertex parts for a fast point-in-polygon join over AIS-scale point counts, especially for the largest MPAs. `part_index` groups parts of one `sensitive_id` back together; the plain asset above stays the default for everything else.",
       "table:primary_geometry": "geometry",
       "table:row_count": 309449
@@ -184,7 +184,7 @@
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Derived: products built here"
+      "title": "Cross-theme aggregates"
     },
     {
       "rel": "self",
@@ -296,7 +296,7 @@
     {
       "name": "source_collection",
       "type": "string",
-      "description": "Derived. The STAC collection path of the input this row came from: `protected-areas/noaa-mpa-inventory`, `protected-areas/eea-natura2000-marine`, `derived/offshore-structures`, `infrastructure/noaa-submarine-cables-us`, `infrastructure/emodnet-telecom-cables`, `infrastructure/emodnet-power-cables`, `maritime-security/marinecadastre-danger-zones-restricted-areas`. Half of the provenance key; follow it to the columns this table drops."
+      "description": "Derived. The STAC collection path of the input this row came from: `protected-areas/noaa-mpa-inventory`, `protected-areas/eea-natura2000-marine`, `infrastructure/offshore-structures`, `infrastructure/noaa-submarine-cables-us`, `infrastructure/emodnet-telecom-cables`, `infrastructure/emodnet-power-cables`, `maritime-security/marinecadastre-danger-zones-restricted-areas`. Half of the provenance key; follow it to the columns this table drops."
     },
     {
       "name": "source_id",
@@ -334,7 +334,7 @@
   "maritime:inputs": [
     "protected-areas/noaa-mpa-inventory",
     "protected-areas/eea-natura2000-marine",
-    "derived/offshore-structures",
+    "infrastructure/offshore-structures",
     "infrastructure/noaa-submarine-cables-us",
     "infrastructure/emodnet-telecom-cables",
     "infrastructure/emodnet-power-cables",
@@ -343,13 +343,13 @@
   "maritime:input_versions": {
     "protected-areas/noaa-mpa-inventory": "feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release",
     "protected-areas/eea-natura2000-marine": "EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)",
-    "derived/offshore-structures": "rebuilt when an input changes; carries derived_at and input_versions",
+    "infrastructure/offshore-structures": "rebuilt when an input changes; carries derived_at and input_versions",
     "infrastructure/noaa-submarine-cables-us": "data through 2024-09-30; file 2025-02-19",
     "infrastructure/emodnet-telecom-cables": "2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)",
     "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
     "maritime-security/marinecadastre-danger-zones-restricted-areas": "zip Last-Modified 2022-10-27"
   },
-  "maritime:derived_at": "2026-12-04T15:55:56Z",
+  "maritime:derived_at": "2026-12-04T22:30:44Z",
   "maritime:platform_safety_zone_m": 500.0,
   "maritime:cable_buffer_m": 463.0
 }

@@ -4,7 +4,7 @@
 
 License: [Natural Earth Terms of Use (public domain)](https://www.naturalearthdata.com/about/terms-of-use/).
 
-Natural Earth's named marine areas for small-scale maps: 306 polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) (`ne_10m_geography_marine_polys`, version 5.1.0). Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name in up to 25 languages. Use it for the coarse answer to "what sea or ocean is this point in": a label join, not a legal or hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the 9 largest polygons for fast point-in-polygon joins.
+[Natural Earth](https://www.naturalearthdata.com/)'s named marine areas for small-scale maps: 306 polygons (oceans, seas, gulfs, bays, straits and more), from the public-domain [Natural Earth 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) (`ne_10m_geography_marine_polys`, version 5.1.0). Each row carries the producer's own `name`, `featurecla` category and prominence `scalerank`, a Wikidata item where one exists, and the name in up to 25 languages. It supports a coarse label join answering which sea or ocean a point is in; it does not provide a legal or hydrographic boundary (see the quirks in [AGENTS.md](AGENTS.md)). A companion `*-subdivided` GeoParquet splits the 9 largest polygons for fast point-in-polygon joins.
 
 Release: Natural Earth **5.1.0** 10m physical vectors.
 
@@ -76,7 +76,7 @@ on Natural Earth's other layers, but the producer gives no written definition fo
   the CRS84 range because they encircle a pole, not because of an unsplit dateline crossing.
 - **Coarse generalisation.** This is a 1:10m small-scale layer: boundaries between adjoining seas follow no
   hydrographic or legal standard and are not fit for a legal determination of which sea a position is in.
-  Use [maritime-zones](../README.md) collections for anything requiring a legal boundary.
+  The [maritime-zones](../README.md) collections provide a legal boundary where one is required.
 - `wikidataid` is null on 35 of 306 rows.
 
 ## The subdivided companion
@@ -86,17 +86,18 @@ on Natural Earth's other layers, but the producer gives no written definition fo
 one of those with a recursive quadrant split on the bounding box (the same approach PostGIS's
 `ST_Subdivide` uses), targeting at most 256 vertices per part; where a polygon's own
 shape (a long, thin channel, for example) does not divide evenly across bounding-box quadrants, a part can
-end up larger, and the largest part actually written in this file has 987 vertices
--- still a large reduction from the 3,148-vertex original. Every attribute column is kept
+end up larger, and the largest part actually written in this file has 987 vertices,
+still a large reduction from the 3,148-vertex original. Every attribute column is kept
 unchanged on every part, for 509 total rows. `ne_id` is **not unique** in this file; group by
-it to reassemble one feature. Use the subdivided file for a point-in-polygon join over many points, and the
-plain file for anything that needs one row per named sea.
+it to reassemble one feature. The subdivided file suits a point-in-polygon join over many points; the plain
+file suits anything that needs one row per named sea.
 
 ## Fixing the data
 
 Natural Earth takes corrections through its [issue tracker and forum](https://www.naturalearthdata.com/issues/)
 and the [GitHub repository](https://github.com/nvkelso/natural-earth-vector). Fixes reach this catalog on
-Natural Earth's next release. Do not file data corrections against this mirror.
+Natural Earth's next release. This mirror does not accept data corrections directly; they go to Natural
+Earth through the channels above.
 
 ## Further reading
 

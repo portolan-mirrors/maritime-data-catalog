@@ -10,7 +10,7 @@
   ],
   "id": "coast-bathymetry/nasa-dist2coast",
   "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree)",
-  "description": "Distance from every point on Earth to the nearest coastline, as one global Cloud-Optimized GeoTIFF on a 0.01-degree grid (36,000 by 18,000 pixels, 648 million cells). Values are whole kilometres and are **signed**: positive at sea, negative on land, including over land-locked bodies of water. Zero means the cell sits on the coastline.\n\nNASA's [Ocean Biology Processing Group](https://oceancolor.gsfc.nasa.gov/) computed the grid with [Generic Mapping Tools](https://www.generic-mapping-tools.org/) from GMT's intermediate-resolution coastline, which comes from the [GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/). Distances were computed on a 0.04-degree grid and then bilinearly interpolated to 0.01 degrees, so **the computed distance carries an uncertainty of up to 1 km at any given point** and the kilometre values are integers: do not read it as a precise metre-level distance to shore. It is served here through the [PacIOOS ERDDAP mirror](https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html) because NASA's own documentation page now redirects away.\n\nFor a vessel position this is the cheapest \"how far out is it\" answer in the catalog: one raster sample, no polygon join. Sample it alongside [coast-bathymetry/gebco-2025-grid](../gebco-2025-grid/collection.json) for depth and [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json) for the land-or-water test; the [agent guide](AGENTS.md) has the sampling recipes and the caveats.",
+  "description": "Distance from every point on Earth to the nearest coastline, as one global Cloud-Optimized GeoTIFF on a 0.01-degree grid (36,000 by 18,000 pixels, 648 million cells). Values are whole kilometres and are signed: positive at sea, negative on land, including over land-locked bodies of water. Zero means the cell sits on the coastline.\n\nNASA's [Ocean Biology Processing Group](https://oceancolor.gsfc.nasa.gov/) computed the grid with [Generic Mapping Tools](https://www.generic-mapping-tools.org/) from GMT's intermediate-resolution coastline, which comes from the [GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/). Distances were computed on a 0.04-degree grid and then bilinearly interpolated to 0.01 degrees, so the computed distance carries an uncertainty of up to 1 km at any given point, and the kilometre values are integers: do not read it as a precise metre-level distance to shore. It is served here through the [PacIOOS ERDDAP mirror](https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html) because [NASA's own documentation page](https://oceancolor.gsfc.nasa.gov/docs/distfromcoast/) now redirects away.\n\nFor a vessel position this is the cheapest \"how far out is it\" answer in the catalog: one raster sample, no polygon join. Sample it alongside [coast-bathymetry/gebco-2025-grid](../gebco-2025-grid/collection.json) for depth and [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json) for the land-or-water test; the [agent guide](AGENTS.md) has the sampling recipes and the caveats.",
   "license": "other",
   "keywords": [
     "coast",
@@ -74,7 +74,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T15:59:03Z",
+  "updated": "2026-12-04T21:54:38Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -114,7 +114,7 @@
       "href": "./styles/beyond-eez-limit.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Beyond the 200 nautical mile limit",
-      "description": "A single threshold: everything farther than 370 km from the nearest coast painted one magenta, everything else transparent. 370 km is about 200 nautical miles, so the painted area approximates waters that cannot be within any state's exclusive economic zone measured from a mainland coast. It is a geometric approximation only: real EEZ limits run from baselines and islands, and are claimed, not computed. Magenta rather than cyan because this reading is about traffic and jurisdiction, not depth. No legend renders for a raster layer.",
+      "description": "A single threshold: everything farther than 370 km from the nearest coast painted one magenta, everything else transparent. 370 km is about 200 nautical miles, so the painted area approximates waters that cannot be within any state's exclusive economic zone measured from a mainland coast. It is a geometric approximation only: real EEZ limits run from baselines and islands, and are claimed, not computed. Magenta distinguishes this reading, about traffic and jurisdiction, from the depth-cyan family used elsewhere. No legend renders for a raster layer.",
       "roles": [
         "style"
       ],
@@ -125,7 +125,7 @@
       "href": "./styles/inland-only.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Land side only: distance inland",
-      "description": "The negative half of the grid alone, in five tan steps (0 to -12, -12 to -50, -50 to -200, -200 to -500 and beyond -500 km), with all sea transparent. Useful as a sanity check when a position is reported on land: the darker the tan, the deeper inland the reported position is, which is a strong signal of a bad AIS position rather than a vessel in a port. No legend renders for a raster layer.",
+      "description": "The negative half of the grid alone, in five tan steps (0 to -12, -12 to -50, -50 to -200, -200 to -500 and beyond -500 km), with all sea transparent. Useful as a sanity check when a position is reported on land: the darker the tan, the deeper inland the reported position is, which signals a bad AIS position; a vessel actually in port would not read this far inland. No legend renders for a raster layer.",
       "roles": [
         "style"
       ],

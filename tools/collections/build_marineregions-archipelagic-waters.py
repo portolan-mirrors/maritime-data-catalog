@@ -152,14 +152,14 @@ def description(f) -> str:
         f"VLIZ defines the layer as {mr.layer(ID)['definition']}\n\n"
         "For a vessel position this is a jurisdiction that sits between internal waters and the "
         "territorial sea: the archipelagic state has sovereignty, and other states keep a right "
-        "of archipelagic sea lanes passage through it. It is also small and nearly complete: "
-        f"{f['rows']:,} rows covering {f['sovereign_n']:,} states, close to the full list of "
-        "declared archipelagic states, with the largest single row holding "
+        "of archipelagic sea lanes passage through it. The collection is small and nearly "
+        f"complete: {f['rows']:,} rows covering {f['sovereign_n']:,} states, close to the full "
+        "list of declared archipelagic states, with the largest single row holding "
         f"{f['top_share']}% of the total area.\n\n"
-        f"The polygons are few but heavy — {f['vertex_sum']:,} vertices over {f['rows']:,} rows, "
-        f"up to {f['vertex_max']:,} in one — because the landward edge traces every island in the "
-        f"group, so a `-subdivided` companion of {f['sub']['pieces']:,} pieces is built beside the "
-        f"full-resolution file. These zones nest: {mr.EEZ_DEVIATION} Label from the innermost "
+        f"The polygons are few but heavy, with {f['vertex_sum']:,} vertices over {f['rows']:,} "
+        f"rows and up to {f['vertex_max']:,} in one, because the landward edge traces every "
+        f"island in the group. A `-subdivided` companion of {f['sub']['pieces']:,} pieces is "
+        f"built beside the full-resolution file. These zones nest: {mr.EEZ_DEVIATION} Label from the innermost "
         f"match outwards ({mr.PRECEDENCE}) using the "
         "[internal waters](../marineregions-internal-waters/README.md), "
         "[territorial sea](../marineregions-territorial-sea-12nm/README.md), "
@@ -183,7 +183,7 @@ geometry, all tiled; `mrgid` is unique and never null. The WFS reported `numberM
 {f['hits']:,} for layer `{mr.layer(ID)['typename']}` and {f['source_rows']:,} features
 were read, so nothing was dropped.
 
-VLIZ's definition:
+[VLIZ](https://www.marineregions.org/)'s definition:
 
 > {mr.layer(ID)['definition']}
 
@@ -195,8 +195,8 @@ and the layer abstract:
 themselves are in the
 [boundary collection](../marineregions-eez-boundaries/README.md) under
 `line_type = 'Archipelagic baseline'`, defined by VLIZ as baselines "established by a
-state, sourced from the United Nations' DOALOS repository (see UNCLOS part IV,
-article 47)".
+state, sourced from the United Nations' [DOALOS](https://www.un.org/depts/los/index.htm)
+repository (see UNCLOS part IV, article 47)".
 
 ## Every row in the collection
 
@@ -210,7 +210,7 @@ Small enough to print in full, largest first:
 
 {mr.zone_siblings_md(ID)}
 
-`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside — populated on
+`mrgid_eez` is the MRGID of the EEZ polygon these waters sit inside, populated on
 {f['eez_rows']:,} of {f['rows']:,} rows.
 
 ## Coverage
@@ -236,11 +236,11 @@ archipelagic baselines does not appear, and should not.
   [internal waters](../marineregions-internal-waters/README.md) can also overlap, since a
   state may declare both; take the innermost match.
 - **Passage rights differ from internal waters.** Archipelagic sea lanes passage applies
-  here; it does not in internal waters. The geometry cannot tell you which lanes: no
-  open global archipelagic-sea-lane layer is in this catalog.
+  here; it does not in internal waters. The geometry does not identify which lanes apply:
+  no open global archipelagic-sea-lane layer is in this catalog.
 - **{f['invalid_n']} of {f['source_rows']:,} source rows are not valid geometry** (and
   `ST_MakeValid` repaired any that were).
-- **Geometry is split at the antimeridian already** — {f['parts']:,} polygon parts, of
+- **Geometry is split at the antimeridian already**, with {f['parts']:,} polygon parts, of
   which {f['straddling']} straddle it; Fiji and Kiribati are the rows that need it.
 - **`AREA_KM2` is VLIZ's figure**, not measured here; an equal-area measurement of the
   same geometry differs by {f['area_agreement']}.
@@ -264,7 +264,7 @@ def agents_md(f, tiles) -> str:
 
 {f['rows']:,} MultiPolygon rows, all with geometry. GeoParquet 2.0 (Parquet-native
 `GEOMETRY` logical type), WKB in OGC:CRS84, a `bbox` covering column, Hilbert-sorted,
-zstd. CC BY 4.0: attribute VLIZ.
+zstd. CC BY 4.0: attribute [VLIZ](https://www.marineregions.org/).
 {mr.held_agents_block(ID, files)}
 
 ## Keys
@@ -279,7 +279,7 @@ zstd. CC BY 4.0: attribute VLIZ.
 
 - **{f['rows']:,} rows, {f['vertex_sum']:,} vertices.** The row count tempts a naive
   spatial join; don't. `{SUBDIV.name}` holds {f['sub']['pieces']:,} pieces of at most
-  {f['sub']['max_vertices_requested']} vertices with the same keys, repeated per piece —
+  {f['sub']['max_vertices_requested']} vertices with the same keys, repeated per piece;
   `DISTINCT` or `GROUP BY` the key after joining.
 - **A match here is also a match in the territorial sea and EEZ polygons**, and possibly
   in internal waters. {mr.EEZ_DEVIATION} Use the precedence {mr.PRECEDENCE}.

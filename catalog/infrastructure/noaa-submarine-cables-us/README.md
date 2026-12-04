@@ -4,23 +4,23 @@
 
 License: [US Government work, public domain (17 U.S.C. 105)](https://www.marinecadastre.gov/about/disclaimer.html).
 
-NOAA Office for Coastal Management's charted submarine cable corridors in US waters: 2,816 polygons compiled from NOAA Electronic Navigational Charts, FCC filings, Notices to Mariners, the North American Submarine Cable Association (NASCA), USACE and BOEM records, covering data through 2024-09-30. Each polygon is the charted corridor around a cable, not a line following its exact route; most rows carry no owner, cable system or status text. Use it to flag a US-waters vessel position near a charted cable corridor (a commercial-safe, public-domain US alternative to the globally broader but non-commercial TeleGeography cable map). Read [AGENTS.md](AGENTS.md) for the join recipe and for a correction to this product's documented geometry type.
+Charted submarine cable corridors in US waters from the [NOAA Office for Coastal Management](https://marinecadastre.gov/)'s [Submarine Cables](https://www.fisheries.noaa.gov/inport/item/66190) product: 2,816 polygons compiled from NOAA Electronic Navigational Charts, FCC filings, Notices to Mariners, the North American Submarine Cable Association (NASCA), USACE and BOEM records, covering data through 2024-09-30. Each polygon is the charted corridor around a cable, not a line following its exact route; most rows carry no owner, cable system or status text. The data flags a US-waters vessel position near a charted cable corridor and is a commercial-safe, public-domain US alternative to the globally broader but non-commercial [TeleGeography](https://www.submarinecablemap.com/) cable map. See [AGENTS.md](AGENTS.md) for the join recipe and for a correction to this product's documented geometry type.
 
 ## Correction to this product's documented geometry type
 
 docs/research/cables.md and this catalog's registry describe the NOAA/MarineCadastre submarine cables
 product as line geometry. The file actually downloaded from `https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip` is a GeoPackage whose single layer,
-`SubmarineCable`, is **MultiPolygon**, not LineString: 2,816 charted cable-corridor polygons, not cable
+`SubmarineCable`, is MultiPolygon, not LineString: 2,816 charted cable-corridor polygons, not cable
 routes drawn as lines. This collection's registry entry (`tools/sources.d/cables.json`) has been corrected
-to `"geometry": "polygon"`. One practical consequence: because the geometry is polygon, this collection's
-map styles use ordinary `fill-color` `match` expressions, which the Portolan browser already derives a real
-legend from (docs/research/styles-plan.md "Legend mechanics"); the companion point layer that a line-only
-cable collection needs for a legend is not needed here.
+to `"geometry": "polygon"`. Because the geometry is polygon, this collection's map styles use ordinary
+`fill-color` `match` expressions, which the Portolan browser already derives a real legend from
+(docs/research/styles-plan.md "Legend mechanics"); the companion point layer that a line-only cable
+collection needs for a legend is not needed here.
 
 ## What a row is
 
-One charted submarine cable corridor polygon, through data dated **2024-09-30** per the
-[InPort record](https://www.fisheries.noaa.gov/inport/item/66190). The file keeps **all 2,816 rows**; 2,816 of them are valid
+One charted submarine cable corridor polygon, through data dated 2024-09-30 per the
+[InPort record](https://www.fisheries.noaa.gov/inport/item/66190). The file keeps all 2,816 rows; 2,816 of them are valid
 geometry after `ST_MakeValid` (all of them, in this release).
 
 | `region` | Rows |
@@ -53,7 +53,7 @@ as "not reported", not as "inactive".
 
 ## Quirks
 
-- **"Gulf of America"** is NOAA's current label (as downloaded) for the region long called the Gulf of
+- "Gulf of America" is NOAA's current label (as downloaded) for the region long called the Gulf of
   Mexico; this collection keeps the producer's own text unchanged.
 - The product's CRS is NAD83 (EPSG:4269); this collection reprojects to OGC:CRS84 with `ST_Transform(..., always_xy := true)` (the `always_xy` flag matters: duckdb-spatial's default axis handling for an EPSG-labeled geographic source CRS does not match this catalog's lon/lat coordinate order).
   The InPort record and docs/research/cables.md both describe the NAD83-to-WGS84 shift as negligible at this
@@ -71,8 +71,8 @@ as "not reported", not as "inactive".
 recursive quadrant split on the bounding box (the same approach PostGIS's `ST_Subdivide` uses), targeting
 at most 256 vertices per part; the largest part actually written in this file has
 992 vertices. Every attribute column is kept unchanged on every part, for
-6,243 total rows. `objectid` is **not unique** in this file. Use the subdivided file for a
-point-in-polygon join over many AIS points, and the plain file for anything that needs one row per cable
+6,243 total rows. `objectid` is not unique in this file. The subdivided file is for a
+point-in-polygon join over many AIS points, and the plain file is for anything that needs one row per cable
 corridor.
 
 ## Fixing the data

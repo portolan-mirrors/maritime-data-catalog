@@ -4,7 +4,7 @@
 
 License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-1,231 offshore wind farms in European seas, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) wind-farm dataset `EMODnet_HA_Energy_WindFarms_20260710` built by CETMAR. 600 rows are lease-area or site polygons and 631 are single points, because EMODnet publishes "points and/or (where available) polygons" and most farms appear in only one of its two WFS layers. Every row carries `status`, `country` and, where the national source gave it, capacity in MW, turbine count, foundation type and distance to coast. Coverage is European only: 20 countries, from the Canary Islands north to the Gulf of Bothnia and east to the Gulf of Finland. Use it to answer whether a vessel position sits inside or near a wind farm. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f) for the producer's own description and the [agent guide](AGENTS.md) for join keys, caveats and tested queries. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+1,231 offshore wind farms in European seas, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) wind-farm dataset `EMODnet_HA_Energy_WindFarms_20260710` built by CETMAR. 600 rows are lease-area or site polygons and 631 are single points, because EMODnet publishes "points and/or (where available) polygons" and most farms appear in only one of its two WFS layers. Every row carries `status`, `country` and, where the national source gave it, capacity in MW, turbine count, foundation type and distance to coast. Coverage is European only: 20 countries, from the Canary Islands north to the Gulf of Bothnia and east to the Gulf of Finland. The table answers whether a vessel position sits inside or near a wind farm. The [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f) carries the producer's own description, and the [agent guide](AGENTS.md) carries join keys, caveats and tested queries. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## What a row is
 
@@ -20,7 +20,7 @@ Only 10 of the 1,231 rows share a `name` and `country` pair with a row from the 
 layer, and those rows carry `also_in_other_layer` = true. Filter on that column when a farm counted
 twice would be wrong. A polygon is a lease area or site boundary, not the footprint of the turbines.
 
-All 1,231 rows carry geometry. 0 of them reach the finest tile
+All 1,231 rows carry geometry. 1,230 of them reach the finest tile
 zoom, z12; the rest are polygons too small for the tile grid to hold at any zoom. The
 smallest is about 3 square metres.
 
@@ -54,14 +54,14 @@ smallest is about 3 square metres.
 The record names the countries EMODnet set out to cover: Belgium, Denmark, Estonia, Finland,
 France, Germany, Greece, Ireland, Italy, Latvia, Lithuania, Netherlands, Norway, Poland, Portugal,
 Spain, Sweden and United Kingdom. Rows for Malta and Romania are also present. There is no coverage
-outside Europe, so the edge of this layer is the edge of the dataset, not empty sea. For global
-offshore wind, use Global Energy Monitor's Global Wind Power Tracker, which is one of the sources
-EMODnet itself aggregates.
+outside Europe, so the edge of this layer is the edge of the dataset, not empty sea. Global Energy
+Monitor's Global Wind Power Tracker, one of the sources EMODnet itself aggregates, covers offshore
+wind outside Europe.
 
 Attribute fill rates, counted in this release: `name` 1,210, `n_turbines` 310,
 `power_mw` 1,032, `start_year` 331, `type_inst` 471,
-`area_sqkm` 600 (polygon rows only), `notes` 9, out of 1,231 rows. Treat a
-null as "the national source did not state it", never as a zero.
+`area_sqkm` 600 (polygon rows only), `notes` 9, out of 1,231 rows. A null
+means the national source did not state a value; it is not a zero.
 
 ## Status, capacity and size
 
@@ -97,16 +97,16 @@ The eight largest rows by published capacity:
 
 ## Quirks and unfit uses
 
-- **Planned capacity is an announcement.** A Planned row's `power_mw` and `start_year` are a
-  project's stated intention. Do not sum them as installed capacity.
-- **A polygon is not a turbine footprint.** Do not read "inside the polygon" as "among the
-  turbines", and do not use these polygons as a navigational safety zone. For that, read the
-  national notices to mariners.
-- **Vintage varies by row.** `update_year` says when EMODnet last refreshed each row:
+- Planned capacity is an announcement. A Planned row's `power_mw` and `start_year` are a
+  project's stated intention, not installed capacity, and should not be summed as such.
+- A polygon is not a turbine footprint. "Inside the polygon" is not the same as "among the
+  turbines", and these polygons are not a navigational safety zone; the national notices to
+  mariners cover that.
+- Vintage varies by row. `update_year` says when EMODnet last refreshed each row:
   2011: 1, 2016: 4, 2019: 5, 2020: 13, 2021: 2, 2024: 288, 2025: 127, 2026: 593, with
   198 rows giving no value.
-- **No stable id.** EMODnet publishes no identifier attribute, so `windfarm_id` is the WFS feature
-  id of this release. Join across releases on `name` and `country`.
+- No stable id. EMODnet publishes no identifier attribute, so `windfarm_id` is the WFS feature
+  id of this release. A join across releases should use `name` and `country` instead.
 - `notes` holds only decommissioning years in this release.
 - Two source columns were dropped: `shape_leng` and `shape_area`, which hold a perimeter and an
   area in square degrees. `area_sqkm` is the producer's own area in square kilometres.

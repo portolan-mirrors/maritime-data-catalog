@@ -28,17 +28,18 @@ from marcommon import (  # noqa: E402
 
 TITLE = ROOT_TITLE
 DESCRIPTION = (
-    "The maritime data a vessel position has to be joined to, brought together from the sources "
-    "that publish it, as cloud-native GeoParquet, PMTiles and COGs with map styles. Maritime "
-    "zones (EEZ, territorial seas, the high seas) say who claims the water a ship is in. Marine "
-    "protected areas, fishing areas, shipping lanes, ports and anchorages, offshore platforms and "
-    "submarine cables, and piracy incidents and listed risk areas say what else is there. "
-    "Coastlines, distance to shore and bathymetry say where the water is and how deep. Every "
-    "polygon collection carries a documented key and a human-readable name, geometry is valid in "
-    "CRS84 and split at the antimeridian, and the large polygon sets also ship a subdivided "
-    "companion file so a point-in-polygon join over millions of positions stays fast. Collections "
-    "are grouped by theme; their licenses are not all the same, and each one states its own. Read "
-    "the [agent guide](AGENTS.md) before you query."
+    "Global maritime reference data for joining against vessel positions, mirrored from the "
+    "producers that publish it and converted to cloud-native formats: GeoParquet, PMTiles and "
+    "Cloud-Optimized GeoTIFF, each collection with map styles and a documented join recipe. "
+    "The themes: maritime zones (EEZ, territorial seas, the high seas), marine protected areas, "
+    "ports and anchorages, offshore platforms and submarine cables, shipping traffic, piracy "
+    "incidents and risk areas, fishing areas, and coastlines, bathymetry and distance rasters. "
+    "Every polygon collection carries a stable documented key and a human-readable name; "
+    "geometry is valid, in CRS84, and split at the antimeridian; large polygon sets also ship a "
+    "subdivided companion file that keeps point-in-polygon joins over millions of positions "
+    "fast. Collections are grouped by theme. Licenses differ by source: each collection opens "
+    "with its license terms, and the Licenses section below tabulates all of them. The "
+    "[agent guide](AGENTS.md) documents the query patterns."
 )
 
 # The root catalog and the root README both open with this, so a reader who wants one
@@ -69,8 +70,8 @@ def licenses_section(reg: dict, colls: dict, members: list[dict] | None = None) 
         for t in entries)
     return f"""## {LICENSE_HEADING}
 
-There is no single license. Check a collection's own license before you use it, and
-before you combine it with another. Every collection states its license in `license`,
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every collection states its license in `license`,
 in its README, in a `rel: license` link, and as one of these four keywords:
 
 | Keyword | What it means |
@@ -222,7 +223,11 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
          "title": "VLIZ Marine Regions (the maritime-zones source)"},
         *navigation_links("catalog.json", TITLE),
     ]
-    featured = [f for f in reg.get("featured", []) if f["id"] in colls]
+    # A featured entry renders only when its collection is built AND its data is
+    # published: pointing a new reader at a data_held collection (metadata and
+    # styles, no files) is worse than not pointing at all.
+    held = {t["id"] for t in reg["collections"] if t.get("data_held")}
+    featured = [f for f in reg.get("featured", []) if f["id"] in colls and f["id"] not in held]
     # The featured collections get a `related` link each, not a `child` link. A `child` link is
     # structural: the Portolan spec requires its target to sit directly under the object that
     # holds the link (rashid PTL-LNK-006), and these collections live in their group
@@ -252,7 +257,11 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
         f"(`{coll_path(f['id'])}`): {f['when']}" for f in featured))
     description = DESCRIPTION
     if featured:
-        description += f"\n\n### {START_HEADING}\n\n{start_para}"
+        description += (
+            f"\n\n### {START_HEADING}\n\n"
+            "The collections most analyses start with. The groups below hold the full "
+            "list, including the sources these are built from.\n\n"
+            f"{start_para}")
     description += f"\n\n{license_para}"
     cat = {"type": "Catalog", "stac_version": "1.1.0", "stac_extensions": [PORTOLAN_SCHEMA],
            "id": "maritime-data-catalog", "title": TITLE, "description": description,
@@ -326,7 +335,7 @@ each collection's README explains.
     # changes as builds land; a regional first collection once paired a
     # Dutch bbox with US-only cables and the recipe returned no rows.
     example = next((t for t in queryable
-                    if coll_path(t["id"]) == "derived/offshore-structures"),
+                    if coll_path(t["id"]) == "infrastructure/offshore-structures"),
                    queryable[0] if queryable else None)
     first = coll_path(example["id"]) if example else None
     query_block = f"""

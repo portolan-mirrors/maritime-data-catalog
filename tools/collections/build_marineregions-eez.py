@@ -66,20 +66,19 @@ VERTEX_BANDS = [(2_000, "#4b3f91"), (20_000, "#7a6cc0"), (100_000, "#b3a7e2")]
 STYLES = [
     {"file": "polygon-type.json", "default": True, "title": "Type of claim (POL_TYPE)",
      "description": "Indigo for a settled 200 NM zone, crimson for an overlapping claim, amber for "
-                    "a joint regime. VLIZ's own `POL_TYPE`, and the first thing to read: an "
-                    "overlapping claim means two or more states claim the same water, so a vessel "
-                    "position there matches more than one row."},
+                    "a joint regime, from VLIZ's own `POL_TYPE` column. An overlapping claim means "
+                    "two or more states claim the same water, so a vessel position there matches "
+                    "more than one row."},
     {"file": "contested.json", "default": False, "title": "Settled or contested",
      "description": "The same column read as two classes: indigo where one state's 200 NM claim "
                     "stands alone, crimson where the area is an overlapping claim or a joint "
-                    "regime. Crimson is reserved catalog-wide for maritime security; it is "
-                    "borrowed here because a contested boundary is the one thing on this map a "
-                    "reader must not miss."},
+                    "regime. Crimson is reserved catalog-wide for maritime security and is used "
+                    "here to flag a contested boundary."},
     {"file": "sovereign.json", "default": False, "title": "Sovereign state (nine largest, rest grouped)",
      "description": "One indigo step per sovereign for the nine states with the most EEZ area in "
                     "this file, pale violet for everything else. `SOVEREIGN1` has about 150 "
-                    "distinct values, which would make a legend no one can read, so this styles "
-                    "the derived `sovereign_group` column instead. Use `sovereign1` for analysis."},
+                    "distinct values, too many for a readable legend, so this styles the derived "
+                    "`sovereign_group` column instead. `sovereign1` is the column for analysis."},
     {"file": "area.json", "default": False, "title": "Zone area (km²)",
      "description": "Five dark-to-light indigo bands on VLIZ's `AREA_KM2`: under 10 000 km², "
                     "10 000-99 999, 100 000-499 999, 500 000-1 999 999, and 2 million km² and "
@@ -88,12 +87,12 @@ STYLES = [
     {"file": "outline-complexity.json", "default": False,
      "title": "Outline complexity (vertices per zone)",
      "description": "Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, "
-                    "20 000-99 999, and 100 000 or more. A quality-control read, and the argument "
-                    "for the subdivided companion file: the heaviest outlines here carry hundreds "
-                    "of thousands of vertices."},
+                    "20 000-99 999, and 100 000 or more. A quality-control read: the heaviest "
+                    "outlines here carry hundreds of thousands of vertices, which is the reason "
+                    "for the subdivided companion file."},
     {"file": "monochrome.json", "default": False, "title": "Plain overlay",
-     "description": "Every zone in one low-opacity indigo with a crisper outline, for use as a "
-                    "backdrop under vessel tracks or another collection. No legend, by design."},
+     "description": "Every zone in one low-opacity indigo with a crisper outline, with no legend, "
+                    "for use as a backdrop under vessel tracks or another collection."},
 ]
 
 TILE_PROPS = ["mrgid", "geoname", "zone_kind", "pol_type", "territory1", "iso_ter1", "iso3",
@@ -245,13 +244,13 @@ and the layer as:
 
 > {mr.EEZ_DEVIATION}
 
-So these polygons are **not** the UNCLOS EEZ. They run from the baseline out to 200 NM
-and include the three zones VLIZ names — the archipelagic waters, the internal waters and
-the territorial seas — which means the contiguous zone falls inside them as well, because
-it lies between 12 and 24 NM. A position in a Norwegian fjord is inside the Norwegian
-EEZ polygon *and* inside the internal-waters polygon. Apply precedence
-({mr.PRECEDENCE}) rather than treating a match here as "in the EEZ, and nothing else";
-the [agent guide](AGENTS.md) has the query.
+These polygons are not the UNCLOS EEZ. They run from the baseline out to 200 NM and
+include three zones VLIZ names: the archipelagic waters, the internal waters, and the
+territorial seas. The contiguous zone also falls inside them, since it lies between
+12 and 24 NM. A position in a Norwegian fjord is inside both the Norwegian EEZ polygon
+and the internal-waters polygon. Precedence ({mr.PRECEDENCE}) should be applied rather
+than treating a match here as "in the EEZ, and nothing else"; the [agent guide](AGENTS.md)
+has the query.
 
 ## Types of claim
 
@@ -265,10 +264,11 @@ on {f['sovereign3_n']:,}. The largest contested areas:
 |---|---|---|---|---:|
 {disputed}
 
-A point-in-polygon join inside one of these areas returns every claimant's row. That is
-the data being honest, not a defect: aggregate, or pick by a rule you can defend. VLIZ
-states plainly that it "expresses no opinion about the legal state neither of any
-country, territory or area nor concerning its delimitation, frontier or borders".
+A point-in-polygon join inside one of these areas returns every claimant's row: the
+overlap is expected, since the area is jointly or multiply claimed. The rows should be
+aggregated, or a documented rule used to pick one. VLIZ states plainly that it
+"expresses no opinion about the legal state neither of any country, territory or area
+nor concerning its delimitation, frontier or borders".
 
 ## Coverage
 
@@ -292,21 +292,21 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **Zones overlap, by construction.** See the deviation above and the contested areas
-  table. Never assume one row per position.
-- **The polygons are enormous.** {f['vertex_sum']:,} vertices, up to {f['vertex_max']:,}
-  in a single row. The full-resolution file is the default; use
-  `{SUBDIV.name}` ({f['sub']['pieces']:,} pieces, mean
-  {f['sub']['mean_vertices']} vertices) for point-in-polygon work.
-- **{f['invalid_n']} of {f['rows']:,} source rows are not valid geometry** (ring
+- Zones overlap, by construction. See the deviation above and the contested areas
+  table. One row per position should not be assumed.
+- The polygons are enormous: {f['vertex_sum']:,} vertices, up to {f['vertex_max']:,}
+  in a single row. The full-resolution file is the default; `{SUBDIV.name}`
+  ({f['sub']['pieces']:,} pieces, mean {f['sub']['mean_vertices']} vertices) is the one
+  to use for point-in-polygon work.
+- {f['invalid_n']} of {f['rows']:,} source rows are not valid geometry (ring
   self-intersections). `ST_MakeValid` repaired every one; on the few rows where it
   returned a mixed collection, the zero-area line and point fragments were dropped and
   the total planar area was unchanged.
-- **Geometry is split at the antimeridian already.** {f['parts']:,} polygon parts, of
-  which {f['straddling']} straddle it: VLIZ's standard variant cuts Russia, the United
+- Geometry is split at the antimeridian already: {f['parts']:,} polygon parts, of
+  which {f['straddling']} straddle it. VLIZ's standard variant cuts Russia, the United
   States (Alaska and Hawaii), New Zealand, Fiji, Tuvalu and Kiribati at ±180°. This
   catalog reads that variant, never the `_0_360` one.
-- **`AREA_KM2` is the producer's number**, not one measured here, and VLIZ does not say
+- `AREA_KM2` is the producer's number, not one measured here, and VLIZ does not say
   how it was computed; an equal-area measurement of the same geometry differs by
   {f['area_agreement']}.
 - **Not for navigation or for law.** VLIZ: {mr.TERMS_WORDS}
@@ -319,10 +319,10 @@ Corrections go to the producer, not to this mirror: VLIZ takes them at
 
 ## Further reading
 
-- [Marine Regions downloads]({mr.DOWNLOADS}) — the producer's own files, and the form
-- [Maritime Boundaries methodology]({mr.METHODOLOGY}) — baselines, median lines, connection lines
-- [Attribute table]({mr.DICT_ATTR}) — the data dictionary every column description here cites
-- [Line types]({mr.DICT_LINE}) — for the companion boundary collection
+- [Marine Regions downloads]({mr.DOWNLOADS}): the producer's own files, and the form
+- [Maritime Boundaries methodology]({mr.METHODOLOGY}): baselines, median lines, connection lines
+- [Attribute table]({mr.DICT_ATTR}): the data dictionary every column description here cites
+- [Line types]({mr.DICT_LINE}): for the companion boundary collection
 - [Licence, terms of use and citation]({mr.DISCLAIMER})
 - [MRGID in the Marine Regions gazetteer](https://www.marineregions.org/mrgid.php)
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/marine-regions.md)
@@ -353,22 +353,23 @@ zstd. CC BY 4.0: attribute VLIZ.
 
 ## Quirks a query will hit
 
-- **A position can match several rows.** {dict(f['pol_types']).get('Overlapping claim', 0):,}
+- A position can match several rows. {dict(f['pol_types']).get('Overlapping claim', 0):,}
   overlapping claims and {dict(f['pol_types']).get('Joint regime', 0):,} joint regimes
-  overlap their neighbours. `claimant_count > 1` on {f['multi'][0]:,} rows.
-- **These polygons include the inner zones.** {mr.EEZ_DEVIATION} Use the precedence
-  {mr.PRECEDENCE} across the sibling collections, not this one alone.
-- **Use the subdivided companion for point-in-polygon joins.** The full file has
+  overlap their neighbours; `claimant_count > 1` on {f['multi'][0]:,} rows.
+- These polygons include the inner zones. {mr.EEZ_DEVIATION} The precedence
+  {mr.PRECEDENCE} should be applied across the sibling collections, not this one alone.
+- The subdivided companion is the one for point-in-polygon joins. The full file has
   {f['vertex_sum']:,} vertices; `{SUBDIV.name}` has {f['sub']['pieces']:,} pieces of at most
   {f['sub']['max_vertices_requested']} vertices with the same keys, so a bbox filter
-  actually prunes. The companion repeats a zone's keys once per piece: `DISTINCT` or
-  `GROUP BY` the key after a join.
-- **`sovereign_group` is for legends only.** It collapses {f['sovereign_n']:,} sovereigns
-  into {f['group_n']} plus `Other`. Analyse on `sovereign1` or `sovereign_iso3`.
-- **`area_km2` is VLIZ's figure**, not measured here, and differs from an equal-area
-  measurement by {f['area_agreement']}. Compute your own if it matters.
+  actually prunes. The companion repeats a zone's keys once per piece, so `DISTINCT` or
+  `GROUP BY` on the key is needed after a join.
+- `sovereign_group` is for legends only. It collapses {f['sovereign_n']:,} sovereigns
+  into {f['group_n']} plus `Other`. Analysis should use `sovereign1` or `sovereign_iso3`.
+- `area_km2` is VLIZ's figure, not measured here, and differs from an equal-area
+  measurement by {f['area_agreement']}. An independent measurement can be computed where
+  this matters.
 - Zones are split at ±180°, so `ST_XMin`/`ST_XMax` of a row such as Russia span the
-  world; filter on parts, not on the row bbox, if that matters to you.
+  world; filtering on parts rather than on the row bbox matters in that case.
 
 ## Recipes (every one run against this build)
 

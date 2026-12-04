@@ -11,29 +11,29 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-
 
 | Column | Use |
 |---|---|
-| none | **The source has no identifier column at all.** There is no stable key; `OBJL`, `THEMELAYER`, `INFORM` and `OBJNAM` are the only source columns. |
+| none | The source has no identifier column at all. There is no stable key; `OBJL`, `THEMELAYER`, `INFORM` and `OBJNAM` are the only source columns. |
 | `theme_layer` | The classification to group and filter on (8 values, all populated). |
 | `objl_acronym` | The S-57 class token (`TSSLPT`, `RESARE`, …) for cross-referencing an ENC. |
 
-If you need a key, hash `theme_layer || coalesce(object_name,'') || coalesce(information,'') ||
+Where a key is needed, hash `theme_layer || coalesce(object_name,'') || coalesce(information,'') ||
 ST_AsText(geometry)`; it will not survive a source re-release.
 
 ## Quirks a query will hit
 
-- **No ids, no dates.** Nothing identifies or dates an individual polygon.
+- No ids, no dates. Nothing identifies or dates an individual polygon.
 - The rule is in `information`, which is null on 153 rows, and
   `object_name` is null on 302.
 - `objl` is stored as text in the shapefile; it is parsed to an integer here.
 - One S-57 class covers several theme layers (`RESARE` covers areas to be avoided, right-whale
   speed restrictions and particularly sensitive sea areas), so group on `theme_layer`.
-- Zones overlap each other by design — a lane sits inside a precautionary area — so a vessel
+- Zones overlap each other by design: a lane sits inside a precautionary area, so a vessel
   position commonly matches several rows. Sum of `area_km2` is not a map area.
 - The file is a 2020 snapshot of a layer InPort says is maintained weekly. Recent IMO routeing
   measures will be missing.
-- Right-whale speed restrictions are **seasonal** and this file says nothing about when they
+- Right-whale speed restrictions are seasonal and this file says nothing about when they
   apply; a hit is not a violation.
 - The extent touches both ±180° but no polygon crosses the antimeridian.
-- **DuckDB coordinate-order trap.** `ST_Contains` and `ST_Intersects` take this file's
+- DuckDB coordinate-order trap: `ST_Contains` and `ST_Intersects` take this file's
   (longitude, latitude) geometry as published, but `ST_Area_Spheroid`, `ST_Distance_Sphere` and
   `ST_DWithin_Spheroid` read coordinates as (latitude, longitude) and need `ST_FlipCoordinates`,
   or points built in (lat, lon) order. `area_km2` and `perimeter_km` already account for it.
@@ -59,7 +59,7 @@ JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catal
 ORDER BY a.mmsi, z.area_km2;
 ```
 
-Vessels over 10 knots inside a right-whale speed-restriction zone — the check the zones exist
+Vessels over 10 knots inside a right-whale speed-restriction zone: the check the zones exist
 for, remembering that the restriction is seasonal and this file carries no dates:
 
 ```sql

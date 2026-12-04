@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the `derived/distance-fields` collection: one multi-band COG of distance
+"""Build the `coast-bathymetry/distance-fields` collection: one multi-band COG of distance
 and depth, built from six collections already published in this catalog.
 
     python tools/collections/build_distance-fields.py
@@ -10,7 +10,7 @@ and COGs this catalog already publishes for
 
   coast-bathymetry/nasa-dist2coast              (signed distance to coast, km)
   coast-bathymetry/gebco-2025-grid              (elevation, m)
-  derived/offshore-structures                   (fixed structures, deduplicated)
+  infrastructure/offshore-structures                   (fixed structures, deduplicated)
   infrastructure/noaa-submarine-cables-us        (US charted submarine cables)
   infrastructure/emodnet-telecom-cables          (European telecom cables)
   infrastructure/emodnet-power-cables            (European power cables)
@@ -18,8 +18,8 @@ and COGs this catalog already publishes for
 
 and writes
 
-  staging/publish/derived/distance-fields/distance-fields.tif
-  catalog/derived/distance-fields/{collection.json,README.md,AGENTS.md,styles/*.json}
+  staging/publish/coast-bathymetry/distance-fields/distance-fields.tif
+  catalog/coast-bathymetry/distance-fields/{collection.json,README.md,AGENTS.md,styles/*.json}
 
 DEVIATION FROM THE DESIGN, documented loudly here and in the docs: the design
 also calls for `dist_to_port_km` and `dist_to_large_port_km`, built from
@@ -179,7 +179,7 @@ def build_depth(tmp: Path) -> Path:
 
 
 def build_structure(con, tmp: Path) -> Path:
-    """dist_to_structure_km: nearest derived/offshore-structures point, duplicate_of
+    """dist_to_structure_km: nearest infrastructure/offshore-structures point, duplicate_of
     IS NULL (the collection's own documented default filter)."""
     gj = tmp / "structures.geojson"
     export_geojson(con, f"SELECT geometry FROM read_parquet('{src_parquet(STRUCT)}') "
@@ -268,7 +268,7 @@ def combine(paths: dict[str, Path], raw_tif: Path) -> dict:
         # the nearest structure OR the nearest charted cable is within
         # COVERAGE_BUFFER_M, 0 elsewhere. An earlier version of this builder took a
         # convex hull per input region instead; one NOAA row in
-        # derived/offshore-structures is charted at roughly (-64.1, -64.8) in the
+        # infrastructure/offshore-structures is charted at roughly (-64.1, -64.8) in the
         # Southern Ocean, nowhere near any US water, and a convex hull that includes
         # it stretches from the Aleutians to Antarctica and fails to reproject to
         # EPSG:6933 ("Shell empty after removing invalid points"). Thresholding the
@@ -527,6 +527,31 @@ def facts(stats: dict) -> dict:
     return f
 
 
+def stats_from_cog() -> dict:
+    """Recompute the band stats by reading the already-built COG back.
+
+    The arrays read here are byte-identical to the ones combine() wrote, so a
+    --skip-cog run reports the same numbers as the build that produced the
+    file.
+    """
+    with m.rasterio_proj():
+        import rasterio
+        stats: dict = {}
+        with rasterio.open(COG_PATH) as src:
+            for i, name in enumerate(BAND_NAMES, start=1):
+                arr = src.read(i)
+                valid = arr[arr != NODATA]
+                stats[name] = {
+                    "n_valid": int(valid.size), "n_nodata": int(arr.size - valid.size),
+                    "min": float(valid.min()) if valid.size else None,
+                    "max": float(valid.max()) if valid.size else None,
+                }
+                if name == "has_structure_coverage":
+                    stats[name]["covered_pct"] = (
+                        100.0 * float((arr == 1).sum()) / arr.size)
+    return stats
+
+
 def build() -> dict:
     import duckdb
 
@@ -595,9 +620,9 @@ def description(f: dict) -> str:
         f"in {dc.input_link(EEZB, 'README.md')}), `depth_m` (a resample of "
         f"{dc.input_link(GEBCO, 'README.md')}) and `has_structure_coverage`, a Byte-valued gate "
         f"that is 1 on {cov_pct:.1f}% of the grid: the US, European seas and the Gulf of "
-        "Mexico, where the structure and cable bands have a source at all. **Two bands the "
-        "design calls for, `dist_to_port_km` and `dist_to_large_port_km`, are NOT in this "
-        "release**: their source, `ports/nga-world-port-index`, is blocked by an NGA site-wide "
+        "Mexico, where the structure and cable bands have a source at all. Two bands the "
+        "design calls for, `dist_to_port_km` and `dist_to_large_port_km`, are not in this "
+        "release: their source, `ports/nga-world-port-index`, is blocked by an NGA site-wide "
         "outage (see \"Omissions\" below). They are reserved as bands 7 and 8, appended rather "
         "than inserted, so indexing this COG by band number does not break when they arrive. "
         "Distances are stored as decikilometres (divide by 10 for kilometres) and depth is "
@@ -653,9 +678,10 @@ about republishing the EEZ *geometry* - the boundary lines themselves, as a down
 `dist_to_eez_boundary_km` does not do that: it is a derived numeric field, one Int16 per pixel,
 computed by measuring a distance to the boundary lines and discarding the lines themselves. No
 reader of this COG can reconstruct the boundary geometry from the distance field it produces,
-any more than a weather station's "distance to the coast" reading lets you redraw the coastline.
+any more than a weather station's "distance to the coast" reading would let someone redraw the
+coastline.
 This is the same reasoning docs/research/derived-collections.md gives for building
-`derived/distance-fields` at all before `derived/maritime-zones-lookup` (which *would*
+`coast-bathymetry/distance-fields` at all before `derived/maritime-zones-lookup` (which *would*
 republish Marine Regions geometry, and is blocked on exactly this question): a transformation is
 not a republication. The input is staged locally under `staging/publish/` (built, not
 downloaded fresh, from the registration-free WFS this catalog already reads for
@@ -671,16 +697,16 @@ rebuilt; nothing here is fetched from a producer.
 
 ## Omissions: the port bands
 
-The design in [derived-collections.md]({DESIGN}) specifies **eight** bands, including
+The design in [derived-collections.md]({DESIGN}) specifies eight bands, including
 `dist_to_port_km` and `dist_to_large_port_km`, both computed from `ports/nga-world-port-index`.
-**That collection is not built**, because msi.nga.mil - the NGA's own API host - has returned
+That collection is not built, because msi.nga.mil, the NGA's own API host, has returned
 HTTP 503 on every endpoint, site-wide, since before this catalog existed
 ([docs/HANDOFF.md]({m.REPO}/blob/main/docs/HANDOFF.md) "Verification hotspots"; re-checked at
-build time on {f['prov']['derived_at']} and still 503). The two port bands are therefore **not
-in this release**.
+build time on {f['prov']['derived_at']} and still 503). The two port bands are therefore not
+in this release.
 
 This is deliberate, not an oversight, and the band order is designed around it: `dist_to_port_km`
-and `dist_to_large_port_km` are reserved as **bands 7 and 8**. When `ports/nga-world-port-index`
+and `dist_to_large_port_km` are reserved as bands 7 and 8. When `ports/nga-world-port-index`
 is built, a later version of this collection appends them - it does not insert them earlier in
 the list and renumber the six bands below. Any reader who already addresses `dist_to_shore_km`
 as band 1 or `has_structure_coverage` as band 6 will see the same band at the same number in that
@@ -689,7 +715,7 @@ later release.
 ## Bands, units and coverage
 
 Every value below is read back from the published COG with `gdalinfo -json -stats`; none of it
-is typed by hand. Distance bands are stored as **decikilometres**: the raw Int16 pixel value
+is typed by hand. Distance bands are stored as decikilometres: the raw Int16 pixel value
 times {DECIKM_SCALE} is the distance in kilometres (the COG also carries this as each band's
 `scale` tag, so a `rio`/`rasterio`/TiTiler reader that honours per-band scale gets kilometres
 automatically; `gdallocationinfo` and a naive reader do not, and get the raw integer).
@@ -700,7 +726,7 @@ elevation, negative is depth below mean sea level. `has_structure_coverage` is 0
 
 ### Coverage: the regional bands, and the gate
 
-`dist_to_structure_km` and `dist_to_charted_cable_km` are **regional, not global**: their
+`dist_to_structure_km` and `dist_to_charted_cable_km` are regional, not global: their
 sources are {STRUCT} (US + European seas + Gulf of Mexico) and the union of
 {cable_counts} rows (US and European charted waters). `has_structure_coverage` is computed
 directly from those same two proximity rasters, before either is masked: 1 wherever the raw
@@ -713,9 +739,9 @@ Ocean (a NOAA ENC data error, not a US structure - see that collection's own REA
 "Fixing the data"), and a convex hull that includes it stretched from the Aleutians to
 Antarctica and failed to reproject. Thresholding the proximity rasters instead is immune to a
 single bad input point: it can only ever add one small, local patch of coverage near itself,
-never a continent-spanning one. **Both regional bands are forced to NODATA wherever
+never a continent-spanning one. Both regional bands are forced to NODATA wherever
 `has_structure_coverage` is 0, even though the underlying proximity computation has a real (if
-very large) answer everywhere.** That gate is the whole point of shipping the coverage band at
+very large) answer everywhere. That gate is the whole point of shipping the coverage band at
 all: a vessel in the middle of the Pacific must not read "2,000 km to the nearest cable" and
 treat that as a true measurement against a layer that was never surveyed there. Read
 `has_structure_coverage` before trusting either regional band; `dist_to_eez_boundary_km` and
@@ -804,7 +830,7 @@ def agents_md(f: dict) -> str:
 
 Collection id `{m.coll_path(ID)}`. One global multi-band COG, {f['width']:,} x {f['height']:,}
 pixels at {PX:g} degree, Int16, single nodata value `{NODATA}` shared by every band. No table, no
-join key, no geometry: you sample it at a coordinate, with `bidx` (1-based) to pick a band.
+join key, no geometry: sample it at a coordinate, with `bidx` (1-based) to pick a band.
 `license_class` `{f['license_class']}`, computed from the inputs; attribute "{ATTRIBUTION}".
 
 Data: `{pub}`
@@ -813,18 +839,20 @@ Data: `{pub}`
 
 {band_list}
 
-**Bands 7 and 8 (`dist_to_port_km`, `dist_to_large_port_km`) do not exist in this release** -
-see README.md "Omissions". When they are built, they are *appended* after band 6, never inserted
-earlier. Code that addresses a band by number, not by `descriptions()`/`set_band_description`,
-is safe against that future change only if it never assumes band 6 is the last band.
+Bands 7 and 8 (`dist_to_port_km`, `dist_to_large_port_km`) do not exist in this release;
+see README.md "Omissions". When they are built, they are appended after band 6, never inserted
+earlier. Code that addresses a band by number, rather than by `descriptions()` or
+`set_band_description`, is safe against that future change only if it never assumes band 6 is
+the last band.
 
 ## The one thing to get right: units
 
-Bands 1-4 are **decikilometres**: `raw_value / 10 = kilometres`. `rasterio`'s `src.scales` and
+Bands 1-4 are decikilometres: `raw_value / 10 = kilometres`. `rasterio`'s `src.scales` and
 `src.offsets` carry this per band (`{DECIKM_SCALE}` on bands 1-4, `1.0` on bands 5-6, which GDAL
 omits as the default and so reads back as `None`/1.0); `gdallocationinfo` and most other readers
-return the raw integer and do not apply it for you. Band 5 (`depth_m`) is already metres, GEBCO's
-own sign (positive up). Band 6 (`has_structure_coverage`) is 0 or 1.
+return the raw integer and do not apply the scale. Band 5 (`depth_m`) is already metres,
+[GEBCO](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid)'s own sign
+(positive up). Band 6 (`has_structure_coverage`) is 0 or 1.
 
 ## Sampling it: Python and rasterio
 
@@ -907,7 +935,7 @@ for (mmsi, lon, lat), vals in zip(rows, samples):
   {dc.input_link(TEL_CAB, 'AGENTS.md')}, {dc.input_link(POW_CAB, 'AGENTS.md')} and
   {dc.input_link(EEZB, 'AGENTS.md')} - the seven inputs. Each keeps columns and context this COG
   drops to a single number.
-- `derived/depth-bands` (not yet built) will carry a polygon version of band 5's information for
+- [`coast-bathymetry/depth-bands`](../depth-bands/README.md) carries a polygon version of band 5's information for
   readers who want an `ST_Intersects` instead of a raster sample.
 
 ## How this file was built
@@ -949,7 +977,7 @@ def COLUMNS() -> list[dict]:
              "dist_to_shore_km": "Derived. Resampled from coast-bathymetry/nasa-dist2coast, not "
                  "recomputed. Signed decikilometres: negative on land, positive at sea, zero on "
                  "the coastline. Divide by 10 for kilometres.",
-             "dist_to_structure_km": "Derived. Distance to the nearest derived/offshore-structures "
+             "dist_to_structure_km": "Derived. Distance to the nearest infrastructure/offshore-structures "
                  "point with duplicate_of IS NULL. Unsigned decikilometres. NODATA wherever "
                  "has_structure_coverage is 0.",
              "dist_to_charted_cable_km": "Derived. Distance to the nearest feature in the union of "
@@ -973,9 +1001,11 @@ def COLUMNS() -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-cog", action="store_true",
+                    help="reuse the already-built COG; regenerate metadata only")
     args = ap.parse_args()
     dc.check_license_class(ID, INPUTS)
-    stats = build()
+    stats = stats_from_cog() if args.skip_cog and COG_PATH.exists() else build()
     f = facts(stats)
     write_styles(f["bbox"])
 
@@ -994,7 +1024,7 @@ def main() -> int:
 
     m.write_collection(
         collection_id=ID,
-        title="Multi-band distance and depth COG (derived)",
+        title="Distance fields: multi-band distance and depth raster",
         description=description(f),
         keywords=["distance to shore", "distance to port", "distance to structure",
                   "distance to cable", "distance to eez boundary", "depth", "bathymetry",

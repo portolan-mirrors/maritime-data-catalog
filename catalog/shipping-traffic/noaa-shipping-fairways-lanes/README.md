@@ -4,7 +4,7 @@
 
 License: [US Government work; use constraint: coastal and ocean use planning, not for navigation](https://www.fisheries.noaa.gov/inport/item/39986).
 
-332 polygons of the regulated and recommended traffic structure of United States waters, from NOAA Office of Coast Survey's [Shipping Fairways, Lanes, and Zones](https://www.fisheries.noaa.gov/inport/item/39986) layer: traffic separation scheme lanes and separation zones, shipping safety fairways, precautionary areas, recommended routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction zones, and particularly sensitive sea areas. This is the only open traffic-separation dataset in the catalog with chart-grade geometry, and the reason a vessel track bends where the sea looks empty. Each row carries NOAA's `theme_layer`, the S-57 object class decoded from the chart ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)), and the chart note that holds the actual rule. US waters only, and the global companion `shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was last modified 2020-11-09 while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) claims weekly maintenance, so read the vintage note in the README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. Not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/39986) · [ArcGIS REST service](https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer) · [license and use constraints](https://www.fisheries.noaa.gov/inport/item/39986).
+332 polygons of the regulated and recommended traffic structure of United States waters, from [NOAA Office of Coast Survey](https://nauticalcharts.noaa.gov/)'s [Shipping Fairways, Lanes, and Zones](https://www.fisheries.noaa.gov/inport/item/39986) layer: traffic separation scheme lanes and separation zones, shipping safety fairways, precautionary areas, recommended routes, areas to be avoided, the seasonal North Atlantic right whale speed restriction zones, and particularly sensitive sea areas. This is the only open traffic-separation dataset in the catalog with chart-grade geometry, which is why a vessel track can bend in open water where nothing else is visible nearby. Each row carries NOAA's `theme_layer`, the S-57 object class decoded from the chart ([IHO S-57 Appendix A, Object Catalogue](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)), and the chart note that holds the actual rule. US waters only; the global companion `shipping-traffic/osm-traffic-separation` is patchy by comparison. The shapefile was last modified 2020-11-09 while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) claims weekly maintenance, so see the vintage note in the README. Geometry is CRS84 as published. **Intended for coastal and ocean use planning. Not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/39986) · [ArcGIS REST service](https://encdirect.noaa.gov/arcgis/rest/services/NavigationChartData/MarineTransportation/MapServer) · [license and use constraints](https://www.fisheries.noaa.gov/inport/item/39986).
 
 ## What a row is
 
@@ -74,7 +74,7 @@ activities. Areas to be avoided are within defined limits where navigation is pa
 hazardous or it is exceptionally important to avoid casualties and should be avoided by all ships
 or certain classes of ships." ([InPort record 39986](https://www.fisheries.noaa.gov/inport/item/39986))
 
-## The rule lives in the chart note, not the polygon
+## The rule is in the chart note
 
 `information` is populated on 179 of 332 rows
 (53.9%) and `object_name` on only 30
@@ -88,7 +88,7 @@ or certain classes of ships." ([InPort record 39986](https://www.fisheries.noaa.
 - *50 CFR 224.105: All vessels great than or equal to 65ft/19.8m in length must slow to speed…*
 
 A polygon with no note is still a charted zone, but this file does not say what it requires. The
-rules themselves are in the regulations and the IMO instruments the notes cite — US shipping
+rules themselves are in the regulations and the IMO instruments the notes cite: US shipping
 safety fairways in [33 CFR part 166](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-L/part-166), and the duty to use a traffic separation scheme
 properly in [COLREGS rule 10, 33 CFR 83.10](https://www.ecfr.gov/current/title-33/section-83.10).
 
@@ -113,7 +113,7 @@ US waters, including Alaska and the Pacific territories. The bounding box is
 eastern. No single polygon spans more than 180° of longitude, so the Aleutian zones are already
 cut at the antimeridian in the source and a naive bounding-box filter still behaves.
 
-**The vintage disagrees with itself.** The shapefile at
+The shapefile's vintage conflicts with the metadata record. The file at
 `encdirect.noaa.gov/theme_layers/data/shipping_lanes/shippinglanes.zip` has
 `Last-Modified: 2020-11-09` (checked 2026-12-03) and its DBF carries
 `DBF_DATE_LAST_UPDATE=2020-11-08`, while the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) gives a maintenance
@@ -135,8 +135,8 @@ chart-derived and the shapefile declares WGS 84, so it is published here unproje
 
 ## Where to fix the data
 
-Report errors to NOAA Office of Coast Survey, not to this mirror: the contact on the
-[InPort record](https://www.fisheries.noaa.gov/inport/item/39986) is Patrick Keown
+Report errors to NOAA Office of Coast Survey; this mirror cannot correct the source data. The
+contact on the [InPort record](https://www.fisheries.noaa.gov/inport/item/39986) is Patrick Keown
 ([patrick.keown@noaa.gov](mailto:patrick.keown@noaa.gov)), or use the
 [Coast Survey inquiry form](https://www.nauticalcharts.noaa.gov/customer-service/assist/).
 
@@ -166,10 +166,10 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | NOAA theme layer (default) | Colour by the producer's own `theme_layer`: magenta traffic lanes, dark magenta separation zones, pink precautionary areas, fuchsia fairways, pale pink recommended routes, dark red areas to be avoided, violet right-whale speed restrictions, teal particularly sensitive sea areas. Eight categories, every one present in the data. |
-| What the zone asks of a vessel | The same eight categories relabelled by the obligation they carry — keep out, slow down, navigate with caution, follow the lane — rather than by the chart layer they came from. Use this one when reading the map as rules. |
+| What the zone asks of a vessel | The same eight categories relabelled by the obligation they carry (keep out, slow down, navigate with caution, follow the lane) rather than by the chart layer they came from. Use this one when reading the map as rules. |
 | S-57 object class | Colour by the chart object class (`TSSLPT`, `TSEZNE`, `PRCARE`, `RESARE`, `FAIRWY`, `TWRTPT`, `DWRTPT`, `RECTRC`). Coarser than the theme layer, because one RESARE covers areas to be avoided, speed restrictions and sensitive sea areas, but it is the vocabulary the ENC itself uses. |
 | Area of the zone | Stepped magenta by area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates the short lane segments from the ocean-scale areas to be avoided. |
-| Chart note cites IMO | Magenta where the chart note or the feature name mentions IMO — an adopted routeing measure or a circular — pale where it does not. A false value means the note is silent, not that the measure is purely domestic. |
+| Chart note cites IMO | Magenta where the chart note or the feature name mentions IMO (an adopted routeing measure or a circular), pale where it does not. A false value means the note is silent; the measure can still be IMO-adopted. |
 | Single colour | Every polygon in one magenta tone: a plain overlay to put under a track or a traffic-density raster. No legend, by design. |
 
 ## Source and license

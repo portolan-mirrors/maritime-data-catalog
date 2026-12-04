@@ -7,7 +7,7 @@
   ],
   "id": "maritime-zones/sar-regions",
   "title": "Search and Rescue Regions (AMSA/IMO)",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to an [ArcGIS Feature Service](https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer) layer of maritime search and rescue (SAR) regions, each associated with a Rescue Coordination Centre (RCC). The service's own layer description reads: \"An SRR is an area of defined dimensions associated with a Rescue Coordination Centre (RCC)\", naming RCC New Zealand's region as one of the largest in the world at about 30 million square kilometres. The service's copyright field names the Australian Maritime Safety Authority and the International Maritime Organization as co-credited producers, but that is an attribution string, not a license grant: no license text was found on either organization's site (amsa.gov.au returned HTTP 403 to automated fetch on 2026-12-03; no IMO GISIS SAR terms page was located), so this stays link-only until AMSA or IMO confirm terms in writing. There is no open global alternative for this question in this registry.\n\nThis view's own reported extent is -180 to 180 longitude, -89.99 to 3.49 latitude: it holds Southern Hemisphere RCC regions only, not a complete world partition, so do not treat it as a global SAR layer even once a license is secured. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to an [ArcGIS Feature Service](https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer) layer of maritime search and rescue (SAR) regions, each associated with a Rescue Coordination Centre (RCC). The service's own layer description reads: \"An SRR is an area of defined dimensions associated with a Rescue Coordination Centre (RCC)\", and names RCC New Zealand's region as one of the largest in the world, at about 30 million square kilometres. The service's copyright field names the [Australian Maritime Safety Authority](https://www.amsa.gov.au/) and the [International Maritime Organization](https://www.imo.org/) as co-credited producers. That field is an attribution string; it is not a license grant, and no license text was found on either organization's site (amsa.gov.au returned HTTP 403 to automated fetch on 2026-12-03; no IMO GISIS SAR terms page was located), so this stays link-only until AMSA or IMO confirm terms in writing. No open global alternative for this question exists in this registry.\n\nThis view's own reported extent is -180 to 180 longitude, -89.99 to 3.49 latitude: it holds Southern Hemisphere RCC regions only, not a complete world partition. The layer should not be treated as a global SAR layer, even once a license is secured. [AGENTS.md](AGENTS.md) describes what a reader can and cannot do with this pointer.",
   "license": "other",
   "keywords": [
     "search and rescue",
@@ -65,7 +65,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:46:19Z",
+  "updated": "2026-12-04T21:53:52Z",
   "assets": {
     "sar-regions-layer-2": {
       "href": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2",

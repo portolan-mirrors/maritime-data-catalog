@@ -449,13 +449,13 @@ LICENSE_LINE = (
 
 def description(f) -> str:
     return (
-        f"The grid European fisheries data is actually reported in: ICES's {f['n']} "
-        "statistical areas, plus the "
-        f"{f['rects']:,} statistical rectangles mapped to them. ICES describes the areas as "
-        "data that \"delineates the divisions and subdivisions of FAO Major Fishing area "
-        f"27\", used \"as bounding areas for calculation of fish statistics, e.g. catch per "
-        f"unit effort (CPUE) and stock estimates\" ([GeoNetwork record]({RECORD})). This is "
-        "the collection that makes the North-East Atlantic usable: "
+        f"The grid European fisheries data is reported in: "
+        f"[ICES](https://www.ices.dk/)'s [statistical areas]({RECORD}), {f['n']} of them, "
+        f"plus the {f['rects']:,} statistical rectangles mapped to them. ICES describes the "
+        "areas as data that \"delineates the divisions and subdivisions of FAO Major "
+        f"Fishing area 27\", used \"as bounding areas for calculation of fish statistics, "
+        f"e.g. catch per unit effort (CPUE) and stock estimates\" "
+        f"([GeoNetwork record]({RECORD})). "
         f"[FAO's own layer]({FAO_README}) carries Area 27 and its subdivisions, but every "
         "ICES stock assessment, logbook entry and catch return is keyed to an ICES division "
         f"(`27.4.b`) or a statistical rectangle (`37F3`), and the rectangles are a "
@@ -493,7 +493,7 @@ def readme_body(f, tiles) -> str:
 
 {LICENSE_LINE}
 
-Release: the GeoNetwork record gives edition **20051103** and a publication date of
+Release: the GeoNetwork record gives edition 20051103 and a publication date of
 2005-11-03. The files themselves are newer and carry their vintage in their names:
 `{AREAS_SHP}` for the areas and `{RECTS_SHP}` for the rectangles. Both zips were last
 modified on the server on 2025-05-05.
@@ -536,8 +536,8 @@ rectangle `{rx[0]}` runs {rx[1]:.1f} to {rx[3]:.1f} degrees north and {rx[2]:.1f
 - **{f['rects'] - f['rects_mapped']:,} rectangles map to no ICES area.** The grid is a plain
   lat/lon lattice, so it covers land, the Mediterranean and water outside Area 27. On those
   rows `area_27`, `area_full`, `areas_list` and `overlap_pct_list` are all null. Examples:
-  {', '.join('`' + r + '`' for r in f['rect_unmapped_sample'])}. Filter on
-  `area_27 IS NOT NULL` when you want only rectangles that report into an ICES area.
+  {', '.join('`' + r + '`' for r in f['rect_unmapped_sample'])}. Filtering on
+  `area_27 IS NOT NULL` restricts the result to rectangles that report into an ICES area.
 - **{f['rects_multi']:,} rectangles straddle more than one area** (up to
   {f['rects_max_areas']}). `areas_list` holds every area the rectangle touches and
   `overlap_pct_list` the matching percentages in the same order. `area_27` is the single
@@ -568,7 +568,7 @@ rectangle `{rx[0]}` runs {rx[1]:.1f} to {rx[3]:.1f} degrees north and {rx[2]:.1f
   `{SUBDIV.name}` exists: {sub['rows']:,} parts, at most {sub['max_vertices']:,} vertices
   each, mean {sub['mean_vertices']:.1f}. The rectangles need no such file, with
   five vertices each.
-- **ICES asks that you do not imply its endorsement.** The Spatial Facility terms require
+- **ICES endorsement is not implied.** The Spatial Facility terms require
   that "Data Users must not expressly or otherwise imply ICES substantiation of their work,
   results, conclusions and/or recommendations". ICES does not endorse this mirror.
 
@@ -640,7 +640,7 @@ not imply ICES endorses the result.
 
 ## Quirks a query will hit
 
-- The areas do **not** overlap and have no parent rows, so a point matches exactly one area.
+- The areas do not overlap and have no parent rows, so a point matches exactly one area.
   No level filter is needed, unlike the FAO layer.
 - {f['rects'] - f['rects_mapped']:,} of {f['rects']:,} rectangles have `area_27 IS NULL`:
   land, the Mediterranean, or water outside Area 27. Filter them out for a fisheries join.
@@ -717,7 +717,7 @@ ORDER BY i.area_full
 LIMIT 15;
 ```
 
-Rectangles that straddle several areas, worst first. Use it to judge how much error a
+Rectangles that straddle several areas, worst first, showing how much error a
 rectangle-to-area roll-up introduces:
 
 ```sql

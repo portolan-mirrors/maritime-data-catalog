@@ -10,7 +10,7 @@ Root: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/catalog.j
 
 One subcatalog per theme (`maritime-zones`, `protected-areas`, `ports`, `infrastructure`, `shipping-traffic`, `maritime-security`, `fisheries`, `coast-bathymetry`, `derived`), and every
 collection under its theme. A collection id is its path from the root, for example
-`derived/offshore-structures`.
+`infrastructure/offshore-structures`.
 
 | id | Collection | License | Class | Rows | Data file |
 |---|---|---|---|---:|---|
@@ -28,6 +28,7 @@ collection under its theme. A collection id is its path from the root, for examp
 | `protected-areas/wdpa-marine` | World Database on Protected Areas (WDPA) — marine subset | other | `link-only` | — | none (link-only) |
 | `protected-areas/noaa-mpa-inventory` | Marine protected areas in US waters (NOAA MPA Inventory) | LicenseRef-US-Gov-Public-Domain | `open` | 981 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/noaa-mpa-inventory.parquet` |
 | `protected-areas/eea-natura2000-marine` | Marine and coastal Natura 2000 sites (EEA, end 2024) | CC-BY-4.0 | `open` | 4,418 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/eea-natura2000-marine.parquet` |
+| `ports/port-approaches` | Port approaches: berth, anchorage and fairway partition | ODbL-1.0 | `share-alike` | 29,793 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/port-approaches/port-approaches.parquet` |
 | `ports/marinecadastre-anchorage-areas` | Anchorage areas in US waters (MarineCadastre, 33 CFR 110) | other | `open` | 679 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/marinecadastre-anchorage-areas.parquet` |
 | `ports/osm-harbours` | OpenStreetMap harbours, ports, anchorages and marinas | ODbL-1.0 | `share-alike` | 49,558 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/osm-harbours/osm-harbours.parquet` |
 | `ports/imf-portwatch-ports` | IMF PortWatch ports database | other | `link-only` | — | none (link-only) |
@@ -36,6 +37,7 @@ collection under its theme. A collection id is its path from the root, for examp
 | `infrastructure/noaa-submarine-cables-us` | NOAA submarine cables (US waters) | other | `open` | 2,816 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet` |
 | `infrastructure/emodnet-telecom-cables` | Subsea telecommunication cables in European waters (EMODnet Human Activities) | CC-BY-4.0 | `open` | 756 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-telecom-cables/emodnet-telecom-cables.parquet` |
 | `infrastructure/emodnet-power-cables` | Subsea power cables in European waters (EMODnet Human Activities) | CC-BY-4.0 | `open` | 1,149 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables.parquet` |
+| `infrastructure/offshore-structures` | Offshore structures, deduplicated across sources | CC-BY-4.0 | `open` | 82,610 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/offshore-structures.parquet` |
 | `infrastructure/noaa-wrecks-obstructions` | Charted wrecks and obstructions in US waters (NOAA ENC Direct) | CC0-1.0 | `open` | 72,445 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-wrecks-obstructions/noaa-wrecks-obstructions.parquet` |
 | `infrastructure/boem-gom-platforms` | Oil and gas platforms, Gulf of Mexico OCS (BSEE/BOEM) | other | `open` | 7,317 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet` |
 | `infrastructure/boem-gom-pipelines` | Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM) | other | `open` | 15,592 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines.parquet` |
@@ -56,11 +58,9 @@ collection under its theme. A collection id is its path from the root, for examp
 | `coast-bathymetry/nasa-dist2coast` | Distance to the nearest coastline (NASA OBPG, 0.01 degree) | other | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/nasa-dist2coast/nasa-dist2coast-km.tif` |
 | `coast-bathymetry/gebco-2025-grid` | GEBCO 2025 global bathymetry and elevation grid (15 arc-second) | other | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-2025-grid/gebco-2025-elevation.tif` |
 | `coast-bathymetry/gebco-undersea-feature-names` | GEBCO undersea feature names (SCUFN gazetteer) | other | `open` | 2,645 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-undersea-feature-names/gebco-undersea-feature-names.parquet` |
+| `coast-bathymetry/depth-bands` | Depth bands: polygonized isobaths from GEBCO | other | `open` | 148,477 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/depth-bands/depth-bands.parquet` |
+| `coast-bathymetry/distance-fields` | Distance fields: multi-band distance and depth raster | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/distance-fields/distance-fields.tif` |
 | `derived/mmsi-mid-flag-states` | MMSI Maritime Identification Digits to flag state | other | `open` | 294 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/mmsi-mid-flag-states.parquet` |
-| `derived/offshore-structures` | Offshore structures, deduplicated across sources (derived) | CC-BY-4.0 | `open` | 82,610 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet` |
-| `derived/depth-bands` | Polygonized isobath bands from GEBCO (derived) | other | `open` | 148,477 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/depth-bands/depth-bands.parquet` |
-| `derived/distance-fields` | Multi-band distance and depth COG (derived) | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/distance-fields/distance-fields.tif` |
-| `derived/port-approaches` | Port approaches: berth, anchorage and fairway partition (derived, no WPI yet) | ODbL-1.0 | `share-alike` | 29,793 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/port-approaches/port-approaches.parquet` |
 | `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
 
 ## How to read it
@@ -71,7 +71,7 @@ place over HTTP range requests:
 
 ```sql
 SELECT *
-FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet')
+FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/offshore-structures.parquet')
 WHERE bbox.xmin > 4 AND bbox.xmax < 6 AND bbox.ymin > 51.5 AND bbox.ymax < 53
 LIMIT 10;
 ```

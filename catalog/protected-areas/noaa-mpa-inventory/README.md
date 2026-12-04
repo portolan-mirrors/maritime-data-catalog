@@ -4,7 +4,7 @@
 
 License: [US Government work, public domain](https://www.fisheries.noaa.gov/inport/item/69506).
 
-981 marine protected area polygons in United States waters, from the [NOAA Marine Protected Areas Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) — the MPA Center's catalogue of federal, state, territorial, local and tribal place-based conservation sites that meet the IUCN definition of a protected area. Each row carries NOAA's own classification: the level of protection (`protection_level`, from `No Access` to `Uniform Multiple Use`), what the site does to commercial and recreational fishing (`fishing_restrictions`), the managing agency, the legal designation, the [IUCN category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), and how much of the site is marine. The join this exists for is "is this vessel inside a US marine protected area, and what is allowed there": a fishing vessel working inside a `No Take` site is a different event from the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only (45 state and territory codes, 107 distinct designations); **80 sites have no marine area at all** and are in the inventory for their coastal interface, so filter on `marine_area_percent` before treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a `noaa-mpa-inventory-subdivided.parquet` companion for point-in-polygon joins. **Public domain, and not to be used for navigation.** See the [agent guide](AGENTS.md) for the join recipes and the quirks. [MPA Inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/69506) · [feature service](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) · [use constraints](https://www.fisheries.noaa.gov/inport/item/69506).
+981 marine protected area polygons in United States waters, from the [NOAA Marine Protected Areas Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/), the MPA Center's catalogue of federal, state, territorial, local and tribal place-based conservation sites that meet the IUCN definition of a protected area. Each row carries NOAA's own classification: the level of protection (`protection_level`, from `No Access` to `Uniform Multiple Use`), what the site does to commercial and recreational fishing (`fishing_restrictions`), the managing agency, the legal designation, the [IUCN category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), and how much of the site is marine. The join this exists for is "is this vessel inside a US marine protected area, and what is allowed there": a fishing vessel working inside a `No Take` site is a different event from the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only (45 state and territory codes, 107 distinct designations); 80 sites have no marine area at all and are in the inventory for their coastal interface, so filtering on `marine_area_percent` is needed before treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a `noaa-mpa-inventory-subdivided.parquet` companion for point-in-polygon joins. **Public domain, and not to be used for navigation.** See the [agent guide](AGENTS.md) for the join recipes and the quirks. [MPA Inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/69506) · [feature service](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) · [use constraints](https://www.fisheries.noaa.gov/inport/item/69506).
 
 ## What a row is
 
@@ -18,7 +18,7 @@ largest with 20740 parts.
 
 The whole layer is 4,791,499 vertices. 48 sites carry more than 10,000 and
 5 more than 100,000; the heaviest single boundary has 1,441,335. That is
-why this collection publishes the `noaa-mpa-inventory-subdivided.parquet` companion described under **Files** below: it
+why this collection publishes the `noaa-mpa-inventory-subdivided.parquet` companion described under Files below: it
 cuts the same polygons into 66,968 parts of at most 256 vertices, so a
 point-in-polygon join reads kilobytes instead of megabytes.
 
@@ -92,8 +92,8 @@ Who manages the sites, and under what law:
 | National Estuarine Research Reserve | 30 |
 | Natural Area Preserve | 23 |
 | Sanctuary Preservation Area | 21 |
-| Wildlife Area | 17 |
 | Special Closure | 17 |
+| Wildlife Area | 17 |
 
 [IUCN management category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), of which four of the seven occur here:
 
@@ -126,10 +126,10 @@ Where they are, by the `state` code:
 | OR | 32 | 336.3 |
 | HI | 30 | 1880157.3 |
 | VA | 28 | 300.0 |
-| NJ | 26 | 1011.9 |
 | NY | 26 | 4752.2 |
-| CT | 22 | 242.7 |
+| NJ | 26 | 1011.9 |
 | TX | 22 | 3673.7 |
+| CT | 22 | 242.7 |
 
 The largest sites, which hold almost all of the area and almost all of the vertices:
 
@@ -146,39 +146,38 @@ The largest sites, which hold almost all of the area and almost all of the verti
 
 ## Quirks and caveats
 
-- **Not all of it is ocean.** 80 sites have `marine_area_percent = 0` and
+- Not all of it is ocean. 80 sites have `marine_area_percent = 0` and
   212 are 100% marine. A point-in-polygon join against the whole collection will
-  match inland lakes and dry refuge land. Filter first.
-- **Seasonal and conditional sites.** 17 sites are `Seasonal` rather than
+  match inland lakes and dry refuge land, so filtering comes first.
+- Seasonal and conditional sites. 17 sites are `Seasonal` rather than
   `Year-round` and 13 are `Conditional` rather than `Permanent`. This collection
   carries no dates for the season or the condition, so a vessel inside one of those sites is not
   necessarily inside a restriction.
-- **Restrictions are often unrecorded.** `anchoring_restrictions` is null on
-  513 sites and `vessel_restrictions` on 533 — the source writes a single
+- Restrictions are often unrecorded. `anchoring_restrictions` is null on
+  513 sites and `vessel_restrictions` on 533: the source writes a single
   space, which this collection reads as null. Null means the inventory does not say, not that the
   activity is allowed.
-- **The producer's area and the derived area differ.** `source_area_km2` is NOAA's own figure and
+- The producer's area and the derived area differ. `source_area_km2` is NOAA's own figure and
   `area_km2` is measured here from the published boundary. They disagree by up to
-  84.8 km², and 0 sites differ by more than 5%. Use `area_km2`
-  when you want a number that matches this file's geometry, `source_area_km2` when you want
-  NOAA's published figure.
-- **Producer typos are kept.** `marine_setting` reads `MIxed` on seven rows, `conservation_focus`
+  84.8 km², and 0 sites differ by more than 5%. `area_km2` is the
+  figure that matches this file's geometry; `source_area_km2` is NOAA's published figure.
+- Producer typos are kept. `marine_setting` reads `MIxed` on seven rows, `conservation_focus`
   reads `Cultural Herittge` on three, and `protection_focus` reads `Focal` rather than
   `Focal Resource` on two. They are passed through as published; a style that matches on those
   columns has to cover both spellings.
-- **Cross-database identifiers are partial.** `wdpa_id` is null on 364 sites
+- Cross-database identifiers are partial. `wdpa_id` is null on 364 sites
   (the source writes 0) and `protectedseas_id` on 6.
   `protectedseas_id` differs from `site_id` on 77 rows.
 - `established_year` is null on 60 sites (the source writes 0); the recorded years
   run 1903 to 2024 across 921 sites. `info_url` is null on
   20.
-- **Overlaps.** Sites overlap: a no-take zone can sit inside a larger multiple-use sanctuary and
-  both are separate rows. Expect more than one row per vessel position, and take the strictest
-  `protection_level` rather than the first.
+- Overlaps. Sites overlap: a no-take zone can sit inside a larger multiple-use sanctuary and
+  both are separate rows. More than one row per vessel position is expected, and the strictest
+  `protection_level` should be taken rather than the first.
 
 ## Vintage: which release this is
 
-This collection is built from the MPA Center's **feature service**
+This collection is built from the MPA Center's feature service
 ([AGOL item](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291), titled "NOAA Marine Protected Areas Inventory 2024"), not from the
 2023 zip the inventory page offers, because the service is the newer of the two.
 The zipped file geodatabase the inventory page still links, the 2023 release, holds 979 rows against this release's 981. The producer's own download item is published as `NOAA_MPA_Inventory2025.zip`
@@ -202,8 +201,8 @@ over time. The data are not better than the original sources from which they wer
 ([item page](https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e))
 
 Boundaries come from each managing agency and so vary in accuracy from a surveyed legal
-description to a sketch. **The controlling document is always the regulation that creates the
-site, not this file.** Coordinates were requested from the service at six decimal places (about
+description to a sketch. The controlling document is always the regulation that creates the
+site, not this file. Coordinates were requested from the service at six decimal places (about
 11 cm) and are published unchanged apart from the antimeridian cut and `make_valid`.
 
 ## Where to fix the data
@@ -215,9 +214,9 @@ agency named in `managing_agency`.
 
 ## Further reading
 
-- [NOAA MPA Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) — the programme page, with the classification scheme
-- [InPort metadata record 69506](https://www.fisheries.noaa.gov/inport/item/69506) — NOAA's own abstract, constraints and lineage
-- [MPA Inventory metadata document (PDF)](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf) — the attribute definitions
+- [NOAA MPA Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/): the programme page, with the classification scheme
+- [InPort metadata record 69506](https://www.fisheries.noaa.gov/inport/item/69506): NOAA's own abstract, constraints and lineage
+- [MPA Inventory metadata document (PDF)](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf): the attribute definitions
 - [IUCN protected area categories](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories)
 - [Feature service item](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) and [download item](https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e)
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/protected-areas.md),
@@ -242,7 +241,7 @@ Column meanings: `table:columns` in the same file, and the
 | NOAA level of protection (default) | Colour by `protection_level`, darkest where least is allowed: near-black green for No Access, through No Impact and No Take, to pale green for Uniform Multiple Use. The headline reading of the inventory, and the one legend worth memorising. |
 | Fishing restrictions | Colour by `fishing_restrictions` over the eight populated values: dark green where both commercial and recreational fishing are prohibited, pale green where the site restricts nothing, grey where the inventory has not recorded the answer. Grey is 'unknown', not 'unrestricted'. |
 | Managing agency | The nine agencies that manage the most sites each take a swatch; the other 85 agencies in the data share the grey 'other' colour, so the legend stays readable. A co-managed site lists several agencies in one string and falls to grey. |
-| Legal designation | The nine most common values of `designation` — National Wildlife Refuge, State Park, State Marine Conservation Area and so on — each take a swatch, and the remaining 100 designations share grey. Shows how much of the inventory is one federal refuge system plus California's and Florida's state networks. |
+| Legal designation | The nine most common values of `designation` (National Wildlife Refuge, State Park, State Marine Conservation Area and so on) each take a swatch, and the remaining 100 designations share grey. Shows how much of the inventory is one federal refuge system plus California's and Florida's state networks. |
 | Area of the site | Stepped green by geodesic area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates a one-reef state reserve from the Pacific monuments, which hold almost all the area. |
 | Single colour | Every site in one forest green: a plain overlay to put under a vessel track or a traffic-density raster. No legend, by design. |
 

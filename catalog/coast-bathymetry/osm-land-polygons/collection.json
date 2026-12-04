@@ -9,7 +9,7 @@
   ],
   "id": "coast-bathymetry/osm-land-polygons",
   "title": "OpenStreetMap land polygons (continents and islands)",
-  "description": "The land, as 877,326 polygons: continents and islands, the **strict complement** of [osm-water-polygons](../osm-water-polygons/README.md). Both come from one run of [OSMCoastline](https://osmcode.org/osmcoastline/) over every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline): the rings are assembled once, and [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/land-polygons.html) publishes the sea side and the land side as two shapefiles in the same release. One row is one piece of land inside one 1-degree cell (26,207 cells carry land), because the producer cuts the big polygons into chunks.\n\n**Which of the two do you want?** For an at-sea flag on a vessel position, use the water collection and test for a match. Use this one when you need the land side as its own indexed table: nearest-land distance, a land mask to subtract, or a \"which positions are implausibly inland\" check on an AIS feed. The companion `osm-land-polygons-subdivided.parquet` (1,379,413 pieces of at most 256 vertices) is the file to join against.\n\nThe same two caveats as its sibling apply, in the producer's words: the chunks \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\", so a position near a cell edge matches more than one row; and the data is cut from the coastline only, so inland water is simply absent — a vessel on a lake is in neither collection. Licensed under the ODbL: share-alike, and credit © OpenStreetMap contributors.",
+  "description": "The land, as 877,326 polygons: continents and islands, the **strict complement** of [osm-water-polygons](../osm-water-polygons/README.md). Both come from one run of [OSMCoastline](https://osmcode.org/osmcoastline/) over every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline): the rings are assembled once, and [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/land-polygons.html) publishes the sea side and the land side as two shapefiles in the same release. One row is one piece of land inside one 1-degree cell (26,207 cells carry land), because the producer cuts the big polygons into chunks.\n\n**Which of the two is the right one?** For an at-sea flag on a vessel position, use the water collection and test for a match. Use this one when the land side is needed as its own indexed table: nearest-land distance, a land mask to subtract, or a \"which positions are implausibly inland\" check on an AIS feed. The companion `osm-land-polygons-subdivided.parquet` (1,379,413 pieces of at most 256 vertices) is the file to join against.\n\nThe same two caveats as its sibling apply, in the producer's words: the chunks \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\", so a position near a cell edge matches more than one row; and the data is cut from the coastline only, so inland water is simply absent, with a vessel on a lake in neither collection. Licensed under the ODbL, share-alike, and credit © OpenStreetMap contributors.",
   "license": "ODbL-1.0",
   "keywords": [
     "coastline",
@@ -73,7 +73,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:01:22Z",
+  "updated": "2026-12-04T22:13:01Z",
   "assets": {
     "data": {
       "href": "./osm-land-polygons.parquet",
@@ -296,12 +296,12 @@
     {
       "name": "chunk_y",
       "type": "int32",
-      "description": "Source column `y`, the integer latitude of the same cell corner (correlation with `bbox.ymin` 0.9999701). Range -90 to 83. With `chunk_x` it identifies the cell, and up to 17,434 rows share one cell — the small-island archipelagos."
+      "description": "Source column `y`, the integer latitude of the same cell corner (correlation with `bbox.ymin` 0.9999701). Range -90 to 83. With `chunk_x` it identifies the cell, and up to 17,434 rows share one cell, the small-island archipelagos."
     },
     {
       "name": "area_km2",
       "type": "double",
-      "description": "Derived by this catalog: the piece's area in square kilometres, measured with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`). The producer publishes no area. Range 0.000000 to 12,333.1 km², median 0.0014, 149,011,751 km² in total — close to the 148.9 million km² of the Earth's land surface, short of it by the ice sheets the producer ships separately and by inland water, which is cut out of these polygons. A 1-degree cell is about 12 300 km² at the equator, which is the ceiling for a row: this is the area of a *piece*, never of an island."
+      "description": "Derived by this catalog: the piece's area in square kilometres, measured with `ST_Area` on a cylindrical equal-area projection (`+proj=cea +lat_ts=30 +datum=WGS84 +units=m`). The producer publishes no area. Range 0.000000 to 12,333.1 km², median 0.0014, 149,011,751 km² in total, close to the 148.9 million km² of the Earth's land surface, short of it by the ice sheets the producer ships separately and by inland water, which is cut out of these polygons. A 1-degree cell is about 12 300 km² at the equator, which is the ceiling for a row: this is the area of a *piece*, never of an island."
     },
     {
       "name": "vertex_count",
@@ -311,7 +311,7 @@
     {
       "name": "geometry",
       "type": "geometry",
-      "description": "The land piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `land_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` — 0 of 877,326 source rows needed it. Already cut at +/-180 by the producer: 877,326 polygon parts, 0 straddling the antimeridian (checked at build time; the build fails if any does)."
+      "description": "The land piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `land_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` (0 of 877,326 source rows needed it). Already cut at +/-180 by the producer: 877,326 polygon parts, 0 straddling the antimeridian (checked at build time; the build fails if any does)."
     },
     {
       "name": "bbox",

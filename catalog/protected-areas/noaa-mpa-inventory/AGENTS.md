@@ -19,21 +19,23 @@ Subdivided companion (66,968 parts, at most 256 vertices each): `https://data.so
 
 ## Which file to read
 
-Use the subdivided companion for point-in-polygon work. 48 sites carry more than
-10,000 vertices and the heaviest 1,441,335, so a probe against the default file reads
-whole Pacific-monument rings; the companion's parts hold at most 256 vertices and its
-row groups are 2,048 rows, so a bbox filter skips almost all of it. Use the default file when you
-want one row per site, the full attribute set, or the exact boundary.
+The subdivided companion is the one to use for point-in-polygon work. 48 sites
+carry more than 10,000 vertices and the heaviest 1,441,335, so a probe against the
+default file reads whole Pacific-monument rings; the companion's parts hold at most
+256 vertices and its row groups are 2,048 rows, so a bbox filter skips almost all of
+it. The default file is the one to use for one row per site, the full attribute set, or the
+exact boundary.
 
 ## Quirks a query will hit
 
-- **80 sites have no marine area** (`marine_area_percent = 0`): coastal-interface
-  sites whose polygons are largely dry land. Filter on `marine_area_percent > 0` before calling a
-  match "a vessel in an MPA".
-- **Sites overlap.** A no-take zone inside a sanctuary is its own row. A position can return
-  several rows; order by the strictness of `protection_level` rather than taking the first.
-- **`protection_level` is the site's, not the water's.** Take `fishing_restrictions` for the
-  fishing question, and read `Restrictions Unknown` (70 sites) as
+- 80 sites have no marine area (`marine_area_percent = 0`): coastal-interface
+  sites whose polygons are largely dry land. Filtering on `marine_area_percent > 0` is needed
+  before calling a match "a vessel in an MPA".
+- Sites overlap. A no-take zone inside a sanctuary is its own row. A position can return
+  several rows; ordering by the strictness of `protection_level` is more reliable than taking
+  the first.
+- `protection_level` belongs to the site, not the water. `fishing_restrictions` is the column
+  for the fishing question, and `Restrictions Unknown` (70 sites) reads as
   "not recorded".
 - `anchoring_restrictions` and `vessel_restrictions` are null on 513 and
   533 sites: the source writes a single space there, and null means unrecorded.
@@ -44,16 +46,16 @@ want one row per site, the full attribute set, or the exact boundary.
 - Producer typos survive in `marine_setting` (`MIxed`), `conservation_focus`
   (`Cultural Herittge`) and `protection_focus` (`Focal`).
 - Null geometry: none. Invalid geometry: none after `shapely.make_valid`.
-- **Antimeridian:** 4 polygon(s) spanned more than 180 degrees of longitude in the
+- Antimeridian: 4 polygon(s) spanned more than 180 degrees of longitude in the
   service's output and were cut at ±180 by this builder, so a naive bbox filter over the Pacific
   works. The extent still spans the antimeridian, because Wake Island and Guam sit east of it and
   Hawaii west.
-- **DuckDB measure trap.** `ST_Contains`, `ST_Intersects` and the other planar predicates take
+- DuckDB measure trap: `ST_Contains`, `ST_Intersects` and the other planar predicates take
   this file's geometry as published, (longitude, latitude). The spheroid measures
   (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read their coordinates as (latitude, longitude)
   and return `nan` wherever |longitude| > 90, which is most of this collection. `area_km2` and
-  `perimeter_km` here were computed with `pyproj.Geod` instead and are correct; the trap is for
-  your own measurements.
+  `perimeter_km` here were computed with `pyproj.Geod` instead and are correct; the trap applies
+  to any direct spheroid measurement over this data.
 
 ## Recipes (run against this release)
 
@@ -77,8 +79,8 @@ GROUP BY a.mmsi, p.site_id
 ORDER BY a.mmsi;
 ```
 
-The same join against the un-subdivided file, which is the one to use when you want the whole
-attribute row for one position:
+The same join against the un-subdivided file, which is the one to use for the whole attribute
+row of one position:
 
 ```sql
 LOAD spatial;
@@ -124,7 +126,7 @@ ORDER BY area_km2 DESC LIMIT 10;
 
 ## Related collections in this catalog
 
-- `protected-areas/wdpa-marine`: the global MPA database, metadata only — its terms forbid
+- `protected-areas/wdpa-marine`: the global MPA database, metadata only, its terms forbid
   mirroring. `wdpa_id` here is the join key.
 - `protected-areas/protectedseas-navigator`: the global open MPA layer with protection-level and
   fishing-regulation attributes, pending the producer's confirmation. `protectedseas_id` is the

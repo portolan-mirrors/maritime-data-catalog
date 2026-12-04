@@ -20,13 +20,13 @@ and is deliberately not published here.
 
 ## Quirks a query will hit
 
-- **Vintage.** The data is the CFR of 2022-11-17 with no planned maintenance.
+- Vintage: the data is the CFR of 2022-11-17 with no planned maintenance.
   `cfr_section_current` records whether each cited section still exists in the live eCFR
   (0 rows fail that check in this release); it cannot detect a boundary amended in
   place.
-- **Not every row is a part 110 anchorage.** `cfr_part` is `166`, `165` or `150` on 30 rows
+- Not every row is a part 110 anchorage. `cfr_part` is `166`, `165` or `150` on 30 rows
   (fairway anchorages, regulated navigation areas, a deepwater port). Filter on `cfr_part = '110'`
-  if you mean anchorages designated under the anchorage regulations.
+  to restrict to anchorages designated under the anchorage regulations.
 - `anchorage_type` is the producer's own word, with no published code list. Nine of the fifteen
   values have fewer than twenty rows.
 - `location` carries the state as a free-text suffix (`'Penobscot Bay, ME'`), not as a column.
@@ -35,14 +35,15 @@ and is deliberately not published here.
   polygons on either side), so a naive bbox filter over the Pacific still works.
 - Anchorages overlap: a point can fall in a special anchorage area and an anchorage ground at
   once. Expect more than one row per vessel position.
-- **DuckDB coordinate-order trap.** `ST_Contains`, `ST_Intersects` and the rest of the planar
-  predicates take this file's geometry as published, (longitude, latitude). But DuckDB spatial's
-  spheroid and sphere measures — `ST_Area_Spheroid`, `ST_Perimeter_Spheroid`,
-  `ST_Distance_Sphere`, `ST_DWithin_Spheroid` — read their coordinates as (latitude, longitude),
-  so they need `ST_FlipCoordinates` on both arguments or they silently return the wrong number
-  (and `nan` where |longitude| > 90). Checked against DuckDB spatial 1.5.6: London to Paris is
-  343.5 km flipped and 403.6 km unflipped. `area_km2` and `perimeter_km` in this file are already
-  correct; the trap is for your own measurements.
+- DuckDB coordinate-order trap: `ST_Contains`, `ST_Intersects` and the rest of the planar
+  predicates take this file's geometry as published, (longitude, latitude). DuckDB spatial's
+  spheroid and sphere measures (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`,
+  `ST_Distance_Sphere`, `ST_DWithin_Spheroid`), however, read their coordinates as
+  (latitude, longitude), so they need `ST_FlipCoordinates` on both arguments or they silently
+  return the wrong number (and `nan` where |longitude| > 90). Checked against DuckDB spatial
+  1.5.6: London to Paris is 343.5 km flipped and 403.6 km unflipped. `area_km2` and
+  `perimeter_km` in this file are already correct; the trap applies only to measurements computed
+  directly with these functions.
 
 ## Recipes (run against this release)
 
@@ -64,7 +65,7 @@ ORDER BY a.mmsi, p.area_km2;
 ```
 
 Anchorages whose regulation has since been removed from title 33 of the CFR. In this release the
-answer is none, so the query returns no rows — which is the point of running it:
+answer is none, so the query below returns no rows:
 
 <!-- empty-ok -->
 ```sql

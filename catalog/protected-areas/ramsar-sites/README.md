@@ -6,12 +6,13 @@
 
 ## What this is
 
-A pointer, not a mirror. The [Ramsar Sites Information
-Service](https://rsis.ramsar.org/ris-search/) (RSIS) is the Ramsar
-Convention Secretariat's database of Wetlands of International Importance,
-reporting 2,536 sites covering 253,360,894 hectares as of the RSIS search
-page. The map page offers Centroids, Boundaries and a PDF map per site, and
-links to a [data licence](https://www.ramsar.org/licence-information) page.
+This collection is a metadata pointer, not a mirror, to the [Ramsar Sites
+Information Service](https://rsis.ramsar.org/ris-search/) (RSIS), the
+Ramsar Convention Secretariat's database of Wetlands of International
+Importance, which reports 2,536 sites covering 253,360,894 hectares as of
+the RSIS search page. The map page offers Centroids, Boundaries and a PDF
+map per site, and links to a [data
+licence](https://www.ramsar.org/licence-information) page.
 
 ## Why no data is mirrored
 
@@ -24,28 +25,28 @@ this session. Without a human reading the licence text in a real browser,
 this catalog cannot confirm redistribution rights, so it carries no
 geometry, no row count and no `table:columns`.
 
-## What you get here
+## What this collection includes
 
 Metadata and links only: this record and a link to the RSIS search page.
 No GeoParquet, no PMTiles, no styles, no thumbnail.
 
 ## Open alternatives in this catalog
 
-- [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) —
+- [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json):
   MPA polygons with protection level and fishing regulation (CC BY 4.0,
-  pending confirmation); many coastal and estuarine Ramsar sites overlap an
+  pending confirmation). Many coastal and estuarine Ramsar sites overlap an
   MPA, so this is the nearest open substitute for a wetland-protection
   label.
-- [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json) —
+- [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json):
   OpenStreetMap-tagged protected areas (ODbL, share-alike), which includes
   some Ramsar sites tagged directly by contributors, patchily.
 
 ## Caveats
 
-- Many Ramsar sites are inland or coastal wetlands rather than marine; the
+- Many Ramsar sites are inland or coastal wetlands rather than marine. The
   marine-relevant subset was not separately confirmed in this session.
-- Low vessel-traffic join value outside estuaries and deltas, where a
-  Ramsar label is relevant to anchoring and discharge restrictions.
+- Join value is low outside estuaries and deltas, where a Ramsar label is
+  relevant to anchoring and discharge restrictions.
 
 ## Files
 

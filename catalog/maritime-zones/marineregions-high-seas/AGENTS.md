@@ -1,8 +1,9 @@
 # Agent guide: High seas (Marine Regions v2)
 
-**One row**, a MultiPolygon of 21 parts and 503,180 vertices.
-GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB in OGC:CRS84, a `bbox`
-covering column, zstd. CC BY 4.0: attribute VLIZ.
+This collection holds one row, a MultiPolygon of 21 parts and
+503,180 vertices. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB
+in OGC:CRS84, a `bbox` covering column, zstd. CC BY 4.0: attribute
+[VLIZ](https://www.marineregions.org/).
 
 ## Read this first: the data is held, not published
 
@@ -40,18 +41,18 @@ ISO code, because the high seas have none.
 
 ## Quirks a query will hit
 
-- **One row, 503,180 vertices.** `read_parquet` plus `ST_Intersects` against
-  this file reads the entire geometry for every probe. Use
+- This collection holds one row of 503,180 vertices. `read_parquet` plus
+  `ST_Intersects` against this file reads the entire geometry for every probe. Use
   `marineregions-high-seas-subdivided.parquet` (4,436 pieces of at most
   256 vertices) or, better, the anti-join below.
-- **The row's bbox is the world**, so a bbox filter prunes nothing here.
-- **This polygon is the complement of version 11 EEZs**, while
+- The row's bbox is the world, so a bbox filter prunes nothing here.
+- This polygon is the complement of version 11 EEZs, while
   `marineregions-eez` is version 12 ([methodology](https://marineregions.org/eezmethodology.php)). Near an outer
   limit the two can disagree by a sliver. Prefer the anti-join when the answer must be
   consistent with the EEZ collection.
-- **The high seas are not contiguous**: 21 parts, including enclaves fully
+- The high seas are not contiguous: 21 parts, including enclaves fully
   surrounded by EEZ. Do not assume a single outer ring.
-- **No categorical column exists**, so no `match` or `step` style and no legend. The
+- No categorical column exists, so no `match` or `step` style and no legend. The
   three shipped styles differ only in opacity and stroke, and say so.
 
 ## Recipes (every one run against this build)
@@ -93,7 +94,7 @@ SELECT mrgid, name, zone_kind, area_km2, part_count, vertex_count
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-high-seas/marineregions-high-seas.parquet');
 ```
 
-The enclaves, smallest first — the parts of the high seas worth knowing about:
+The enclaves, smallest first, are the parts of the high seas worth knowing about:
 
 ```sql
 INSTALL spatial; LOAD spatial;

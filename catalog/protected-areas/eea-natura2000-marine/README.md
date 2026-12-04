@@ -4,7 +4,7 @@
 
 License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-4,418 [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) sites with a marine area or lying within a kilometre of the coast, across 22 EU Member States — the marine and coastal subset of the European Environment Agency's end-2024 release. Natura 2000 is the EU's protected-area network: Special Protection Areas designated under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm) and Sites of Community Importance and Special Areas of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm). Each row carries the site code the rest of the Natura 2000 world joins on (`site_code`), the site type (`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea (`marine_area_percent`) and the designation dates. The join this exists for is "is this vessel inside a European protected site, under which directive, and how much of that site is actually sea". **1,617 sites have no marine area at all** and are included for their coastline proximity, so filter on `marine_area_percent` before treating a match as an at-sea event; the collection carries no information on what any site permits, because Natura 2000 measures are national and are not in this dataset. Geometry is CRS84, with a `eea-natura2000-marine-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) · [EEA Datahub](https://www.eea.europa.eu/en/datahub) · [Natura 2000 viewer](https://natura2000.eea.europa.eu/) · [licence](https://creativecommons.org/licenses/by/4.0/).
+4,418 [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) sites with a marine area or lying within a kilometre of the coast, across 22 EU Member States: the marine and coastal subset of the European Environment Agency's end-2024 release. Natura 2000 is the EU's protected-area network: Special Protection Areas designated under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm) and Sites of Community Importance and Special Areas of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm). Each row carries the site code the rest of the Natura 2000 world joins on (`site_code`), the site type (`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea (`marine_area_percent`) and the designation dates. The join this exists for is "is this vessel inside a European protected site, under which directive, and how much of that site is actually sea". 1,617 sites have no marine area at all and are included for their coastline proximity, so a match should be filtered on `marine_area_percent` before it is treated as an at-sea event. The collection carries no information on what any site permits, because Natura 2000 measures are national and are not in this dataset. Geometry is CRS84, with a `eea-natura2000-marine-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) · [EEA Datahub](https://www.eea.europa.eu/en/datahub) · [Natura 2000 viewer](https://natura2000.eea.europa.eu/) · [licence](https://creativecommons.org/licenses/by/4.0/).
 
 ## What a row is
 
@@ -15,22 +15,23 @@ tiles. They cover 817,500.0 km² in total, from 0.0002 km² to
 sea by the EEA's own `marine_area_percent`. 1,220 rows are multi-part polygons, the
 largest with 3994 parts.
 
-The whole layer is 23,114,807 vertices — these are coastline-following boundaries, so
+The whole layer is 23,114,807 vertices, because these are coastline-following boundaries:
 371 sites carry more than 10,000 and the heaviest 1,945,166. That is why
-this collection publishes the `eea-natura2000-marine-subdivided.parquet` companion described under **Files**: it cuts the
+this collection publishes the `eea-natura2000-marine-subdivided.parquet` companion described under Files: it cuts the
 same polygons into 215,177 parts of at most 256 vertices, so a
 point-in-polygon join reads kilobytes instead of megabytes.
 
 ## Where this release comes from, and why not from the EEA directly
 
-The spatial data is the EEA's. This mirror reads it through **EMODnet Human Activities**, which
-republishes the EEA release as a marine-and-coastal subset with the EEA's marine-area percentage
-and its own coastline calculation attached. The EMODnet metadata record identifies the release as
-`EMODnet_HA_Environment_Natura2000_end2024_20260206` — the EEA's **end-2024** release, processed by Cogea on 2026-02-06
+The spatial data is the EEA's. This mirror reads it through [EMODnet Human
+Activities](https://emodnet.ec.europa.eu/), which republishes the EEA release as a
+marine-and-coastal subset with the EEA's marine-area percentage and its own coastline
+calculation attached. The EMODnet metadata record identifies the release as `EMODnet_HA_Environment_Natura2000_end2024_20260206`,
+the EEA's end-2024 release, processed by Cogea on 2026-02-06
 ([metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158)).
 
-The reason for the detour is recorded rather than hidden: the EEA's own download hosts,
-`sdi.eea.europa.eu` and `discomap.eea.europa.eu`, returned HTTP 503 with a "Temporary disruption
+The EEA's own download hosts, `sdi.eea.europa.eu` and `discomap.eea.europa.eu`, returned
+HTTP 503 with a "Temporary disruption
 to European Environment Agency online services" page for every request on both 2026-12-03 and
 2026-12-04, including the dataset's catalogue record and the `webdav/datastore/public` file paths.
 The EEA's `www` host was up but its Datahub item pages read their metadata from the failing host.
@@ -46,16 +47,16 @@ attributes, as well as the Cogea's calculation of marine and coastal location of
 
 ## What the marine filter is
 
-Exactly the producer's, quoted from the record's lineage statement: "Marine and coastal areas are
-(i) the ones with a marine area percentage higher than 0 (as reported by the EEA) and (ii) the
-ones that, ev[en if not identified as marine by the EEA], intersect the coastline or that are
-within a distance of 1 km from the coastline (using a 1 km inner buffer), as by Cogea's
-calculation. In both cases the COAST_MAR field value=1." The coastline is the
+This is the producer's own definition, quoted from the record's lineage statement: "Marine and
+coastal areas are (i) the ones with a marine area percentage higher than 0 (as reported by the
+EEA) and (ii) the ones that, ev[en if not identified as marine by the EEA], intersect the
+coastline or that are within a distance of 1 km from the coastline (using a 1 km inner buffer),
+as by Cogea's calculation. In both cases the COAST_MAR field value=1." The coastline is the
 [EEA coastline for analysis](https://www.eea.europa.eu/data-and-maps/data/eea-coastline-for-analysis-2) for continental areas and Eurostat GISCO country
 boundaries for the overseas entities.
 
-So `is_marine_or_coastal` is true on all 4,418 rows — it is the filter, not a
-discriminator — and the useful column is `marine_area_percent`:
+`is_marine_or_coastal` is true on all 4,418 rows, since it is the producer's own
+selection filter. The informative column is `marine_area_percent`:
 
 | `marine_area_percent` | Sites | Total km² |
 |---|---:|---:|
@@ -66,9 +67,9 @@ discriminator — and the useful column is `marine_area_percent`:
 | 90-99 | 402 | 102300.8 |
 | 100 | 702 | 533184.8 |
 
-**1,617 sites are at 0%**: dunes, lagoon shores, coastal heath and cliff-top bird
+1,617 sites are at 0%: dunes, lagoon shores, coastal heath and cliff-top bird
 sites that the EEA does not count as marine at all. 702 sites are wholly marine.
-This collection does **not** clip any site to the coastline, so a coastal site's polygon includes
+This collection does not clip any site to the coastline, so a coastal site's polygon includes
 its land.
 
 ## What is in the data
@@ -122,10 +123,11 @@ The largest sites:
 | Hoburgs bank och Midsjöbankarna | SE | C | 10512.5 | 100.0 | 17 |
 | Banco de Galicia | ES | B | 10230.6 | 100.0 | 10 |
 
-## Vintage: per-site, not per-dataset
+## Vintage recorded per site
 
-`release_date` is the EEA release in which each site's record last changed, so this collection's
-vintage is a distribution rather than a date. The recorded dates run
+`release_date` records the EEA release in which each site's record last changed. Because it is
+recorded per site, this collection has many vintages, one per site, instead of a single release
+date for the whole dataset. The recorded dates run
 1998-04-30 to 2024-02-01 over 4,245 sites, with
 173 sites carrying no release date at all:
 
@@ -140,35 +142,36 @@ vintage is a distribution rather than a date. The recorded dates run
 | 2019 | 196 |
 | (null) | 173 |
 
-A 2012 release date does not mean a stale site; it means the Member State has not revised that
-site's record since. The EEA's own cadence, verbatim from the record: "Member States update
-Natura 2000 spatial data continuously. The EEA integrates and validates the data, producing one
-release almost once a year."
+A 2012 release date means the Member State has not revised that site's record since 2012. It
+says nothing about the current accuracy of the boundary or attributes. The EEA's own cadence,
+verbatim from the record: "Member States update Natura 2000 spatial data continuously. The EEA
+integrates and validates the data, producing one release almost once a year."
 
 Designation dates: 1,318 sites carry a `date_spa`
 (1900-01-01 to 2023-12-01), 2,392 a `date_sci`
 (2001-12-01 to 2023-01-01) and 3,021 a `date_sac`
-(1900-01-01 to 2023-12-01). **376 sites have a
-`date_sci` but no `date_sac`**: recognised as of Community importance but not yet designated a
+(1900-01-01 to 2023-12-01). 376 sites have a
+`date_sci` but no `date_sac`: recognised as of Community importance but not yet designated a
 Special Area of Conservation, which is the step at which the Member State must have conservation
 measures in place.
 
 ## Quirks and caveats
 
-- **No United Kingdom.** The UK left the EU on 2020-01-31 and its sites are not in the EEA
-  network any more. For UK marine protected areas use a national source; this collection stops
+- No United Kingdom. The UK left the EU on 2020-01-31 and its sites are not in the EEA
+  network any more. UK marine protected areas require a national source; this collection stops
   at the Channel.
-- **No rules, anywhere in this dataset.** Natura 2000 does not itself prohibit fishing,
+- No rules, anywhere in this dataset. Natura 2000 does not itself prohibit fishing,
   anchoring or transit; each Member State implements conservation measures site by site, and
   none of them are in this data. A vessel inside one of these polygons is inside a designated
-  site, not inside a known restriction. For a dataset that does carry regulations, see the
+  site. Whether that site carries any restriction is decided by national conservation measures,
+  which are not part of this dataset. For a dataset that does carry regulations, see the
   related collections below.
-- **Coastal sites include their land**, as noted above. Join on
+- Coastal sites include their land, as noted above. A join should filter on
   `marine_area_percent > 0` at minimum.
-- **The reported area and the measured area differ.** `source_area_ha / 100` is the Member
+- The reported area and the measured area differ. `source_area_ha / 100` is the Member
   State's reported figure in km² and `area_km2` is measured here from the published boundary.
   They disagree by up to 223.6 km², and 12 sites differ by more
-  than 5% — reported areas are often from an earlier boundary version.
+  than 5%; reported areas are often from an earlier boundary version.
 - `site_name` is in the Member State's own language and script and is not transliterated.
 - Three columns say the same thing in three vocabularies: `site_type` (A/B/C),
   `site_type_desc` (the producer's words) and `directive`/`directive_url`. They agree on every
@@ -188,11 +191,11 @@ EMODnet's republication belongs with EMODnet Human Activities via the
 
 ## Further reading
 
-- [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) — the network, at DG Environment
-- [Natura 2000 viewer](https://natura2000.eea.europa.eu/) — the EEA's own map, and the Standard Data Form for each
+- [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm): the network, at DG Environment
+- [Natura 2000 viewer](https://natura2000.eea.europa.eu/): the EEA's own map, and the Standard Data Form for each
   `site_code`
 - [Habitats Directive 92/43/EEC](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm) and [Birds Directive 2009/147/EC](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm)
-- [EMODnet Human Activities metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) — the abstract, lineage and licence
+- [EMODnet Human Activities metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158): the abstract, lineage and licence
   this collection quotes
 - [EEA Datahub](https://www.eea.europa.eu/en/datahub) and [EEA legal notice](https://www.eea.europa.eu/en/legal-notice)
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/protected-areas.md),
@@ -215,9 +218,9 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | Natura 2000 site type (default) | Colour by the EEA's `site_type` code: grass green for `A` (Special Protection Areas, Birds Directive), deep green for `B` (Sites of Community Importance and Special Areas of Conservation, Habitats Directive), light green for `C` (both). The network's own structure, and the first thing to know about a site. |
-| Directive | The same three classes read as law rather than as a code: Birds Directive, Habitats Directive, or both. Use this legend when the audience does not know the A/B/C codes. |
+| Directive | The same three classes, named by the legal directive instead of the code: Birds Directive, Habitats Directive, or both. Use this legend when the audience does not know the A/B/C codes. |
 | Member State | The ten Member States with the most marine sites each take a swatch and the other twelve share grey, so the legend stays readable. Shows how unevenly the marine network is distributed: Sweden alone holds about a fifth of the sites. |
-| Share of the site that is sea | Stepped green by `marine_area_percent`: 0 (a coastal site with no marine area, included for its proximity to the coastline), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. The style to read before joining vessel positions — the palest band is land. |
+| Share of the site that is sea | Stepped green by `marine_area_percent`: 0 (a coastal site with no marine area, included for its proximity to the coastline), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. Worth reading before joining vessel positions: the palest band is land. |
 | Area of the site | Stepped green by geodesic area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates a one-islet bird site from the large offshore Habitats Directive sites in the Baltic and the Bay of Biscay. |
 | Single colour | Every site in one green: a plain overlay to put under a vessel track or a traffic-density raster. No legend, by design. |
 

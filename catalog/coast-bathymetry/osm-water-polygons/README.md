@@ -6,10 +6,10 @@ License: [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses
 
 ## Licence and attribution, first
 
-This is OpenStreetMap data, and the Open Database License is a **share-alike** licence:
-you may copy, distribute and adapt it, you must credit OpenStreetMap, and if you
-distribute a database derived from it you must release that derived database under the
-ODbL as well. OSM's own wording ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)):
+This is [OpenStreetMap](https://www.openstreetmap.org/copyright) data, under the **Open Database License**, a
+**share-alike** licence: it may be copied, distributed and adapted, OpenStreetMap must be
+credited, and a database derived from it must be released under the ODbL as well. OSM's
+own wording ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)):
 
 > “OpenStreetMap® is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF).”
 
@@ -23,20 +23,20 @@ Credit **© OpenStreetMap contributors**. OSM's own attribution guidance: credit
 > “If you are using this data we'd be happy if you mention this site or link to it. But you are not required to do so.”
 
 This catalog credits it anyway, in `providers` and in the citation below, because the
-assembly, the repairs and the chunking are its work rather than OSM's.
+assembly, the repairs and the chunking are its own work rather than OSM's.
 
 ## What a row is
 
 One piece of sea, inside one 1-degree cell. 53,328 rows, all 53,328 with
 geometry, all 53,328 tiled, from 53,328 features in the source
-shapefile — nothing dropped. There is **no name, no sea, no country** on a row: the
+shapefile, nothing dropped. There is **no name, no sea, no country** on a row: the
 source has exactly two columns, `x` and `y`, and everything else here is derived and
-labelled as such. If you want named sea areas, use
+labelled as such. For named sea areas, use
 [maritime-zones/marineregions-iho-sea-areas](../../maritime-zones/marineregions-iho-sea-areas/README.md)
 or [maritime-zones/natural-earth-marine-polys](../../maritime-zones/natural-earth-marine-polys/README.md);
-if you want legal zones, use the [EEZ](../../maritime-zones/marineregions-eez/README.md)
-and its siblings. This collection answers one question — water or not — and answers it at
-full OSM resolution.
+for legal zones, use the [EEZ](../../maritime-zones/marineregions-eez/README.md)
+and its siblings. This collection answers one question, water or not, at full OSM
+resolution.
 
 The producer describes the derivation as:
 
@@ -89,16 +89,16 @@ The heaviest pieces:
 
 - **Neighbouring pieces overlap.** The producer: "Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams." Measured
   here, a piece reaches a median 2.4″ and at most 206.3″ past its
-  own cell — about 0.074 km at the equator. Of
+  own cell, about 0.074 km at the equator. Of
   200 points tested exactly on a cell's eastern edge, 200 fall
   in more than one row (up to 3). A point-in-polygon join therefore
-  returns duplicates near cell edges: `SELECT DISTINCT` your vessel key, or `GROUP BY` it,
+  returns duplicates near cell edges: `SELECT DISTINCT` the vessel key, or `GROUP BY` it,
   as the [agent guide](AGENTS.md) recipes do.
 - **Sea only, not water in general.** "This dataset only contains bodies of water bordered by ways tagged natural=coastline, it does not contain lakes, reservoirs, etc. tagged with natural=water etc." A vessel on the
   Great Lakes, the Caspian or a European canal is in *none* of these polygons, and a
   naive "not in water, therefore on land" flag will call it a lorry. Use
-  `coast-bathymetry/gebco-2025-grid` depth or an OSM `natural=water` extract if inland
-  navigation matters to you.
+  `coast-bathymetry/gebco-2025-grid` depth or an OSM `natural=water` extract where inland
+  navigation matters.
 - **The coastline can be broken upstream, and then nothing updates.** The producer:
   "The coastline in OpenStreetMap is often broken. The update process will try to repair it, but this does not always work. If the OSM data can't be repaired automatically, the data here will not be updated." So a release can be older than its timestamp suggests in
   the places where OSM's coastline is currently unclosed. Errors are visible in the
@@ -128,11 +128,11 @@ Both layers of this are fixable upstream, and neither is fixable here:
 
 ## Further reading
 
-- [Water polygons dataset page](https://osmdata.openstreetmap.de/data/water-polygons.html) — the producer's own description and downloads
-- [Coastline processing](https://osmdata.openstreetmap.de/processing/coastline.html) — how the rings are assembled and repaired
-- [OSMCoastline](https://osmcode.org/osmcoastline/) — the program that does it
-- [`natural=coastline` in the OSM wiki](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline) — the tag and its left/right rule
-- [OSM Inspector, coastline view](https://tools.geofabrik.de/osmi/?view=coastline) — current errors, and where to help
+- [Water polygons dataset page](https://osmdata.openstreetmap.de/data/water-polygons.html): the producer's own description and downloads
+- [Coastline processing](https://osmdata.openstreetmap.de/processing/coastline.html): how the rings are assembled and repaired
+- [OSMCoastline](https://osmcode.org/osmcoastline/): the program that does it
+- [`natural=coastline` in the OSM wiki](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline): the tag and its left/right rule
+- [OSM Inspector, coastline view](https://tools.geofabrik.de/osmi/?view=coastline): current errors, and where to help
 - [osmdata.openstreetmap.de licence](https://osmdata.openstreetmap.de/info/license.html) and [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/coast-bathymetry.md)
 
@@ -152,8 +152,8 @@ Column meanings: `table:columns` in the same file, and the
 
 | Style | What it shows |
 |---|---|
-| Water mask (one colour) (default) | Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single mask, which is what this collection is for. The map answers one question — is this position water? — so there is nothing to classify and **no legend renders**, by design. Pair it with a land-coloured basemap, or with the land side of the same rings in [osm-land-polygons](../osm-land-polygons/README.md). |
-| Piece size (km², five bands) | Five deep-to-pale cyan bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full open-ocean chunk; the pattern it draws is the coastline, because the small pieces are the ones the coast cuts up. The only legend-bearing style here. |
+| Water mask (one colour) (default) | Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single mask, which is what this collection is for. The style has one class, water, so **no legend renders**, by design. Pair it with a land-coloured basemap, or with the land side of the same rings in [osm-land-polygons](../osm-land-polygons/README.md). |
+| Piece size (km², five bands) | Five deep-to-pale cyan bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full open-ocean chunk. The pattern it draws is the coastline, because the small pieces are the ones the coast cuts up. The only legend-bearing style here. |
 | Low-opacity overlay | The same mask at 0.3 opacity with a crisper outline, for drawing over vessel tracks, a bathymetry raster or another collection without hiding them. No legend, by design. |
 
 ## Source and license

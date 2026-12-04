@@ -293,9 +293,9 @@ def description(f) -> str:
         f"capacity in MW, turbine count, foundation type and distance to coast. Coverage is European "
         f"only: {len(f['by_country'])} countries, from the Canary Islands north to the Gulf of "
         f"Bothnia and east to the Gulf of Finland. "
-        f"Use it to answer whether a vessel position sits inside or near a wind farm. See the "
-        f"[dataset record]({RECORD}) for the producer's own description and the "
-        f"[agent guide](AGENTS.md) for join keys, caveats and tested queries. "
+        f"The table answers whether a vessel position sits inside or near a wind farm. The "
+        f"[dataset record]({RECORD}) carries the producer's own description, and the "
+        f"[agent guide](AGENTS.md) carries join keys, caveats and tested queries. "
         f"License: [Creative Commons CC-BY 4.0]({eh.LICENSE_URL}).")
 
 
@@ -336,14 +336,14 @@ smallest is about 3 square metres.
 The record names the countries EMODnet set out to cover: Belgium, Denmark, Estonia, Finland,
 France, Germany, Greece, Ireland, Italy, Latvia, Lithuania, Netherlands, Norway, Poland, Portugal,
 Spain, Sweden and United Kingdom. Rows for Malta and Romania are also present. There is no coverage
-outside Europe, so the edge of this layer is the edge of the dataset, not empty sea. For global
-offshore wind, use Global Energy Monitor's Global Wind Power Tracker, which is one of the sources
-EMODnet itself aggregates.
+outside Europe, so the edge of this layer is the edge of the dataset, not empty sea. Global Energy
+Monitor's Global Wind Power Tracker, one of the sources EMODnet itself aggregates, covers offshore
+wind outside Europe.
 
 Attribute fill rates, counted in this release: `name` {fill[0]:,}, `n_turbines` {fill[1]:,},
 `power_mw` {fill[2]:,}, `start_year` {fill[3]:,}, `type_inst` {fill[4]:,},
-`area_sqkm` {fill[5]:,} (polygon rows only), `notes` {fill[6]:,}, out of {f['n']:,} rows. Treat a
-null as "the national source did not state it", never as a zero.
+`area_sqkm` {fill[5]:,} (polygon rows only), `notes` {fill[6]:,}, out of {f['n']:,} rows. A null
+means the national source did not state a value; it is not a zero.
 
 ## Status, capacity and size
 
@@ -363,16 +363,16 @@ The eight largest rows by published capacity:
 
 ## Quirks and unfit uses
 
-- **Planned capacity is an announcement.** A Planned row's `power_mw` and `start_year` are a
-  project's stated intention. Do not sum them as installed capacity.
-- **A polygon is not a turbine footprint.** Do not read "inside the polygon" as "among the
-  turbines", and do not use these polygons as a navigational safety zone. For that, read the
-  national notices to mariners.
-- **Vintage varies by row.** `update_year` says when EMODnet last refreshed each row:
+- Planned capacity is an announcement. A Planned row's `power_mw` and `start_year` are a
+  project's stated intention, not installed capacity, and should not be summed as such.
+- A polygon is not a turbine footprint. "Inside the polygon" is not the same as "among the
+  turbines", and these polygons are not a navigational safety zone; the national notices to
+  mariners cover that.
+- Vintage varies by row. `update_year` says when EMODnet last refreshed each row:
   {', '.join(f'{k}: {v:,}' for k, v in f['update_year'] if k is not None)}, with
   {dict(f['update_year']).get(None, 0):,} rows giving no value.
-- **No stable id.** EMODnet publishes no identifier attribute, so `windfarm_id` is the WFS feature
-  id of this release. Join across releases on `name` and `country`.
+- No stable id. EMODnet publishes no identifier attribute, so `windfarm_id` is the WFS feature
+  id of this release. A join across releases should use `name` and `country` instead.
 - `notes` holds only decommissioning years in this release.
 - Two source columns were dropped: `shape_leng` and `shape_area`, which hold a perimeter and an
   area in square degrees. `area_sqkm` is the producer's own area in square kilometres.
@@ -423,7 +423,8 @@ Data: `{url}`
   `geom_kind` = `point` rows only answer "how far from the published centre".
 - {f['dup']:,} rows are the same farm as a row in the other layer. They carry
   `also_in_other_layer` = true.
-- Most rows are `status` = Planned. Filter on status before you report built infrastructure.
+- Most rows are `status` = Planned. Filtering on status matters before reporting built
+  infrastructure.
 - `n_turbines`, `power_mw`, `start_year` and `type_inst` are sparse. A null means "not stated".
 - `area_sqkm` is null on every point row.
 - Europe only. A vessel outside European seas never matches, which is a coverage limit, not a fact
@@ -509,9 +510,7 @@ def main() -> int:
     ap.add_argument("--skip-tiles", action="store_true")
     ARGS = ap.parse_args()
     build_parquet()
-    tiles = (build_tiles() if not ARGS.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_features": 0,
-                   "zmax_features": 0})
+    tiles = mc.tile_stats(PMTILES, build_tiles, ARGS.skip_tiles)
     f = facts()
     write_styles(f)
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS]

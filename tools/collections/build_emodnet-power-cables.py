@@ -94,8 +94,8 @@ COLUMNS = [
      "cable, in upper case, as in `STATNETT SF`. Null for the German and French rows."),
     ("voltage_kv", "double",
      "Source column `spenning_k`, from the NVE layer only: the cable's nominal voltage in "
-     "kilovolts. A value of 0 means NVE stated none, so filter `voltage_kv > 0` before you band or "
-     "average it. Null for the German and French rows, which publish no voltage."),
+     "kilovolts. A value of 0 means NVE stated none, so filter `voltage_kv > 0` before banding or "
+     "averaging it. Null for the German and French rows, which publish no voltage."),
     ("grid_level", "string",
      "Source column `nettnivaa`, from the NVE layer only: the Norwegian grid level, "
      "`Sentralnett`, `Reginalnett` (NVE's own spelling of Regionalnett) or `Distribusjonsnett`. "
@@ -385,7 +385,7 @@ def description(f) -> str:
     return (
         f"{f['n']:,} subsea power cable routes in European waters, from the "
         f"[EMODnet Human Activities]({eh.PORTAL}) dataset `{DATASET}` aggregated by Cogea Srl. "
-        f"These are **actual surveyed routes**, so they are the layer for asking whether a vessel "
+        f"These are actual surveyed routes, so they are the layer for asking whether a vessel "
         f"is anchoring or trawling over a power cable. Coverage is a union of three national "
         f"providers and nothing else: "
         f"{', '.join(f'{p} ({n:,})' for p, n, _, _ in f['by_provider'])}. The routes total "
@@ -429,19 +429,19 @@ is a MultiLineString: the route as the national provider surveyed or digitized i
 {prov}
 
 NVE publishes four fifths of the rows, so the collection is mostly a map of the Norwegian subsea
-grid. Group by `provider` before you compare anything.
+grid. Comparisons across providers should group by `provider` first.
 
 ## Coverage and what is missing
 
-- **Three countries, not Europe.** Germany, France and Norway only. A gap on the map is a gap in
-  the dataset, not open water.
-- **The Netherlands is gone on purpose.** The record states that this version "excludes submarine
+- Coverage is three countries, not all of Europe: Germany, France and Norway only. A gap on the map
+  is a gap in the dataset, not open water.
+- The Netherlands is absent on purpose. The record states that this version "excludes submarine
   cables in Dutch waters, which have been removed from public dissemination by Rijkswaterstaat for
   security reasons related to the protection of critical infrastructure".
-- **France reaches outside Europe.** The Shom extract includes French overseas territories, so some
+- France reaches outside Europe. The Shom extract includes French overseas territories, so some
   `FRA` rows sit in the Pacific and the Indian Ocean and the collection bbox is wide because of
   them.
-- **Attribute detail is Norwegian.** `voltage_kv` is on {fill[2]:,} rows, `owner` on {fill[1]:,} and
+- Attribute detail is Norwegian. `voltage_kv` is on {fill[2]:,} rows, `owner` on {fill[1]:,} and
   `grid_level` on {fill[3]:,}, all from NVE. `status_raw` is on {fill[4]:,} rows, all but one of
   them from BSH, the last from Shom.
 
@@ -512,12 +512,12 @@ The z0 endpoint tile holds {ep['z0_features']:,} of the {f['endpoints']:,} point
 
 ## Unfit uses
 
-- **Not a navigation or a works product.** Do not use these routes to plan an anchoring position, a
+- Not a navigation or a works product. Do not use these routes to plan an anchoring position, a
   dredge or a cable crossing. Many routes are coarse and no provider publishes a positional
   accuracy. Ask the cable owner and read the national charts.
-- **Do not count cables.** One physical circuit can appear as several rows, and a cable crossing a
-  border stops at the edge of each provider's extract.
-- **Do not treat voltage as complete.** It exists only for Norway, and 0 means "not stated".
+- Do not count cables from these rows. One physical circuit can appear as several rows, and a cable
+  crossing a border stops at the edge of each provider's extract.
+- Do not treat voltage as complete. It exists only for Norway, and 0 means "not stated".
 
 ## Fixing the data
 
@@ -597,7 +597,7 @@ A translation of NVE's Norwegian terms by this catalog, not a decode of a publis
 
 ## Recipes (tested against this release)
 
-**Nearest power cable to a vessel position.** A point is never inside a line, so ask for a
+Nearest power cable to a vessel position. A point is never inside a line, so ask for a
 distance. `ST_Distance_Sphere` takes two points, so project both geometries to ETRS89-LAEA
 (EPSG:3035), where `ST_Distance` returns metres. That projection is correct for European waters,
 which is where nearly all of this dataset lives:
@@ -614,7 +614,7 @@ ORDER BY metres
 LIMIT 5;
 ```
 
-**The same question without a projection**, anywhere on Earth. It measures to the nearest vertex of
+The same question without a projection, anywhere on Earth. It measures to the nearest vertex of
 the route rather than to the nearest point on it, so it reads a little long:
 
 ```sql
@@ -629,7 +629,7 @@ SELECT cable_id, name, provider,
 FROM v GROUP BY 1, 2, 3 ORDER BY metres_to_nearest_vertex LIMIT 5;
 ```
 
-**How many power cables lie within 5 km of each of several vessel positions?**
+How many power cables lie within 5 km of each of several vessel positions:
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -648,7 +648,7 @@ LEFT JOIN read_parquet('{url}') c
 GROUP BY 1 ORDER BY 1;
 ```
 
-**Cable kilometres by grid level, for the Norwegian rows:**
+Cable kilometres by grid level, for the Norwegian rows:
 
 ```sql
 SELECT grid_level_desc, count(*) AS cables, round(sum(length_km), 1) AS km,
@@ -658,7 +658,7 @@ WHERE grid_level_desc IS NOT NULL
 GROUP BY 1 ORDER BY km DESC;
 ```
 
-**Join the endpoint table back to the lines:**
+Join the endpoint table back to the lines:
 
 ```sql
 SELECT e.endpoint_role, count(*) AS points, round(avg(c.length_km), 1) AS mean_cable_km
@@ -700,9 +700,7 @@ def main() -> int:
     ap.add_argument("--skip-tiles", action="store_true")
     ARGS = ap.parse_args()
     build_parquet()
-    tiles = (build_tiles() if not ARGS.skip_tiles or not PMTILES.exists()
-             else {"command": "(skipped)", "zmin": 0, "zmax": 12, "z0_features": 0,
-                   "endpoints": {"command": "(skipped)", "z0_features": 0}})
+    tiles = mc.tile_stats(PMTILES, build_tiles, ARGS.skip_tiles)
     f = facts()
     write_styles(f)
     cols = [{"name": n, "type": t, "description": d} for n, t, d in COLUMNS]

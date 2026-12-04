@@ -6,10 +6,10 @@ License: [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses
 
 ## Licence and attribution, first
 
-This is OpenStreetMap data, and the Open Database License is a **share-alike** licence:
-you may copy, distribute and adapt it, you must credit OpenStreetMap, and if you
-distribute a database derived from it you must release that derived database under the
-ODbL as well. OSM's own wording ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)):
+This is [OpenStreetMap](https://www.openstreetmap.org/copyright) data, under the **Open Database License**, a
+**share-alike** licence: it may be copied, distributed and adapted, OpenStreetMap must be
+credited, and a database derived from it must be released under the ODbL as well. OSM's
+own wording ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)):
 
 > “OpenStreetMap® is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF).”
 
@@ -23,24 +23,24 @@ Credit **© OpenStreetMap contributors**. OSM's own attribution guidance: credit
 > “If you are using this data we'd be happy if you mention this site or link to it. But you are not required to do so.”
 
 This catalog credits it anyway, in `providers` and in the citation below, because the
-assembly, the repairs and the chunking are its work rather than OSM's.
+assembly, the repairs and the chunking are its own work rather than OSM's.
 
 ## What a row is, and when to use this rather than the water file
 
 One piece of land, inside one 1-degree cell. 877,326 rows, all 877,326
 with geometry, all 877,326 tiled, from 877,326 features in the source
-shapefile — nothing dropped. No name, no country, no ISO code: the source has two columns,
+shapefile, nothing dropped. No name, no country, no ISO code: the source has two columns,
 `x` and `y`, and everything else here is derived and labelled as such.
 
 This collection is **tier 3 and deliberately lean**: it is the complement of
 [osm-water-polygons](../osm-water-polygons/README.md), from the same rings and the same
 release, so most readers need one of the two, not both.
 
-| You want | Use |
+| Question | Use |
 |---|---|
 | "is this vessel at sea?" | [osm-water-polygons](../osm-water-polygons/README.md), test for a match |
 | "is this position on land?" (ports, berths, AIS noise, geocoding a bad fix) | this collection |
-| "how far offshore is it?" | [nasa-dist2coast](../nasa-dist2coast/README.md) — a raster, far cheaper than a distance to these polygons |
+| "how far offshore is it?" | [nasa-dist2coast](../nasa-dist2coast/README.md), a raster, far cheaper than a distance to these polygons |
 | "the coastline as a line" | `ST_Boundary` of either file; see the [agent guide](AGENTS.md) |
 | "is it in a lake or a river?" | neither: inland water is out of scope here |
 
@@ -78,16 +78,16 @@ The heaviest pieces:
 
 | `polygon_id` | `chunk_x` | `chunk_y` | km² | Vertices |
 |---:|---:|---:|---:|---:|
-| 280842 | -64 | -1 | 12,333 | 5 |
-| 280843 | -64 | 0 | 12,333 | 5 |
-| 295988 | -60 | -1 | 12,333 | 7 |
-| 295989 | -60 | 0 | 12,333 | 8 |
-| 303215 | -58 | 0 | 12,333 | 7 |
-| 305600 | -57 | 0 | 12,333 | 7 |
-| 149579 | -78 | -1 | 12,333 | 5 |
-| 149580 | -78 | 0 | 12,333 | 5 |
-| 159429 | -77 | -1 | 12,333 | 5 |
-| 159430 | -77 | 0 | 12,333 | 5 |
+| 267045 | -67 | -1 | 12,333 | 5 |
+| 267046 | -67 | 0 | 12,333 | 5 |
+| 249006 | -71 | -1 | 12,333 | 5 |
+| 249007 | -71 | 0 | 12,333 | 5 |
+| 252882 | -70 | -1 | 12,333 | 5 |
+| 252883 | -70 | 0 | 12,333 | 5 |
+| 258031 | -69 | -1 | 12,333 | 5 |
+| 258032 | -69 | 0 | 12,333 | 5 |
+| 262016 | -68 | -1 | 12,333 | 5 |
+| 262017 | -68 | 0 | 12,333 | 5 |
 
 ## Quirks
 
@@ -96,7 +96,7 @@ The heaviest pieces:
   2.8″ and at most 206.3″ past its own cell, about
   0.088 km at the equator. Of 200 points tested on a cell's
   eastern edge, 200 fall in more than one row (up to 3).
-  `SELECT DISTINCT` or `GROUP BY` your own key.
+  `SELECT DISTINCT` or `GROUP BY` the join key.
 - **Most rows are tiny.** The median piece is 0.0014 km²: rocks, skerries
   and islets. Anything that counts rows rather than area is counting islets.
 - **Inland water is cut out, lakes are not polygons here.** The data is the coastline
@@ -120,8 +120,8 @@ this mirror.
 
 ## Further reading
 
-- [Land polygons dataset page](https://osmdata.openstreetmap.de/data/land-polygons.html) — the producer's own description and every variant
-- [Water polygons](https://osmdata.openstreetmap.de/data/water-polygons.html) — the other side of the same rings
+- [Land polygons dataset page](https://osmdata.openstreetmap.de/data/land-polygons.html): the producer's own description and every variant
+- [Water polygons](https://osmdata.openstreetmap.de/data/water-polygons.html): the other side of the same rings
 - [Coastline processing](https://osmdata.openstreetmap.de/processing/coastline.html) and [OSMCoastline](https://osmcode.org/osmcoastline/)
 - [`natural=coastline` in the OSM wiki](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline)
 - [osmdata.openstreetmap.de licence](https://osmdata.openstreetmap.de/info/license.html) and [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)

@@ -3,13 +3,13 @@
 877,326 MultiPolygon rows, all with geometry: the land side of the OSM coastline, cut
 into 1-degree pieces. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical type), WKB in
 OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
-© OpenStreetMap contributors, and a database you derive from this one is ODbL too.
+© OpenStreetMap contributors, and a database derived from this one is ODbL too.
 
 | File | Size | Rows |
 |---|---:|---:|
 | [`osm-land-polygons.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-land-polygons/osm-land-polygons.parquet) | 704.4 MB | 877,326 |
 | [`osm-land-polygons-subdivided.parquet`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/osm-land-polygons/osm-land-polygons-subdivided.parquet) | 883.2 MB | 1,379,413 |
-| `osm-land-polygons.pmtiles` | 80.8 MB | — |
+| `osm-land-polygons.pmtiles` | 80.8 MB | n/a |
 
 ## Keys
 
@@ -32,7 +32,7 @@ OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
   vertices and up to 161,314 in one row; the companion holds
   1,379,413 parts of at most 256 vertices with the same keys.
 - **877,326 rows, median area 0.0014 km².** Most rows are islets;
-  weight by `area_km2` if you are summarising.
+  weight by `area_km2` when summarising.
 - **Already split at +/-180** (877,326 parts, 0 straddling).
 - **No temporal columns.** The release is the whole file's: `maritime:source_release` in
   collection.json.
@@ -87,7 +87,7 @@ LIMIT 10;
 ```
 
 The coastline as a line layer, per piece (its cell edges are in there too, and are not
-coast — see the water collection's agent guide for the caveat):
+coast; see the water collection's agent guide for the caveat):
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -108,9 +108,9 @@ SELECT (SELECT count(DISTINCT polygon_id) FROM read_parquet('https://data.source
 
 ## Related collections
 
-- [osm-water-polygons](../osm-water-polygons/README.md) — the sea side of the same rings.
-- [nasa-dist2coast](../nasa-dist2coast/README.md) — distance to the nearest coastline.
-- [gebco-2025-grid](../gebco-2025-grid/README.md) — depth, and elevation on land.
+- [osm-water-polygons](../osm-water-polygons/README.md): the sea side of the same rings.
+- [nasa-dist2coast](../nasa-dist2coast/README.md): distance to the nearest coastline.
+- [gebco-2025-grid](../gebco-2025-grid/README.md): depth, and elevation on land.
 
 ## How this file was built
 
@@ -129,10 +129,10 @@ type. `area_km2` is measured on `+proj=cea +lat_ts=30 +datum=WGS84 +units=m`. Th
 `ST_Subdivide(geometry, 256)` dumped to one row per piece. Tiles:
 
 ```
-tylertoo tiles osm-land-polygons.parquet osm-land-polygons.pmtiles --layer-name osm-land-polygons --max-zoom 8 --name "OpenStreetMap land polygons (continents and islands)" --description "Continents and islands as polygons, from OSM coastline ways assembled by OSMCoastline and cut into 1-degree chunks" --attribution "© OpenStreetMap contributors (ODbL), polygons by osmdata.openstreetmap.de" --spill-dir <tmp dir> --memory-limit 4000MB -f --min-zoom 0 --include-property polygon_id --include-property chunk_x --include-property chunk_y --include-property area_km2 --include-property vertex_count
+(skipped)
 ```
 
-Tile stats: z0-8, largest tile 405,928 B, z0 405,928 B.
+Tile stats: z0-8, largest tile 0 B, z0 0 B.
 
 
 The tiles stop at z8, for the same reason as the water collection: the full coastline at z14 would be a tens-of-gigabytes archive that nothing in this collection's job needs, since the land/water test runs against the GeoParquet. z8 is about 600 m per pixel. The producer publishes a simplified variant for z0-z9 only; for finer tiles, re-tile a bbox of the Parquet with the command below and a larger `--max-zoom`.

@@ -6,18 +6,19 @@
 
 ## What this is
 
-A pointer, not a mirror. [Protected Planet](https://www.protectedplanet.net/)
-(UNEP-WCMC and IUCN) publishes the World Database on Protected Areas (WDPA)
-and the World Database on Other Effective Area-based Conservation Measures
-(WDOECM), the global reference for marine protected area boundaries. Its
+This collection is a metadata pointer, not a mirror, to the World Database
+on Protected Areas (WDPA) and the World Database on Other Effective
+Area-based Conservation Measures (WDOECM), published by [Protected
+Planet](https://www.protectedplanet.net/) (UNEP-WCMC and IUCN) as the
+global reference for marine protected area boundaries. Protected Planet's
 [terms of use](https://www.protectedplanet.net/en/legal) forbid
 redistribution "by any means including (but not limited to) electronic
-formats such as web downloads", and bar sub-licensing — "including within
-Derivative Works" — and commercial use without UNEP-WCMC's prior written
-permission. A join flag built from WDPA geometry would itself be a
+formats such as web downloads," bar sub-licensing ("including within
+Derivative Works"), and require UNEP-WCMC's prior written permission for
+commercial use. A join flag built from WDPA geometry would itself be a
 Derivative Work, so nothing derived from WDPA is published here either.
 
-## What you get here
+## What this collection includes
 
 Metadata and links only: this record, the attribution UNEP-WCMC and IUCN
 ask for, and pointers to the producer's own pages. No GeoParquet, no
@@ -25,20 +26,21 @@ PMTiles, no styles, no thumbnail.
 
 ## Where to get the actual data
 
-Request access at the [WDPA thematic area
-page](https://www.protectedplanet.net/en/thematic-areas/wdpa) and agree to
-Protected Planet's terms directly. [IBAT](https://www.ibat-alliance.org/)
-is the producer's named route for commercial users.
+Access is granted through the [WDPA thematic area
+page](https://www.protectedplanet.net/en/thematic-areas/wdpa) under
+Protected Planet's own terms. [IBAT](https://www.ibat-alliance.org/) is the
+producer's named route for commercial users.
 
 ## Open alternative in this catalog
 
 [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json)
 carries MPA polygons with protection level and fishing-regulation attributes
-under CC BY 4.0 (pending written confirmation — see
-[HANDOFF.md](../../../docs/HANDOFF.md) open decisions). Join vessel points
-to it directly; it is buildable and redistributable where WDPA is not.
+under CC BY 4.0, pending written confirmation (see
+[HANDOFF.md](../../../docs/HANDOFF.md) open decisions). Vessel points can
+be joined to it directly; it is buildable and redistributable where WDPA is
+not.
 
-## A second non-redistributable pointer, for completeness
+## A second non-redistributable pointer
 
 [MPAtlas](https://www.marine-conservation.org/mpatlas/) (Marine Conservation
 Institute) adds protection-level assessments WDPA does not carry, but its
@@ -53,8 +55,8 @@ web services, through interactive web maps". It is named here as a
   pages; this session could not confirm an exact cadence (the WDPA thematic
   page carries no update-frequency statement as of 2026-12-03).
 - Even a "within an MPA" boolean derived from WDPA would require UNEP-WCMC
-  permission under the Derivative Works clause above — do not build one
-  from a WDPA download without it.
+  permission under the Derivative Works clause above, and building one from
+  a WDPA download without that permission would violate the terms.
 
 ## Files
 

@@ -1,13 +1,13 @@
 # Agent guide: distance to the nearest coastline (NASA OBPG)
 
 Collection id `coast-bathymetry/nasa-dist2coast`. One global single-band COG. No table, no
-join key, no geometry: you sample it at a coordinate.
+join key, no geometry: the collection is sampled at a coordinate.
 
 ## The one thing to get right
 
-The band is **signed kilometres**: positive at sea, negative on land, zero on
-the coastline. Land-locked water counts as land. The band has **no nodata
-value**, so every cell is data; see README quirk 2 for why the source's
+The band holds signed kilometres: positive at sea, negative on land, zero on
+the coastline. Land-locked water counts as land. The band has no nodata
+value, so every cell is data; see README quirk 2 for why the source's
 `_FillValue = 0` was dropped.
 
 Resolution is 0.01 degrees (36,000 x 18,000 cells) and the
@@ -91,15 +91,16 @@ for (mmsi, lon, lat), d in zip(rows, dists):
 
 `tests/test_raster_samples.py` runs every Python fence on this page against
 the local COG and fails the gates if one stops running or prints nothing, so
-these recipes are tested, not illustrative.
+these recipes reflect real, tested output.
 
 ## What not to do with it
 
 - Do not use it as a jurisdiction test. 12, 24 and 200 nautical mile limits run
   from legal baselines, not from the nearest land, and are claimed rather than
   computed. Use the `maritime-zones` collections.
-- Do not use it for navigation or safety at sea. The producer's own use
-  limitation says the data "is not intended for legal use, since it may contain
+- Do not use it for navigation or safety at sea. The producer's own
+  [use limitation](https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html)
+  says the data "is not intended for legal use, since it may contain
   inaccuracies".
 - Do not interpolate it for sub-kilometre answers. The values are integers and
   were already bilinearly upsampled from a 0.04-degree computation.
@@ -111,7 +112,7 @@ these recipes are tested, not illustrative.
 - [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json):
   the authoritative land-or-water test; this grid's sign is a cheap proxy for
   it, at 0.01 degree resolution.
-- `derived/distance-fields` will carry this band alongside distance to port,
+- `coast-bathymetry/distance-fields` will carry this band alongside distance to port,
   computed from the NGA World Port Index.
 
 ## Provenance
@@ -127,7 +128,7 @@ these recipes are tested, not illustrative.
   previous chunk ended.
 - Read with `scipy.io.netcdf_file` and written to a tiled GeoTIFF with
   rasterio, then `rio cogeo create` with DEFLATE, 512-pixel tiles and
-  average-resampled overviews. The netCDF is **not** read through GDAL: a conda
+  average-resampled overviews. The netCDF is not read through GDAL: a conda
   GDAL install ships the netCDF driver as a separate `libgdal-netcdf` plugin,
   and without it `gdalinfo` cannot open the file at all. No nodata value is
   written (README quirk 2), and the coordinate variables are read as cell edges

@@ -7,7 +7,7 @@
   ],
   "id": "protected-areas/ramsar-sites",
   "title": "Ramsar Sites Information Service",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/) (RSIS), the Ramsar Convention Secretariat's database of Wetlands of International Importance, which the RSIS search page reports as covering 2,536 sites over 253,360,894 hectares. RSIS offers Centroids, Boundaries and a PDF map per site, plus a link to a stated [data licence](https://www.ramsar.org/licence-information). Neither page could be read on re-check 2026-12-03: `rsis.ramsar.org` returned HTTP 502 and `ramsar.org/licence-information` returned an interactive Cloudflare challenge (HTTP 403/418) to automated fetch, so the licence text still cannot be confirmed from this environment - this collection stays link-only until a human reads the licence page directly.\n\nFor an open substitute that overlaps many coastal and estuarine Ramsar sites, see [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) (MPA polygons, CC BY 4.0 pending confirmation) and [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json) (OpenStreetMap-tagged protected areas, ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
+  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/) (RSIS), the Ramsar Convention Secretariat's database of Wetlands of International Importance, which the RSIS search page reports as covering 2,536 sites over 253,360,894 hectares. RSIS offers Centroids, Boundaries and a PDF map per site, plus a link to a stated [data licence](https://www.ramsar.org/licence-information). Neither page could be read on re-check 2026-12-03: `rsis.ramsar.org` returned HTTP 502 and `ramsar.org/licence-information` returned an interactive Cloudflare challenge (HTTP 403/418) to automated fetch, so the licence text still cannot be confirmed from this environment, and this collection stays link-only until a human reads the licence page directly.\n\nFor an open substitute that overlaps many coastal and estuarine Ramsar sites, see [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) (MPA polygons, CC BY 4.0 pending confirmation) and [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json) (OpenStreetMap-tagged protected areas, ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
   "license": "other",
   "keywords": [
     "Ramsar",
@@ -57,7 +57,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:46:19Z",
+  "updated": "2026-12-04T21:53:52Z",
   "assets": {
     "ramsar-rsis-download": {
       "href": "https://rsis.ramsar.org/ris-search/",

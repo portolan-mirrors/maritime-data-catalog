@@ -25,28 +25,30 @@ attribute set, or the exact boundary.
 
 ## Quirks a query will hit
 
-- **1,617 of 4,418 sites have `marine_area_percent = 0`.** They are in the
-  layer because they touch or come within 1 km of the coastline, not because they are sea.
-  Always filter: `WHERE marine_area_percent > 0`.
-- **`is_marine_or_coastal` is true on every row.** It is the producer's selection flag, so it
-  discriminates nothing here. Do not mistake it for "is marine".
-- **Nothing here says what is allowed.** Natura 2000 conservation measures are national and are
-  not in this dataset. Do not infer a fishing or transit restriction from a match.
+- 1,617 of 4,418 sites have `marine_area_percent = 0`. They are included in
+  the layer because they touch or lie within 1 km of the coastline. Filtering with
+  `WHERE marine_area_percent > 0` excludes them.
+- `is_marine_or_coastal` is true on every row. It is the producer's selection flag, so it
+  discriminates nothing here and should not be read as an "is marine" flag.
+- Nothing here says what is allowed. Natura 2000 conservation measures are national and are
+  not in this dataset, so a match does not imply a fishing or transit restriction.
 - Sites overlap: an SPA and an SCI covering the same water are two rows, and a `C` site is a
-  third pattern again. Expect several rows per position.
-- **Coastal sites include their land.** A position on a beach can match.
+  third pattern again, so a query typically returns several rows per position.
+- Coastal sites include their land. A position on a beach can match.
 - `release_date` is per site, 1998-04-30 to 2024-02-01, and null on
-  173 rows. It is the vintage of that site's record, not of the dataset.
+  173 rows. It records when that specific site's record last changed; the
+  dataset as a whole has no single vintage.
 - `source_area_ha` is the Member State's reported area and disagrees with the measured
   `area_km2` by up to 223.6 km² on 12 sites.
-- `site_name` is in the national language and script (Greek, Swedish, Croatian ...). Compare on
-  `site_code`.
+- `site_name` is in the national language and script (Greek, Swedish, Croatian ...). Matching
+  across datasets should use `site_code`.
 - Null geometry: none. No polygon crosses the antimeridian.
-- **DuckDB measure trap.** The planar predicates (`ST_Contains`, `ST_Intersects`) take this
+- DuckDB measure trap: the planar predicates (`ST_Contains`, `ST_Intersects`) take this
   file's geometry as published, (longitude, latitude). The spheroid measures
-  (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read coordinates as (latitude, longitude) and so
-  need `ST_FlipCoordinates`. `area_km2` and `perimeter_km` here were computed with `pyproj.Geod`
-  and are correct; the trap is for your own measurements.
+  (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read coordinates as (latitude, longitude) and
+  need `ST_FlipCoordinates`. `area_km2` and `perimeter_km` in this file were computed with
+  `pyproj.Geod` and are already correct; the trap applies to any additional measurement computed
+  directly from the geometry.
 
 ## Recipes (run against this release)
 
@@ -71,7 +73,7 @@ GROUP BY a.mmsi, p.site_code
 ORDER BY a.mmsi, p.site_code;
 ```
 
-The same question against the un-subdivided file, when you want the whole attribute row:
+The same question against the un-subdivided file, for the full attribute row:
 
 ```sql
 LOAD spatial;
@@ -93,7 +95,7 @@ GROUP BY 1, 2 ORDER BY marine_km2_est DESC LIMIT 12;
 ```
 
 Sites recognised as of Community importance but not yet designated a Special Area of
-Conservation — the gap where conservation measures may not be in place yet:
+Conservation, the gap where conservation measures may not be in place yet:
 
 ```sql
 SELECT country_code, count(*) AS sites, round(sum(area_km2), 1) AS km2
@@ -102,7 +104,7 @@ WHERE date_sci IS NOT NULL AND date_sac IS NULL AND marine_area_percent > 0
 GROUP BY 1 ORDER BY sites DESC LIMIT 10;
 ```
 
-Wholly marine sites, largest first — the offshore part of the network:
+Wholly marine sites, largest first, the offshore part of the network:
 
 ```sql
 SELECT site_code, site_name, country_code, site_type_desc, round(area_km2, 1) AS km2

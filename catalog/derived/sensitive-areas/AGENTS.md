@@ -33,7 +33,7 @@ Subdivided companion (join-friendly parts, ~256 vertices each, 309,449 rows): `h
   buffer around a point, almost certainly SMALLER than the farm's true extent. A `wind_farm`
   row with `buffer_m IS NULL` (600 rows) carries the farm's own outline.
 - `coverage_region` `gom` has no `mpa` rows (US Gulf of Mexico MPAs are `coverage_region` `us`
-  via protected-areas/noaa-mpa-inventory; `gom` is only derived/offshore-structures platform zones).
+  via protected-areas/noaa-mpa-inventory; `gom` is only infrastructure/offshore-structures platform zones).
 
 ## Recipes (tested against this release)
 
@@ -94,7 +94,7 @@ LIMIT 5;
 - [`protected-areas/noaa-mpa-inventory`](../../protected-areas/noaa-mpa-inventory/AGENTS.md), [`protected-areas/eea-natura2000-marine`](../../protected-areas/eea-natura2000-marine/AGENTS.md),
   [`maritime-security/marinecadastre-danger-zones-restricted-areas`](../../maritime-security/marinecadastre-danger-zones-restricted-areas/AGENTS.md), [`infrastructure/noaa-submarine-cables-us`](../../infrastructure/noaa-submarine-cables-us/AGENTS.md),
   [`infrastructure/emodnet-telecom-cables`](../../infrastructure/emodnet-telecom-cables/AGENTS.md), [`infrastructure/emodnet-power-cables`](../../infrastructure/emodnet-power-cables/AGENTS.md) and
-  [`derived/offshore-structures`](../../derived/offshore-structures/AGENTS.md) - the seven inputs. Each keeps columns this table
+  [`infrastructure/offshore-structures`](../../infrastructure/offshore-structures/AGENTS.md) - the seven inputs. Each keeps columns this table
   drops.
 - `derived/maritime-zones-lookup` and `derived/risk-areas` (not yet built) answer adjacent
   "where is this vessel" questions this collection does not: EEZ/territorial-sea membership

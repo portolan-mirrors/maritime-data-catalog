@@ -9,7 +9,7 @@
   ],
   "id": "coast-bathymetry/osm-water-polygons",
   "title": "OpenStreetMap water polygons (oceans and seas)",
-  "description": "The sea, as 53,328 polygons. Every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline) is assembled into rings by [OSMCoastline](https://osmcode.org/osmcoastline/) and the water side of those rings is published as this shapefile by [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/water-polygons.html), which this collection mirrors as GeoParquet 2.0. One row is not a sea: it is the piece of water inside one 1-degree cell (45,511 cells carry data), because the producer cuts the global ocean polygon into chunks that are \"easier and faster to work with\".\n\nIt is the land/water test for a vessel position: a point inside one of these polygons is at sea, a point in none of them is on land or on an inland water body. The companion `osm-water-polygons-subdivided.parquet` (874,383 pieces of at most 256 vertices) is what a join over millions of AIS positions should read; the full-resolution file carries 79,826,025 vertices and up to 761,719 in one row.\n\nTwo caveats before you use it. The chunks **overlap slightly** — the producer: \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\" — so a position near a cell edge matches more than one row; count distinct positions, not matching rows. And the scope is the coastline only: \"This dataset only contains bodies of water bordered by ways tagged natural=coastline, it does not contain lakes, reservoirs, etc. tagged with natural=water etc.\" Lakes, reservoirs and rivers are *not* in here, so \"not water\" means \"not sea\".\n\nThe coastline itself is the boundary of these polygons: `ST_Boundary(geometry)` gives the line layer, and the [agent guide](AGENTS.md) has the recipe, the land/water flag and the distance-to-coast alternatives. Licensed under the ODbL: share-alike, and credit © OpenStreetMap contributors.",
+  "description": "The sea, as 53,328 polygons. Every OpenStreetMap way tagged [`natural=coastline`](https://wiki.openstreetmap.org/wiki/Tag:natural=coastline) is assembled into rings by [OSMCoastline](https://osmcode.org/osmcoastline/) and the water side of those rings is published as this shapefile by [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/water-polygons.html), which this collection mirrors as GeoParquet 2.0. One row is not a sea: it is the piece of water inside one 1-degree cell (45,511 cells carry data), because the producer cuts the global ocean polygon into chunks that are \"easier and faster to work with\".\n\nIt is the land/water test for a vessel position: a point inside one of these polygons is at sea, a point in none of them is on land or on an inland water body. The companion `osm-water-polygons-subdivided.parquet` (874,383 pieces of at most 256 vertices) is the file a join over millions of AIS positions should read; the full-resolution file carries 79,826,025 vertices and up to 761,719 in one row.\n\nTwo caveats apply. The chunks **overlap slightly**, in the producer's own words: \"Where polygons have been split they overlap slightly to help avoiding rendering artefacts at the seams.\", so a position near a cell edge matches more than one row; count distinct positions, not matching rows. And the scope is the coastline only: \"This dataset only contains bodies of water bordered by ways tagged natural=coastline, it does not contain lakes, reservoirs, etc. tagged with natural=water etc.\" Lakes, reservoirs and rivers are not in here, so \"not water\" means \"not sea\".\n\nThe coastline itself is the boundary of these polygons: `ST_Boundary(geometry)` gives the line layer, and the [agent guide](AGENTS.md) has the recipe, the land/water flag and the distance-to-coast alternatives. Licensed under the ODbL, share-alike, and credit © OpenStreetMap contributors.",
   "license": "ODbL-1.0",
   "keywords": [
     "coastline",
@@ -74,7 +74,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:53:46Z",
+  "updated": "2026-12-04T22:26:59Z",
   "assets": {
     "data": {
       "href": "./osm-water-polygons.parquet",
@@ -105,7 +105,7 @@
       "href": "./styles/water-mask.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Water mask (one colour)",
-      "description": "Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single mask, which is what this collection is for. The map answers one question — is this position water? — so there is nothing to classify and **no legend renders**, by design. Pair it with a land-coloured basemap, or with the land side of the same rings in [osm-land-polygons](../osm-land-polygons/README.md).",
+      "description": "Every water polygon in one mid-cyan at 0.9 opacity: the sea as a single mask, which is what this collection is for. The style has one class, water, so **no legend renders**, by design. Pair it with a land-coloured basemap, or with the land side of the same rings in [osm-land-polygons](../osm-land-polygons/README.md).",
       "roles": [
         "style",
         "default"
@@ -117,7 +117,7 @@
       "href": "./styles/polygon-size.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Piece size (km², five bands)",
-      "description": "Five deep-to-pale cyan bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full open-ocean chunk; the pattern it draws is the coastline, because the small pieces are the ones the coast cuts up. The only legend-bearing style here.",
+      "description": "Five deep-to-pale cyan bands on the derived `area_km2`, cut at the quintiles of this release so every legend class holds a fifth of the rows. Deep cyan is a sliver of water inside a 1-degree chunk, pale cyan a full open-ocean chunk. The pattern it draws is the coastline, because the small pieces are the ones the coast cuts up. The only legend-bearing style here.",
       "roles": [
         "style"
       ],
@@ -308,7 +308,7 @@
     {
       "name": "polygon_id",
       "type": "int32",
-      "description": "Derived by this catalog. The producer ships no identifier at all — the shapefile has two columns, `x` and `y` — so rows are numbered 1 to 53,328 over a deterministic order (`chunk_x`, `chunk_y`, descending `area_km2`, then the piece's own west and south edge). **Stable within a release only**: the polygons are regenerated from OSM continuously, so this number says nothing across two downloads. Use it to group the pieces of one join result, not as a long-lived key; there is no long-lived key in this data. Unique and never null (checked at build time)."
+      "description": "Derived by this catalog. The producer ships no identifier at all: the shapefile has two columns, `x` and `y`, so rows are numbered 1 to 53,328 over a deterministic order (`chunk_x`, `chunk_y`, descending `area_km2`, then the piece's own west and south edge). **Stable within a release only**: the polygons are regenerated from OSM continuously, so this number says nothing across two downloads. Use it to group the pieces of one join result, not as a long-lived key; there is no long-lived key in this data. Unique and never null (checked at build time)."
     },
     {
       "name": "chunk_x",
@@ -333,7 +333,7 @@
     {
       "name": "geometry",
       "type": "geometry",
-      "description": "The water piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `water_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so the coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` — 0 of 53,328 source rows needed it. The producer has already cut every piece at +/-180: 53,328 polygon parts, 0 straddling the antimeridian (checked at build time, and the build fails if any does)."
+      "description": "The water piece, WKB MultiPolygon in OGC:CRS84, longitudes -180 to 180. Read from `water_polygons.shp` through GDAL (which applies the `.prj` axis order, latitude first, so the coordinates arrive as longitude/latitude) and passed through `ST_MakeValid` (0 of 53,328 source rows needed it). The producer has already cut every piece at +/-180: 53,328 polygon parts, 0 straddling the antimeridian (checked at build time, and the build fails if any does)."
     },
     {
       "name": "bbox",

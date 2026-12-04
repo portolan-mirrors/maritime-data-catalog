@@ -38,21 +38,20 @@ To run them now, clone the repository and run
 
 ## Quirks a query will hit
 
-- **Coverage is partial and that is meaningful.** 85 sovereign states
+- Coverage is partial, and that is meaningful. 85 sovereign states
   only. A position that matches nothing here is not necessarily outside anyone's internal
   waters; it is outside the straight-baseline enclosures VLIZ holds.
-- **This is the innermost zone: a match here also matches the territorial sea and the
-  EEZ polygon.** “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Use the precedence internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas and take the
+- This is the innermost zone: a match here also matches the territorial sea and the
+  EEZ polygon. “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.” Use the precedence internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas and take the
   innermost.
-- **Use the subdivided companion for point-in-polygon joins.** 4,934,855
+- Use the subdivided companion for point-in-polygon joins. 4,934,855
   vertices in the full file, up to 978,506 in one row; `marineregions-internal-waters-subdivided.parquet` holds
   55,789 pieces of at most 256 vertices
-  with the same keys, repeated per piece — `DISTINCT` or `GROUP BY` after joining.
-- **`area_km2` is 0 on 1 of 113 rows** (rounding, not
-  emptiness). Use
-  `ST_Area` on an equal-area projection if you need a real number.
-- **`pol_type` is constant** (`Internal waters`): do not filter on it.
-- **One sovereign, several rows**, keyed on territory: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Spain (2), Australia (2).
+  with the same keys, repeated per piece. `DISTINCT` or `GROUP BY` after joining.
+- `area_km2` is 0 on 1 of 113 rows (rounding, not
+  emptiness). Use `ST_Area` on an equal-area projection for a measured value.
+- `pol_type` is constant (`Internal waters`): it does not need a filter.
+- One sovereign can hold several rows, keyed on territory: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Australia (2), Spain (2), Ecuador (2).
 
 ## Recipes (every one run against this build)
 

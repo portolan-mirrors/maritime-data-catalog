@@ -68,9 +68,9 @@ STYLES = [
                     "`harbour=yes`), gold for a harbour basin, light gold for a charted "
                     "anchorage, pale gold for a leisure marina. `harbour_kind` is derived: it "
                     "collapses the seven OSM tags this collection is built from into the five "
-                    "things a row can be, most specific commercial reading first. Read it first, "
-                    "because the marinas outnumber everything else and are usually not what a "
-                    "commercial-shipping question is about."},
+                    "things a row can be, most specific commercial reading first. This is the "
+                    "style to check first, because marinas outnumber everything else and are "
+                    "usually not relevant to a commercial-shipping question."},
     {"file": "harbour-category.json", "default": False,
      "title": "Charted harbour category (CATHAF)",
      "description": "The nautical-chart category from `seamark:harbour:category`, decoded "
@@ -79,8 +79,8 @@ STYLES = [
                     "container, cargo, tanker and so on, capped at the "
                     f"{CATEGORY_CAP} most common with \"other category\" and \"not stated\" "
                     "classes so the legend stays readable. This is the only column that says "
-                    "what a port actually handles, and most rows do not carry it — the "
-                    "\"not stated\" class is the honest majority."},
+                    "what a port handles, and most rows do not carry it; the "
+                    "\"not stated\" class is the majority."},
     {"file": "source-tag.json", "default": False, "title": "Which OSM tag put it here",
      "description": "One amber step per tag in the seven-tag query set, assigned by the same "
                     "precedence as `harbour_kind`, so a feature tagged twice is drawn as its "
@@ -501,7 +501,7 @@ def columns(f) -> list[dict]:
             "`node/123`, `way/456` or `relation/789`. OSM element ids are stable over time (an "
             "element keeps its id until it is deleted), so unlike most derived keys in this "
             f"catalog this one survives a rebuild. Unique and never null across all {f['rows']:,} "
-            "rows (checked at build time). Beware the one trap: a node id and a way id can be "
+            "rows (checked at build time). One trap: a node id and a way id can be "
             "the same number, which is why the type is part of the key."},
         {"name": "osm_type", "type": "string", "description":
             "Derived from which OSM-driver layer the feature came out of: `node`, `way` or "
@@ -522,17 +522,17 @@ def columns(f) -> list[dict]:
             "When the element was last edited, from Overpass `out meta`. Oldest "
             f"{f['oldest']:%Y-%m-%d}, newest {f['newest']:%Y-%m-%d}. This is per-feature "
             "currency, which a crowd-mapped dataset needs and few published port datasets have: "
-            "use it to tell a port area edited last month from one last touched in 2009."},
+            "it distinguishes a port area edited last month from one last touched in 2009."},
         {"name": "geometry_kind", "type": "string", "description":
             f"Derived: {geoms}. `area` is a closed way or a multipolygon (or one of the "
             f"{f['site_relations']} `type=site` relations, whose polygon members are kept), "
-            "`point` a node, `line` an open way wrongly carrying a harbour tag. **Only `area` "
-            "rows support a point-in-polygon test**; the `point` rows need a distance threshold. "
-            "See the [agent guide](AGENTS.md) for both recipes."},
+            "`point` a node, `line` an open way wrongly carrying a harbour tag. Only `area` "
+            "rows support a point-in-polygon test; the `point` rows need a distance threshold "
+            "instead. Both recipes are in the [agent guide](AGENTS.md)."},
         {"name": "harbour_kind", "type": "string", "description":
             "Derived by this catalog: the seven queried tags collapsed into the five things a "
-            "row can be — `port` (`industrial=port` or `landuse=harbour`), `harbour_basin`, "
-            "`harbour` (`seamark:type=harbour` or `harbour=yes`), `anchorage`, `marina` — "
+            "row can be, `port` (`industrial=port` or `landuse=harbour`), `harbour_basin`, "
+            "`harbour` (`seamark:type=harbour` or `harbour=yes`), `anchorage`, `marina`, "
             "taking the most specific commercial reading where a feature carries several. "
             f"Counts: {kinds}. The default map styles on it. Never null."},
         {"name": "primary_tag", "type": "string", "description":
@@ -552,7 +552,8 @@ def columns(f) -> list[dict]:
             f"{f['named']:,} of {f['rows']:,} rows. No transliteration is applied, so the value "
             "can be in any script."},
         {"name": "name_en", "type": "string", "description":
-            f"Source tag `name:en`. Non-null on {f['name_en']:,} rows only — do not rely on it."},
+            f"Source tag `name:en`. Non-null on {f['name_en']:,} rows only, too sparse to rely "
+            "on."},
         {"name": "seamark_name", "type": "string", "description":
             "Source tag `seamark:name`, the name as it appears on a nautical chart, which can "
             f"differ from `name`. Non-null on {f['seamark_named']:,} rows, and on "
@@ -573,19 +574,19 @@ def columns(f) -> list[dict]:
             f"({dict(f['tag_raw'])['landuse']:,} rows). The wiki: "
             f"{oc.HARBOUR_TAGS[2]['definition']}"},
         {"name": "harbour", "type": "string", "description":
-            f"Source tag [`harbour`]({oc.HARBOUR_TAGS[1]['wiki']}), kept verbatim — \"general "
-            f"harbour tag\". `yes` on {dict(f['tag_raw'])['harbour']:,} rows. Other values "
+            f"Source tag [`harbour`]({oc.HARBOUR_TAGS[1]['wiki']}), kept verbatim, the wiki's "
+            f"\"general harbour tag\". `yes` on {dict(f['tag_raw'])['harbour']:,} rows. Other values "
             f"({f['harbour_other']}) appear where a feature was pulled in by a different tag; "
             "they were not queried for and are not complete."},
         {"name": "leisure", "type": "string", "description":
             f"Source tag `leisure`, kept verbatim. `marina` on {dict(f['tag_raw'])['leisure']:,} "
-            f"rows — [the wiki]({oc.HARBOUR_TAGS[6]['wiki']}): "
+            f"rows; [the wiki]({oc.HARBOUR_TAGS[6]['wiki']}) defines it as "
             f"{oc.HARBOUR_TAGS[6]['definition']}"},
         {"name": "seamark_type", "type": "string", "description":
             f"Source tag [`seamark:type`]({oc.wiki('Key:seamark:type')}), kept verbatim: "
             "\"Defines the type of seamarks and other navigation aids for marine charts.\" This "
-            "collection queried three of its values — `harbour`, `harbour_basin` and "
-            f"`anchorage` — and their counts are "
+            "collection queried three of its values, `harbour`, `harbour_basin` and "
+            f"`anchorage`, and their counts are "
             f"{', '.join(f'`{v}` {n:,}' for v, n in f['seamark_types'])}. Other values appear "
             "only where such a feature also carries one of the queried tags."},
         {"name": "harbour_category", "type": "string", "description":
@@ -599,7 +600,7 @@ def columns(f) -> list[dict]:
             "splitting on `;` or `,`. The column to group on. Most common: "
             f"{', '.join(f'`{v}` {n:,}' for v, n in f['cathaf_values'][:6])}."},
         {"name": "harbour_category_desc", "type": "string", "description":
-            "Derived by decoding **every** value of `harbour_category` against the S-57 CATHAF "
+            "Derived by decoding every value of `harbour_category` against the S-57 CATHAF "
             f"code list published on the OSM wiki's [Seamarks/Harbours]({oc.CATHAF_PAGE}) page "
             "(the cited code list; `tools/osmcommon.py` `CATHAF` holds the copy used), joined "
             "with ` | `. A value outside the code list decodes to nothing rather than to a "
@@ -638,19 +639,19 @@ def columns(f) -> list[dict]:
             f"(`\"key\"=>\"value\",...`), on {f['other_tags']:,} rows. Kept because OSM's value "
             "is in the long tail: `berth`, `maxdraught`, `cargo`, `addr:country` (on "
             f"{f['countries_hint']:,} rows), `ref:*` identifiers and local scheme tags are all "
-            "in here. Parse it with DuckDB `str_split` or `regexp_extract`; the [agent "
+            "in here. DuckDB `str_split` or `regexp_extract` parses it; the [agent "
             "guide](AGENTS.md) has a recipe."},
         {"name": "area_km2", "type": "double", "description":
             "Derived by this catalog for `area` rows only, with `ST_Area` on a cylindrical "
-            f"equal-area projection (`{CEA}`): the **mapped** area, which is whatever the "
+            f"equal-area projection (`{CEA}`): the mapped area, which is whatever the "
             f"mapper drew, not an official port boundary. Non-null on {f['area_rows']:,} rows, "
             f"from {f['area_min']:.6f} to {f['area_max']:,.1f} km² (median "
             f"{f['area_median']:.4f}), {f['area_sum']:,.0f} km² in all. Null on the point and "
             "line rows."},
         {"name": "vertex_count", "type": "int32", "description":
             "Derived: `ST_NPoints` of the geometry. Median "
-            f"{f['vertex_median']:.0f}, {f['vertex_max']:,} at most — small enough that this "
-            "collection ships **no** `-subdivided` companion, unlike the EEZ and fishing-area "
+            f"{f['vertex_median']:.0f}, {f['vertex_max']:,} at most, small enough that this "
+            "collection ships no `-subdivided` companion, unlike the EEZ and fishing-area "
             "collections. A point-in-polygon join reads these polygons directly."},
         {"name": "rep_lon", "type": "double", "description":
             "Derived: the longitude of `ST_PointOnSurface(geometry)`, a point guaranteed to lie "
@@ -677,31 +678,32 @@ def columns(f) -> list[dict]:
 def description(f) -> str:
     return (
         f"{f['rows']:,} harbours, port areas, charted anchorages and marinas, extracted from "
-        f"[OpenStreetMap]({oc.COPYRIGHT}) by tag. One row is one OSM element — "
+        f"[OpenStreetMap]({oc.COPYRIGHT}) by tag. One row is one OSM element: "
         f"{dict(f['geoms'])['area']:,} areas, {dict(f['geoms'])['point']:,} points and "
-        f"{dict(f['geoms'])['line']:,} lines — keyed on `harbour_id` (`way/456`, `node/123`, "
+        f"{dict(f['geoms'])['line']:,} lines, keyed on `harbour_id` (`way/456`, `node/123`, "
         "`relation/789`), which is stable because OSM element ids are.\n\n"
-        "It is the only source of **port-area polygons worldwide**. The World Port Index, "
-        f"{mc.unbuilt_ref('nga-world-port-index', 'ports-anchorages.json')}, gives you a point "
-        "per port and nothing to be inside of; the "
+        "This is the only source of port-area polygons worldwide. The World Port Index, "
+        f"{mc.unbuilt_ref('nga-world-port-index', 'ports-anchorages.json')}, has a point per "
+        "port and no polygon to join against; the "
         "[US anchorage areas](../marinecadastre-anchorage-areas/README.md) "
-        "give you polygons in US waters only. Here, "
+        "cover polygons in US waters only. Here, "
         f"{dict(f['kinds']).get('port', 0):,} rows are commercial port areas, "
         f"{dict(f['kinds']).get('harbour', 0):,} harbours, "
         f"{dict(f['kinds']).get('anchorage', 0):,} charted anchorages, "
         f"{dict(f['kinds']).get('harbour_basin', 0):,} harbour basins and "
-        f"{dict(f['kinds']).get('marina', 0):,} leisure marinas — filter "
-        "`harbour_kind <> 'marina'` if you are working on commercial shipping.\n\n"
-        "The price of the coverage is evenness. These polygons are hand-drawn by volunteers, so "
-        "a container terminal in Rotterdam and a fishing jetty in the Pacific are both one row "
-        "with the same tag, drawn to different standards; the mapped area is whatever the mapper "
-        f"drew, not an official port limit; and only {f['named']:,} rows carry a `name`. Each "
-        "row carries its own `osm_timestamp` and `osm_version`, so you can see how stale it is, "
-        "and `other_tags` keeps every OSM tag this catalog did not promote to a column.\n\n"
+        f"{dict(f['kinds']).get('marina', 0):,} leisure marinas. Filter "
+        "`harbour_kind <> 'marina'` for commercial shipping.\n\n"
+        "The coverage is uneven because these polygons are hand-drawn by volunteers: a "
+        "container terminal in Rotterdam and a fishing jetty in the Pacific are both one row "
+        "with the same tag, drawn to different standards. The mapped area is whatever the "
+        f"mapper drew, not an official port limit, and only {f['named']:,} rows carry a "
+        "`name`. Each row carries its own `osm_timestamp` and `osm_version`, recording how "
+        "recently it was edited, and `other_tags` keeps every OSM tag this catalog did not "
+        "promote to a column.\n\n"
         f"The seven tags queried, with the OSM wiki's definition of each and the tags "
-        "deliberately left out, are in the [README](README.md); the join recipes — inside a "
-        "port area, nearest harbour within 5 km — are in the [agent guide](AGENTS.md). "
-        f"Licensed under the ODbL: share-alike, and credit {oc.ATTRIBUTION}."
+        "deliberately left out, are in the [README](README.md). The join recipes, inside a "
+        "port area, nearest harbour within 5 km, are in the [agent guide](AGENTS.md). "
+        f"Licensed under the [ODbL]({oc.ODBL}): share-alike, credit {oc.ATTRIBUTION}."
     )
 
 
@@ -709,10 +711,10 @@ def readme_body(f, tiles) -> str:
     kinds = md_table([(f"`{k}`", n, oc.HARBOUR_KINDS[k]) for k, n in f["kinds"]],
                      ("`harbour_kind`", "Rows", "What it is"))
     geoms = md_table([(f"`{g}`", n) for g, n in f["geoms"]], ("`geometry_kind`", "Rows"))
-    cats = md_table([(f"`{v}`", n, oc.CATHAF.get(v, "— not in the CATHAF code list"))
+    cats = md_table([(f"`{v}`", n, oc.CATHAF.get(v, "not in the CATHAF code list"))
                      for v, n in f["cathaf_values"]],
                     ("`harbour_category_primary`", "Rows", "S-57 CATHAF definition (OSM wiki)"))
-    anch = md_table([(f"`{v}`", n, oc.CATACH.get(v, "— not in the CATACH code list"))
+    anch = md_table([(f"`{v}`", n, oc.CATACH.get(v, "not in the CATACH code list"))
                      for v, n in f["catach_values"]],
                     ("`anchorage_category` (first value)", "Rows", "S-57 CATACH definition"))
     largest = "\n".join(f"| [{n}]({u}) | `{k}` | {a:,.1f} | {v:,} |"
@@ -720,10 +722,10 @@ def readme_body(f, tiles) -> str:
     return f"""
 ## Licence and attribution, first
 
-This is OpenStreetMap data under the Open Database License, which is a **share-alike**
-licence: you may copy, distribute and adapt it, you must credit OpenStreetMap, and a
-database you derive from it must be released under the ODbL as well. OSM's own wording
-([openstreetmap.org/copyright]({oc.COPYRIGHT})):
+This is OpenStreetMap data under the [Open Database License]({oc.ODBL}), which is a
+**share-alike** licence: it may be copied, distributed and adapted, OpenStreetMap must be
+credited, and a database derived from it must be released under the ODbL as well. OSM's
+own wording ([openstreetmap.org/copyright]({oc.COPYRIGHT})):
 
 > {oc.ODBL_WORDS}
 
@@ -770,10 +772,10 @@ extracts as `.overpassql` files, and the exact form is in the
 
 ## Coverage
 
-Bounding box {f['xmin']:.3f}, {f['ymin']:.3f} to {f['xmax']:.3f}, {f['ymax']:.3f}: the
-features are worldwide, but their **density is not** — OSM coverage follows its mapper
-community, so northern Europe is mapped in far more detail than west Africa or the Pacific.
-Treat a gap here as a gap in OSM, not as an absence of harbours.
+Bounding box {f['xmin']:.3f}, {f['ymin']:.3f} to {f['xmax']:.3f}, {f['ymax']:.3f}. The
+features are worldwide, but density is not: OSM coverage follows its mapper community, so
+northern Europe is mapped in far more detail than west Africa or the Pacific. A gap here
+reflects a gap in OSM mapping, not an absence of harbours.
 
 Names, operators and external identifiers:
 
@@ -813,36 +815,36 @@ them rather than guessing.
 
 ## Quirks
 
-- **Marinas dominate the row count.** {dict(f['kinds']).get('marina', 0):,} of
-  {f['rows']:,} rows are `leisure=marina`. Any count of "ports" that does not filter
+- Marinas dominate the row count: {dict(f['kinds']).get('marina', 0):,} of
+  {f['rows']:,} rows are `leisure=marina`. A count of "ports" that does not filter
   `harbour_kind` is a count of yacht moorings.
-- **Mixed geometry, on purpose.** Only the {dict(f['geoms'])['area']:,} `area` rows can
+- The mixed geometry is by design. Only the {dict(f['geoms'])['area']:,} `area` rows can
   answer "is this vessel inside the port". The {dict(f['geoms'])['point']:,} `point` rows
   are a position with no extent, and the {dict(f['geoms'])['line']:,} `line` rows are
-  mapping mistakes kept rather than dropped (an open way tagged as a harbour), so that the
+  mapping mistakes kept rather than dropped (an open way tagged as a harbour), so the
   collection holds every element the tag query returned.
-- **One feature, several tags.** {f['multi_tag']:,} rows carry more than one of the seven
-  tags; `harbour_kind` and `primary_tag` pick one by a documented precedence
-  (`{' > '.join(oc.HARBOUR_KIND_ORDER)}`), and `source_tags` keeps all of them. If you need
-  "every marina", filter `source_tags LIKE '%leisure=marina%'`, not `harbour_kind`.
-- **Features overlap each other.** A marina inside a harbour inside a port area is three
+- A feature can carry several tags: {f['multi_tag']:,} rows carry more than one of the
+  seven tags; `harbour_kind` and `primary_tag` pick one by a documented precedence
+  (`{' > '.join(oc.HARBOUR_KIND_ORDER)}`), and `source_tags` keeps all of them. Finding
+  "every marina" requires filtering `source_tags LIKE '%leisure=marina%'`, not `harbour_kind`.
+- Features overlap each other. A marina inside a harbour inside a port area is three
   rows and three polygons covering the same water, by design in OSM. A point-in-polygon
-  join returns all three; decide which to keep, or keep the smallest.
-- **The mapped area is not a legal port limit.** No OSM polygon here is an official
-  harbour authority boundary. For a legal limit, consult the national hydrographic office.
-- **Coverage follows the mapper community**, and {f['rows'] - f['named']:,} rows have no
+  join returns all three; the smallest is usually the most specific match.
+- The mapped area is not a legal port limit. No OSM polygon here is an official
+  harbour authority boundary. A legal limit requires the national hydrographic office.
+- Coverage follows the mapper community, and {f['rows'] - f['named']:,} rows have no
   name at all.
-- **Per-feature staleness is visible, and uneven**: `osm_timestamp` runs from
+- Per-feature staleness is visible and uneven: `osm_timestamp` runs from
   {f['oldest']:%Y-%m-%d} to {f['newest']:%Y-%m-%d}.
-- **Not for navigation.** OSM's seamark tagging is derived from charts by volunteers and is
-  not a chart. Use an official ENC.
+- Not for navigation. OSM's seamark tagging is derived from charts by volunteers and is
+  not itself a chart; an official ENC is the navigation source.
 
 ## Fixing the data
 
-Every row has an `osm_url`. Open it, sign in to OpenStreetMap and fix the element: a wrong
-category, a missing name or a misplaced polygon is a five-minute edit, and it reaches the
-next build of this collection. Nothing is fixable in this mirror. For the seamark scheme
-in particular, the OpenSeaMap wiki pages
+Every row carries an `osm_url`. Signing in to OpenStreetMap there and editing the element,
+a wrong category, a missing name or a misplaced polygon, is typically a five-minute fix,
+and it reaches the next build of this collection. Nothing is fixable in this mirror
+itself. For the seamark scheme in particular, the OpenSeaMap wiki pages
 ([Seamarks/Harbours]({oc.CATHAF_PAGE}), [Seamarks/Anchorages]({oc.CATACH_PAGE})) document
 what each tag and category means.
 
@@ -850,11 +852,11 @@ what each tag and category means.
 
 - [`industrial=port`]({oc.HARBOUR_TAGS[0]['wiki']}), [`harbour`]({oc.HARBOUR_TAGS[1]['wiki']}),
   [`landuse=harbour`]({oc.HARBOUR_TAGS[2]['wiki']}), [`seamark:type`]({oc.wiki('Key:seamark:type')}),
-  [`leisure=marina`]({oc.HARBOUR_TAGS[6]['wiki']}) — the wiki pages every definition here is quoted from
-- [Seamarks/Harbours]({oc.CATHAF_PAGE}) and [Seamarks/Anchorages]({oc.CATACH_PAGE}) — the CATHAF and CATACH code lists
-- [taginfo]({oc.TAGINFO}) — live element counts for every tag in and out of the set
-- [Overpass API]({oc.OVERPASS_ABOUT}) — the service the extracts came from
-- [openstreetmap.org/copyright]({oc.COPYRIGHT}) — the licence and the attribution rules
+  [`leisure=marina`]({oc.HARBOUR_TAGS[6]['wiki']}): the wiki pages every definition here is quoted from
+- [Seamarks/Harbours]({oc.CATHAF_PAGE}) and [Seamarks/Anchorages]({oc.CATACH_PAGE}): the CATHAF and CATACH code lists
+- [taginfo]({oc.TAGINFO}): live element counts for every tag in and out of the set
+- [Overpass API]({oc.OVERPASS_ABOUT}): the service the extracts came from
+- [openstreetmap.org/copyright]({oc.COPYRIGHT}): the licence and the attribution rules
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/ports-anchorages.md)
 """
 
@@ -863,18 +865,18 @@ def agents_md(f, tiles) -> str:
     url = f"{mc.PUBLIC_BASE}/{mc.coll_path(ID)}/{PARQUET.name}"
     return f"""# Agent guide: OpenStreetMap harbours, ports, anchorages and marinas
 
-{f['rows']:,} rows, all with geometry, **mixed geometry types**:
+{f['rows']:,} rows, all with geometry, mixed geometry types:
 {dict(f['geoms'])['area']:,} MultiPolygon, {dict(f['geoms'])['point']:,} Point,
 {dict(f['geoms'])['line']:,} LineString. GeoParquet 2.0 (Parquet-native `GEOMETRY` logical
 type), WKB in OGC:CRS84, a `bbox` covering column, Hilbert-sorted, zstd. ODbL: credit
-{oc.ATTRIBUTION}, and a database you derive from this one is ODbL too.
+{oc.ATTRIBUTION}, and any database derived from this one is ODbL too.
 
 | File | Size | Rows |
 |---|---:|---:|
 | [`{PARQUET.name}`]({url}) | {PARQUET.stat().st_size / 1e6:,.1f} MB | {f['rows']:,} |
-| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | — |
+| `{PMTILES.name}` | {PMTILES.stat().st_size / 1e6:,.1f} MB | n/a |
 
-OSM database timestamp of this build (Overpass `osm_base`): **{f['release']}** (the seven
+OSM database timestamp of this build (Overpass `osm_base`): {f['release']} (the seven
 extracts were cut between {f['release_min']} and {f['release']}).
 
 ## Keys
@@ -882,34 +884,34 @@ extracts were cut between {f['release_min']} and {f['release']}).
 | Column | Use |
 |---|---|
 | `harbour_id` | `node/123`, `way/456`, `relation/789`. The key: unique, never null, and stable across rebuilds because OSM element ids are stable. |
-| `osm_type` + `osm_id` | The same key in two columns, for joining to other OSM-derived data. `osm_id` alone is **not** unique: a node and a way can share a number. |
+| `osm_type` + `osm_id` | The same key in two columns, for joining to other OSM-derived data. `osm_id` alone is not unique: a node and a way can share a number. |
 | `wikidata` | On {f['wikidata']:,} rows: the one external identifier in here. |
-| `name`, `seamark_name` | Free text, any script, non-null on {f['named']:,} and {f['seamark_named']:,} rows. Fuzzy-match to the World Port Index at your own risk. |
+| `name`, `seamark_name` | Free text, any script, non-null on {f['named']:,} and {f['seamark_named']:,} rows. Fuzzy matching to the World Port Index is unreliable. |
 
 ## Quirks a query will hit
 
-- **Filter the marinas out, or in, deliberately.** {dict(f['kinds']).get('marina', 0):,} of
-  {f['rows']:,} rows are `leisure=marina`.
-- **Only `geometry_kind = 'area'` can contain a point.** The
+- The marina rows need a deliberate filter, out or in: {dict(f['kinds']).get('marina', 0):,}
+  of {f['rows']:,} rows are `leisure=marina`.
+- Only `geometry_kind = 'area'` can contain a point. The
   {dict(f['geoms'])['point']:,} point rows need a distance threshold; both recipes are
   below.
-- **Overlapping features are normal**: a marina inside a harbour inside a port area is
-  three rows. A point-in-polygon join returns all of them; `ORDER BY area_km2` and take the
-  first if you want the most specific.
-- **`source_tags`, not `harbour_kind`, is the complete tag list.** {f['multi_tag']:,} rows
+- Overlapping features are normal: a marina inside a harbour inside a port area is
+  three rows. A point-in-polygon join returns all of them; ordering by `area_km2` and
+  taking the first row gives the most specific match.
+- `source_tags`, not `harbour_kind`, is the complete tag list. {f['multi_tag']:,} rows
   carry several of the seven tags; `harbour_kind` keeps one by precedence
   (`{' > '.join(oc.HARBOUR_KIND_ORDER)}`).
-- **`harbour_category` is a semicolon list** (`cargo;ferry`), sometimes comma-separated.
-  Use `harbour_category_primary` to group, `harbour_category_desc` for the decoded text,
-  and remember {f['cathaf_uncoded']:,} tagged rows hold values outside the S-57 code list.
-- **`harbour_category_group` is for legends only** ({len(f['groups'])} classes including
-  `not stated`). Analyse on `harbour_category_primary`.
-- **No `-subdivided` companion**, unlike the big-polygon collections: the heaviest row has
-  {f['vertex_max']:,} vertices and the median {f['vertex_median']:.0f}, so a
+- `harbour_category` is a semicolon list (`cargo;ferry`), sometimes comma-separated.
+  `harbour_category_primary` groups it, `harbour_category_desc` gives the decoded text,
+  and {f['cathaf_uncoded']:,} tagged rows hold values outside the S-57 code list.
+- `harbour_category_group` is for legends only ({len(f['groups'])} classes including
+  `not stated`); analysis should use `harbour_category_primary`.
+- There is no `-subdivided` companion, unlike the big-polygon collections: the heaviest
+  row has {f['vertex_max']:,} vertices and the median {f['vertex_median']:.0f}, so a
   point-in-polygon join reads these directly.
-- **`area_km2` is null on point and line rows**, and on area rows it is what the mapper
+- `area_km2` is null on point and line rows, and on area rows it is what the mapper
   drew, not an official limit.
-- **duckdb-spatial has no usable spheroid distance** (see docs/BUILDER_BRIEF.md):
+- duckdb-spatial has no usable spheroid distance (see docs/BUILDER_BRIEF.md):
   `ST_Distance_Sphere` takes POINT only, which is what `rep_lon`/`rep_lat` are for.
 
 ## Recipes (every one run against this build)
@@ -937,7 +939,7 @@ ORDER BY v.mmsi, h.area_km2;
 The bbox predicates are not redundant: they let the reader skip row groups before any
 `ST_Contains` runs.
 
-Nearest harbour within 5 km of a position, including the point-only rows — the query to
+Nearest harbour within 5 km of a position, including the point-only rows: the query to
 use when a position is in no polygon:
 
 ```sql
@@ -994,7 +996,7 @@ ORDER BY area_km2 DESC NULLS LAST
 LIMIT 10;
 ```
 
-Dig into `other_tags`, where the long tail of OSM lives — here, maximum draught:
+The long tail of OSM lives in `other_tags`; here, maximum draught:
 
 ```sql
 SELECT harbour_id, coalesce(name, seamark_name, '(unnamed)') AS harbour_name,
@@ -1017,16 +1019,16 @@ ORDER BY rows DESC;
 
 ## Related collections
 
-- {mc.unbuilt_ref('nga-world-port-index', 'ports-anchorages.json')} — 3,700-odd official port
+- {mc.unbuilt_ref('nga-world-port-index', 'ports-anchorages.json')}: 3,700-odd official port
   points with harbour size, type, shelter and depth. The authoritative list; no polygons.
   Match on name and position, not on an id: there is no shared key. Blocked on msi.nga.mil's
   site-wide HTTP 503; restore this as a relative link once it is built.
-- [marinecadastre-anchorage-areas](../marinecadastre-anchorage-areas/README.md) — US
+- [marinecadastre-anchorage-areas](../marinecadastre-anchorage-areas/README.md): US
   regulatory anchorages (33 CFR 110) as polygons, far more reliable than OSM's anchorages
   inside US waters.
-- [marinecadastre-pilot-boarding-areas](../marinecadastre-pilot-boarding-areas/README.md) —
+- [marinecadastre-pilot-boarding-areas](../marinecadastre-pilot-boarding-areas/README.md):
   where a pilot boards, which is often where a port call starts.
-- [imf-portwatch-ports](../imf-portwatch-ports/README.md) — port-level trade volumes
+- [imf-portwatch-ports](../imf-portwatch-ports/README.md): port-level trade volumes
   (metadata only; the producer forbids redistribution).
 
 ## How this file was built
@@ -1049,7 +1051,7 @@ Overpass plumbing in `tools/osmcommon.py`:
 2. each answer is read with GDAL's OSM driver through DuckDB `ST_Read`, with a generated
    `osmconf.ini` (`tools/osmcommon.py` `OSMCONF`) that adds `harbour`, `industrial`,
    `landuse`, `leisure` and the `seamark:*` keys to `closed_ways_are_polygons` and to the
-   reported attributes — the shipped configuration lists none of them, so a closed way
+   reported attributes: the shipped configuration lists none of them, so a closed way
    tagged `seamark:type=harbour` would otherwise arrive as an untagged LineString. All
    five driver layers are read (`points`, `lines`, `multipolygons`, `multilinestrings`,
    `other_relations`) and each is filtered on the tag that was queried, because the

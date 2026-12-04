@@ -9,10 +9,10 @@ GeoParquet, no PMTiles and no join key here.
 
 ## Accessing the data
 
-You cannot query this collection with DuckDB or any other tool: there is no
-`data` asset. To see current incidents, open ReCAAP ISC's
-[reports page](https://www.recaap.org/reports) directly and read the PDF
-for the period you need.
+This collection cannot be queried with DuckDB or any other tool: there is
+no `data` asset. Current incidents are on ReCAAP ISC's
+[reports page](https://www.recaap.org/reports), as a PDF for each
+reporting period.
 
 ## Schema & field notes
 
@@ -32,8 +32,8 @@ collection is built.
 
 ## Related collections
 
-- [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json) — public-domain NGA
-  Anti-Shipping Activity Messages; the catalog's actual joinable piracy and
+- [maritime-security/nga-asam](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/nga-asam/collection.json): public-domain NGA
+  Anti-Shipping Activity Messages, the catalog's actual joinable piracy and
   maritime-crime point layer.
-- [maritime-security/imb-piracy-reports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json) — the
+- [maritime-security/imb-piracy-reports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/imb-piracy-reports/collection.json): the
   global counterpart to this regional pointer, also link-only.

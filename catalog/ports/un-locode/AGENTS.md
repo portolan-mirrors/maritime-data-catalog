@@ -5,9 +5,9 @@ geometry (locations no source could place; kept, and absent from the tiles). 17,
 maritime-port function. GeoParquet 2.0, WKB point geometry in OGC:CRS84 (longitude, latitude), a `bbox` covering
 column, Hilbert-sorted, zstd. 7,227,677 bytes.
 
-Built from the coordinates-improved mirror [cristan/improved-un-locodes](https://github.com/cristan/improved-un-locodes), **not** from UNECE directly.
-Licence is mixed and `share-alike`: the ODbL coordinates make the file ODbL unless you drop
-`coordinate_source = 'openstreetmap'`. The README has the table.
+Built from the coordinates-improved mirror [cristan/improved-un-locodes](https://github.com/cristan/improved-un-locodes), which supplies coordinates
+UNECE's own release omits. Licence is mixed and `share-alike`: the ODbL coordinates make the file ODbL unless
+rows with `coordinate_source = 'openstreetmap'` are dropped. The README has the table.
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet`
 
@@ -23,30 +23,30 @@ Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-
 
 ## Quirks a query will hit
 
-- The geometry is a **town or city centre**, not a berth, terminal or port entrance. Never use it to decide
+- The geometry is a town or city centre, not a berth, terminal or port entrance. It should not be used to decide
   whether a vessel is in port; use it to resolve where a vessel says it is going.
-- `geometry`, `longitude` and `latitude` are **null on 1,499 rows**. Add
+- `geometry`, `longitude` and `latitude` are null on 1,499 rows. Add
   `WHERE geometry IS NOT NULL` to any spatial query, or they silently vanish from a join and quietly stay in a
   count.
 - An AIS destination field is free text. A bare `NLRTM` resolves; `NL RTM`, `ROTTERDAM`, `>NLRTM`,
   `RTM VIA SUEZ` and `FOR ORDERS` do not. Normalise before joining, then fall back to `name_wo_diacritics`.
   There is a recipe for both below.
-- `coordinates_ddmm` is **not** UNECE's original coordinate on the 25,474 rows whose coordinate is
-  not `official`; the mirror re-encodes its own choice into UNECE's format.
+- `coordinates_ddmm` holds the mirror's own re-encoded choice, not UNECE's original coordinate, on the
+  25,474 rows whose coordinate is not `official`.
 - `coordinate_disagreement_km` is a disagreement between sources, not an error bar. Null on the rows where
   nothing could be compared; `coordinate_note` says why.
 - `function` is positional, not a set of codes: position 1 is the maritime port flag. Use `is_port` and the other
-  booleans, or `function_desc`, rather than searching the string — `'1'` also matches nothing useful elsewhere in
-  it.
-- `status = 'RL'` (85,513 rows) means the name was checked against a gazetteer, not
-  that the entry was approved.
+  booleans, or `function_desc`, rather than searching the string, since `'1'` also matches nothing useful
+  elsewhere in it.
+- `status = 'RL'` (85,513 rows) means the name was checked against a gazetteer; it
+  does not mean the entry was approved.
 - Latitude and longitude order: the geometry is (lon, lat), and DuckDB spatial's `ST_Distance_Sphere` wants
   (lat, lon), so flip with `ST_FlipCoordinates`.
 
 ## Recipes (all tested against this release)
 
-Resolve AIS declared destinations — the join this collection exists for. The `CASE` is the part people forget:
-real destination strings are dirty.
+Resolve AIS declared destinations, the join this collection exists for. Real destination strings are dirty, so
+the cleanup `CASE` below matters as much as the join itself.
 
 ```sql
 WITH ais(mmsi, destination) AS (
@@ -94,7 +94,7 @@ WHERE iso3 = 'NLD' AND is_port AND geometry IS NOT NULL
 ORDER BY name;
 ```
 
-Nearest coded location to a vessel position — useful for guessing an unstated destination. DuckDB spatial's
+Nearest coded location to a vessel position, useful for guessing an unstated destination. DuckDB spatial's
 `ST_Distance_Sphere` takes (latitude, longitude), so flip the stored point:
 
 ```sql
@@ -108,7 +108,7 @@ ORDER BY km
 LIMIT 5;
 ```
 
-The share-alike-free subset, when ODbL is a problem — note what it costs:
+The share-alike-free subset, for when ODbL is a problem, and what dropping those rows costs:
 
 ```sql
 SELECT coordinate_source, count(*) AS rows,

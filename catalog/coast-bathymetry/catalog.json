@@ -6,8 +6,8 @@
   ],
   "id": "coast-bathymetry",
   "title": "Coast and bathymetry",
-  "description": "Where the water is and how deep it gets: water and land polygons, coastlines, distance to the nearest shore, and the global bathymetric grid. Distance to shore and depth are the two covariates almost every vessel analysis wants, and the land and water polygons are what tells a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike; the grids are open.",
-  "updated": "2026-12-04T12:10:24Z",
+  "description": "Coastlines, depth and distance from shore: water and land polygons from [OpenStreetMap coastline data](https://osmdata.openstreetmap.de/), the [GEBCO 2025](https://www.gebco.net/) global bathymetric grid and the undersea feature names, NASA's distance-to-coast grid, polygonized depth bands, and a multi-band raster of distances to shore, structures, cables and EEZ boundaries. Distance to shore and depth are the two covariates most vessel analyses attach to a position, and the land and water polygons separate a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike (ODbL); the grids are open.",
+  "updated": "2026-12-04T22:41:53Z",
   "links": [
     {
       "rel": "root",
@@ -104,6 +104,18 @@
       "href": "./gebco-undersea-feature-names/collection.json",
       "type": "application/json",
       "title": "GEBCO undersea feature names (SCUFN gazetteer)"
+    },
+    {
+      "rel": "child",
+      "href": "./depth-bands/collection.json",
+      "type": "application/json",
+      "title": "Depth bands: polygonized isobaths from GEBCO"
+    },
+    {
+      "rel": "child",
+      "href": "./distance-fields/collection.json",
+      "type": "application/json",
+      "title": "Distance fields: multi-band distance and depth raster"
     }
   ]
 }

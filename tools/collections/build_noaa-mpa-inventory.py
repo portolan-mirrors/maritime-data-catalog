@@ -106,8 +106,8 @@ COLUMNS = [
      "\"Built for the join\"."),
     ("managing_agency", "string",
      f"{fld('Mgmt_Agen')} The agency that manages the site, spelled out. 94 distinct values; "
-     f"co-managed sites carry several agencies in one string separated by '; ', so match with "
-     f"`LIKE` rather than `=` when you want every site an agency touches."),
+     f"co-managed sites carry several agencies in one string separated by '; ', so a match on "
+     f"`LIKE` rather than `=` returns every site an agency touches."),
     ("management_plan", "string",
      f"{fld('Mgmt_Plan')} What kind of management plan governs the site: `Site-Specific "
      f"Management Plan`, `MPA Programmatic Management Plan`, `No Management Plan`, one of the "
@@ -124,8 +124,8 @@ COLUMNS = [
      f"Multiple Use` (one set of rules across the site, extraction allowed). The service's own "
      f"description of the field is \"Level of protection afforded at the marine protected area "
      f"site\" ([{FIELD_DOC}]({LAYER}?f=json)); the class definitions are in the "
-     f"[2014 metadata document]({METADATA_PDF}). Counts are in the README. **The level is the "
-     f"site's, not the water's**: a `Uniform Multiple Use` site can still forbid fishing under "
+     f"[2014 metadata document]({METADATA_PDF}). Counts are in the README. The level belongs to "
+     f"the site, not the water: a `Uniform Multiple Use` site can still forbid fishing under "
      f"another instrument, and `fishing_restrictions` is the column that says so."),
     ("protection_focus", "string",
      f"{fld('Prot_Focus')} Whether the site protects a whole `Ecosystem` or a `Focal Resource` "
@@ -145,8 +145,8 @@ COLUMNS = [
      f"`Commercial Fishing Restricted` and `Commercial and Recreational Fishing Restricted` to "
      f"`Commercial and Recreational Fishing Prohibited`, plus `Restrictions Unknown`. For a "
      f"fishing-vessel behaviour question this is the column to read, not `protection_level`. "
-     f"**`Restrictions Unknown` is not 'unrestricted'**: it means the inventory has not "
-     f"recorded the answer."),
+     f"`Restrictions Unknown` means the inventory has not recorded the answer, not that the "
+     f"site is unrestricted."),
     ("anchoring_restrictions", "string",
      f"{fld('Anchor')} `Unrestricted`, `Restricted` or `Prohibited`, and null on the sites "
      f"where the inventory records nothing (a single space in the source, over half the rows). "
@@ -175,7 +175,7 @@ COLUMNS = [
      f"carries `Ib`, `II` or `III`."),
     ("is_iucn_mpa", "boolean",
      f"{fld('IUCN_MPA')} True where the site meets the IUCN definition of a protected area. "
-     f"**True on every row in this release**: the published inventory is the IUCN-MPA subset, "
+     f"True on every row in this release: the published inventory is the IUCN-MPA subset, "
      f"as the producer's own download item states ("
      f"\"NOTE that this data layer represents IUCN MPAs only\", [item page]({DOWNLOAD_ITEM})). "
      f"The column is kept so the constant is visible rather than implied, and so a later "
@@ -199,7 +199,7 @@ COLUMNS = [
     ("marine_area_percent", "int32",
      f"{fld('MarPercent')} The share of the site that is marine, 0 to 100, as the producer "
      f"calculates it. `0` on the sites the inventory includes for their coastal interface "
-     f"rather than for marine area (the count is in the README). Filter on this when you want "
+     f"rather than for marine area (the count is in the README). Filtering on this isolates "
      f"genuinely marine sites."),
     ("source_no_take_area_km2", "double",
      f"{fld('AreaNT')} The producer's no-take area inside the site, in square kilometres, where "
@@ -210,13 +210,13 @@ COLUMNS = [
      f"{fld('WDPA_Cd')} The site's identifier in the "
      f"[World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa)"
      f", which the inventory records where the site is registered there. The source writes `0` "
-     f"for 'no WDPA record', which this collection reads as null. Use it to line this collection "
-     f"up with `protected-areas/wdpa-marine` without redistributing any WDPA data."),
+     f"for 'no WDPA record', which this collection reads as null. This column lines the "
+     f"collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."),
     ("protectedseas_id", "string",
      f"{fld('ProSeasID')} The site's identifier in the "
      f"[ProtectedSeas Navigator](https://navigatormap.org/) database, where the inventory "
      f"records one. In this release it equals `site_id` on almost every row; the exceptions and "
-     f"the null count are in the README. Use it to line up with "
+     f"the null count are in the README. This column lines the collection up with "
      f"`protected-areas/protectedseas-navigator` when that collection is built."),
     ("info_url", "string",
      f"{fld('URL')} The managing agency's own page for the site, as the inventory records it. "
@@ -507,8 +507,8 @@ STYLES_META = [
                     "readable. A co-managed site lists several agencies in one string and falls "
                     "to grey."},
     {"file": "designation.json", "default": False, "title": "Legal designation",
-     "description": "The nine most common values of `designation` — National Wildlife Refuge, "
-                    "State Park, State Marine Conservation Area and so on — each take a swatch, "
+     "description": "The nine most common values of `designation` (National Wildlife Refuge, "
+                    "State Park, State Marine Conservation Area and so on) each take a swatch, "
                     "and the remaining 100 designations share grey. Shows how much of the "
                     "inventory is one federal refuge system plus California's and Florida's "
                     "state networks."},
@@ -595,7 +595,7 @@ def description(f) -> str:
     t = entry(ID)
     return (
         f"{f['n']:,} marine protected area polygons in United States waters, from the "
-        f"[NOAA Marine Protected Areas Inventory]({INVENTORY}) — the MPA Center's catalogue of "
+        f"[NOAA Marine Protected Areas Inventory]({INVENTORY}), the MPA Center's catalogue of "
         f"federal, state, territorial, local and tribal place-based conservation sites that meet "
         f"the IUCN definition of a protected area. Each row carries NOAA's own classification: "
         f"the level of protection (`protection_level`, from `No Access` to `Uniform Multiple "
@@ -606,9 +606,9 @@ def description(f) -> str:
         f"there\": a fishing vessel working inside a `No Take` site is a different event from "
         f"the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only "
         f"({f['counts'][2]} state and territory codes, {f['counts'][0]} distinct designations); "
-        f"**{f['marine'][0]} sites have no marine area at all** and are in the inventory for "
-        f"their coastal interface, so filter on `marine_area_percent` before treating a row as "
-        f"ocean. Geometry is CRS84, cut at the antimeridian, with a "
+        f"{f['marine'][0]} sites have no marine area at all and are in the inventory for "
+        f"their coastal interface, so filtering on `marine_area_percent` is needed before "
+        f"treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a "
         f"`{SUBDIV.name}` companion for point-in-polygon joins. "
         f"**Public domain, and not to be used for navigation.** See the "
         f"[agent guide](AGENTS.md) for the join recipes and the quirks. "
@@ -638,7 +638,7 @@ largest with {f['parts'][0]} parts.
 
 The whole layer is {f['verts'][3]:,} vertices. {f['heavy'][0]:,} sites carry more than 10,000 and
 {f['heavy'][1]:,} more than 100,000; the heaviest single boundary has {f['verts'][0]:,}. That is
-why this collection publishes the `{SUBDIV.name}` companion described under **Files** below: it
+why this collection publishes the `{SUBDIV.name}` companion described under Files below: it
 cuts the same polygons into {f['sub']['rows']:,} parts of at most {MAX_VERTICES} vertices, so a
 point-in-polygon join reads kilobytes instead of megabytes.
 
@@ -686,39 +686,38 @@ The largest sites, which hold almost all of the area and almost all of the verti
 
 ## Quirks and caveats
 
-- **Not all of it is ocean.** {f['marine'][0]} sites have `marine_area_percent = 0` and
+- Not all of it is ocean. {f['marine'][0]} sites have `marine_area_percent = 0` and
   {f['marine'][1]} are 100% marine. A point-in-polygon join against the whole collection will
-  match inland lakes and dry refuge land. Filter first.
-- **Seasonal and conditional sites.** {f['seasonal'][0]} sites are `Seasonal` rather than
+  match inland lakes and dry refuge land, so filtering comes first.
+- Seasonal and conditional sites. {f['seasonal'][0]} sites are `Seasonal` rather than
   `Year-round` and {f['seasonal'][1]} are `Conditional` rather than `Permanent`. This collection
   carries no dates for the season or the condition, so a vessel inside one of those sites is not
   necessarily inside a restriction.
-- **Restrictions are often unrecorded.** `anchoring_restrictions` is null on
-  {f['nulls'][4]} sites and `vessel_restrictions` on {f['nulls'][5]} — the source writes a single
+- Restrictions are often unrecorded. `anchoring_restrictions` is null on
+  {f['nulls'][4]} sites and `vessel_restrictions` on {f['nulls'][5]}: the source writes a single
   space, which this collection reads as null. Null means the inventory does not say, not that the
   activity is allowed.
-- **The producer's area and the derived area differ.** `source_area_km2` is NOAA's own figure and
+- The producer's area and the derived area differ. `source_area_km2` is NOAA's own figure and
   `area_km2` is measured here from the published boundary. They disagree by up to
-  {f['area_gap'][0]:,} km², and {f['area_gap'][1]} sites differ by more than 5%. Use `area_km2`
-  when you want a number that matches this file's geometry, `source_area_km2` when you want
-  NOAA's published figure.
-- **Producer typos are kept.** `marine_setting` reads `MIxed` on seven rows, `conservation_focus`
+  {f['area_gap'][0]:,} km², and {f['area_gap'][1]} sites differ by more than 5%. `area_km2` is the
+  figure that matches this file's geometry; `source_area_km2` is NOAA's published figure.
+- Producer typos are kept. `marine_setting` reads `MIxed` on seven rows, `conservation_focus`
   reads `Cultural Herittge` on three, and `protection_focus` reads `Focal` rather than
   `Focal Resource` on two. They are passed through as published; a style that matches on those
   columns has to cover both spellings.
-- **Cross-database identifiers are partial.** `wdpa_id` is null on {f['nulls'][1]} sites
+- Cross-database identifiers are partial. `wdpa_id` is null on {f['nulls'][1]} sites
   (the source writes 0) and `protectedseas_id` on {f['nulls'][2]}.
   `protectedseas_id` differs from `site_id` on {f['ps_mismatch']} rows.
 - `established_year` is null on {f['nulls'][0]} sites (the source writes 0); the recorded years
   run {f['years'][0]} to {f['years'][1]} across {f['years'][2]:,} sites. `info_url` is null on
   {f['nulls'][3]}.
-- **Overlaps.** Sites overlap: a no-take zone can sit inside a larger multiple-use sanctuary and
-  both are separate rows. Expect more than one row per vessel position, and take the strictest
-  `protection_level` rather than the first.
+- Overlaps. Sites overlap: a no-take zone can sit inside a larger multiple-use sanctuary and
+  both are separate rows. More than one row per vessel position is expected, and the strictest
+  `protection_level` should be taken rather than the first.
 
 ## Vintage: which release this is
 
-This collection is built from the MPA Center's **feature service**
+This collection is built from the MPA Center's feature service
 ([AGOL item]({ITEM_PAGE}), titled "NOAA Marine Protected Areas Inventory 2024"), not from the
 2023 zip the inventory page offers, because the service is the newer of the two.
 {gdb}. The producer's own download item is published as `NOAA_MPA_Inventory2025.zip`
@@ -742,8 +741,8 @@ over time. The data are not better than the original sources from which they wer
 ([item page]({DOWNLOAD_ITEM}))
 
 Boundaries come from each managing agency and so vary in accuracy from a surveyed legal
-description to a sketch. **The controlling document is always the regulation that creates the
-site, not this file.** Coordinates were requested from the service at six decimal places (about
+description to a sketch. The controlling document is always the regulation that creates the
+site, not this file. Coordinates were requested from the service at six decimal places (about
 11 cm) and are published unchanged apart from the antimeridian cut and `make_valid`.
 
 ## Where to fix the data
@@ -755,9 +754,9 @@ agency named in `managing_agency`.
 
 ## Further reading
 
-- [NOAA MPA Inventory]({INVENTORY}) — the programme page, with the classification scheme
-- [InPort metadata record 69506]({INPORT}) — NOAA's own abstract, constraints and lineage
-- [MPA Inventory metadata document (PDF)]({METADATA_PDF}) — the attribute definitions
+- [NOAA MPA Inventory]({INVENTORY}): the programme page, with the classification scheme
+- [InPort metadata record 69506]({INPORT}): NOAA's own abstract, constraints and lineage
+- [MPA Inventory metadata document (PDF)]({METADATA_PDF}): the attribute definitions
 - [IUCN protected area categories]({IUCN_CATEGORIES})
 - [Feature service item]({ITEM_PAGE}) and [download item]({DOWNLOAD_ITEM})
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/protected-areas.md),
@@ -789,21 +788,23 @@ Subdivided companion ({f['sub']['rows']:,} parts, at most {MAX_VERTICES} vertice
 
 ## Which file to read
 
-Use the subdivided companion for point-in-polygon work. {f['heavy'][0]:,} sites carry more than
-10,000 vertices and the heaviest {f['verts'][0]:,}, so a probe against the default file reads
-whole Pacific-monument rings; the companion's parts hold at most {MAX_VERTICES} vertices and its
-row groups are 2,048 rows, so a bbox filter skips almost all of it. Use the default file when you
-want one row per site, the full attribute set, or the exact boundary.
+The subdivided companion is the one to use for point-in-polygon work. {f['heavy'][0]:,} sites
+carry more than 10,000 vertices and the heaviest {f['verts'][0]:,}, so a probe against the
+default file reads whole Pacific-monument rings; the companion's parts hold at most
+{MAX_VERTICES} vertices and its row groups are 2,048 rows, so a bbox filter skips almost all of
+it. The default file is the one to use for one row per site, the full attribute set, or the
+exact boundary.
 
 ## Quirks a query will hit
 
-- **{f['marine'][0]} sites have no marine area** (`marine_area_percent = 0`): coastal-interface
-  sites whose polygons are largely dry land. Filter on `marine_area_percent > 0` before calling a
-  match "a vessel in an MPA".
-- **Sites overlap.** A no-take zone inside a sanctuary is its own row. A position can return
-  several rows; order by the strictness of `protection_level` rather than taking the first.
-- **`protection_level` is the site's, not the water's.** Take `fishing_restrictions` for the
-  fishing question, and read `Restrictions Unknown` ({f['unknown_fish']} sites) as
+- {f['marine'][0]} sites have no marine area (`marine_area_percent = 0`): coastal-interface
+  sites whose polygons are largely dry land. Filtering on `marine_area_percent > 0` is needed
+  before calling a match "a vessel in an MPA".
+- Sites overlap. A no-take zone inside a sanctuary is its own row. A position can return
+  several rows; ordering by the strictness of `protection_level` is more reliable than taking
+  the first.
+- `protection_level` belongs to the site, not the water. `fishing_restrictions` is the column
+  for the fishing question, and `Restrictions Unknown` ({f['unknown_fish']} sites) reads as
   "not recorded".
 - `anchoring_restrictions` and `vessel_restrictions` are null on {f['nulls'][4]:,} and
   {f['nulls'][5]:,} sites: the source writes a single space there, and null means unrecorded.
@@ -814,16 +815,16 @@ want one row per site, the full attribute set, or the exact boundary.
 - Producer typos survive in `marine_setting` (`MIxed`), `conservation_focus`
   (`Cultural Herittge`) and `protection_focus` (`Focal`).
 - Null geometry: none. Invalid geometry: none after `shapely.make_valid`.
-- **Antimeridian:** {f['cut']} polygon(s) spanned more than 180 degrees of longitude in the
+- Antimeridian: {f['cut']} polygon(s) spanned more than 180 degrees of longitude in the
   service's output and were cut at ±180 by this builder, so a naive bbox filter over the Pacific
   works. The extent still spans the antimeridian, because Wake Island and Guam sit east of it and
   Hawaii west.
-- **DuckDB measure trap.** `ST_Contains`, `ST_Intersects` and the other planar predicates take
+- DuckDB measure trap: `ST_Contains`, `ST_Intersects` and the other planar predicates take
   this file's geometry as published, (longitude, latitude). The spheroid measures
   (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`) read their coordinates as (latitude, longitude)
   and return `nan` wherever |longitude| > 90, which is most of this collection. `area_km2` and
-  `perimeter_km` here were computed with `pyproj.Geod` instead and are correct; the trap is for
-  your own measurements.
+  `perimeter_km` here were computed with `pyproj.Geod` instead and are correct; the trap applies
+  to any direct spheroid measurement over this data.
 
 ## Recipes (run against this release)
 
@@ -847,8 +848,8 @@ GROUP BY a.mmsi, p.site_id
 ORDER BY a.mmsi;
 ```
 
-The same join against the un-subdivided file, which is the one to use when you want the whole
-attribute row for one position:
+The same join against the un-subdivided file, which is the one to use for the whole attribute
+row of one position:
 
 ```sql
 LOAD spatial;
@@ -894,7 +895,7 @@ ORDER BY area_km2 DESC LIMIT 10;
 
 ## Related collections in this catalog
 
-- `protected-areas/wdpa-marine`: the global MPA database, metadata only — its terms forbid
+- `protected-areas/wdpa-marine`: the global MPA database, metadata only, its terms forbid
   mirroring. `wdpa_id` here is the join key.
 - `protected-areas/protectedseas-navigator`: the global open MPA layer with protection-level and
   fishing-regulation attributes, pending the producer's confirmation. `protectedseas_id` is the

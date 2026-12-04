@@ -91,7 +91,7 @@ corridors.)
   the AIS behind it is 2015–2021-02, so no post-2021 Red Sea or Panama
   rerouting; it is a historical baseline, not current traffic.
 
-### 2. `derived/depth-bands` — polygonized isobath bands
+### 2. `coast-bathymetry/depth-bands` — polygonized isobath bands
 
 - **Inputs:** `coast-bathymetry/gebco-2025-grid` (open).
 - **license_class: `open`.**
@@ -125,7 +125,7 @@ corridors.)
   GEBCO. If GEBCO stays link-only, this derived collection becomes the
   catalog's only usable bathymetry asset, which raises its value.
 
-### 3. `derived/distance-fields` — multi-band distance COG
+### 3. `coast-bathymetry/distance-fields` — multi-band distance COG
 
 AGENTS.md already sanctions distance rasters in `derived`. This merges
 them into **one multi-band COG** rather than four collections: the bands
@@ -177,7 +177,7 @@ collections would quadruple the metadata for no reader benefit.
   so a reader cannot mistake "no structures within 500 km" for
   "unsurveyed".
 
-### 4. `derived/port-approaches` — berth / anchorage / approach / open water
+### 4. `ports/port-approaches` — berth / anchorage / approach / open water
 
 - **Inputs:** `ports/nga-world-port-index` (public domain),
   `ports/marinecadastre-anchorage-areas` (open), `ports/osm-harbours`
@@ -315,7 +315,7 @@ collections would quadruple the metadata for no reader benefit.
   `coverage_region` column and a loud README caveat are mandatory;
   without them this layer's silence looks like safety.
 
-### 7. `derived/offshore-structures` — one table of fixed structures
+### 7. `infrastructure/offshore-structures` — one table of fixed structures
 
 - **Inputs:** `infrastructure/boem-gom-platforms`,
   `infrastructure/emodnet-oil-gas-installations`,
@@ -360,9 +360,9 @@ after the rest exist.
   and risk areas would also drag their coverage caveats and licenses
   into the flagship.
 - **Endorsed:** the **continuous fields only**, where a cell mean is
-  meaningful — a tabular rendering of `derived/distance-fields` for
+  meaningful — a tabular rendering of `coast-bathymetry/distance-fields` for
   readers who want pure SQL with no raster reads.
-- **Inputs:** `derived/distance-fields`, `derived/depth-bands`,
+- **Inputs:** `coast-bathymetry/distance-fields`, `coast-bathymetry/depth-bands`,
   `derived/traffic-corridors`. **license_class: `open`** (inherits).
 - **Resolution, worked:** H3 res 5 ≈ 2.0 M cells (~1.4 M ocean), ~9 km
   edge — too coarse. **Res 6 ≈ 14.1 M cells (~10 M ocean), ~3.2 km

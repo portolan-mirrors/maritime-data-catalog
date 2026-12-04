@@ -9,7 +9,7 @@
   ],
   "id": "maritime-security/marinecadastre-danger-zones-restricted-areas",
   "title": "Danger zones and restricted areas in US waters (33 CFR 334)",
-  "description": "422 military danger zones and restricted areas in United States waters, designated by the US Army Corps of Engineers under [33 CFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) and published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/). [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2) defines the two main types: a danger zone is \"A defined water area (or areas) used for target practice, bombing, rocket firing or other especially hazardous operations, normally for the armed forces\", and a restricted area is \"A defined water area for the purpose of prohibiting or limiting public access to the area\". Each row carries the regulation, the agency the water is reserved for, the office that controls entry, the metes-and-bounds text, and what the outline was digitised from. For AIS work this is the best \"why is this vessel behaving oddly\" layer in US waters: a track that detours around nothing, or a vessel loitering where no port or anchorage explains it, is often beside a live range. **US waters only** — the companions are `maritime-security/emodnet-military-and-munitions-areas` for Europe and `maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and the layer has no planned maintenance, so read the vintage note in the README before relying on it. Geometry is CRS84, transformed from the source's NAD83. **For coastal and ocean planning, not for navigation.** [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48876) · [MarineCadastre data registry](https://marinecadastre.gov/data/) · [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
+  "description": "422 military danger zones and restricted areas in United States waters, designated by the [US Army Corps of Engineers](https://www.usace.army.mil/) under [33 CFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) and published by NOAA Office for Coastal Management on [MarineCadastre.gov](https://marinecadastre.gov/data/). [33 CFR 334.2](https://www.ecfr.gov/current/title-33/section-334.2) defines the two main types: a danger zone is \"A defined water area (or areas) used for target practice, bombing, rocket firing or other especially hazardous operations, normally for the armed forces\", and a restricted area is \"A defined water area for the purpose of prohibiting or limiting public access to the area\". Each row carries the regulation, the agency the water is reserved for, the office that controls entry, the metes-and-bounds text, and what the outline was digitised from. For AIS work this layer gives context for unusual vessel behavior in US waters: a track that detours around nothing, or a vessel loitering where no port or anchorage explains it, is often beside a live range. This covers US waters only; the companions are `maritime-security/emodnet-military-and-munitions-areas` for Europe and `maritime-security/osm-restricted-areas` globally. The shipped file is from 2022 and the layer has no planned maintenance, so read the vintage note in the README before relying on it. Geometry is CRS84, transformed from the source's NAD83. It is for coastal and ocean planning, not for navigation. [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/48876) · [MarineCadastre data registry](https://marinecadastre.gov/data/) · [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334) · [license and disclaimer](https://www.marinecadastre.gov/about/disclaimer.html).",
   "license": "other",
   "keywords": [
     "danger zones",
@@ -71,7 +71,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:44:59Z",
+  "updated": "2026-12-04T22:05:06Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-danger-zones-restricted-areas.parquet",
@@ -289,7 +289,7 @@
     {
       "name": "boundary_identifier",
       "type": "string",
-      "description": "Source column `boundaryIdentifier`. The citation of the regulation that creates the area, for example `334.10(a)`, or — for the areas digitised from chart notes rather than from regulation — a chart reference such as `See RNC 11490 (Note B)` or an FAA airspace designator such as `R-6604A`. Populated on every row and the nearest thing to a key. Read the regulation at [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334)."
+      "description": "Source column `boundaryIdentifier`. The citation of the regulation that creates the area, for example `334.10(a)`, or, for the areas digitised from chart notes rather than from regulation, a chart reference such as `See RNC 11490 (Note B)` or an FAA airspace designator such as `R-6604A`. Populated on every row and the nearest thing to a key. Read the regulation at [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/part-334)."
     },
     {
       "name": "cfr_part",
@@ -324,7 +324,7 @@
     {
       "name": "effective_date",
       "type": "timestamp",
-      "description": "Source column `effectiveDate`. The date of the edition of the source the boundary was taken from, as published — not the date the area was established. Populated on every row; the values cluster on CFR annual-edition dates such as 2013-07-01."
+      "description": "Source column `effectiveDate`. The date of the edition of the source the boundary was taken from, as published, not the date the area was established. Populated on every row; the values cluster on CFR annual-edition dates such as 2013-07-01."
     },
     {
       "name": "effective_year",

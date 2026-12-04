@@ -2,8 +2,8 @@
 
 Polygons, one per designated area (422 rows, 422 with geometry, all tiled).
 GeoParquet 2.0, WKB MultiPolygon in OGC:CRS84 (transformed from the source's EPSG:4269), a `bbox`
-covering column, Hilbert-sorted, zstd. US Government work, public domain; for planning, **not for
-navigation**.
+covering column, Hilbert-sorted, zstd. US Government work, public domain; for planning, not for
+navigation.
 
 Data: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/marinecadastre-danger-zones-restricted-areas/marinecadastre-danger-zones-restricted-areas.parquet`
 
@@ -20,11 +20,12 @@ The GeoPackage's `OBJECTID` is a row number in that file and is not republished.
 
 ## Quirks a query will hit
 
-- **This is not a live activity picture.** A danger zone can be active intermittently and the
-  layer says nothing about when. Treat a hit as "there is a reason to look", not "the range is hot".
+- This is not a live activity picture. A danger zone can be active intermittently and the
+  layer says nothing about when. Treat a hit as a reason to look, not as confirmation that the
+  range is hot.
 - 22 rows have no CFR citation (chart notes and airspace designators), so
-  `cfr_section` and `cfr_section_current` are null there. Use `IS FALSE`, not `= false`, when you
-  filter on the currency flag, or three-valued logic will drop those rows silently.
+  `cfr_section` and `cfr_section_current` are null there. Use `IS FALSE`, not `= false`, for the
+  currency-flag filter, or three-valued logic will drop those rows silently.
 - `agency_of_use` can name several agencies in one comma-separated string; `agency_primary` is the
   first of them.
 - `effective_date` is the date of the *source edition*, not of the designation. Every row has one,
@@ -39,7 +40,7 @@ The GeoPackage's `OBJECTID` is a row number in that file and is not republished.
   a floor. It is kept because the rule is to keep every source row.
 - Areas overlap each other and overlap anchorages and fairways; expect several rows per position.
 - No polygon crosses the antimeridian, although the extent spans it.
-- **DuckDB coordinate-order trap.** `ST_Contains` and `ST_Intersects` take this file's
+- DuckDB has a coordinate-order trap here. `ST_Contains` and `ST_Intersects` take this file's
   (longitude, latitude) geometry as published, but `ST_Area_Spheroid`, `ST_Distance_Sphere` and
   `ST_DWithin_Spheroid` read coordinates as (latitude, longitude) and need `ST_FlipCoordinates`,
   or points built in (lat, lon) order. `area_km2` and `perimeter_km` already account for it.
@@ -74,7 +75,7 @@ WHERE boundary_type IN ('Danger Zone', 'Danger Area', 'Missile Testing Area',
 GROUP BY 1 ORDER BY 3 DESC;
 ```
 
-The regulation's own words for one area, which is what you cite rather than the polygon:
+The regulation's own words for one area, the citation to use rather than the polygon:
 
 ```sql
 SELECT boundary_identifier, boundary_type, boundary_type_definition,

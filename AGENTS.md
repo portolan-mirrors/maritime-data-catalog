@@ -97,7 +97,7 @@ several sources for one theme sit side by side and the reader compares them.
 | `maritime-security` | piracy and armed robbery incidents, high-risk and listed areas |
 | `fisheries` | FAO fishing areas, RFMO and ICES areas, fishing effort |
 | `coast-bathymetry` | water and land polygons, coastlines, distance to shore, bathymetry, undersea feature names |
-| `derived` | built here from the others: the maritime-zones lookup, distance rasters |
+| `derived` | cross-theme aggregates built from inputs in several themes: the maritime-zones lookup, sensitive areas, the MMSI flag-state table. An aggregate built from one theme's inputs lives in that theme (depth-bands, distance-fields, port-approaches, offshore-structures, traffic-corridors). |
 
 ### Licenses: prominent, not structural
 

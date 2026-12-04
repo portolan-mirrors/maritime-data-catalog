@@ -63,13 +63,13 @@ and the layer as:
 
 > “Please note that for the delineation of our EEZ, we include the archipelagic waters, internal waters and territorial seas of each country. This is a deviation from the UNCLOS EEZ definition.”
 
-So these polygons are **not** the UNCLOS EEZ. They run from the baseline out to 200 NM
-and include the three zones VLIZ names — the archipelagic waters, the internal waters and
-the territorial seas — which means the contiguous zone falls inside them as well, because
-it lies between 12 and 24 NM. A position in a Norwegian fjord is inside the Norwegian
-EEZ polygon *and* inside the internal-waters polygon. Apply precedence
-(internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas) rather than treating a match here as "in the EEZ, and nothing else";
-the [agent guide](AGENTS.md) has the query.
+These polygons are not the UNCLOS EEZ. They run from the baseline out to 200 NM and
+include three zones VLIZ names: the archipelagic waters, the internal waters, and the
+territorial seas. The contiguous zone also falls inside them, since it lies between
+12 and 24 NM. A position in a Norwegian fjord is inside both the Norwegian EEZ polygon
+and the internal-waters polygon. Precedence (internal_waters → archipelagic_waters → territorial_sea → contiguous_zone → eez → high_seas) should be applied rather
+than treating a match here as "in the EEZ, and nothing else"; the [agent guide](AGENTS.md)
+has the query.
 
 ## Types of claim
 
@@ -96,10 +96,11 @@ on 6. The largest contested areas:
 | Overlapping claim Matthew and Hunter Islands: France / Vanuatu | France | Vanuatu |  | 187,184 |
 | Overlapping claim Ukraine: Ukraine / Russia | Ukraine | Russia |  | 136,198 |
 
-A point-in-polygon join inside one of these areas returns every claimant's row. That is
-the data being honest, not a defect: aggregate, or pick by a rule you can defend. VLIZ
-states plainly that it "expresses no opinion about the legal state neither of any
-country, territory or area nor concerning its delimitation, frontier or borders".
+A point-in-polygon join inside one of these areas returns every claimant's row: the
+overlap is expected, since the area is jointly or multiply claimed. The rows should be
+aggregated, or a documented rule used to pick one. VLIZ states plainly that it
+"expresses no opinion about the legal state neither of any country, territory or area
+nor concerning its delimitation, frontier or borders".
 
 ## Coverage
 
@@ -143,21 +144,21 @@ By sovereign state, largest total area first:
 
 ## Quirks
 
-- **Zones overlap, by construction.** See the deviation above and the contested areas
-  table. Never assume one row per position.
-- **The polygons are enormous.** 10,187,894 vertices, up to 1,696,471
-  in a single row. The full-resolution file is the default; use
-  `marineregions-eez-subdivided.parquet` (112,924 pieces, mean
-  95.9 vertices) for point-in-polygon work.
-- **4 of 285 source rows are not valid geometry** (ring
+- Zones overlap, by construction. See the deviation above and the contested areas
+  table. One row per position should not be assumed.
+- The polygons are enormous: 10,187,894 vertices, up to 1,696,471
+  in a single row. The full-resolution file is the default; `marineregions-eez-subdivided.parquet`
+  (112,924 pieces, mean 95.9 vertices) is the one
+  to use for point-in-polygon work.
+- 4 of 285 source rows are not valid geometry (ring
   self-intersections). `ST_MakeValid` repaired every one; on the few rows where it
   returned a mixed collection, the zero-area line and point fragments were dropped and
   the total planar area was unchanged.
-- **Geometry is split at the antimeridian already.** 3,110 polygon parts, of
-  which 0 straddle it: VLIZ's standard variant cuts Russia, the United
+- Geometry is split at the antimeridian already: 3,110 polygon parts, of
+  which 0 straddle it. VLIZ's standard variant cuts Russia, the United
   States (Alaska and Hawaii), New Zealand, Fiji, Tuvalu and Kiribati at ±180°. This
   catalog reads that variant, never the `_0_360` one.
-- **`AREA_KM2` is the producer's number**, not one measured here, and VLIZ does not say
+- `AREA_KM2` is the producer's number, not one measured here, and VLIZ does not say
   how it was computed; an equal-area measurement of the same geometry differs by
   0.008% on the median row and 0.16% at the 90th percentile, with a worst row at 35.9%.
 - **Not for navigation or for law.** VLIZ: “Marine Regions is not meant to be used for legal, economical (in the sense of exploration of natural resources) or navigational purposes. It is developed solely for scientific, educational and research purposes.” VLIZ adds: “VLIZ expresses no opinion about the legal state neither of any country, territory or area nor concerning its delimitation, frontier or borders. The data has no legal value whatsoever.”
@@ -170,10 +171,10 @@ Corrections go to the producer, not to this mirror: VLIZ takes them at
 
 ## Further reading
 
-- [Marine Regions downloads](https://www.marineregions.org/downloads.php) — the producer's own files, and the form
-- [Maritime Boundaries methodology](https://marineregions.org/eezmethodology.php) — baselines, median lines, connection lines
-- [Attribute table](https://marineregions.org/eezattribute.php) — the data dictionary every column description here cites
-- [Line types](https://marineregions.org/eezlinetype.php) — for the companion boundary collection
+- [Marine Regions downloads](https://www.marineregions.org/downloads.php): the producer's own files, and the form
+- [Maritime Boundaries methodology](https://marineregions.org/eezmethodology.php): baselines, median lines, connection lines
+- [Attribute table](https://marineregions.org/eezattribute.php): the data dictionary every column description here cites
+- [Line types](https://marineregions.org/eezlinetype.php): for the companion boundary collection
 - [Licence, terms of use and citation](https://www.marineregions.org/disclaimer.php)
 - [MRGID in the Marine Regions gazetteer](https://www.marineregions.org/mrgid.php)
 - This catalog's [research dossier](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/marine-regions.md)
@@ -187,12 +188,12 @@ None. This collection carries no data assets; see the license notice above and t
 
 | Style | What it shows |
 |---|---|
-| Type of claim (POL_TYPE) (default) | Indigo for a settled 200 NM zone, crimson for an overlapping claim, amber for a joint regime. VLIZ's own `POL_TYPE`, and the first thing to read: an overlapping claim means two or more states claim the same water, so a vessel position there matches more than one row. |
-| Settled or contested | The same column read as two classes: indigo where one state's 200 NM claim stands alone, crimson where the area is an overlapping claim or a joint regime. Crimson is reserved catalog-wide for maritime security; it is borrowed here because a contested boundary is the one thing on this map a reader must not miss. |
-| Sovereign state (nine largest, rest grouped) | One indigo step per sovereign for the nine states with the most EEZ area in this file, pale violet for everything else. `SOVEREIGN1` has about 150 distinct values, which would make a legend no one can read, so this styles the derived `sovereign_group` column instead. Use `sovereign1` for analysis. |
+| Type of claim (POL_TYPE) (default) | Indigo for a settled 200 NM zone, crimson for an overlapping claim, amber for a joint regime, from VLIZ's own `POL_TYPE` column. An overlapping claim means two or more states claim the same water, so a vessel position there matches more than one row. |
+| Settled or contested | The same column read as two classes: indigo where one state's 200 NM claim stands alone, crimson where the area is an overlapping claim or a joint regime. Crimson is reserved catalog-wide for maritime security and is used here to flag a contested boundary. |
+| Sovereign state (nine largest, rest grouped) | One indigo step per sovereign for the nine states with the most EEZ area in this file, pale violet for everything else. `SOVEREIGN1` has about 150 distinct values, too many for a readable legend, so this styles the derived `sovereign_group` column instead. `sovereign1` is the column for analysis. |
 | Zone area (km²) | Five dark-to-light indigo bands on VLIZ's `AREA_KM2`: under 10 000 km², 10 000-99 999, 100 000-499 999, 500 000-1 999 999, and 2 million km² and over. Shows how much of the world's EEZ area sits in a handful of Pacific and Southern Ocean zones. |
-| Outline complexity (vertices per zone) | Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, 20 000-99 999, and 100 000 or more. A quality-control read, and the argument for the subdivided companion file: the heaviest outlines here carry hundreds of thousands of vertices. |
-| Plain overlay | Every zone in one low-opacity indigo with a crisper outline, for use as a backdrop under vessel tracks or another collection. No legend, by design. |
+| Outline complexity (vertices per zone) | Four bands on the derived `vertex_count`: under 2 000 vertices, 2 000-19 999, 20 000-99 999, and 100 000 or more. A quality-control read: the heaviest outlines here carry hundreds of thousands of vertices, which is the reason for the subdivided companion file. |
+| Plain overlay | Every zone in one low-opacity indigo with a crisper outline, with no legend, for use as a backdrop under vessel tracks or another collection. |
 
 ## Source and license
 

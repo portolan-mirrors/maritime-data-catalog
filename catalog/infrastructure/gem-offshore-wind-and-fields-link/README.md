@@ -6,15 +6,16 @@
 
 ## What this is
 
-A cross-catalog pointer, not a restriction case. Global Energy Monitor
-(GEM) publishes global trackers of power infrastructure and fossil-fuel
-extraction. The same maintainer already mirrors them, under CC BY 4.0, in
+A cross-catalog pointer, not a restriction case. [Global Energy
+Monitor](https://globalenergymonitor.org/) (GEM) publishes global trackers
+of power infrastructure and fossil-fuel extraction. The same maintainer
+already mirrors them, under CC BY 4.0, in
 the sibling
 [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog)
 on Source Cooperative. Rebuilding or copying that work here would
 duplicate it for no reader benefit, so this collection only links to it.
 
-## What you get here
+## What this record contains
 
 Metadata and links only: this record and links to the two sibling
 collections that actually carry offshore wind and oil/gas field data. No
@@ -22,13 +23,13 @@ GeoParquet, no PMTiles, no styles, no thumbnail of its own.
 
 ## Where the actual data lives
 
-- [renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind) —
+- [renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind):
   Global Wind Power Tracker, February 2026 release. 33,248 phases at
   27,010 project locations in 165 countries and areas, GeoParquet and
   PMTiles, CC BY 4.0. Confirmed live 2026-12-03. Its installation-type
-  column distinguishes offshore from onshore projects - filter on that to
+  column distinguishes offshore from onshore projects; filter on that to
   isolate the maritime-relevant rows.
-- [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction) —
+- [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction):
   Global Oil and Gas Extraction Tracker, March 2026 release. 7,673 fields
   in 95 countries and areas (6,481 operating, 455 discovered, 240
   mothballed), plus 972 mapped field outlines; an onshore-offshore style

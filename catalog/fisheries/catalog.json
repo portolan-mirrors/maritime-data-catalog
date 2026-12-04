@@ -6,8 +6,8 @@
   ],
   "id": "fisheries",
   "title": "Fishing areas",
-  "description": "The reporting and management grids fisheries data is published against: FAO major fishing areas, the competence areas of the regional fishery bodies, and the CCAMLR statistical areas for the Southern Ocean. Every fisheries statistic is reported by one of these areas, so this is the group that lets a vessel track be compared with a catch or effort figure.",
-  "updated": "2026-12-04T12:10:24Z",
+  "description": "The reporting and management areas that fisheries statistics are published against: the [FAO major fishing areas](https://www.fao.org/fishery/en/area/search), the [ICES statistical areas](https://gis.ices.dk/geonetwork/srv/eng/catalog.search#/metadata/c784a0a3-752f-4b50-b02f-f225f6c815eb) for the Northeast Atlantic, and the competence areas of the regional fishery bodies. Catch and effort figures are reported per area, so joining a vessel position to an area code is what links a track to published fisheries statistics.",
+  "updated": "2026-12-04T22:41:53Z",
   "links": [
     {
       "rel": "root",

@@ -9,7 +9,7 @@
   ],
   "id": "coast-bathymetry/gebco-undersea-feature-names",
   "title": "GEBCO undersea feature names (SCUFN gazetteer)",
-  "description": "The IHO-IOC GEBCO Gazetteer of Undersea Feature Names (SCUFN): 2,645 named seafloor features (seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the IHO Data Centre for Digital Bathymetry (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, not point-in-polygon) when no maritime zone, port or protected area applies. Read the [AGENTS.md](AGENTS.md) guide for the nearest-feature recipe.",
+  "description": "The [IHO-IOC GEBCO Gazetteer of Undersea Feature Names](https://www.gebco.net/data-products/undersea-feature-names) (SCUFN): 2,645 named seafloor features (seamounts, banks, canyons, basins, ridges and more) as points, maintained by the GEBCO Sub-Committee on Undersea Feature Names and hosted as an ArcGIS FeatureServer by the [IHO Data Centre for Digital Bathymetry](https://www.ncei.noaa.gov/products/iho-data-center-digital-bathymetry) (NOAA NCEI). Each row carries the gazetteer's own `name` and `type` text; this catalog adds a normalised `feature_class` and a flag for features mapped with more than one point. Use it to name the seafloor feature nearest a vessel position (a nearest-feature join, not point-in-polygon) when no maritime zone, port or protected area applies. Read the [AGENTS.md](AGENTS.md) guide for the nearest-feature recipe.",
   "license": "other",
   "keywords": [
     "undersea features",
@@ -71,7 +71,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:39:49Z",
+  "updated": "2026-12-04T22:04:00Z",
   "assets": {
     "data": {
       "href": "./gebco-undersea-feature-names.parquet",

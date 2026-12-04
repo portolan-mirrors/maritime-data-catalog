@@ -9,7 +9,7 @@
   ],
   "id": "infrastructure/emodnet-power-cables",
   "title": "Subsea power cables in European waters (EMODnet Human Activities)",
-  "description": "1,149 subsea power cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Power_20261102` aggregated by Cogea Srl. These are **actual surveyed routes**, so they are the layer for asking whether a vessel is anchoring or trawling over a power cable. Coverage is a union of three national providers and nothing else: NO NVE (918), FR SHOM (142), DE BSH-CONTIS (89). The routes total 8,190 km, and most of them are short Norwegian fjord and island links rather than interconnectors. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Only the Norwegian provider publishes a voltage, an owner and a grid level, and none of the three publishes a positional accuracy. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "description": "1,149 subsea power cable routes in European waters, from the [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) dataset `EMODnet_HA_Cables_Power_20261102` aggregated by Cogea Srl. These are actual surveyed routes, so they are the layer for asking whether a vessel is anchoring or trawling over a power cable. Coverage is a union of three national providers and nothing else: NO NVE (918), FR SHOM (142), DE BSH-CONTIS (89). The routes total 8,190 km, and most of them are short Norwegian fjord and island links rather than interconnectors. Dutch cables were removed from the dataset by Rijkswaterstaat for security reasons and are not here. Only the Norwegian provider publishes a voltage, an owner and a grid level, and none of the three publishes a positional accuracy. A companion point layer holds the first and last vertex of every route, so the map styles can carry a legend. See the [dataset record](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/41b339f8-b29c-4550-b787-3d68f08fdbcc) for the producer's own description and the [agent guide](AGENTS.md) for the nearest-cable query and the caveats. License: [Creative Commons CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
   "license": "CC-BY-4.0",
   "keywords": [
     "submarine cables",
@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:57:10Z",
+  "updated": "2026-12-04T22:03:13Z",
   "assets": {
     "data": {
       "href": "./emodnet-power-cables.parquet",
@@ -340,7 +340,7 @@
     {
       "name": "voltage_kv",
       "type": "double",
-      "description": "Source column `spenning_k`, from the NVE layer only: the cable's nominal voltage in kilovolts. A value of 0 means NVE stated none, so filter `voltage_kv > 0` before you band or average it. Null for the German and French rows, which publish no voltage."
+      "description": "Source column `spenning_k`, from the NVE layer only: the cable's nominal voltage in kilovolts. A value of 0 means NVE stated none, so filter `voltage_kv > 0` before banding or averaging it. Null for the German and French rows, which publish no voltage."
     },
     {
       "name": "grid_level",

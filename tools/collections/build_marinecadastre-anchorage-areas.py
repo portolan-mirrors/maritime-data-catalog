@@ -99,9 +99,9 @@ COLUMNS = [
      f"[eCFR structure for title 33]({ECFR_API}) at build time."),
     ("cfr_section_current", "boolean",
      "Derived. True when `cfr_section` still exists anywhere in title 33 of the CFR as the live "
-     "eCFR publishes it, checked at build time against the eCFR structure API (the whole title, "
-     "not just part 110, because of the rows described under `cfr_part`). The shipped data was "
-     "generated "
+     "eCFR publishes it, checked at build time against the eCFR structure API. The check covers "
+     "the whole title, including parts other than 110, because of the rows described under "
+     "`cfr_part`. The shipped data was generated "
      "from the CFR of 2022-11-17 and MarineCadastre's maintenance frequency for this layer is "
      "'None Planned', so a false value marks a designation that has since been removed or "
      "renumbered, and a true value does not prove the text is unchanged."),
@@ -310,8 +310,9 @@ def facts() -> dict:
 def description(f) -> str:
     t = entry(ID)
     return (
-        f"{f['n']:,} designated anchorage polygons in United States waters, as the US Coast Guard "
-        f"designates them in [33 CFR part 110]({CFR110}) and NOAA Office for Coastal Management "
+        f"{f['n']:,} designated anchorage polygons in United States waters, as the "
+        f"[US Coast Guard](https://www.uscg.mil/) designates them in [33 CFR part 110]({CFR110}) "
+        f"and NOAA Office for Coastal Management "
         f"publishes them on [MarineCadastre.gov]({mcad.MC_DATA}). Each row carries the "
         f"regulation that creates it (`code_federal_regulations`, e.g. `110.4(b)(1)`), the "
         f"producer's one-word `anchorage_type`, the water body and state, and the date the "
@@ -355,14 +356,14 @@ By the producer's `anchorage_type`:
 
 {mcad.table(f['by_type'], ('`anchorage_type`', 'Polygons', 'Total km²', 'Median km²'))}
 
-The producer publishes no definition for these words. What does have a legal definition is the
-subpart of 33 CFR 110 the citation falls in, which this collection derives:
+The producer publishes no definition for these words. The subpart of 33 CFR 110 the citation
+falls in does carry a legal definition, and this collection derives it:
 
 {mcad.table(f['by_subpart'], ('`cfr_subpart`', 'Polygons'))}
 
 Not every polygon in this "anchorage" layer is designated under part 110. The citations break
-down by CFR part as follows — part 166 is shipping safety fairways and fairway anchorages, 165 is
-regulated navigation areas, 150 is deepwater ports:
+down by CFR part as follows: part 166 is shipping safety fairways and fairway anchorages, 165 is
+regulated navigation areas, and 150 is deepwater ports:
 
 {mcad.table(f['by_part'], ('`cfr_part`', 'Polygons', 'Sections gone from title 33'))}
 
@@ -381,26 +382,25 @@ The ten locations with the most polygons, and the largest anchorages:
 
 {mcad.table(f['biggest'], ('`anchorage_name`', '`location`', 'Type', 'km²'))}
 
-## Vintage: the most important caveat
+## Vintage
 
-The shipped GeoPackage was generated from the Code of Federal Regulations of **2022-11-17** and
+The shipped GeoPackage was generated from the Code of Federal Regulations of 2022-11-17 and
 published 2023-10; the zip has not changed since (Last-Modified 2023-10-26, checked 2026-12-03),
-and the [InPort record]({INPORT}) gives the maintenance frequency as "None Planned". The CFR has
-had four years to move on, and nothing in the file says whether it did. This builder checks every
-cited section against the live
+and the [InPort record]({INPORT}) gives the maintenance frequency as "None Planned". Four years
+have passed since that edition, and nothing in the file itself says whether the regulation changed
+in that time. This builder checks every cited section against the live
 [eCFR structure for title 33]({ECFR_API}) (the 2026-01-01 edition, which lists
 {tiles.get('live_sections', 0):,} sections in title 33, {tiles.get('part_110_sections', 0)} of
 them in part 110) and records the answer in `cfr_section_current`:
 
 - {f['cfr'][1]:,} distinct paragraph citations across {f['cfr'][0]:,} distinct sections.
-- {("**" + format(f['cfr'][2], ',') + " rows (" + mcad.pct(f['cfr'][2], f['n'])
-    + ") cite a section that no longer exists** anywhere in title 33, spread over "
+- {(format(f['cfr'][2], ',') + " rows (" + mcad.pct(f['cfr'][2], f['n'])
+    + ") cite a section that no longer exists anywhere in title 33, spread over "
     + format(f['cfr'][3], ',') + " sections: "
     + ', '.join(f'`{s}`' for s, _ in f['gone']) + "."
    ) if f['cfr'][2] else
-   "**Every section cited in the data still exists** in the 2026-01-01 edition of title 33, so "
-   "`cfr_section_current` is true on all " + format(f['n'], ',') + " rows. That is the reassuring "
-   "half of the answer."}
+   "Every section cited in the data still exists in the 2026-01-01 edition of title 33, so "
+   "`cfr_section_current` is true on all " + format(f['n'], ',') + " rows."}
 - `cfr_section_current` being true means the section *number* still exists, not that its text or
   its boundary is unchanged, and this check cannot see a boundary that was amended in place. For
   current law, read [eCFR part 110]({CFR110}).
@@ -413,7 +413,7 @@ Other gaps: `code_federal_regulations` is null on {f['nulls'][0]} rows, `anchora
 
 MarineCadastre's use constraint for the layer is "For coastal and ocean planning" and its access
 constraint is "None" ([InPort record]({INPORT})). The geometry was built from the CFR text plus
-electronic and raster navigational charts. **Do not navigate with it**: the polygon is a
+electronic and raster navigational charts. Do not navigate with it: the polygon is a
 digitisation of a legal description, and the controlling document is the regulation, not this file.
 Positions are published in NAD83 and converted here to CRS84, a shift of about a metre.
 
@@ -459,13 +459,13 @@ and is deliberately not published here.
 
 ## Quirks a query will hit
 
-- **Vintage.** The data is the CFR of 2022-11-17 with no planned maintenance.
+- Vintage: the data is the CFR of 2022-11-17 with no planned maintenance.
   `cfr_section_current` records whether each cited section still exists in the live eCFR
   ({f['cfr'][2]:,} rows fail that check in this release); it cannot detect a boundary amended in
   place.
-- **Not every row is a part 110 anchorage.** `cfr_part` is `166`, `165` or `150` on 30 rows
+- Not every row is a part 110 anchorage. `cfr_part` is `166`, `165` or `150` on 30 rows
   (fairway anchorages, regulated navigation areas, a deepwater port). Filter on `cfr_part = '110'`
-  if you mean anchorages designated under the anchorage regulations.
+  to restrict to anchorages designated under the anchorage regulations.
 - `anchorage_type` is the producer's own word, with no published code list. Nine of the fifteen
   values have fewer than twenty rows.
 - `location` carries the state as a free-text suffix (`'Penobscot Bay, ME'`), not as a column.
@@ -474,14 +474,15 @@ and is deliberately not published here.
   polygons on either side), so a naive bbox filter over the Pacific still works.
 - Anchorages overlap: a point can fall in a special anchorage area and an anchorage ground at
   once. Expect more than one row per vessel position.
-- **DuckDB coordinate-order trap.** `ST_Contains`, `ST_Intersects` and the rest of the planar
-  predicates take this file's geometry as published, (longitude, latitude). But DuckDB spatial's
-  spheroid and sphere measures — `ST_Area_Spheroid`, `ST_Perimeter_Spheroid`,
-  `ST_Distance_Sphere`, `ST_DWithin_Spheroid` — read their coordinates as (latitude, longitude),
-  so they need `ST_FlipCoordinates` on both arguments or they silently return the wrong number
-  (and `nan` where |longitude| > 90). Checked against DuckDB spatial 1.5.6: London to Paris is
-  343.5 km flipped and 403.6 km unflipped. `area_km2` and `perimeter_km` in this file are already
-  correct; the trap is for your own measurements.
+- DuckDB coordinate-order trap: `ST_Contains`, `ST_Intersects` and the rest of the planar
+  predicates take this file's geometry as published, (longitude, latitude). DuckDB spatial's
+  spheroid and sphere measures (`ST_Area_Spheroid`, `ST_Perimeter_Spheroid`,
+  `ST_Distance_Sphere`, `ST_DWithin_Spheroid`), however, read their coordinates as
+  (latitude, longitude), so they need `ST_FlipCoordinates` on both arguments or they silently
+  return the wrong number (and `nan` where |longitude| > 90). Checked against DuckDB spatial
+  1.5.6: London to Paris is 343.5 km flipped and 403.6 km unflipped. `area_km2` and
+  `perimeter_km` in this file are already correct; the trap applies only to measurements computed
+  directly with these functions.
 
 ## Recipes (run against this release)
 
@@ -503,7 +504,7 @@ ORDER BY a.mmsi, p.area_km2;
 ```
 
 Anchorages whose regulation has since been removed from title 33 of the CFR. In this release the
-answer is none, so the query returns no rows — which is the point of running it:
+answer is none, so the query below returns no rows:
 
 <!-- empty-ok -->
 ```sql
