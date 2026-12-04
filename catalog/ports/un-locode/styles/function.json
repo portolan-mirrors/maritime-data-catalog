@@ -1,0 +1,155 @@
+{
+  "version": 8,
+  "name": "UN/LOCODE by function",
+  "metadata": {
+    "portolan:collection": "ports/un-locode"
+  },
+  "sources": {
+    "un-locode": {
+      "type": "vector",
+      "url": "pmtiles://../un-locode.pmtiles",
+      "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes"
+    }
+  },
+  "layers": [
+    {
+      "id": "function",
+      "type": "circle",
+      "source": "un-locode",
+      "source-layer": "un-locode",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "function_class"
+          ],
+          "maritime port",
+          "#00695c",
+          "multimodal",
+          "#1b7837",
+          "inland road or rail",
+          "#9e9d24",
+          "airport",
+          "#1565c0",
+          "postal exchange office",
+          "#6a1b9a",
+          "fixed transport installation",
+          "#ad1457",
+          "cross-border",
+          "#ef6c00",
+          "not officially functional",
+          "#78909c",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              "get",
+              "is_port"
+            ],
+            1.4,
+            0.7
+          ],
+          4,
+          [
+            "case",
+            [
+              "get",
+              "is_port"
+            ],
+            3.2,
+            1.6
+          ],
+          8,
+          [
+            "case",
+            [
+              "get",
+              "is_port"
+            ],
+            6.0,
+            3.0
+          ],
+          13,
+          [
+            "case",
+            [
+              "get",
+              "is_port"
+            ],
+            9.0,
+            4.5
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "function_class"
+          ],
+          "maritime port",
+          "rgba(255,255,255,0.85)",
+          "multimodal",
+          "rgba(255,255,255,0.85)",
+          "inland road or rail",
+          "rgba(20,20,20,0.6)",
+          "airport",
+          "rgba(255,255,255,0.85)",
+          "postal exchange office",
+          "rgba(255,255,255,0.85)",
+          "fixed transport installation",
+          "rgba(255,255,255,0.85)",
+          "cross-border",
+          "rgba(20,20,20,0.6)",
+          "not officially functional",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "case",
+          [
+            "get",
+            "is_port"
+          ],
+          3,
+          [
+            "get",
+            "is_multimodal"
+          ],
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}

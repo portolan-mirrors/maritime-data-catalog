@@ -1,0 +1,543 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ports/un-locode",
+  "title": "UN/LOCODE locations",
+  "description": "UN/LOCODE as points: 116,095 United Nations Code for Trade and Transport Locations entries, 114,596 of them (98.7%) with a coordinate, covering 249 country codes, of which 17,531 are recorded as maritime ports. This is the table that resolves an AIS Message 5 destination field, which very often holds nothing but a bare LOCODE such as `NLRTM`, to a place on the map, and the crosswalk between port records that key on the code. Built from the coordinates-improved community mirror [cristan/improved-un-locodes](https://github.com/cristan/improved-un-locodes) rather than from [UNECE's own release](https://unlocode.unece.org/publications), because the official list places only about 80% of its locations and some of those positions are wrong; the price is a mixed licence, stated in full in the [README](README.md), and a `coordinate_source` column on every row saying which licence applies to that row's position. UNECE's status and function classifiers are decoded into companion `*_desc` columns from UNECE's own code lists. The point is a town or city centre, not a berth or a port entrance. See the [agent guide](AGENTS.md) for the destination-resolution recipe and its traps.",
+  "license": "other",
+  "keywords": [
+    "UN/LOCODE",
+    "ports",
+    "locations",
+    "UNECE",
+    "AIS destination",
+    "trade",
+    "transport",
+    "crosswalk",
+    "reference",
+    "OpenStreetMap",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "United Nations Economic Commission for Europe (UNECE)",
+      "description": "Maintains UN/LOCODE with UN/CEFACT.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://unece.org/trade/cefact/UNLOCODE-Download"
+    },
+    {
+      "name": "cristan/improved-un-locodes",
+      "description": "Community mirror that fills UN/LOCODE coordinates from Nominatim/OSM and adds aliases from Wikidata.",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/cristan/improved-un-locodes"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Source of the improved coordinates, via Nominatim (ODbL).",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.972094,
+          -89.98333,
+          179.990617,
+          80.81667
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1980-12-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T09:14:48Z",
+  "assets": {
+    "data": {
+      "href": "./un-locode.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UN/LOCODE locations, GeoParquet (points; null geometry where no source places the location)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7227677,
+      "file:checksum": "1220983915873af1db56c96a658eb26e6ba7f0149967643e2c06fd837c24405a0636",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 116095
+    },
+    "pmtiles": {
+      "href": "./un-locode.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UN/LOCODE locations, PMTiles (layer: un-locode)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9484993,
+      "file:checksum": "1220ad1ee54fa06849180464fa96f0df3d67464f9ac027c97111fadf0ecbea96b5f3",
+      "pmtiles:layers": [
+        "un-locode"
+      ]
+    },
+    "style-function": {
+      "href": "./styles/function.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What the location is for (function)",
+      "description": "Colour by the first function the UN/LOCODE function classifier lists, maritime reading first: dark teal maritime port, green multimodal, olive inland road or rail, blue airport, purple postal exchange office, magenta fixed transport installation, orange cross-border, slate 'not officially functional'. Ports are drawn larger and on top, because a port is what an AIS destination usually means.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3243,
+      "file:checksum": "1220b7a6b8b0617b863ab906816e2015ebf472dce448771a4174196ce81d8254d354"
+    },
+    "style-coordinate-source": {
+      "href": "./styles/coordinate-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Where the coordinate came from",
+      "description": "Teal: UNECE's own coordinate was accepted. Light green: the coordinate is from OpenStreetMap via Nominatim, because UNECE published none or published one that failed a check. Purple: from Wikidata. Orange: another UN/LOCODE's coordinate was reused. Grey: no coordinate at all (those rows carry no geometry and so do not appear). Read this before trusting a position.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2257,
+      "file:checksum": "1220d09f98d9283db15bb5cd291aa8e1015fccc23ed768f74c5d670798ea3ec5adcd"
+    },
+    "style-coordinate-disagreement": {
+      "href": "./styles/coordinate-disagreement.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How far the sources disagree (km)",
+      "description": "Pale to dark green steps by `coordinate_disagreement_km`, the rounded great-circle distance between the coordinate published here and the alternative the mirror compared it against: under 1 km, 1-4, 5-19, 20-99, 100-499, 500 km and more. Dark points are places where the two sources name different spots on the earth; treat them as unresolved. Rows with no comparison (no alternative source) are not coloured by this style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2169,
+      "file:checksum": "122069759e02aab4971894c4e9e22a31e1539f1b28e00336efb065cfc8a8699801b3"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "UNECE approval status",
+      "description": "Colour by UNECE's two-letter status indicator, decoded in `status_desc`: teals are the approved forms (approved by a national agency, customs, a facilitation body, a standardisation body, the UN/LOCODE maintenance agency, or adopted by IATA or ECLAC), grey is 'recognised location' (the commonest value by far - name checked against a gazetteer, nothing more), yellow 'not verified since date of entry', blue a national request, magenta a user request not officially approved, red 'will be removed from the next issue'.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2739,
+      "file:checksum": "1220eaa40dcc47f2cd0eb3741324ccf55a7dc2d443655bd4d23b7bdb2f3658e8ab5a"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "The twelve countries with the most entries",
+      "description": "One colour for each of the twelve countries holding the most UN/LOCODE entries, and grey for everywhere else. UN/LOCODE coverage is extremely uneven between countries, and this is the fastest way to see it: the listed twelve hold most of the table.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2780,
+      "file:checksum": "122050856fa186e4fb5bb28fd4bdf347e72dd5b75216d652f526771fa3e1d1f5e244"
+    },
+    "style-plain": {
+      "href": "./styles/plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every location, one colour",
+      "description": "Every location as one small dark teal dot, no classification. Use it to read the shape of the coverage itself - where UN/LOCODE is dense and where it is empty - without a colour scheme competing for attention. A single-colour layer carries no legend by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 969,
+      "file:checksum": "122007e3827373da7defca8a4b62538bde237ae37940962611bbfea669f86fc71344"
+    },
+    "code-list-improved": {
+      "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list-improved.csv",
+      "type": "text/csv",
+      "title": "code-list-improved.csv, the file this collection is built from (coordinates for 98.71% of locations, verified by counting 2026-12-04; the coordinates make this file ODbL)",
+      "roles": [
+        "source"
+      ]
+    },
+    "code-list-original": {
+      "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv",
+      "type": "text/csv",
+      "title": "code-list.csv, the mirror's copy of UNECE's own code list with UNECE's original coordinates (the improved file overwrites them)",
+      "roles": [
+        "source"
+      ]
+    },
+    "function-classifiers": {
+      "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv",
+      "type": "text/csv",
+      "title": "function-classifiers.csv, UNECE's wording for the 8-position function classifier decoded into function_desc",
+      "roles": [
+        "source"
+      ]
+    },
+    "status-indicators": {
+      "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/status-indicators.csv",
+      "type": "text/csv",
+      "title": "status-indicators.csv, UNECE's wording for the status codes decoded into status_desc",
+      "roles": [
+        "source"
+      ]
+    },
+    "parents": {
+      "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/parents.csv",
+      "type": "text/csv",
+      "title": "parents.csv, the location hierarchy UN/LOCODE itself does not record, joined here as parent_locode",
+      "roles": [
+        "source"
+      ]
+    },
+    "mirror-attribution": {
+      "href": "https://github.com/cristan/improved-un-locodes/blob/main/ATTRIBUTION.txt",
+      "type": "text/plain",
+      "title": "The mirror's ATTRIBUTION.txt, which records the UNECE licence contradiction in UNECE's own words",
+      "roles": [
+        "source"
+      ]
+    },
+    "mirror-datapackage": {
+      "href": "https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json",
+      "type": "application/json",
+      "title": "datapackage.json, the field descriptions quoted in table:columns (it does not cover Source, Distance or CoordinatesDecimal)",
+      "roles": [
+        "source"
+      ]
+    },
+    "unece-publications": {
+      "href": "https://unlocode.unece.org/publications",
+      "type": "text/html",
+      "title": "UNECE UN/LOCODE publications (csv/txt/mdb; licence terms conflict, see license_note)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ports, harbours and anchorages"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+      "type": "application/json",
+      "title": "UN/LOCODE locations"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/un-locode.png",
+      "type": "image/png",
+      "title": "UN/LOCODE locations icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://unlocode.unece.org/publications",
+      "type": "text/html",
+      "title": "UN/LOCODE (UNECE), via the coordinates-improved mirror cristan/improved-un-locodes (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/cristan/improved-un-locodes",
+      "type": "text/html",
+      "title": "Mixed: UN/LOCODE CC BY 4.0, Nominatim/OSM ODbL, Wikidata CC0 (the mirror's own statement)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./un-locode.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UN/LOCODE locations, PMTiles (layer: un-locode)",
+      "pmtiles:layers": [
+        "un-locode"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+      "type": "text/html",
+      "title": "UN/LOCODE locations in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 116095,
+  "table:columns": [
+    {
+      "name": "locode",
+      "type": "string",
+      "description": "Derived. The full five-character UN/LOCODE, `country` concatenated with `location_code` and no separator (`NLRTM`, `SGSIN`). This is the collection's key and the string an AIS Message 5 destination field usually holds. Unique here: 0 duplicated values. UNECE's own release has no such column; it keys on the two source columns separately ([UN/LOCODE publications](https://unlocode.unece.org/publications), [about UN/LOCODE](https://unece.org/trade/uncefact/unlocode))."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "Source column `Country` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"ISO 3166 alpha-2 country code\", two upper-case letters. 249 distinct values. UN/LOCODE adds one code of its own that ISO 3166 does not define, `XZ` = \"Installations in International Waters\" (46 rows, mostly named offshore oil and gas fields); see `iso3`."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code for `country`, resolved through ISO 3166-1 ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)). 248 distinct codes; null on 46 rows, which are exactly the rows whose `country` is `XZ` and so has no ISO 3166-1 code. This is the join key to every other collection in this catalog that names a country, including [derived/mmsi-mid-flag-states](../../derived/mmsi-mid-flag-states/README.md)."
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "description": "Derived. The ISO 3166-1 English short name for `country` ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)). Null wherever `iso3` is null. This is ISO's wording, not UNECE's: UNECE's own country names are in the mirror's [country-codes.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/country-codes.csv)."
+    },
+    {
+      "name": "location_code",
+      "type": "string",
+      "description": "Source column `Location` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"3-character location code (letters and digits 2-9). Combined with Country it forms the full 5-character UN/LOCODE.\" The digits 0 and 1 are excluded by UNECE to avoid confusion with the letters O and I."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `Name` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"Official name of the location, may include diacritics.\" The place name as UNECE lists it, which is not always the name in use locally or in shipping: see the mirror's [notes on identifying a location](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md)."
+    },
+    {
+      "name": "name_wo_diacritics",
+      "type": "string",
+      "description": "Source column `NameWoDiacritics` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"Name of the location with diacritics replaced by their ASCII equivalents.\" Use it for a case-insensitive text match against a free-text destination field, which rarely carries diacritics."
+    },
+    {
+      "name": "subdivision",
+      "type": "string",
+      "description": "Source column `Subdivision` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"ISO 3166-2 subdivision code for the location.\" The subdivision part only, without the country prefix. Present on 102,140 of 116,095 rows. UNECE's codes lag ISO 3166-2, so some do not resolve: see `subdivision_name`."
+    },
+    {
+      "name": "subdivision_iso_3166_2",
+      "type": "string",
+      "description": "Derived. `country` and `subdivision` joined with a hyphen, which is the full ISO 3166-2 form (`NL-ZH`). Null where `subdivision` is null. Use this, not `subdivision`, to join to any other subdivision table."
+    },
+    {
+      "name": "subdivision_name",
+      "type": "string",
+      "description": "Derived. The subdivision's name, joined from the mirror's [subdivision-codes.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/subdivision-codes.csv) on country and subdivision code. Present on 98,898 of the 102,140 rows that carry a code; the shortfall is UNECE subdivision codes that are no longer in the subdivision list, a known problem the mirror describes as \"a lot of subdivision codes are outdated\" ([notes](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md)). The source list holds two names for one code (`MA-KES`); both are kept, joined with ` / `, on 483 rows."
+    },
+    {
+      "name": "subdivision_type",
+      "type": "string",
+      "description": "Derived. What kind of subdivision it is (`Parish`, `Province`, `State`, ...), from the `SUType` column of [subdivision-codes.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/subdivision-codes.csv). Null wherever `subdivision_name` is."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Source column `Status` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"Approval/verification status of the entry.\" Two characters, from UNECE's code list, which the mirror publishes as [status-indicators.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/status-indicators.csv). Values here, with UNECE's own wording and row counts: `RL` Recognised location - Existence and representation of location name confirmed by check against nominated gazetteer or other reference work (85,513); `AA` Approved by competent national government agency (9,347); `AF` Approved by national facilitation body (7,626); `AI` Code adopted by international organisation (IATA or ECLAC) (7,470); `RN` Request from credible national sources for locations in their own country (2,780); `AS` Approved by national standardisation body (1,166); `QQ` Original entry not verified since date of entry (815); `AC` Approved by Customs Authority (657); `AM` Approved by the UN/LOCODE Maintenance Agency (586); `AQ` Entry approved, functions not verified (82); `null` not described in the code list (36); `XX` Entry that will be removed from the next issue of UN/LOCODE (9); `UR` Entry included on user's request; not officially approved (8). This is a quality column, not a lifecycle column: `RL` means only that the name was checked against a gazetteer, and it is the commonest value by far."
+    },
+    {
+      "name": "status_desc",
+      "type": "string",
+      "description": "Derived. UNECE's own description of `status`, joined from [status-indicators.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/status-indicators.csv). Null where `status` is null."
+    },
+    {
+      "name": "function",
+      "type": "string",
+      "description": "Source column `Function` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"8-character function classifier string indicating which transport functions the location serves. Each position corresponds to a function code defined in function-classifiers.csv; a digit means the function is present, a dash means absent.\" Always eight characters here. The code list is the mirror's [function-classifiers.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv), carrying UNECE's wording. What each position holds in this release: position 1 = `1` (maritime port, 17,531 rows); position 2 = `2` (rail terminal, 13,144 rows); position 3 = `3` (road terminal, 90,420 rows); position 4 = `4` (airport, 9,029 rows); position 5 = `5` (postal exchange office, 816 rows); position 6 = `6` (multimodal, 15,107 rows); position 7 = `7` (fixed transport installation, 322 rows); position 8 = `B` (cross-border, 484 rows). Position 1 also takes `0`, \"Not officially functional\" (907 rows). Two codes in UNECE's list never occur in this release: `8` (inland water transport) and `A` (Special Economic Zone). The mirror warns that functions are often incomplete, \"especially in the US\" ([notes](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md)), so a missing `1` is weak evidence that a place is not a port."
+    },
+    {
+      "name": "function_desc",
+      "type": "string",
+      "description": "Derived. Every function the classifier sets, decoded with UNECE's own wording from [function-classifiers.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) and joined with `, ` in position order (`Maritime transport (sea port or maritime port), Rail transport`). Null where the classifier sets nothing. Read this instead of parsing `function` by hand."
+    },
+    {
+      "name": "function_class",
+      "type": "string",
+      "description": "Derived. One label per row for mapping and grouping: the first of `maritime port`, `multimodal`, `inland road or rail`, `airport`, `postal exchange office`, `fixed transport installation`, `cross-border`, `not officially functional` that applies, in that order, which puts the maritime reading first because that is what this catalog is for. A location that is both a port and an airport is `maritime port` here; use the boolean columns when you need all of a row's functions."
+    },
+    {
+      "name": "is_port",
+      "type": "boolean",
+      "description": "Derived. True where position 1 of `function` is `1`, that is where UNECE records the location as a maritime port: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `1`, \"Maritime transport (sea port or maritime port)\". True on 17,531 of 116,095 rows (15.1%)."
+    },
+    {
+      "name": "is_rail",
+      "type": "boolean",
+      "description": "Derived. True where position 2 of `function` is `2`, that is where UNECE records the location as a rail terminal: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `2`, \"Rail transport\". True on 13,144 of 116,095 rows (11.3%)."
+    },
+    {
+      "name": "is_road",
+      "type": "boolean",
+      "description": "Derived. True where position 3 of `function` is `3`, that is where UNECE records the location as a road terminal: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `3`, \"Road transport\". True on 90,420 of 116,095 rows (77.9%)."
+    },
+    {
+      "name": "is_airport",
+      "type": "boolean",
+      "description": "Derived. True where position 4 of `function` is `4`, that is where UNECE records the location as a airport: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `4`, \"Air transport (airport) or space transport (spaceport)\". True on 9,029 of 116,095 rows (7.8%)."
+    },
+    {
+      "name": "is_postal",
+      "type": "boolean",
+      "description": "Derived. True where position 5 of `function` is `5`, that is where UNECE records the location as a postal exchange office: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `5`, \"International Mail Processing Centre (IMPC) recognized by the Universal Postal Union (UPU)\". True on 816 of 116,095 rows (0.7%)."
+    },
+    {
+      "name": "is_multimodal",
+      "type": "boolean",
+      "description": "Derived. True where position 6 of `function` is `6`, that is where UNECE records the location as a multimodal: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `6`, \"Multimodal transport facility\". True on 15,107 of 116,095 rows (13.0%)."
+    },
+    {
+      "name": "is_fixed_transport",
+      "type": "boolean",
+      "description": "Derived. True where position 7 of `function` is `7`, that is where UNECE records the location as a fixed transport installation: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `7`, \"Fixed Transport Installation (oil pipeline terminal, electric power lines, ropeway terminals, etc.)\". True on 322 of 116,095 rows (0.3%)."
+    },
+    {
+      "name": "is_border",
+      "type": "boolean",
+      "description": "Derived. True where position 8 of `function` is `B`, that is where UNECE records the location as a cross-border: [code list](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv) code `B`, \"Cross Border (former code; not to be used)\". True on 484 of 116,095 rows (0.4%)."
+    },
+    {
+      "name": "iata",
+      "type": "string",
+      "description": "Source column `IATA` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"IATA airport code, present only when it differs from the UN/LOCODE location code.\" Present on 715 rows. Where it is absent and `is_airport` is true, the three characters of `location_code` are usually themselves the IATA code, because UN/LOCODE began as the IATA list; the mirror's [notes](https://github.com/cristan/improved-un-locodes/blob/main/determining-locations.md) set out when to trust that and when not to (some are retired IATA codes since reassigned elsewhere)."
+    },
+    {
+      "name": "remarks",
+      "type": "string",
+      "description": "Source column `Remarks` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"Free-text remarks or notes about the location entry.\" Present on 634 rows. Content is not structured: it holds cross-references (`cf US MBS Apt`), replacement instructions (`Use <locode>`) and, for the `XZ` offshore entries, the country the installation sits off (`Country: NO`)."
+    },
+    {
+      "name": "change",
+      "type": "string",
+      "description": "Source column `Change` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"+ (newly added); X (to be removed); | (changed); # (name changed); = (reference entry); ! (US location with duplicate IATA code)\". The marker is relative to the previous UNECE issue, so it says what changed in the last release, not what the entry is."
+    },
+    {
+      "name": "change_desc",
+      "type": "string",
+      "description": "Derived. `change` decoded with the mirror's own wording ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)). Null where there is no marker. Distribution: no change marker (115,816); newly added (155); US location with a duplicate IATA code (94); to be removed (28); name changed (2)."
+    },
+    {
+      "name": "date_yymm",
+      "type": "string",
+      "description": "Source column `Date` ([field list](https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json)): \"Edition date in YYMM format (2-digit year + 2-digit month, e.g. 0601 = June 2006, 1407 = July 2014). May be empty for some entries.\" Note that the mirror's example reads 0601 as June 2006, i.e. YYMM, so the last two digits are the month. Null on 26 rows."
+    },
+    {
+      "name": "listed_month",
+      "type": "string",
+      "description": "Derived. `date_yymm` as `YYYY-MM`, expanding the two-digit year on the usual pivot (70 and above = 19xx, below 70 = 20xx). Range in this release: 1980-12 to 2025-01. It is the UNECE edition the entry was last touched in, not the date the place came into existence."
+    },
+    {
+      "name": "coordinates_ddmm",
+      "type": "string",
+      "description": "Source column `Coordinates` in the improved file. **Not UNECE's original coordinate.** In UNECE's own release this field holds the official position in `DDMM[N/S] DDDMM[W/E]` degrees-and-minutes form; the mirror rewrites it to the coordinate it finally chose, in the same format, so on the 25,474 rows where `coordinate_source` is not `official` this is a re-encoding of an OpenStreetMap, Wikidata or borrowed coordinate rather than anything UNECE published ([the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js)). It is kept because it is the form UNECE users recognise; for a position use `longitude` and `latitude`, and for UNECE's original go to the mirror's [code-list.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv) or to [UNECE](https://unlocode.unece.org/publications)."
+    },
+    {
+      "name": "longitude",
+      "type": "double",
+      "description": "Derived. Decimal degrees east, OGC:CRS84, from the first half of the source column `CoordinatesDecimal` (which is `lat,lon`, latitude first). Range in this release -179.9721 to 179.9906. Null on the 1,499 rows with no coordinate. Kept beside the geometry because a LOCODE lookup is usually a tabular join, not a spatial one."
+    },
+    {
+      "name": "latitude",
+      "type": "double",
+      "description": "Derived. Decimal degrees north, OGC:CRS84, from the second half of the source column `CoordinatesDecimal`. Range in this release -89.9833 to 80.8167. Null on the 1,499 rows with no coordinate."
+    },
+    {
+      "name": "coordinate_source",
+      "type": "string",
+      "description": "Derived from the source column `Source`, which the mirror does not document; the meanings below are read off [the script that writes it](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js). `official` = UNECE's own coordinate was accepted; `openstreetmap` = the coordinate came from [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/), so it is [OpenStreetMap](https://www.openstreetmap.org/copyright) data under [ODbL](https://opendatacommons.org/licenses/odbl/1-0/); `wikidata` = from [Wikidata](https://www.wikidata.org/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/); `other_locode` = the coordinate of a different UN/LOCODE entry was reused; `none` = no coordinate was found, and the row carries no geometry. Counts: `official` (89,125); `openstreetmap` (24,178); `none` (1,499); `wikidata` (1,202); `other_locode` (91). **This is the column that decides the licence of a row's position** - see the licence section of the README."
+    },
+    {
+      "name": "coordinate_source_url",
+      "type": "string",
+      "description": "Derived. The OpenStreetMap or Wikidata URL the coordinate came from, verbatim from the source column `Source` where it is a URL; null otherwise. It identifies the exact OSM node, way or relation, or the Wikidata item, so a reader can check the position and attribute it correctly."
+    },
+    {
+      "name": "coordinate_source_locode",
+      "type": "string",
+      "description": "Derived. Where `coordinate_source` is `other_locode`, the five-character UN/LOCODE whose coordinate was reused; null otherwise. Those rows are not independent positions: two LOCODEs sit on one point."
+    },
+    {
+      "name": "coordinate_disagreement_km",
+      "type": "int32",
+      "description": "Derived from the source column `Distance`, undocumented by the mirror; read off [the script](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js), it is the great-circle distance in kilometres, rounded to a whole number, between the coordinate this row publishes and the alternative the mirror compared it against (the Nominatim result when the official coordinate was kept, the official coordinate when a replacement was used). Present on 88,085 rows; median 1 km, 90th percentile 3 km, maximum 17,326 km. **It is a disagreement measure, not an error bar**: a large value means the two sources name different places, and does not say which is right. Null where there was nothing to compare - see `coordinate_note`."
+    },
+    {
+      "name": "coordinate_note",
+      "type": "string",
+      "description": "Derived. Where the source column `Distance` holds a sentinel rather than a number, that sentinel verbatim, so the reason no comparison exists is not lost: `(a number)` (88,085); `N/A (no UN/LOCODE)` (21,710); `N/A (no Nominatim)` (4,619); `N/A` (1,508); `N/A (hardcoded to Wikidata)` (91); `N/A (coordinate of another UN/LOCODE used)` (82). Null where `coordinate_disagreement_km` has a value."
+    },
+    {
+      "name": "parent_locode",
+      "type": "string",
+      "description": "Derived. The UN/LOCODE this one sits inside, joined on `locode` from the mirror's [parents.csv](https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/parents.csv), which exists because UN/LOCODE itself records no hierarchy: the mirror's README gives `DEBHQ` (Bahrenfeld) having parent `DEHAM` (Hamburg) as the case it solves ([README](https://github.com/cristan/improved-un-locodes#readme)). Present on 4,247 rows. Use it to collapse a city's many terminal codes onto one place before counting. `parents.csv` records **more than one** parent for 63 LOCODEs; this column keeps all of them, comma-separated and sorted, rather than choosing one, so split on `,` before joining it back."
+    },
+    {
+      "name": "country_class",
+      "type": "string",
+      "description": "Derived. `country` for the twelve countries with the most entries in this release (`US`, `FR`, `DE`, `GB`, `IT`, `BR`, `ES`, `CA`, `AU`, `JP`, `PL`, `NL`), and the literal `other` for the remaining 36,944 rows. It exists only so one map style can show how uneven UN/LOCODE's country coverage is; it carries no meaning beyond this release's row counts, and the twelve can change when UNECE publishes."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84, longitude then latitude) built with `ST_Point` from the source column `CoordinatesDecimal`. **Null on 1,499 of 116,095 rows** (1.3%), which are the locations no source could place; those rows are kept, per this catalog's rule that no source row is dropped, and they do not reach the tiles. The point is the location UNECE or the mirror identifies, usually a town or city centre, **not a berth, a terminal or a port entrance**: do not use it to decide whether a vessel is alongside."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates. Null where the geometry is null. A bbox filter on it lets a reader skip most row groups of the file."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "UNECE publishes twice yearly; the mirror rebuilds continuously from the 'Pre-Release (Latest)' and carries no version of its own, so the retrieval date in `updated` is the version",
+  "maritime:rows_with_geometry": 114596,
+  "maritime:maritime_port_rows": 17531
+}

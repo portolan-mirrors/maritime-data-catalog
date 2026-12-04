@@ -1,0 +1,137 @@
+{
+  "version": 8,
+  "name": "UN/LOCODE by country (top twelve)",
+  "metadata": {
+    "portolan:collection": "ports/un-locode"
+  },
+  "sources": {
+    "un-locode": {
+      "type": "vector",
+      "url": "pmtiles://../un-locode.pmtiles",
+      "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes"
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "circle",
+      "source": "un-locode",
+      "source-layer": "un-locode",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country_class"
+          ],
+          "US",
+          "#00695c",
+          "FR",
+          "#1b7837",
+          "DE",
+          "#7cb342",
+          "GB",
+          "#c0ca33",
+          "IT",
+          "#f9a825",
+          "BR",
+          "#ef6c00",
+          "ES",
+          "#c62828",
+          "CA",
+          "#ad1457",
+          "AU",
+          "#6a1b9a",
+          "JP",
+          "#4527a0",
+          "PL",
+          "#1565c0",
+          "NL",
+          "#00838f",
+          "#cfd8dc"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.9,
+          3,
+          1.6,
+          6,
+          2.6,
+          10,
+          4.2,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "country_class"
+          ],
+          "US",
+          "rgba(255,255,255,0.85)",
+          "FR",
+          "rgba(255,255,255,0.85)",
+          "DE",
+          "rgba(20,20,20,0.6)",
+          "GB",
+          "rgba(20,20,20,0.6)",
+          "IT",
+          "rgba(20,20,20,0.6)",
+          "BR",
+          "rgba(20,20,20,0.6)",
+          "ES",
+          "rgba(255,255,255,0.85)",
+          "CA",
+          "rgba(255,255,255,0.85)",
+          "AU",
+          "rgba(255,255,255,0.85)",
+          "JP",
+          "rgba(255,255,255,0.85)",
+          "PL",
+          "rgba(255,255,255,0.85)",
+          "NL",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "country_class"
+          ],
+          "other",
+          1,
+          3
+        ]
+      }
+    }
+  ]
+}

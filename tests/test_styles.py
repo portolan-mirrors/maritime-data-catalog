@@ -17,7 +17,10 @@ always. A collection may publish several tilesets: a line collection tiles a
 companion point layer so its styles can carry a legend, and its styles draw
 both. A collection with `maritime:data_held` publishes styles but no data or
 pmtiles asset, so this gate reads its tile layer names from the staged PMTiles
-header instead, and both checks still run. Value checks
+header instead, and both checks still run. A collection that declares
+`maritime:spatial = "none"` is a non-spatial reference table with no geometry
+column: nothing to tile, nothing to paint, so the floor of three styles does
+not apply and the gate instead checks that it claims neither. Value checks
 need the built data under staging/publish/ and skip when it is absent, as in
 CI. Run locally after every rebuild:
 
@@ -78,6 +81,18 @@ def main() -> int:
         coll = json.loads(coll_path.read_text())
         cid = coll["id"]
         held = bool(coll.get("maritime:data_held"))
+        if coll.get("maritime:spatial") == "none":
+            # A non-spatial reference table (derived/mmsi-mid-flag-states): plain
+            # Parquet, no geometry column, so there is nothing to tile and nothing a
+            # style could paint. The collection declares that with
+            # maritime:spatial = "none", and the floor of three styles does not apply
+            # to it. What does apply is that it must not claim tiles or styles it
+            # cannot have.
+            if any("style" in v.get("roles", []) for v in coll["assets"].values()):
+                errors.append(f"{cid}: maritime:spatial is none but it has style assets")
+            if any(str(v.get("type", "")).endswith("pmtiles") for v in coll["assets"].values()):
+                errors.append(f"{cid}: maritime:spatial is none but it has a PMTiles asset")
+            continue
         if "data" not in coll["assets"] and not held:
             # link-only collection: no data, no tiles, no styles.
             if any("style" in v.get("roles", []) for v in coll["assets"].values()):

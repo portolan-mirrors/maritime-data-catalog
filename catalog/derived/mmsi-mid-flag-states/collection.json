@@ -1,0 +1,273 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "derived/mmsi-mid-flag-states",
+  "title": "MMSI Maritime Identification Digits to flag state",
+  "description": "A non-spatial reference table that turns the first three digits of an AIS MMSI into a flag state: 294 Maritime Identification Digits (MID) allocations covering 292 distinct MIDs and 231 ISO 3166-1 alpha-3 codes, read from the ITU's own live allocation database ([GLAD](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)). `substr(mmsi, 1, 3)` joins to `mid`; `iso3` then joins to every collection in this catalog that names a country. Each row carries the ITU's own administration string, the ISO 3166-1 codes and names for the territory and for its sovereign state, and the counts a query needs to avoid multiplying rows. **It has no geometry, no tiles and no map styles**, which is why it sits in `derived` rather than in a theme group. The flag state is the registry a vessel broadcasts: it is not ownership, not the operator, and it is spoofable. See the [agent guide](AGENTS.md) for the join and its traps.",
+  "license": "other",
+  "keywords": [
+    "MMSI",
+    "MID",
+    "AIS",
+    "flag state",
+    "ITU",
+    "ISO 3166",
+    "reference table",
+    "non-spatial",
+    "lookup",
+    "vessel identity",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "International Telecommunication Union",
+      "description": "Allocates Maritime Identification Digits in ITU-R Recommendation M.585.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.itu.int/"
+    },
+    {
+      "name": "International Organization for Standardization",
+      "description": "Maintains ISO 3166-1, the source of the alpha-2 and alpha-3 codes this collection resolves the ITU administration names to.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.iso.org/iso-3166-country-codes.html"
+    },
+    {
+      "name": "Portolan maritime-data-catalog",
+      "description": "Parses the ITU allocation table, expands multi-MID rows to one row per MID, resolves ISO 3166-1 codes and publishes the result as Parquet.",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Maritime Identification Digits per ITU-R Recommendation M.585-10, as published in the ITU GLAD allocation database; ISO 3166-1 codes from ISO",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T09:19:38Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T09:19:38Z",
+  "assets": {
+    "data": {
+      "href": "./mmsi-mid-flag-states.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "MID to flag state, Parquet (non-spatial reference table)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13804,
+      "file:checksum": "1220b636b3a7a3585a576f6d80397dc6ee9bfe3de1a3cc02ca317f7115f233547d72",
+      "table:row_count": 294
+    },
+    "itu-glad-mids": {
+      "href": "https://www.itu.int/gladapp/Allocation/MIDs",
+      "type": "text/html",
+      "title": "ITU GLAD MID allocation table (the table this collection is built from; embedded by the ITU MID page in an iframe)",
+      "roles": [
+        "source"
+      ]
+    },
+    "itu-m585": {
+      "href": "https://www.itu.int/rec/R-REC-M.585/en",
+      "type": "text/html",
+      "title": "Recommendation ITU-R M.585, which defines the MMSI and what the MID means in it (it does NOT contain the allocation table)",
+      "roles": [
+        "source"
+      ]
+    },
+    "iso-3166": {
+      "href": "https://www.iso.org/iso-3166-country-codes.html",
+      "type": "text/html",
+      "title": "ISO 3166 country codes, the authority for the iso3, iso2 and name columns derived here",
+      "roles": [
+        "source"
+      ]
+    },
+    "navcen": {
+      "href": "https://navcen.uscg.gov/maritime-identification-digits",
+      "type": "text/html",
+      "title": "USCG NAVCEN Maritime Identification Digits (the intended public-domain mirror; HTTP 403 to automated fetch, re-verified 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: products built here"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/collection.json",
+      "type": "application/json",
+      "title": "MMSI Maritime Identification Digits to flag state"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/mmsi-mid-flag-states.png",
+      "type": "image/png",
+      "title": "MMSI Maritime Identification Digits to flag state icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx",
+      "type": "text/html",
+      "title": "ITU Table of Maritime Identification Digits (GLAD allocation database) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.itu.int/en/Pages/copyright.aspx",
+      "type": "text/html",
+      "title": "ITU copyright notice: \"ITU holds copyright in the information available on this Web site, unless otherwise stated\""
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/collection.json",
+      "type": "text/html",
+      "title": "MMSI Maritime Identification Digits to flag state in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 294,
+  "table:columns": [
+    {
+      "name": "mid",
+      "type": "string",
+      "description": "Source column `MID` in the [ITU GLAD allocation table](https://www.itu.int/gladapp/Allocation/MIDs), the table embedded by the ITU's [Table of Maritime Identification Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx). Three decimal digits, zero-padded, stored as a string so the leading digit survives. Range in this release: `201` to `775`; 292 distinct values. The MID is the first three digits of a nine-digit MMSI, and it denotes the administration with jurisdiction over the station ([ITU-R M.585-10](https://www.itu.int/rec/R-REC-M.585/en), Annex 1, Section 1). **Not unique in this table**: `306` (Netherlands (Kingdom of the) - Bonaire, Sint Eustatius and Saba; Netherlands (Kingdom of the) - Curaçao; Netherlands (Kingdom of the) - Sint Maarten (Dutch part)) carry more than one allocation, so a join on `mid` can multiply rows. See `administrations_for_mid`."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code of the country or territory the MID is allocated to ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)), resolved from the ITU administration name by the crosswalk in `tools/collections/build_mmsi-mid-flag-states.py`: strip the ITU's parenthetical, look the name up in ISO 3166-1, and fall back to one of 34 named overrides, each carrying its reason in a comment. 231 distinct codes; null on 0 rows. This is the join key to every other collection in this catalog that names a country. Where a territory has no ISO 3166-1 code of its own (the Azores, Madeira, the state of Alaska) this holds the parent country's code, and the ITU's own wording is kept in `itu_territory_name`."
+    },
+    {
+      "name": "iso2",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-2 code for the same entity as `iso3` ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)). Present so the table joins directly to the two-letter country code of a UN/LOCODE ([ports/un-locode](../../ports/un-locode/README.md), column `country`)."
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "description": "Derived. The ISO 3166-1 English short name of the entity in `iso3` ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html)), not the ITU's wording. Use it for display; use `itu_administration` when you must reproduce what the ITU published."
+    },
+    {
+      "name": "sovereign_iso3",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-3 code of the sovereign state whose administration holds the allocation. Equal to `iso3` on the 251 rows that are not a territory, and the parent state's code on the 43 that are: MID 232 is `iso3` `GBR` with `sovereign_iso3` `GBR`, while MID 348 (Montserrat) is `iso3` `MSR` with `sovereign_iso3` `GBR`. Group on this to count a fleet by flag state including its dependencies, and on `iso3` to keep the registers apart."
+    },
+    {
+      "name": "sovereign_name",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 English short name of `sovereign_iso3`."
+    },
+    {
+      "name": "itu_administration",
+      "type": "string",
+      "description": "Source column `Allocated to` in the [ITU GLAD allocation table](https://www.itu.int/gladapp/Allocation/MIDs), verbatim, whitespace collapsed. The ITU's own wording, including its parentheticals and its `Sovereign - Territory` form for a dependency (`United Kingdom of Great Britain and Northern Ireland - Bermuda`). This is the only attested string in the row; every other name here is ISO's or this catalog's."
+    },
+    {
+      "name": "itu_sovereign_name",
+      "type": "string",
+      "description": "Derived. The part of `itu_administration` before the first ` - `, or the whole string when there is no ` - `."
+    },
+    {
+      "name": "itu_territory_name",
+      "type": "string",
+      "description": "Derived. The part of `itu_administration` after the last ` - `; null on the 251 rows with no ` - `. Keeps the ITU's own name for a territory that ISO 3166-1 does not code separately (`Adelie Land`, `Azores`, `Alaska (State of)`)."
+    },
+    {
+      "name": "is_territory",
+      "type": "boolean",
+      "description": "Derived. True where `itu_administration` uses the ITU's `Sovereign - Territory` form, so the allocation belongs to a dependency, overseas department or other territory rather than to the state itself. True on 43 of 294 rows."
+    },
+    {
+      "name": "mid_first_digit",
+      "type": "int32",
+      "description": "Derived. The first digit of `mid`, as an integer. The ITU allocates MIDs in blocks and the first digit goes with a part of the world, but neither [ITU-R M.585-10](https://www.itu.int/rec/R-REC-M.585/en) nor the GLAD table states a digit-to-region rule, so this catalog publishes the digit and not a region name. What the digits actually hold in this release, computed from the data: `2` = 74 allocations across 50 ISO 3166-1 codes; `3` = 60 allocations across 39 ISO 3166-1 codes; `4` = 43 allocations across 37 ISO 3166-1 codes; `5` = 41 allocations across 36 ISO 3166-1 codes; `6` = 62 allocations across 56 ISO 3166-1 codes; `7` = 14 allocations across 14 ISO 3166-1 codes."
+    },
+    {
+      "name": "mids_for_iso3",
+      "type": "int32",
+      "description": "Derived. How many rows of this table share this row's `iso3`, that is how many MIDs that country or territory holds. 1 for 201 of the 231 codes; the largest value is 12 (Panama). A large open register needs several MIDs because one MID allows only a million MMSIs."
+    },
+    {
+      "name": "administrations_for_mid",
+      "type": "int32",
+      "description": "Derived. How many rows share this row's `mid`. Greater than 1 only for `306` (Netherlands (Kingdom of the) - Bonaire, Sint Eustatius and Saba; Netherlands (Kingdom of the) - Curaçao; Netherlands (Kingdom of the) - Sint Maarten (Dutch part)), where the ITU lists one MID against several administrations. Filter on `administrations_for_mid = 1` when a query must not multiply rows, and accept that those MMSIs are then unresolved rather than wrongly resolved."
+    }
+  ],
+  "maritime:source_release": "GLAD is a live database with no edition or version; the retrieval date in `updated` is the only version. Rebuild to pick up new allocations.",
+  "maritime:spatial": "none",
+  "maritime:mid_count": 292
+}

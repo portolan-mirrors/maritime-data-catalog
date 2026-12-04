@@ -44,6 +44,36 @@ noted in the dossier. Retry msi.nga.mil periodically.
   ITU/USCG **[R]**; NAVCEN returned 403 to automated fetch, so
   transcribe from the ITU PDF and verify counts by hand.
 
+**Corrected at build time, 2026-12-04** (`tools/collections/build_mmsi-mid-flag-states.py`):
+
+- **NAVCEN is 403 to everything**, re-verified on
+  `/maritime-identification-digits` and
+  `/maritime-mobile-service-identity`, with curl (catalog client string and
+  default) and with WebFetch. No Wayback capture of the path exists.
+- **ITU-R M.585-10 contains no MID table.** The PDF was downloaded
+  (447,277 bytes) and read: it defines the MMSI formats and refers the reader
+  to the Preface of ITU List VIIA and to RR No. 19 Section VI for the
+  allocations. The MARS `table-3.pdf` (15,026 bytes) is a list of
+  abbreviations and symbols, not MIDs. Both fallbacks in this item are wrong.
+- **The allocation table is a live ITU database**, served at
+  <https://www.itu.int/gladapp/Allocation/MIDs> and embedded in an iframe by
+  the ITU's own [Table of Maritime Identification
+  Digits](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx). That
+  is what the builder reads: first-party and current.
+- **"~250 rows" was low.** 249 GLAD rows expand to **294** allocations
+  (a GLAD row lists every MID of one administration), covering **292**
+  distinct MIDs and **231** ISO 3166-1 alpha-3 codes.
+- **Row count cross-checked**, as this item asked: the English Wikipedia MID
+  article yields 236 MIDs, every one of which is in the table, and the table
+  holds 56 more. No MID exists in Wikipedia and not in GLAD.
+- **`license_class: open` now rests on one leg only** — the "table of facts"
+  argument — because the US-federal-work leg is gone and ITU asserts
+  copyright over its website materials. Raised as open decision 4 in
+  [HANDOFF.md](../HANDOFF.md).
+- MID **306** is allocated to three Netherlands Caribbean territories at once,
+  so `mid` is not a primary key. The published table carries
+  `administrations_for_mid` so a consumer can refuse to multiply rows.
+
 ### 2. `ports/un-locode`
 
 - Named in AGENTS.md's ports group but **absent from the registry**; the
@@ -69,6 +99,52 @@ noted in the dossier. Retry msi.nga.mil periodically.
   crosswalk WPI / PortWatch / OSM port records.
 - Tier 1. Confidence: mirror verified **[R]**; the official license
   needs a written answer.
+
+**Corrected at build time, 2026-12-04** (`tools/collections/build_un-locode.py`):
+
+- **The raw paths are under `data/`**, not the repo root:
+  `.../main/data/code-list-improved.csv`. The registry's href 404'd.
+- **"~110k rows" is 116,095**, of which **114,596** carry a coordinate. The
+  mirror's **98.7%** claim is confirmed by counting: 98.71%. **17,531** rows
+  carry UNECE's maritime-port function.
+- **Three source columns are undocumented** by the mirror's
+  `datapackage.json`, which does not cover `code-list-improved.csv` at all:
+  `Source`, `Distance` and `CoordinatesDecimal`. Their meanings were read off
+  the mirror's own
+  [`generate-improved-coordinates.js`](https://github.com/cristan/improved-un-locodes/blob/main/scripts/analyze-and-improve/generate-improved-coordinates.js)
+  and are cited to it in `table:columns`: `Source` says where the coordinate
+  came from (UNECE / Nominatim URL / Wikidata URL / another UN/LOCODE / none),
+  and `Distance` is the rounded km disagreement between the chosen coordinate
+  and the alternative compared against, with four distinct `N/A (...)`
+  sentinels that the builder preserves in `coordinate_note`.
+- **The improved file overwrites UNECE's `Coordinates`** with the DDMM form of
+  whichever coordinate it finally chose, so on 25,474 rows that field is *not*
+  UNECE's published position. UNECE's original survives only in
+  `data/code-list.csv`. This is not stated anywhere in the mirror's docs.
+- **`share-alike` is correct and load-bearing.** The mirror's README says
+  outright that `code-list-improved.csv` "contains coordinates from
+  [Nominatim], so that file is shared under ODbL 1.0". 24,178 rows carry OSM
+  coordinates; the collection publishes `coordinate_source` so a consumer can
+  drop exactly those rows and escape the obligation, and the README states
+  what that costs.
+- **The UNECE conflict is confirmed in UNECE's own words**, via the mirror's
+  [`ATTRIBUTION.txt`](https://github.com/cristan/improved-un-locodes/blob/main/ATTRIBUTION.txt):
+  the site terms allow "personal, non-commercial use without any right to
+  resell or redistribute or to create derivative works", the footer of the same
+  site says "All UN/CEFACT standards are free to use under CC By 4.0 license",
+  and the mirror "could not establish which applies to the code list". Still
+  unresolved; still needs a written answer from UNECE.
+- **Two mirror lookups have duplicate keys** and would have multiplied rows:
+  `parents.csv` records more than one parent for 63 LOCODEs, and
+  `subdivision-codes.csv` carries two names for `MA-KES`. The builder collapses
+  each to one row per key keeping every value, and asserts the join does not
+  change the row count.
+- `XZ` ("Installations in International Waters", 46 rows, named offshore oil
+  and gas fields) is a UN/LOCODE country code that ISO 3166 does not define, so
+  those rows have no `iso3`. UNECE's function codes `8` (inland water
+  transport) and `A` (Special Economic Zone) do not occur in this release.
+- The **670k+ alias** claim was not used: `aliases-improved.csv` is 17 MB and a
+  name-alias table is a separate collection if it is wanted at all.
 
 ### 3. `fisheries/ices-statistical-areas` (+ `ices-statistical-rectangles`)
 

@@ -88,24 +88,24 @@
     {
       "id": "osm-harbours",
       "group": "ports",
-      "built": false,
+      "built": true,
       "tier": 2,
       "join_role": "label point as inside a port area or mapped anchorage",
-      "geometry": "polygon",
-      "source_cache": "sources/osm/planet-filtered-ports.pbf",
-      "source_name": "OpenStreetMap: industrial=port, harbour=yes, seamark:type=anchorage|harbour",
-      "source_page": "https://www.openstreetmap.org/copyright",
+      "geometry": "polygon+point",
+      "source_cache": "osm-overpass",
+      "source_name": "OpenStreetMap harbours, ports, anchorages and marinas (industrial=port, harbour=yes, landuse=harbour, seamark:type=harbour|harbour_basin|anchorage, leisure=marina)",
+      "source_page": "https://www.openstreetmap.org/",
       "license": "ODbL-1.0",
       "license_title": "Open Data Commons Open Database License",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "OpenStreetMap is open data, licensed under the ODbL by the OSMF. Keep in the openstreetmap group.",
-      "attribution": "(c) OpenStreetMap contributors, ODbL",
-      "citation": "OpenStreetMap contributors. Planet extract <date>.",
-      "release": "planet extract date",
+      "license_note": "OpenStreetMap's own wording (https://www.openstreetmap.org/copyright): “OpenStreetMap® is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF).” Share-alike: credit “© OpenStreetMap contributors”, and a database derived from this one must be released under the ODbL as well.",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "citation": "OpenStreetMap contributors. Harbour, port, anchorage and marina features, extracted from the OSM database via the Overpass API; see the collection's maritime:source_release for the database timestamp.",
+      "release": "Overpass osm_base timestamp of the extract; see maritime:source_release",
       "providers": [
         {
           "name": "OpenStreetMap contributors",
-          "description": "Crowd-mapped data, OSMF",
+          "description": "Crowd-mapped harbour, port, anchorage and marina features; OSMF as licensor.",
           "roles": [
             "producer",
             "licensor"
@@ -115,13 +115,46 @@
       ],
       "source_assets": [
         {
-          "key": "planet",
-          "href": "https://planet.openstreetmap.org/pbf/",
-          "type": "application/octet-stream",
-          "title": "Planet PBF"
+          "key": "source-overpass",
+          "href": "https://overpass-api.de/api/interpreter",
+          "type": "text/plain",
+          "title": "Overpass API endpoint the seven tag extracts were fetched from"
+        },
+        {
+          "key": "source-taginfo",
+          "href": "https://taginfo.openstreetmap.org/",
+          "type": "text/html",
+          "title": "taginfo: the worldwide element count of every tag in the set"
+        },
+        {
+          "key": "source-wiki-harbours",
+          "href": "https://wiki.openstreetmap.org/wiki/Seamarks/Harbours",
+          "type": "text/html",
+          "title": "OSM wiki Seamarks/Harbours: the seamark harbour tags and the CATHAF category list"
+        },
+        {
+          "key": "source-wiki-anchorages",
+          "href": "https://wiki.openstreetmap.org/wiki/Seamarks/Anchorages",
+          "type": "text/html",
+          "title": "OSM wiki Seamarks/Anchorages: the CATACH anchorage category list"
         }
       ],
-      "license_class": "share-alike"
+      "license_class": "share-alike",
+      "notes": "Built 2026-12-04 from seven global Overpass queries, one per tag, rather than from a planet PBF (80 GB) or from Overture (which carries neither the seamark:* keys nor OSM source_tags for these features). The tag set, its taginfo counts, the OSM wiki definition of each tag, the tags considered and excluded, and the S-57 CATHAF/CATACH code lists the category columns are decoded from all live in tools/osmcommon.py. Mixed geometry: a geometry_kind column separates areas, points and the handful of line-tagged features.",
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://wiki.openstreetmap.org/wiki/Seamarks/Harbours",
+          "type": "text/html",
+          "title": "OSM wiki: seamark harbour tagging"
+        },
+        {
+          "rel": "about",
+          "href": "https://www.openstreetmap.org/copyright",
+          "type": "text/html",
+          "title": "OpenStreetMap copyright and licence"
+        }
+      ]
     },
     {
       "id": "gfw-named-anchorages",
@@ -215,47 +248,90 @@
     {
       "id": "un-locode",
       "group": "ports",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "resolve an AIS declared destination to a location; crosswalk WPI / PortWatch / OSM port records",
       "geometry": "point",
-      "source_cache": "sources/un-locode/code-list-improved.csv",
+      "source_cache": "un-locode",
       "source_name": "UN/LOCODE (UNECE), via the coordinates-improved mirror cristan/improved-un-locodes",
       "source_page": "https://unlocode.unece.org/publications",
       "license": "other",
       "license_title": "Mixed: UN/LOCODE CC BY 4.0, Nominatim/OSM ODbL, Wikidata CC0 (the mirror's own statement)",
       "license_url": "https://github.com/cristan/improved-un-locodes",
-      "license_note": "UNECE's own terms CONFLICT and are UNRESOLVED as of 2026-12-03: the site terms say personal, non-commercial use with no redistribution, while the UN/CEFACT footer says CC BY 4.0. ASK UNECE for a written answer before building from the official publication. The improved mirror is explicitly mixed - UN/LOCODE CC BY 4.0, Nominatim/OSM ODbL for the added coordinates, Wikidata CC0 for aliases - so building from the mirror makes the collection `share-alike` (the ODbL component dominates) and sidesteps the unresolved UNECE question for the geometry. State the share-alike obligation first in the README.",
-      "attribution": "UNECE UN/LOCODE; coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases from Wikidata (CC0); compiled by cristan/improved-un-locodes",
+      "license_note": "VERIFIED 2026-12-04 against the mirror's own README and ATTRIBUTION.txt. UNECE's terms CONTRADICT THEMSELVES and the question is still OPEN: the mirror's ATTRIBUTION.txt records that the site terms (https://unlocode.unece.org/terms) 'allow personal, non-commercial use without any right to resell or redistribute or to create derivative works', that 'the footer of the same site says \"All UN/CEFACT standards are free to use under CC By 4.0 license\"', and that 'we could not establish which applies to the code list'. ASK UNECE for a written answer; until then the collection carries the MIRROR's published position rather than this catalog's reading of UNECE's terms. The mirror's licence statement is per part, not blanket: UN/LOCODE code list CC BY 4.0 (UNECE); the Nominatim/OSM coordinates in code-list-improved.csv ODbL 1.0, and the mirror says explicitly 'code-list-improved.csv contains coordinates from it, so that file is shared under ODbL 1.0'; Wikidata CC0 1.0; everything else in the repo CC0 1.0 with 'no attribution to this repo is needed'. `share-alike` is therefore correct AND load-bearing: the ODbL coordinates are mixed into the same file, so the whole file is ODbL unless a consumer drops the 24,178 rows with coordinate_source = 'openstreetmap'. The collection publishes coordinate_source on every row so a consumer can do exactly that, and the README states the share-alike obligation and the UNECE conflict up front, with the per-part table.",
+      "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes",
       "citation": "UNECE. United Nations Code for Trade and Transport Locations (UN/LOCODE). Coordinates improved by cristan/improved-un-locodes. Retrieved <date>.",
-      "release": "UNECE publishes twice yearly; use the mirror's release and the retrieval date",
-      "notes": "Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 2. Named in AGENTS.md's ports group but absent from the first registry draft: the ports dossier deferred it on the ground that 'the value is the code, which WPI and PortWatch already carry'. That misses the main join - AIS Message 5 carries a free-text destination field that is very often a UN/LOCODE (for example NLRTM), so a LOCODE-to-coordinate table is what resolves declared destinations, not just an alternate key. The mirror has coordinates for 98.7% of locations against roughly 80% in the official list, plus parents.csv and 670k+ aliases [R, repo README, not independently counted]. About 110k rows, a few MB as GeoParquet points. Non-spatial-reference convention: this and derived/mmsi-mid-flag-states are the catalog's two lookup tables, and the nine groups assume geometry - un-locode at least has points, so it sits in `ports`.",
+      "release": "UNECE publishes twice yearly; the mirror rebuilds continuously from the 'Pre-Release (Latest)' and carries no version of its own, so the retrieval date in `updated` is the version",
+      "notes": "BUILT 2026-12-04 by tools/collections/build_un-locode.py. 116,095 rows, 114,596 with a coordinate (98.71%), 17,531 recorded as maritime ports, 249 country codes, 231 ISO 3166-1 alpha-3 codes. CORRECTIONS to the draft entry, all verified against the data: 'about 110k rows' is 116,095; the raw CSV paths are under data/ in the repo, not the repo root, so the source_assets href was wrong and is fixed; the mirror's 98.7% coordinate claim is CONFIRMED by counting (114,596/116,095 = 98.71%); the 670k+ alias claim is not used here because aliases-improved.csv is 17 MB and a name-alias table is a separate collection if it is wanted at all. Added 2026-12-03 per docs/research/gap-analysis.md section 1 item 2; the ports dossier had deferred it on the ground that 'the value is the code, which WPI and PortWatch already carry', which misses the main join: AIS Message 5 carries a free-text destination field that is very often a bare UN/LOCODE. Three source columns of code-list-improved.csv are UNDOCUMENTED by the mirror (Source, Distance, CoordinatesDecimal) and their meanings were read off the mirror's own generate-improved-coordinates.js, cited in the column descriptions: Source says where the coordinate came from (official / OSM via Nominatim / Wikidata / another UN/LOCODE / none), Distance is the rounded km disagreement between the chosen coordinate and the alternative compared against, with four distinct 'N/A (...)' sentinels preserved in coordinate_note. Also found and documented: the improved file REWRITES the Coordinates column to the DDMM form of the CHOSEN coordinate, so on 25,474 rows it is NOT UNECE's original value - UNECE's original is only in data/code-list.csv. Non-spatial-reference convention: this and derived/mmsi-mid-flag-states are the catalog's two lookup tables, and the nine groups assume geometry - un-locode has points, so it sits in `ports`. Quirks documented: a LOCODE is a place and not a berth (one point for all of Rotterdam); 1,499 rows are kept with NULL geometry per the keep-every-row rule and do not reach the tiles; UN/LOCODE's XZ 'Installations in International Waters' (46 rows, named offshore oil and gas fields) is not an ISO country and gets no iso3; the 8-position Function classifier is positional and codes 8 (inland water) and A (SEZ) never occur in this release; status RL is a gazetteer name check and not approval.",
       "providers": [
         {
           "name": "United Nations Economic Commission for Europe (UNECE)",
           "description": "Maintains UN/LOCODE with UN/CEFACT.",
-          "roles": ["producer", "licensor"],
+          "roles": [
+            "producer",
+            "licensor"
+          ],
           "url": "https://unece.org/trade/cefact/UNLOCODE-Download"
         },
         {
           "name": "cristan/improved-un-locodes",
           "description": "Community mirror that fills UN/LOCODE coordinates from Nominatim/OSM and adds aliases from Wikidata.",
-          "roles": ["processor"],
+          "roles": [
+            "processor"
+          ],
           "url": "https://github.com/cristan/improved-un-locodes"
         },
         {
           "name": "OpenStreetMap contributors",
           "description": "Source of the improved coordinates, via Nominatim (ODbL).",
-          "roles": ["producer"],
+          "roles": [
+            "producer"
+          ],
           "url": "https://www.openstreetmap.org/copyright"
         }
       ],
       "source_assets": [
         {
           "key": "code-list-improved",
-          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/code-list-improved.csv",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list-improved.csv",
           "type": "text/csv",
-          "title": "code-list-improved.csv (coordinates for 98.7% of locations; path UNVERIFIED)"
+          "title": "code-list-improved.csv, the file this collection is built from (coordinates for 98.71% of locations, verified by counting 2026-12-04; the coordinates make this file ODbL)"
+        },
+        {
+          "key": "code-list-original",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list.csv",
+          "type": "text/csv",
+          "title": "code-list.csv, the mirror's copy of UNECE's own code list with UNECE's original coordinates (the improved file overwrites them)"
+        },
+        {
+          "key": "function-classifiers",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/function-classifiers.csv",
+          "type": "text/csv",
+          "title": "function-classifiers.csv, UNECE's wording for the 8-position function classifier decoded into function_desc"
+        },
+        {
+          "key": "status-indicators",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/status-indicators.csv",
+          "type": "text/csv",
+          "title": "status-indicators.csv, UNECE's wording for the status codes decoded into status_desc"
+        },
+        {
+          "key": "parents",
+          "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/parents.csv",
+          "type": "text/csv",
+          "title": "parents.csv, the location hierarchy UN/LOCODE itself does not record, joined here as parent_locode"
+        },
+        {
+          "key": "mirror-attribution",
+          "href": "https://github.com/cristan/improved-un-locodes/blob/main/ATTRIBUTION.txt",
+          "type": "text/plain",
+          "title": "The mirror's ATTRIBUTION.txt, which records the UNECE licence contradiction in UNECE's own words"
+        },
+        {
+          "key": "mirror-datapackage",
+          "href": "https://github.com/cristan/improved-un-locodes/blob/main/datapackage.json",
+          "type": "application/json",
+          "title": "datapackage.json, the field descriptions quoted in table:columns (it does not cover Source, Distance or CoordinatesDecimal)"
         },
         {
           "key": "unece-publications",
@@ -289,7 +365,10 @@
         {
           "name": "NOAA Office for Coastal Management",
           "description": "MarineCadastre.gov",
-          "roles": ["producer", "licensor"],
+          "roles": [
+            "producer",
+            "licensor"
+          ],
           "url": "https://marinecadastre.gov/"
         }
       ],

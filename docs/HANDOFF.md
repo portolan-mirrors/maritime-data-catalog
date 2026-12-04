@@ -224,10 +224,34 @@ before building any GEM tracker, and link to it instead of copying.
    read off a primary document: publishing approximate war-risk boundaries
    that look authoritative is a liability, whatever the README says.
    `derived/risk-areas` is blocked on this decision.
-4. **Traffic separation schemes.** There is no open global TSS layer.
+4. **The MID table's licence basis has gone.** `derived/mmsi-mid-flag-states`
+   is built and classed `open`, but the ground for that class has changed and
+   the maintainer should confirm it. The registry justified `open` by the USCG
+   NAVCEN mirror being a US federal work; NAVCEN returns **HTTP 403 to every
+   automated fetch** (curl with the catalog's own client string, and WebFetch,
+   on both `/maritime-identification-digits` and
+   `/maritime-mobile-service-identity`, re-verified 2026-12-04), and no
+   Wayback capture of that path exists. The registry's fallback does not exist
+   either: **ITU-R M.585-10 contains no MID table** — it defines the MMSI
+   formats and refers the reader to the Preface of ITU List VIIA and RR No. 19
+   Section VI — and ITU MARS `table-3.pdf` is a list of abbreviations. The
+   builder therefore reads the ITU's own live allocation table at
+   <https://www.itu.int/gladapp/Allocation/MIDs>, which is what the ITU's
+   [MID page](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx)
+   embeds in an iframe. That is a *better* source — first-party and current —
+   but ITU's [copyright page](https://www.itu.int/en/Pages/copyright.aspx)
+   says "ITU holds copyright in the information available on this Web site,
+   unless otherwise stated" and directs reproduction requests to jur@itu.int.
+   The only remaining ground for `open` is the one the registry already
+   states: the MID-to-administration mapping is a table of facts, and the
+   collection republishes those facts plus ISO 3166-1 codes derived here,
+   never an ITU document. **Decide:** write to jur@itu.int, or reclass. Retry
+   NAVCEN periodically; if it comes back, switch the builder's source and the
+   question disappears.
+5. **Traffic separation schemes.** There is no open global TSS layer.
    Options: OSM seamark tags (patchy), US MarineCadastre (US only), or
    leave it out.
-5. **Ops sync.** Add this repository to `sync/manifest.yml` in
+6. **Ops sync.** Add this repository to `sync/manifest.yml` in
    portolan-ops so the ops-sync blocks stay current.
 
 ## First-build checklist

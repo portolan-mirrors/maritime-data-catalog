@@ -219,7 +219,7 @@ def build_parquet(rows: list[tuple[str, str]]) -> dict:
             "itu_sovereign_name": parts[0],
             "itu_territory_name": parts[-1] if len(parts) > 1 else None,
             "is_territory": len(parts) > 1,
-            "mid_first_digit": int(mid[0]),
+            "mid_first_digit": mid[0],
         })
     if unresolved:
         raise SystemExit(f"{len(unresolved)} ITU name(s) have no ISO 3166-1 code; add them to "
@@ -230,7 +230,7 @@ def build_parquet(rows: list[tuple[str, str]]) -> dict:
     WITH r AS (SELECT * FROM recs)
     SELECT r.mid, r.iso3, r.iso2, r.country_name, r.sovereign_iso3, r.sovereign_name,
            r.itu_administration, r.itu_sovereign_name, r.itu_territory_name,
-           r.is_territory, r.mid_first_digit,
+           r.is_territory, r.mid_first_digit::INTEGER AS mid_first_digit,
            count(*) OVER (PARTITION BY r.iso3)::INTEGER AS mids_for_iso3,
            count(*) OVER (PARTITION BY r.mid)::INTEGER  AS administrations_for_mid
     FROM r ORDER BY r.mid, r.itu_administration"""
@@ -313,8 +313,9 @@ def columns(f: dict) -> list[dict]:
         {"name": "sovereign_iso3", "type": "string", "description": (
             "Derived. ISO 3166-1 alpha-3 code of the sovereign state whose administration holds the allocation. Equal "
             f"to `iso3` on the {f['n'] - f['territories']:,} rows that are not a territory, and the parent state's "
-            f"code on the {f['territories']:,} that are (MID 232 is `GBR`/`GBR`; MID 348 is `VGB` with sovereign "
-            "`GBR`). Group on this to count a fleet by flag state including its dependencies.")},
+            f"code on the {f['territories']:,} that are: MID 232 is `iso3` `GBR` with `sovereign_iso3` `GBR`, while "
+            "MID 348 (Montserrat) is `iso3` `MSR` with `sovereign_iso3` `GBR`. Group on this to count a fleet by "
+            "flag state including its dependencies, and on `iso3` to keep the registers apart.")},
         {"name": "sovereign_name", "type": "string", "description": (
             "Derived. ISO 3166-1 English short name of `sovereign_iso3`.")},
         {"name": "itu_administration", "type": "string", "description": (
@@ -387,7 +388,8 @@ One MID allocation: a three-digit code and the administration the ITU has alloca
 Examples from the data: {sample}.
 
 The table has **{f['n']:,} rows** for {f['mids']:,} distinct MIDs: a GLAD row listing several MIDs against one
-administration becomes one row per MID here, and {len(f['shared'])} MID(s) are listed against more than one
+administration becomes one row per MID here, and
+{'one MID is' if len(f['shared']) == 1 else f"{len(f['shared'])} MIDs are"} listed against more than one
 administration (below).
 
 ## Coverage
@@ -503,7 +505,7 @@ Data: `{url}`
 
 ## Quirks a query will hit
 
-- `mid` is **not** a primary key: {len(f['shared'])} MID(s) are allocated to more than one administration
+- `mid` is **not** a primary key: {'one MID is' if len(f['shared']) == 1 else str(len(f['shared'])) + ' MIDs are'} allocated to more than one administration
   ({shared_mids}), so a naive join multiplies vessel rows. `administrations_for_mid = 1` filters them out.
 - `mid` is a **string**, not an integer: `substr(mmsi, 1, 3)` gives a string, and MMSIs and MIDs keep leading
   digits that an integer cast would be happy to lose. Store MMSI as text, or use `lpad(mmsi::VARCHAR, 9, '0')`.

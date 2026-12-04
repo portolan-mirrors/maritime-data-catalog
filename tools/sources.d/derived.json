@@ -51,24 +51,24 @@
     {
       "id": "mmsi-mid-flag-states",
       "group": "derived",
-      "built": false,
+      "built": true,
       "tier": 1,
       "license_class": "open",
       "join_role": "turn the first three digits of every AIS MMSI into a flag state - the cheapest high-value enrichment in the catalog",
       "geometry": "none",
-      "source_cache": "sources/mid/navcen-mid-table.html",
-      "source_name": "MMSI Maritime Identification Digits to flag state (ITU-R M.585-10, via the USCG NAVCEN table)",
-      "source_page": "https://navcen.uscg.gov/maritime-identification-digits",
+      "source_cache": "mid",
+      "source_name": "ITU Table of Maritime Identification Digits (GLAD allocation database)",
+      "source_page": "https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx",
       "license": "other",
-      "license_title": "US Government work (public domain) for the NAVCEN table; ITU publication terms cover the ITU document",
-      "license_url": "https://www.usa.gov/government-works",
-      "license_note": "ITU publication terms are restrictive for the DOCUMENT, but the MID-to-country mapping is a factual table and the US Coast Guard republishes it as a US federal work (public domain). Build from the NAVCEN/USCG table and cite ITU-R M.585-10 as the authority. `open` WITH THAT CAVEAT: do not redistribute the ITU PDF itself, only the table of facts.",
-      "attribution": "Maritime Identification Digits per ITU-R Recommendation M.585-10; table republished by USCG NAVCEN",
-      "citation": "ITU-R Recommendation M.585-10 (2026), Annex: Maritime Identification Digits. Table as republished by USCG NAVCEN. Retrieved <date>.",
-      "release": "ITU-R M.585-10 (2026-04); rebuild when ITU revises the Annex",
+      "license_title": "ITU copyright notice: \"ITU holds copyright in the information available on this Web site, unless otherwise stated\"",
+      "license_url": "https://www.itu.int/en/Pages/copyright.aspx",
+      "license_note": "CORRECTED 2026-12-04 by the builder; MAINTAINER DECISION NEEDED. The `open` class was justified by the USCG NAVCEN mirror being a US federal work, but NAVCEN returns HTTP 403 to every automated fetch (curl with the catalog's own UA and WebFetch, both paths, verified again 2026-12-04) and no Wayback capture of that path exists, so there is no public-domain copy to build from. The registry's other fallback does not exist either: ITU-R M.585-10 defines the MMSI formats and refers the reader to the Preface of ITU List VIIA and RR No. 19 Section VI for the allocations; it contains NO MID table, and ITU MARS table-3.pdf is a list of abbreviations. The builder therefore reads the ITU's own live allocation table at https://www.itu.int/gladapp/Allocation/MIDs, which is what the ITU MID page embeds in an iframe. ITU's copyright page asserts copyright over its website materials and directs reproduction requests to jur@itu.int. The class is left at `open` on the maintainer's own stated ground - the MID-to-administration mapping is a table of facts, and this collection republishes only those facts plus ISO 3166-1 codes derived here, never an ITU document - but that ground is now the ONLY one. Confirm with jur@itu.int, or reclass. Added to docs/HANDOFF.md open decisions.",
+      "attribution": "Maritime Identification Digits per ITU-R Recommendation M.585-10, as published in the ITU GLAD allocation database; ISO 3166-1 codes from ISO",
+      "citation": "International Telecommunication Union. Table of Maritime Identification Digits (GLAD allocation database), per ITU-R Recommendation M.585-10. Retrieved <date>.",
+      "release": "GLAD is a live database with no edition or version; the retrieval date in `updated` is the only version. Rebuild to pick up new allocations.",
       "design": "docs/research/gap-analysis.md section 1 item 1",
       "inputs": [],
-      "notes": "NON-SPATIAL REFERENCE TABLE, about 250 rows, kilobytes, CSV and Parquet, no geometry. It sits in `derived` because the nine theme groups all assume geometry and this is a lookup, not a layer; gap-analysis section 3 item 7 asks for exactly this convention (the other lookup, ports/un-locode, at least has points, so it stays in ports). Sources: ITU-R M.585-10 Annex, https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf; the consolidated ITU MARS 'Table 3', https://itu.int/ITU-R/terrestrial/mars/help/table-3.pdf; the USCG NAVCEN mirror. CONFIDENCE: the source documents exist and are linked from ITU and USCG [R], but NAVCEN returned HTTP 403 to automated fetch on 2026-12-03, so transcribe from the ITU PDF and VERIFY THE ROW COUNT BY HAND before publishing. Document the join as substr(mmsi, 1, 3), and say in the README what the flag state does and does not tell a reader: it is the registry the vessel broadcasts, not ownership, not operator, and spoofable.",
+      "notes": "BUILT 2026-12-04 by tools/collections/build_mmsi-mid-flag-states.py. NON-SPATIAL REFERENCE TABLE: 294 rows (one per MID allocation), 292 distinct MIDs, 231 distinct ISO 3166-1 alpha-3 codes, ~10 kB of plain Parquet with zstd. NO geometry column, NO bbox column, NO Hilbert sort, NO PMTiles, NO styles - a flag state is an attribute of a vessel, not a place. It sits in `derived` because the nine theme groups all assume geometry and this is a lookup, not a layer; gap-analysis section 3 item 7 asks for exactly this convention (the other lookup, ports/un-locode, at least has points, so it stays in ports). CORRECTIONS to the draft entry: 'about 250 rows' was low (294); 'CSV and Parquet' is wrong because tools/upload_data.py admits only .parquet, .pmtiles and .tif, so only Parquet is published; the source is the ITU GLAD table, not NAVCEN and not the M.585-10 PDF (see license_note). Row count verified against an independent list: the English Wikipedia MID article yields 236 MIDs, every one of which is in this table, and this table holds 56 more - consistent with GLAD being the complete and current list. Quirks documented in the collection docs: MID 306 is allocated to three Netherlands Caribbean territories at once, so `mid` is NOT unique and a naive join multiplies rows (`administrations_for_mid` and the `= 1` filter are provided); MID first digits go with parts of the world but neither M.585-10 nor GLAD publishes a digit-to-region rule, so the collection ships `mid_first_digit` and names no regions; ISO 3166-1 codes are derived here by a 35-entry name crosswalk, each line carrying its reason, and are the catalog's claim rather than the ITU's. The join is documented as substr(mmsi, 1, 3), with the M.585-10 filter for the MMSI forms that are not ship stations (00MID, 0MID, 111MID, 970MID, 972, 974), and the README states plainly that the flag state is the registry the vessel broadcasts: not ownership, not operator, and spoofable.",
       "providers": [
         {
           "name": "International Telecommunication Union",
@@ -79,17 +79,16 @@
           "url": "https://www.itu.int/"
         },
         {
-          "name": "US Coast Guard Navigation Center",
-          "description": "Republishes the MID table as a US federal work.",
+          "name": "International Organization for Standardization",
+          "description": "Maintains ISO 3166-1, the source of the alpha-2 and alpha-3 codes this collection resolves the ITU administration names to.",
           "roles": [
-            "producer",
-            "licensor"
+            "producer"
           ],
-          "url": "https://navcen.uscg.gov/"
+          "url": "https://www.iso.org/iso-3166-country-codes.html"
         },
         {
           "name": "Portolan maritime-data-catalog",
-          "description": "Transcribes and publishes the table as CSV and Parquet.",
+          "description": "Parses the ITU allocation table, expands multi-MID rows to one row per MID, resolves ISO 3166-1 codes and publishes the result as Parquet.",
           "roles": [
             "processor"
           ],
@@ -98,22 +97,28 @@
       ],
       "source_assets": [
         {
-          "key": "itu-m585",
-          "href": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.585-10-202604-I!!PDF-E.pdf",
-          "type": "application/pdf",
-          "title": "ITU-R Recommendation M.585-10, Annex (MID allocation)"
+          "key": "itu-glad-mids",
+          "href": "https://www.itu.int/gladapp/Allocation/MIDs",
+          "type": "text/html",
+          "title": "ITU GLAD MID allocation table (the table this collection is built from; embedded by the ITU MID page in an iframe)"
         },
         {
-          "key": "itu-mars-table-3",
-          "href": "https://itu.int/ITU-R/terrestrial/mars/help/table-3.pdf",
-          "type": "application/pdf",
-          "title": "ITU MARS consolidated Table 3"
+          "key": "itu-m585",
+          "href": "https://www.itu.int/rec/R-REC-M.585/en",
+          "type": "text/html",
+          "title": "Recommendation ITU-R M.585, which defines the MMSI and what the MID means in it (it does NOT contain the allocation table)"
+        },
+        {
+          "key": "iso-3166",
+          "href": "https://www.iso.org/iso-3166-country-codes.html",
+          "type": "text/html",
+          "title": "ISO 3166 country codes, the authority for the iso3, iso2 and name columns derived here"
         },
         {
           "key": "navcen",
           "href": "https://navcen.uscg.gov/maritime-identification-digits",
           "type": "text/html",
-          "title": "USCG NAVCEN Maritime Identification Digits (HTTP 403 to automated fetch 2026-12-03)"
+          "title": "USCG NAVCEN Maritime Identification Digits (the intended public-domain mirror; HTTP 403 to automated fetch, re-verified 2026-12-04)"
         }
       ]
     },

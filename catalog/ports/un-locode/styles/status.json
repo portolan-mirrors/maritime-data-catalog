@@ -1,0 +1,137 @@
+{
+  "version": 8,
+  "name": "UN/LOCODE by UNECE status",
+  "metadata": {
+    "portolan:collection": "ports/un-locode"
+  },
+  "sources": {
+    "un-locode": {
+      "type": "vector",
+      "url": "pmtiles://../un-locode.pmtiles",
+      "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes"
+    }
+  },
+  "layers": [
+    {
+      "id": "status",
+      "type": "circle",
+      "source": "un-locode",
+      "source-layer": "un-locode",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "AA",
+          "#004d40",
+          "AC",
+          "#00695c",
+          "AF",
+          "#00897b",
+          "AI",
+          "#4db6ac",
+          "AM",
+          "#80cbc4",
+          "AQ",
+          "#aed581",
+          "AS",
+          "#558b2f",
+          "QQ",
+          "#fdd835",
+          "RL",
+          "#9e9e9e",
+          "RN",
+          "#1565c0",
+          "UR",
+          "#ad1457",
+          "XX",
+          "#c62828",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.9,
+          3,
+          1.6,
+          6,
+          2.6,
+          10,
+          4.2,
+          14,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "AA",
+          "rgba(255,255,255,0.85)",
+          "AC",
+          "rgba(255,255,255,0.85)",
+          "AF",
+          "rgba(20,20,20,0.6)",
+          "AI",
+          "rgba(20,20,20,0.6)",
+          "AM",
+          "rgba(20,20,20,0.6)",
+          "AQ",
+          "rgba(20,20,20,0.6)",
+          "AS",
+          "rgba(20,20,20,0.6)",
+          "QQ",
+          "rgba(20,20,20,0.6)",
+          "RL",
+          "rgba(20,20,20,0.6)",
+          "RN",
+          "rgba(255,255,255,0.85)",
+          "UR",
+          "rgba(255,255,255,0.85)",
+          "XX",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "RL",
+          1,
+          3
+        ]
+      }
+    }
+  ]
+}
