@@ -774,7 +774,7 @@ def main() -> int:
                   "vessel context", "shoal water"],
         columns=cols, styles_meta=STYLES, readme=readme_body(f, tiles, raster),
         agents=agents_md(f, tiles, raster), parquet=PARQUET, pmtiles=PMTILES, bbox=f["bbox"],
-        temporal=(prov["derived_at"] + "T00:00:00Z", prov["derived_at"] + "T00:00:00Z"),
+        temporal=(prov["derived_at"], prov["derived_at"]),  # derived_at is a full ISO instant
         row_count=f["kept_n"],
         data_title="Depth bands, GeoParquet (one polygon part per band region)",
         pmtiles_title=f"Depth bands, PMTiles (layer: {ID})",

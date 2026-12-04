@@ -818,7 +818,7 @@ def main() -> int:
                   "berth", "degraded build"],
         columns=cols, styles_meta=STYLES, readme=readme_body(f, tiles),
         agents=agents_md(f, tiles), parquet=PARQUET, pmtiles=PMTILES, bbox=f["bbox"],
-        temporal=(prov["derived_at"] + "T00:00:00Z", prov["derived_at"] + "T00:00:00Z"),
+        temporal=(prov["derived_at"], prov["derived_at"]),  # derived_at is a full ISO instant
         row_count=f["n"],
         data_title="Port approaches, GeoParquet (one polygon per partitioned zone)",
         pmtiles_title=f"Port approaches, PMTiles (layer: {ID})",
