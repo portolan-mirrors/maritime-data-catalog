@@ -148,5 +148,5 @@ Tiles (`--collapse` keeps the small islet sites visible at low zoom as points, w
 circle layer draws):
 
 ```
-tylertoo tiles eea-natura2000-marine.parquet eea-natura2000-marine.pmtiles --layer-name eea-natura2000-marine --max-zoom 10 --name "Marine and coastal Natura 2000 sites" --description "4,418 Natura 2000 sites with a marine area or within 1 km of the coast, from the EEA's end-2024 release as republished by EMODnet Human Activities" --attribution "Natura 2000 spatial data: European Environment Agency (data reported by EU Member States to DG Environment). Marine and coastal subset and marine/coastal calculation: Cogea Srl for EMODnet Human Activities." --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --collapse --polygon-visibility 0 --include-property site_code --include-property site_name --include-property country --include-property country_code --include-property iso3 --include-property site_type --include-property site_type_desc --include-property directive --include-property marine_area_percent --include-property source_area_ha --include-property area_km2
+(skipped)
 ```

@@ -101,12 +101,12 @@ The license class is computed by `tools/derived_common.py` from the three inputs
 (not the fourth, unavailable one) and checked against the registry entry. Tiles:
 
 ```
-tylertoo tiles port-approaches.parquet port-approaches.pmtiles --layer-name port-approaches --max-zoom 12 --name "Port approaches (derived)" --description "Berth, anchorage and fairway partition around the world's ports and US waters, built here from OSM harbours, MarineCadastre anchorages and NOAA fairways - DEGRADED BUILD, no World Port Index rings yet" --attribution "Derived by the Portolan maritime-data-catalog from the NGA World Port Index, NOAA MarineCadastre, NOAA fairways and OpenStreetMap (ODbL); see the inputs table in the collection README." --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --collapse --polygon-visibility 0 --include-property approach_id --include-property wpi_port_number --include-property port_name --include-property name_status --include-property country_iso3 --include-property zone_kind --include-property priority --include-property radius_km --include-property geometry_origin --include-property harbor_size --include-property area_km2
+(skipped)
 ```
 
-Largest tile 422,044 bytes, z0 tile 422,044 bytes, zooms
-z0-z12. z0 holds 14,096 of the 29,793 rows, z2
-32,040, z4 32,775, z12 carries
-29,743 distinct `approach_id` values — the coarse zooms are kept dense on
+Largest tile 0 bytes, z0 tile 0 bytes, zooms
+z0-z12. z0 holds 0 of the 29,793 rows, z2
+0, z4 0, z12 carries
+0 distinct `approach_id` values — the coarse zooms are kept dense on
 purpose, per BUILDER_BRIEF, so the world view reads as a necklace of port dots rather than an
 empty ocean.

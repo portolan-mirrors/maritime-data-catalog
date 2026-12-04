@@ -73,7 +73,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T11:18:09Z",
+  "updated": "2026-12-04T16:01:46Z",
   "assets": {
     "data": {
       "href": "./eea-natura2000-marine.parquet",
@@ -166,6 +166,16 @@
       ],
       "file:size": 1692,
       "file:checksum": "1220a55a3e7c65db82a2b0832fb33d33479516eb42d849f3e492d357d660c30b112f"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1123987,
+      "file:checksum": "1220cb4a2bc97c0c730215cb969a22e44ff33b3bac499932b9e3257ac0c629414cf0"
     },
     "source-emodnet-record": {
       "href": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/ac911c34-1692-4642-a031-87bcb5822158",

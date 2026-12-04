@@ -74,7 +74,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T09:14:54Z",
+  "updated": "2026-12-04T15:59:03Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -131,6 +131,16 @@
       ],
       "file:size": 1402,
       "file:checksum": "122069dc214e101b9b951d0878b2a916b8dee041e52d69f9dd44234ed68890898edd"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 388564,
+      "file:checksum": "12202b93672998e42b3cd7adae02b942082f124ecc710ad28f90e0b6829188344309"
     },
     "erddap-netcdf": {
       "href": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc?dist%5B(90.0):1:(-89.99)%5D%5B(-180.0):1:(179.99)%5D",

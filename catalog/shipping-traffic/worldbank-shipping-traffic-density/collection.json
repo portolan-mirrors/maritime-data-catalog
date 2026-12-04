@@ -75,7 +75,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:22:51Z",
+  "updated": "2026-12-04T16:01:28Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -154,6 +154,16 @@
       ],
       "file:size": 1339,
       "file:checksum": "12207422c5b9353be6c743a7af56963f3837d2f1364628fd5ade052baad89b9b3791"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 215349,
+      "file:checksum": "12208d585572cbeab5b052426c45c7f6390121290f58572b57dca03aceab7f788d02"
     },
     "wb-global": {
       "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045406/shipdensity_global.zip",

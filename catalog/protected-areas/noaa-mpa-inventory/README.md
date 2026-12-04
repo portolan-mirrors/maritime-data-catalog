@@ -92,8 +92,8 @@ Who manages the sites, and under what law:
 | National Estuarine Research Reserve | 30 |
 | Natural Area Preserve | 23 |
 | Sanctuary Preservation Area | 21 |
-| Special Closure | 17 |
 | Wildlife Area | 17 |
+| Special Closure | 17 |
 
 [IUCN management category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), of which four of the seven occur here:
 
@@ -128,8 +128,8 @@ Where they are, by the `state` code:
 | VA | 28 | 300.0 |
 | NJ | 26 | 1011.9 |
 | NY | 26 | 4752.2 |
-| TX | 22 | 3673.7 |
 | CT | 22 | 242.7 |
+| TX | 22 | 3673.7 |
 
 The largest sites, which hold almost all of the area and almost all of the vertices:
 

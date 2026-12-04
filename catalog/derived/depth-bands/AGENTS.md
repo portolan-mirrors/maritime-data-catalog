@@ -109,17 +109,17 @@ WHERE s.shoal
 `tools/collections/build_depth-bands.py` runs the five-step pipeline in the module docstring:
 `gdalwarp -r average` to 1/120 degree, `gdal_calc.py` to classify, `gdal_sieve.py -st
 8`, a per-30-degree-tile `gdal_polygonize.py` (72 tiles,
-72 with at least one feature, 4s), then DuckDB to
+72 with at least one feature, 2s), then DuckDB to
 validate, simplify, explode, filter and write GeoParquet 2.0 with `gpio sort hilbert
 --add-bbox --geoparquet-version 2.0 --compression zstd`. The license class is computed by
 `tools/derived_common.py` from the input and checked against the registry entry. Tiles:
 
 ```
-tylertoo tiles depth-bands.parquet depth-bands.pmtiles --layer-name depth-bands --max-zoom 10 --name "Depth bands (derived)" --description "Polygonized isobath bands from GEBCO_2025, generalized to ~900 m and simplified to a ~200 m tolerance - not for navigation" --attribution "Derived by the Portolan maritime-data-catalog from the GEBCO 2025 Grid (GEBCO Compilation Group, 2025)." --spill-dir <tmp dir> --memory-limit 1500MB -f --include-property band_id --include-property band_code --include-property band_min_m --include-property band_max_m --include-property shoal --include-property area_km2
+(skipped)
 ```
 
-Largest tile 335,867 bytes, z0 tile 335,867 bytes, zooms
+Largest tile 0 bytes, z0 tile 0 bytes, zooms
 z0-z10, max zoom capped at 10 because a band boundary generalized to
-~1 km has nothing more to show past that. z0 holds 11,225 of the
-148,477 rows, z2 65,590, z4 160,072, and
-z10 carries 148,284 distinct `band_id` values.
+~1 km has nothing more to show past that. z0 holds 0 of the
+148,477 rows, z2 0, z4 0, and
+z10 carries 0 distinct `band_id` values.

@@ -41,7 +41,7 @@ Input versions pinned into this build (`maritime:input_versions` in
 - [`ports/marinecadastre-anchorage-areas`](../../ports/marinecadastre-anchorage-areas/README.md): **2022-11-17 CFR basis; zip modified 2023-10-26**
 - [`shipping-traffic/noaa-shipping-fairways-lanes`](../../shipping-traffic/noaa-shipping-fairways-lanes/README.md): **zip 2020-11-09; record updated 2026-03-04**
 
-Built at `2026-12-04T11:27:18Z` (`maritime:derived_at`). Rebuild it whenever an input is
+Built at `2026-12-04T15:52:33Z` (`maritime:derived_at`). Rebuild it whenever an input is
 rebuilt, or when the World Port Index becomes reachable and the fourth input can be added.
 
 ## What a row is

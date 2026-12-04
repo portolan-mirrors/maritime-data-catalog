@@ -54,7 +54,7 @@ Input versions pinned into this build (`maritime:input_versions` in [collection.
 - [`infrastructure/emodnet-power-cables`](../../infrastructure/emodnet-power-cables/README.md): **2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)**
 - [`maritime-zones/marineregions-eez-boundaries`](../../maritime-zones/marineregions-eez-boundaries/README.md): **v12 (2023-10-25)**
 
-Built at `2026-12-04T11:06:46Z` (`maritime:derived_at`). Rebuild it whenever an input is
+Built at `2026-12-04T16:05:29Z` (`maritime:derived_at`). Rebuild it whenever an input is
 rebuilt; nothing here is fetched from a producer.
 
 ## Omissions: the port bands
@@ -64,7 +64,7 @@ The design in [derived-collections.md](https://github.com/portolan-mirrors/marit
 **That collection is not built**, because msi.nga.mil - the NGA's own API host - has returned
 HTTP 503 on every endpoint, site-wide, since before this catalog existed
 ([docs/HANDOFF.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/HANDOFF.md) "Verification hotspots"; re-checked at
-build time on 2026-12-04T11:06:46Z and still 503). The two port bands are therefore **not
+build time on 2026-12-04T16:05:29Z and still 503). The two port bands are therefore **not
 in this release**.
 
 This is deliberate, not an oversight, and the band order is designed around it: `dist_to_port_km`

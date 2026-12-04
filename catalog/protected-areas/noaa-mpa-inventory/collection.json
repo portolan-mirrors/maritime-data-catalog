@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:47:56Z",
+  "updated": "2026-12-04T15:56:27Z",
   "assets": {
     "data": {
       "href": "./noaa-mpa-inventory.parquet",
@@ -157,6 +157,16 @@
       ],
       "file:size": 1618,
       "file:checksum": "122052889738fbc2db1156b6ba8b9bab1b32c798dba97a8b9c2ee59e2aa1a9cee3ca"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1253284,
+      "file:checksum": "1220a63b3d99e7fc66e12985450e3f454c9d6e7be5bb12b2b26749818a38492c3e07"
     },
     "source-service": {
       "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0",

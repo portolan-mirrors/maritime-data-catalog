@@ -82,7 +82,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:40:00Z",
+  "updated": "2026-12-04T15:58:55Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -139,6 +139,16 @@
       ],
       "file:size": 1336,
       "file:checksum": "1220f67943fa79da83a8d37fa473e31bb27ade012df2acdb54b6fefd87048f7a9c91"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 537822,
+      "file:checksum": "1220b63e262fcc4fb5a137dd1dfe304b7a6fc432648fde6365eb4d3ea9831b2d012f"
     },
     "geotiff-tiles": {
       "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip",

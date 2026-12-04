@@ -27,7 +27,7 @@ licence-with-attribution reading elsewhere; see
 GEBCO Compilation Group (2025) GEBCO 2025 Grid (doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29)
 
 Input version pinned into this build (`maritime:input_versions` in
-[collection.json](collection.json)): **GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)**. Built at `2026-12-04T10:42:11Z`
+[collection.json](collection.json)): **GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)**. Built at `2026-12-04T15:51:54Z`
 (`maritime:derived_at`). Rebuild whenever the input GEBCO grid is rebuilt; nothing here is
 fetched from a producer directly.
 

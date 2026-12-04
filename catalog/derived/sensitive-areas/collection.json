@@ -60,13 +60,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T12:10:23Z",
-          "2026-12-04T12:10:23Z"
+          "2026-12-04T15:55:56Z",
+          "2026-12-04T15:55:56Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T12:10:24Z",
+  "updated": "2026-12-04T15:55:56Z",
   "assets": {
     "data": {
       "href": "./sensitive-areas.parquet",
@@ -75,8 +75,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 326512566,
-      "file:checksum": "122014973a5a5be0a5ffd0d31de3a72c05ec4aaeb00aeeb27a45ebd8995ac1031786",
+      "file:size": 326513534,
+      "file:checksum": "1220a7a3fd203e7743736f99966c99f81dc9d5ef8fae67ec9d2abd15e461aee9396a",
       "table:primary_geometry": "geometry",
       "table:row_count": 20712
     },
@@ -149,6 +149,16 @@
       "file:size": 1549,
       "file:checksum": "122000eaf041da7a8115a3974348318f1f374818398c8b358d5bcda575cc6ff5c1e7"
     },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1245301,
+      "file:checksum": "12201065b23a9c9a0961d576c463de067fbe1b47307c97a9c385b46ee8ad1e3a828d"
+    },
     "subdivided": {
       "href": "./sensitive-areas-subdivided.parquet",
       "type": "application/vnd.apache.parquet",
@@ -156,8 +166,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 375594230,
-      "file:checksum": "12200628511ca9235f4837addbf9563787bd3182c3f5b5c15be66608a16f70fc586f",
+      "file:size": 375599360,
+      "file:checksum": "12201a0cef4c074751f486056cfcb7da27eca4a89b2f0682210d32e3439b900ec69c",
       "description": "The same rows, exploded to ~256-vertex parts for a fast point-in-polygon join over AIS-scale point counts, especially for the largest MPAs. `part_index` groups parts of one `sensitive_id` back together; the plain asset above stays the default for everything else.",
       "table:primary_geometry": "geometry",
       "table:row_count": 309449
@@ -339,7 +349,7 @@
     "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
     "maritime-security/marinecadastre-danger-zones-restricted-areas": "zip Last-Modified 2022-10-27"
   },
-  "maritime:derived_at": "2026-12-04T12:10:23Z",
+  "maritime:derived_at": "2026-12-04T15:55:56Z",
   "maritime:platform_safety_zone_m": 500.0,
   "maritime:cable_buffer_m": 463.0
 }

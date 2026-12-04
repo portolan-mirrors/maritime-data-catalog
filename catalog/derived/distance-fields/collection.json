@@ -62,13 +62,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T11:06:46Z",
-          "2026-12-04T11:06:46Z"
+          "2026-12-04T16:05:29Z",
+          "2026-12-04T16:05:29Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T11:06:47Z",
+  "updated": "2026-12-04T16:05:29Z",
   "assets": {
     "style-default": {
       "href": "./styles/default.json",
@@ -114,6 +114,16 @@
       ],
       "file:size": 1821,
       "file:checksum": "1220c82d4e546b9740d5505a98dd3e06e98fb960c26e407dc03382d765ad964d12bd"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 419878,
+      "file:checksum": "12203e2915a7854d4b35d20e6c0c39af00d10a0ae3b2dcf4aae0e5bf937eab86c19c"
     },
     "data": {
       "href": "./distance-fields.tif",
@@ -327,7 +337,7 @@
     "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
     "maritime-zones/marineregions-eez-boundaries": "v12 (2023-10-25)"
   },
-  "maritime:derived_at": "2026-12-04T11:06:46Z",
+  "maritime:derived_at": "2026-12-04T16:05:29Z",
   "maritime:bands": [
     {
       "band": 1,

@@ -58,13 +58,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T11:27:18Z",
-          "2026-12-04T11:27:18Z"
+          "2026-12-04T15:52:33Z",
+          "2026-12-04T15:52:33Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T11:27:18Z",
+  "updated": "2026-12-04T15:52:33Z",
   "assets": {
     "data": {
       "href": "./port-approaches.parquet",
@@ -73,8 +73,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 13948097,
-      "file:checksum": "122046f8bbda97422f2c88f76af8dab98d27c9c16cb852fe89e2d04d3ba027ebbb60",
+      "file:size": 13948138,
+      "file:checksum": "122078a99cf123206c1908c844e6e21934422e88ea81ecdf2832aedfccc79ef2b108",
       "table:primary_geometry": "geometry",
       "table:row_count": 29793
     },
@@ -147,6 +147,16 @@
       "file:size": 1584,
       "file:checksum": "1220ded27722344378d855bc228b66a37f9788e4de30d7da1523adb21ba0c4b83d98"
     },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 991711,
+      "file:checksum": "1220a0e3d308025e06d840fe3a0f5530198706c55b16e03171c52c7085e9dd6d187d"
+    },
     "port-approaches-subdivided": {
       "href": "./port-approaches-subdivided.parquet",
       "type": "application/vnd.apache.parquet",
@@ -154,8 +164,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 14339246,
-      "file:checksum": "1220c632e5cbd96f3656b90d523ee9d3bbba9c372bec5647679fd0c0530464a057b6",
+      "file:size": 14339181,
+      "file:checksum": "12205211ff70dfe8e041bab2402ca31c5cbced25ab5986cf3ad8c70db8ea7124f331",
       "description": "Large zone polygons split into ~256-vertex parts with the same key columns plus part_index, so a point-in-polygon join over millions of AIS positions stays fast. Use the main table unless the join is at that scale.",
       "table:primary_geometry": "geometry",
       "table:row_count": 34205
@@ -324,7 +334,7 @@
     "ports/marinecadastre-anchorage-areas": "2022-11-17 CFR basis; zip modified 2023-10-26",
     "shipping-traffic/noaa-shipping-fairways-lanes": "zip 2020-11-09; record updated 2026-03-04"
   },
-  "maritime:derived_at": "2026-12-04T11:27:18Z",
+  "maritime:derived_at": "2026-12-04T15:52:33Z",
   "maritime:degraded_build": true,
   "maritime:missing_inputs": [
     "ports/nga-world-port-index"

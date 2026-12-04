@@ -58,13 +58,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T10:42:11Z",
-          "2026-12-04T10:42:11Z"
+          "2026-12-04T15:51:54Z",
+          "2026-12-04T15:51:54Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T10:42:43Z",
+  "updated": "2026-12-04T15:51:54Z",
   "assets": {
     "data": {
       "href": "./depth-bands.parquet",
@@ -73,8 +73,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 39917956,
-      "file:checksum": "122072ed978ac0f8c9a0939a842c3a11bdc309a2c63f72617a37f6d682c1ce24d8c4",
+      "file:size": 39917980,
+      "file:checksum": "1220b8631c8db5974731bd768c94aba5580e0067b31306b2ff79d55edcf17d4d41a2",
       "table:primary_geometry": "geometry",
       "table:row_count": 148477
     },
@@ -147,6 +147,16 @@
       "file:size": 1465,
       "file:checksum": "1220301dd2e6f2556949d11bdd6405e6f24fd31512e37a74dd6f950f81ed3a904dd1"
     },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1206885,
+      "file:checksum": "12208ffa3ed01bff6f18f79c18755c758aa8ff138b2c3ffe7f1cf7c2b370a963eda3"
+    },
     "depth-bands-subdivided": {
       "href": "./depth-bands-subdivided.parquet",
       "type": "application/vnd.apache.parquet",
@@ -154,8 +164,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 34966419,
-      "file:checksum": "1220ff0fb6aa8485ab4ad0aacb19e9cdafdca4edabf133d0e1d8ab57950ba143677d",
+      "file:size": 34966446,
+      "file:checksum": "1220a0c3c12d54b0cd9d6bb5202059a19936b1bc2314666887f66817f01e7b93ed94",
       "description": "Large band polygons split into ~256-vertex parts with the same key columns plus part_index, so a point-in-polygon join over millions of AIS positions stays fast. Use the main table unless the join is at that scale.",
       "table:primary_geometry": "geometry",
       "table:row_count": 226104
@@ -305,7 +315,7 @@
   "maritime:input_versions": {
     "coast-bathymetry/gebco-2025-grid": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)"
   },
-  "maritime:derived_at": "2026-12-04T10:42:11Z",
+  "maritime:derived_at": "2026-12-04T15:51:54Z",
   "maritime:gebco_version": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)",
   "maritime:license_class_computed": "open"
 }

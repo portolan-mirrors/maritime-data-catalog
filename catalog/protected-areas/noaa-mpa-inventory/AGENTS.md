@@ -160,5 +160,5 @@ Tiles (`--collapse` keeps the small state reserves visible at low zoom as points
 styles' circle layer draws):
 
 ```
-tylertoo tiles noaa-mpa-inventory.parquet noaa-mpa-inventory.pmtiles --layer-name noaa-mpa-inventory --max-zoom 10 --name "US marine protected areas (NOAA MPA Inventory)" --description "981 marine protected area polygons in United States federal, state, territorial, local and tribal jurisdiction, with level of protection and fishing restrictions" --attribution "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --collapse --polygon-visibility 0 --include-property site_id --include-property site_name --include-property designation --include-property gov_level --include-property state --include-property managing_agency --include-property protection_level --include-property fishing_restrictions --include-property iucn_category --include-property marine_setting --include-property marine_area_percent --include-property established_year --include-property area_km2
+(skipped)
 ```
