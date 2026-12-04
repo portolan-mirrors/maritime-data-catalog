@@ -10,7 +10,7 @@ Root: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/catalog.j
 
 One subcatalog per theme (`maritime-zones`, `protected-areas`, `ports`, `infrastructure`, `shipping-traffic`, `maritime-security`, `fisheries`, `coast-bathymetry`, `derived`), and every
 collection under its theme. A collection id is its path from the root, for example
-`infrastructure/noaa-submarine-cables-us`.
+`derived/offshore-structures`.
 
 | id | Collection | License | Class | Rows | Data file |
 |---|---|---|---|---:|---|
@@ -26,6 +26,8 @@ collection under its theme. A collection id is its path from the root, for examp
 | `maritime-zones/sar-regions` | Search and Rescue Regions (AMSA/IMO) | other | `link-only` | — | none (link-only) |
 | `protected-areas/ramsar-sites` | Ramsar Sites Information Service | other | `link-only` | — | none (link-only) |
 | `protected-areas/wdpa-marine` | World Database on Protected Areas (WDPA) — marine subset | other | `link-only` | — | none (link-only) |
+| `protected-areas/noaa-mpa-inventory` | Marine protected areas in US waters (NOAA MPA Inventory) | LicenseRef-US-Gov-Public-Domain | `open` | 981 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/noaa-mpa-inventory.parquet` |
+| `protected-areas/eea-natura2000-marine` | Marine and coastal Natura 2000 sites (EEA, end 2024) | CC-BY-4.0 | `open` | 4,418 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/eea-natura2000-marine.parquet` |
 | `ports/marinecadastre-anchorage-areas` | Anchorage areas in US waters (MarineCadastre, 33 CFR 110) | other | `open` | 679 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/marinecadastre-anchorage-areas.parquet` |
 | `ports/osm-harbours` | OpenStreetMap harbours, ports, anchorages and marinas | ODbL-1.0 | `share-alike` | 49,558 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/osm-harbours/osm-harbours.parquet` |
 | `ports/imf-portwatch-ports` | IMF PortWatch ports database | other | `link-only` | — | none (link-only) |
@@ -57,15 +59,17 @@ collection under its theme. A collection id is its path from the root, for examp
 | `derived/mmsi-mid-flag-states` | MMSI Maritime Identification Digits to flag state | other | `open` | 294 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/mmsi-mid-flag-states.parquet` |
 | `derived/offshore-structures` | Offshore structures, deduplicated across sources (derived) | CC-BY-4.0 | `open` | 82,610 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet` |
 | `derived/depth-bands` | Polygonized isobath bands from GEBCO (derived) | other | `open` | 148,477 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/depth-bands/depth-bands.parquet` |
+| `derived/distance-fields` | Multi-band distance and depth COG (derived) | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/distance-fields/distance-fields.tif` |
 
 ## How to read it
 
-GeoParquet 1.1, CRS84 (longitude, latitude), WKB `geometry` plus a `bbox` covering
-struct, Hilbert-sorted, zstd. DuckDB reads it in place over HTTP range requests:
+GeoParquet 2.0, CRS84 (longitude, latitude), native `geometry` plus a `bbox`
+covering struct for 1.x readers, Hilbert-sorted, zstd. DuckDB reads it in
+place over HTTP range requests:
 
 ```sql
 SELECT *
-FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet')
+FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/offshore-structures/offshore-structures.parquet')
 WHERE bbox.xmin > 4 AND bbox.xmax < 6 AND bbox.ymin > 51.5 AND bbox.ymax < 53
 LIMIT 10;
 ```

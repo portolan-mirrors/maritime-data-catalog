@@ -321,14 +321,22 @@ each collection's README explains.
         f"`{t['license_class']}` | {rows_of(t['id'])} | {data_url(t['id'])} |"
         for g in live for t in by_group[g["slug"]])
     queryable = [t for t in built if data_name(t["id"])]
-    first = coll_path(queryable[0]["id"]) if queryable else None
+    # Pin the example to a collection with global coverage and small
+    # features, so the bbox below always returns rows. queryable[0]
+    # changes as builds land; a regional first collection once paired a
+    # Dutch bbox with US-only cables and the recipe returned no rows.
+    example = next((t for t in queryable
+                    if coll_path(t["id"]) == "derived/offshore-structures"),
+                   queryable[0] if queryable else None)
+    first = coll_path(example["id"]) if example else None
     query_block = f"""
-GeoParquet 1.1, CRS84 (longitude, latitude), WKB `geometry` plus a `bbox` covering
-struct, Hilbert-sorted, zstd. DuckDB reads it in place over HTTP range requests:
+GeoParquet 2.0, CRS84 (longitude, latitude), native `geometry` plus a `bbox`
+covering struct for 1.x readers, Hilbert-sorted, zstd. DuckDB reads it in
+place over HTTP range requests:
 
 ```sql
 SELECT *
-FROM read_parquet('{PUBLIC_BASE}/{first}/{data_name(queryable[0]['id'])}')
+FROM read_parquet('{PUBLIC_BASE}/{first}/{data_name(example['id'])}')
 WHERE bbox.xmin > 4 AND bbox.xmax < 6 AND bbox.ymin > 51.5 AND bbox.ymax < 53
 LIMIT 10;
 ```
