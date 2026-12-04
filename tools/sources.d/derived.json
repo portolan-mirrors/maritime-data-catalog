@@ -209,7 +209,7 @@
     {
       "id": "depth-bands",
       "group": "derived",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "is the water here deep enough for this vessel - draft feasibility and AIS-spoof detection, as a polygon table instead of a 3 GB raster read per point",
@@ -228,12 +228,17 @@
       "inputs": [
         "gebco-2025-grid"
       ],
-      "notes": "The highest-value derived layer after maritime-zones-lookup. Schema: band_id, band_code (0_10|10_20|20_50|50_200|200_1000|1000_4000|deep), band_min_m, band_max_m, shoal, area_km2, gebco_version, derived_at; shoal := band_max_m > -20. About 150-400 MB with the subdivided companion. Build: warp GEBCO 15 arc-second to 1/120 degree (about 900 m) with -r average to keep the vectorization tractable; reclass to a band index at 0 / -10 / -20 / -50 / -200 / -1000 / -4000 m; sieve at 8 pixels; polygonize; then ST_MakeValid, simplify at about 200 m, drop parts under 1 km2, compute area_km2. BUILD IN A CLOUD WORKSPACE: the input is 3 GB and the maintainer's Mac is disk-short. If GEBCO ends up link-only, this becomes the catalog's only usable bathymetry asset, which raises its value rather than lowering it.",
+      "notes": "BUILT 2026-12-04 by tools/collections/build_depth-bands.py: 148,477 rows (226,104 in the -subdivided companion), from 182,065 raw gdal_polygonize features across 72 tiles (30 degrees each) over 182,064 valid single-polygon parts, of which 33,587 were dropped as slivers under 1 km2. Pipeline: gdalwarp -r average GEBCO 15 arc-second -> 1/120 degree (43,200x21,600, ~900 m); gdal_calc.py reclass to a Byte band index at 0 / -10 / -20 / -50 / -200 / -1000 / -4000 m (land/ice at elevation >= 0 is NoData, never polygonized); gdal_sieve.py -st 8; gdal_polygonize.py run PER TILE (not globally - a single global polygonize of seven fractal isobath classes at 900 m is unbounded in memory and time; tiling also gives the antimeridian split for free, since every tile edge lands on a multiple of 30 degrees); then DuckDB ST_MakeValid, ST_SimplifyPreserveTopology at ~200 m in EPSG:6933, ST_Dump to explode multi-parts, the 1 km2 sliver filter, area_km2, the derived shoal flag (band_max_m > -20), and an ST_Subdivide(256) companion. CORRECTION found while building: DuckDB-spatial's ST_Transform must be called with the source CRS labelled 'OGC:CRS84', never 'EPSG:4326' - EPSG:4326's official (lat, lon) axis order is honoured literally by the PROJ pipeline, so passing this catalog's (lon, lat) points under 'EPSG:4326' silently swaps the axes: finite but wrong for |longitude| <= 90, and (inf, inf) for |longitude| > 90, which is what this build's Arctic tile surfaced as a crash in ST_SimplifyPreserveTopology. The 'Design rules' section of docs/research/derived-collections.md and build_offshore-structures.py's dedup prefilter both use the 'EPSG:4326' label; offshore-structures's own ST_DWithin prefilter at 200 m is almost certainly affected for any pair of points where one has |longitude| > 90, and should be re-checked. Schema as designed: band_id, band_code (0_10|10_20|20_50|50_200|200_1000|1000_4000|deep), band_min_m, band_max_m, shoal, area_km2, gebco_version, derived_at. Also noteworthy: GEBCO is a global terrain model, not ocean-only, so this collection also polygonizes inland basins below sea level (the Caspian Sea, the Dead Sea and similar endorheic depressions), which are not maritime; the README and AGENTS.md both document this.",
+      "input_versions": {
+        "coast-bathymetry/gebco-2025-grid": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)"
+      },
+      "derived_at": "2026-12-04",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
           "description": "Builds this collection from the source collection listed in inputs.",
           "roles": [
+            "producer",
             "processor",
             "licensor"
           ],
