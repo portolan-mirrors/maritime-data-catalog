@@ -92,10 +92,17 @@ for cp in collections:
 
     styles = [k for k, v in coll["assets"].items() if "style" in v.get("roles", [])]
     defaults = [k for k, v in coll["assets"].items() if "default" in v.get("roles", [])]
-    if len(styles) < 3:
-        local.append(f"only {len(styles)} style(s); the catalog floor is 3")
-    if len(defaults) != 1:
-        local.append(f"{len(defaults)} default styles, need exactly 1")
+    # The style floor applies to collections that paint data. A link-only
+    # collection ships no data, and a non-spatial table has nothing to
+    # paint, so neither carries styles. test_styles.py checks the same
+    # exemptions and errors when such a collection does carry styles.
+    unstyled = ("license:link-only" in coll.get("keywords", [])
+                or coll.get("maritime:spatial") == "none")
+    if not unstyled:
+        if len(styles) < 3:
+            local.append(f"only {len(styles)} style(s); the catalog floor is 3")
+        if len(defaults) != 1:
+            local.append(f"{len(defaults)} default styles, need exactly 1")
     want = LICENSES.get(cid.split("/")[-1])
     if coll.get("license") != want:
         local.append(f"license is {coll.get('license')}, registry says {want}")
