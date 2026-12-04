@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Hypsometric: depth and land height",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/gebco-2025-grid",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "coast-bathymetry-gebco-2025-grid": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fcoast-bathymetry%2Fgebco-2025-grid%2Fgebco-2025-elevation.tif&colormap=%5B%5B%5B-11500%2C-6000%5D%2C%5B9%2C37%2C58%2C255%5D%5D%2C%5B%5B-6000%2C-4000%5D%2C%5B13%2C58%2C96%2C255%5D%5D%2C%5B%5B-4000%2C-2000%5D%2C%5B20%2C83%2C130%2C255%5D%5D%2C%5B%5B-2000%2C-1000%5D%2C%5B28%2C111%2C165%2C255%5D%5D%2C%5B%5B-1000%2C-200%5D%2C%5B57%2C142%2C192%2C255%5D%5D%2C%5B%5B-200%2C-50%5D%2C%5B94%2C174%2C215%2C255%5D%5D%2C%5B%5B-50%2C-20%5D%2C%5B143%2C203%2C234%2C255%5D%5D%2C%5B%5B-20%2C0%5D%2C%5B191%2C227%2C245%2C255%5D%5D%2C%5B%5B0%2C200%5D%2C%5B206%2C199%2C166%2C255%5D%5D%2C%5B%5B200%2C1000%5D%2C%5B186%2C170%2C128%2C255%5D%5D%2C%5B%5B1000%2C2500%5D%2C%5B158%2C134%2C95%2C255%5D%5D%2C%5B%5B2500%2C4000%5D%2C%5B196%2C188%2C180%2C255%5D%5D%2C%5B%5B4000%2C9000%5D%2C%5B238%2C238%2C240%2C255%5D%5D%5D"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "GEBCO Compilation Group (2025), GEBCO 2025 Grid",
+      "bounds": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "coast-bathymetry-gebco-2025-grid-raster",
+      "type": "raster",
+      "source": "coast-bathymetry-gebco-2025-grid",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}

@@ -1,0 +1,561 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+  ],
+  "id": "shipping-traffic/worldbank-shipping-traffic-density",
+  "title": "Global shipping traffic density, AIS positions 2015 to February 2021",
+  "description": "Global shipping traffic density: the total number of AIS positions reported in each 0.005-degree cell (about 500 by 500 m at the equator), as six Cloud-Optimized GeoTIFFs, one for all vessels together and one each for commercial, fishing, passenger, oil-and-gas and leisure vessels.\n\n**The AIS basis runs from January 2015 to February 2021 and stops there.** This is a historical baseline, not current traffic. Nothing that changed the world's shipping routes after February 2021 is in it: the Red Sea diversions around the Cape of Good Hope, the Panama Canal drought restrictions, or any rerouting since. Treat every lane you see as where ships used to go. For recent traffic in European waters use [shipping-traffic/emodnet-vessel-density](../emodnet-vessel-density/collection.json), which is monthly and runs to 2023 and beyond; this collection is here for global coverage.\n\nEach cell is a **count of AIS position reports**, from 0 to 65,468,393 in the all-vessels grid. It is not a vessel count, not a transit count and not a rate: the producer never divided it by time or by area, and the positions \"may have been transmitted by both moving and stationary ships within each grid cell, therefore the density is analogous to the general intensity of shipping activity\". A busy anchorage, where ships sit still and keep transmitting, can therefore outscore a busy shipping lane.\n\nThe layers were produced by the World Bank from the IMF's World Seaborne Trade Monitoring System ([Cerdeiro, Komaromi, Liu and Saeed, 2020](https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393)) and aggregated to vessel groupings chosen for the World Bank's Offshore Wind Development Program, which is why \"oil and gas\" means platforms, rigs and FPSOs rather than tankers. The [agent guide](AGENTS.md) lists the exact AIS ship types in every grouping, in the producer's words, and has the sampling recipes.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "shipping",
+    "traffic density",
+    "ais",
+    "vessel density",
+    "shipping lanes",
+    "raster",
+    "cog",
+    "world bank",
+    "imf",
+    "global",
+    "historical",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "World Bank",
+      "description": "Publishes the density layers through its Data Catalog; the analysis was supported by the World Bank's ESMAP and PROBLUE programs.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://datacatalog.worldbank.org/"
+    },
+    {
+      "name": "International Monetary Fund",
+      "description": "Source of the AIS analysis: the World Seaborne Trade Monitoring System (Cerdeiro, Komaromi, Liu and Saeed, 2020).",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "World Bank, Global Shipping Traffic Density (CC BY 4.0); derived from the IMF's World Seaborne Trade Monitoring System (Cerdeiro, Komaromi, Liu and Saeed, 2020)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.995311,
+          -84.987352,
+          179.999689,
+          85.002648
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-01T00:00:00Z",
+          "2021-02-28T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:35:17Z",
+  "assets": {
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: all vessel types combined",
+      "description": "Default. AIS position counts for all vessel types combined, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000, 1,000,000-10,000,000, 10,000,000-100,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 65,468,393 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: all ship types combined. Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1762,
+      "file:checksum": "12202081ac9e70cf77e02f485f86c1d2b2eccc422782bf085db5bb3c3d779915cd20"
+    },
+    "style-commercial": {
+      "href": "./styles/commercial.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: commercial ships",
+      "description": "AIS position counts for commercial ships, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000, 1,000,000-10,000,000, 10,000,000-100,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 62,652,999 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: 43 AIS ship types, from bulk carriers, container ships and every kind of tanker to tugs, dredgers and survey vessels; the full list is in the [agent guide](AGENTS.md). Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1760,
+      "file:checksum": "122054683b81268530066ef408a8b33b37463636e954a43659a262991c9a8f75b883"
+    },
+    "style-fishing": {
+      "href": "./styles/fishing.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: fishing vessels",
+      "description": "AIS position counts for fishing vessels, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000, 1,000,000-10,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 1,009,771 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: FISHING VESSEL, TRAWLER. Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1691,
+      "file:checksum": "12209607177884c19d40b8d1635fce0c4548adf334605171d3ed0480de493429b1a9"
+    },
+    "style-passenger": {
+      "href": "./styles/passenger.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: passenger ships",
+      "description": "AIS position counts for passenger ships, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 112,280 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: PASSENGER SHIP, RO-RO/PASSENGER SHIP. Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1630,
+      "file:checksum": "1220cde7bf7244a9c6274d9ebd82f6d0cee896f58df2b2fe6cd5b7d7c6f8b8d43d2a"
+    },
+    "style-oil-and-gas": {
+      "href": "./styles/oil-and-gas.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: oil and gas structures and units",
+      "description": "AIS position counts for oil and gas structures and units, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000, 1,000,000-10,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 1,359,913 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: PLATFORM, FLOATING STORAGE/PRODUCTION, DRILLING JACK UP, DRILLING RIG, WELL STIMULATION VESSEL, so structures and drilling units rather than tankers. Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1712,
+      "file:checksum": "1220270760c22fbd0c960218e2bcd7c904505fc7348734ac88cfb43897b69938e0d2"
+    },
+    "style-leisure": {
+      "href": "./styles/leisure.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS position density: leisure vessels",
+      "description": "AIS position counts for leisure vessels, one magenta step per decade of counts (1-10, 10-100, 100-1,000, 1,000-10,000, 10,000-100,000, 100,000-1,000,000, 1,000,000-10,000,000), pale at the low end and near-black at the top. Cells with no reported positions are transparent, so the shape of the traffic is the shape of the data. This grid tops out at 2,996,838 positions in a single 0.005-degree cell. Vessel types in this grouping, in the producer's words: YACHT, SAILING VESSEL. Remember the basis: January 2015 to February 2021, so this is where these ships used to go. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1691,
+      "file:checksum": "12203e231c5d951fcca9c6554ed64f5ceafe3364f880b71b21ba98c59eec6b2715af"
+    },
+    "style-any-traffic": {
+      "href": "./styles/any-traffic.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Any AIS traffic at all (binary)",
+      "description": "One threshold, one colour: every cell that reported at least one AIS position between January 2015 and February 2021 is painted the group's magenta, and every empty cell is transparent. Strips out the dynamic range entirely, which makes it the style for the opposite question: not where the traffic is heaviest but where no ship was ever seen. Read the empty areas with care, because they also include waters outside terrestrial AIS reception and above 85 degrees of latitude. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the classes are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1339,
+      "file:checksum": "12207422c5b9353be6c743a7af56963f3837d2f1364628fd5ade052baad89b9b3791"
+    },
+    "wb-global": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045406/shipdensity_global.zip",
+      "type": "application/zip",
+      "title": "Global ship density, all vessel types combined (510 MB zip; the download this collection converts)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-commercial": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045405/shipdensity_commercial_.zip",
+      "type": "application/zip",
+      "title": "Ship density, commercial ships (458 MB zip; note the trailing underscore in the producer's file name)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-fishing": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045403/ShipDensity_Fishing.zip",
+      "type": "application/zip",
+      "title": "Ship density, fishing vessels (97 MB zip)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-passenger": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045404/ShipDensity_Passenger.zip",
+      "type": "application/zip",
+      "title": "Ship density, passenger ships (21.8 MB zip)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-oil-gas": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045402/ShipDensity_OilGas.zip",
+      "type": "application/zip",
+      "title": "Ship density, oil and gas: platforms, rigs and FPSOs, not tankers (20.5 MB zip)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-leisure": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045401/ShipDensity_Leisure.zip",
+      "type": "application/zip",
+      "title": "Ship density, leisure vessels (28.1 MB zip)",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-vessel-types": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045407/readme_ddh.txt",
+      "type": "text/plain",
+      "title": "Producer's breakdown of the AIS ship types in each of the six groupings",
+      "roles": [
+        "source"
+      ]
+    },
+    "wb-readme": {
+      "href": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0084213/readme.txt",
+      "type": "text/plain",
+      "title": "Producer's readme: the six layers, the grid, and the meaning of a pixel",
+      "roles": [
+        "source"
+      ]
+    },
+    "zenodo-mirror": {
+      "href": "https://zenodo.org/records/16894236",
+      "type": "text/html",
+      "title": "Third-party Zenodo re-upload of the same files (not the producer)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data": {
+      "href": "./worldbank-ship-density-all.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, all vessel types combined (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 923461855,
+      "file:checksum": "1220661beccc18d59c5cd5dfe3a185cce9613d17bc177f68e27817137b648bbd7017",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700009,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 65468393.0,
+            "mean": 268009.12968838,
+            "stddev": 2458441.6333676
+          }
+        }
+      ],
+      "description": "Shipping intensity for all vessel types combined in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 65,468,393, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: all ship types combined. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    },
+    "commercial": {
+      "href": "./worldbank-ship-density-commercial.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, commercial ships (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 841870498,
+      "file:checksum": "12202efedcaa4886e24375bb36ad476eda5b04f50008d994488bad6c0b775040bdc7",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700009,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 62652999.0,
+            "mean": 266388.44165719,
+            "stddev": 2451085.6919072
+          }
+        }
+      ],
+      "description": "Shipping intensity for commercial ships in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 62,652,999, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: BULK CARRIER, GENERAL CARGO, TUG, OFFSHORE SUPPLY SHIP, CONTAINER SHIP, OIL/CHEMICAL TANKER, OIL PRODUCTS TANKER, CRUDE OIL TANKER, LPG TANKER, VEHICLES CARRIER, RESEARCH/SURVEY VESSEL, REEFER, CHEMICAL TANKER, RO-RO CARGO, CREW BOAT, LNG TANKER, SUPPLY VESSEL, INLAND TANKER, LANDING CRAFT, HOPPER DREDGER, BUNKERING TANKER, PATROL VESSEL, MULTI PURPOSE OFFSHORE VESSEL, CEMENT CARRIER, PUSHER TUG, FIRE FIGHTING VESSEL, UTILITY VESSEL, SPECIAL VESSEL, ANCHOR HANDLING VESSEL, TANKER, CARGO/CONTAINERSHIP, TOWING VESSEL, ORE CARRIER, FISH CARRIER, ASPHALT/BITUMEN TANKER, DECK CARGO SHIP, PASSENGER/CARGO SHIP, LIVESTOCK CARRIER, SHUTTLE TANKER, RO-RO/CONTAINER CARRIER, WATER TANKER, ORE/OIL CARRIER, LIMESTONE CARRIER. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    },
+    "fishing": {
+      "href": "./worldbank-ship-density-fishing.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, fishing vessels (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 109276801,
+      "file:checksum": "1220496b13ab2492f273fd6fafc9fc653045fe1db4b3420183b39b9fc36ef042cdaa",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700006,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1009771.0,
+            "mean": 208.3048561449,
+            "stddev": 11838.881326512
+          }
+        }
+      ],
+      "description": "Shipping intensity for fishing vessels in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 1,009,771, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: FISHING VESSEL, TRAWLER. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    },
+    "passenger": {
+      "href": "./worldbank-ship-density-passenger.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, passenger ships (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 31738925,
+      "file:checksum": "12205d1a3feaf6cf5de211eae563d00aed43f150f9d1e71fda6ced157194b04b2bbe",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700006,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 112280.0,
+            "mean": 0.0241040761754,
+            "stddev": 11.504474877536
+          }
+        }
+      ],
+      "description": "Shipping intensity for passenger ships in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 112,280, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: PASSENGER SHIP, RO-RO/PASSENGER SHIP. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    },
+    "oil-and-gas": {
+      "href": "./worldbank-ship-density-oil-and-gas.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, oil and gas structures and units (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 38836283,
+      "file:checksum": "12202ea23b357a9540e5bc77c3052b0ba4692d92e8ba49af8320ce5f0158bc3d1fc0",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700006,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1359913.0,
+            "mean": 229.23723828244,
+            "stddev": 12007.858851355
+          }
+        }
+      ],
+      "description": "Shipping intensity for oil and gas structures and units in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 1,359,913, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: PLATFORM, FLOATING STORAGE/PRODUCTION, DRILLING JACK UP, DRILLING RIG, WELL STIMULATION VESSEL. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    },
+    "leisure": {
+      "href": "./worldbank-ship-density-leisure.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "AIS position count 2015 to Feb 2021, leisure vessels (0.005 degree COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 68170269,
+      "file:checksum": "12205b231f484bd74b035bf838f0880315eaddbdf05c3c52e9781eb93427c1c89ec2",
+      "proj:shape": [
+        33998,
+        71999
+      ],
+      "proj:transform": [
+        -179.99531127499998,
+        0.005,
+        0.0,
+        85.00264793700006,
+        0.0,
+        -0.005
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int32",
+          "nodata": 2147483647.0,
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 2996838.0,
+            "mean": 1183.121832938,
+            "stddev": 42022.939666483
+          }
+        }
+      ],
+      "description": "Shipping intensity for leisure vessels in each 0.005-degree cell between January 2015 and February 2021, which the producer describes as the total number of AIS positions reported in the cell. Int32 pixels on a 71,999 x 33,998 grid, nodata 2,147,483,647, values from 0 to 2,996,838, 512x512 internal tiles, 7 overview levels. Vessel types in this grouping, in the producer's own words: YACHT, SAILING VESSEL. Read the values as a relative index and compare them by ratio: the magnitudes do not reconcile with a literal count of AIS messages (README quirk 2), nothing was divided by time or area, and moving and stationary vessels are mixed, so a crowded anchorage outscores a busy lane."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shipping traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/worldbank-shipping-traffic-density/collection.json",
+      "type": "application/json",
+      "title": "Global shipping traffic density, AIS positions 2015 to February 2021"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/worldbank-shipping-traffic-density.png",
+      "type": "image/png",
+      "title": "Global shipping traffic density, AIS positions 2015 to February 2021 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+      "type": "text/html",
+      "title": "World Bank Global Shipping Traffic Density (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/worldbank-shipping-traffic-density/collection.json",
+      "type": "text/html",
+      "title": "Global shipping traffic density, AIS positions 2015 to February 2021 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "xyz",
+      "href": "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fshipping-traffic%2Fworldbank-shipping-traffic-density%2Fworldbank-ship-density-all.tif&colormap=%5B%5B%5B0%2C1%5D%2C%5B0%2C0%2C0%2C0%5D%5D%2C%5B%5B1%2C10%5D%2C%5B246%2C220%2C233%2C255%5D%5D%2C%5B%5B10%2C100%5D%2C%5B232%2C179%2C207%2C255%5D%5D%2C%5B%5B100%2C1000%5D%2C%5B217%2C138%2C181%2C255%5D%5D%2C%5B%5B1000%2C10000%5D%2C%5B199%2C98%2C154%2C255%5D%5D%2C%5B%5B10000%2C100000%5D%2C%5B166%2C44%2C107%2C255%5D%5D%2C%5B%5B100000%2C1000000%5D%2C%5B131%2C32%2C79%2C255%5D%5D%2C%5B%5B1000000%2C10000000%5D%2C%5B94%2C22%2C64%2C255%5D%5D%2C%5B%5B10000000%2C100000000%5D%2C%5B58%2C12%2C39%2C255%5D%5D%5D",
+      "type": "image/png",
+      "title": "Raster tiles rendered from the all-vessels COG by TiTiler"
+    },
+    {
+      "rel": "related",
+      "href": "../emodnet-vessel-density/collection.json",
+      "type": "application/json",
+      "title": "EMODnet vessel density: recent traffic, Europe only"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://www.imf.org/en/Publications/WP/Issues/2020/05/14/World-Seaborne-Trade-in-Real-Time-A-Proof-of-Concept-for-Building-AIS-based-Nowcasts-from-49393",
+      "type": "text/html",
+      "title": "Cerdeiro, Komaromi, Liu and Saeed (2020), the method behind the layers"
+    }
+  ],
+  "maritime:source_release": "v5, files dated 2021-05-03 (dataset metadata last updated 2023-01-18)",
+  "maritime:ais_basis": {
+    "start": "2015-01",
+    "end": "2021-02",
+    "note": "Historical baseline. The series ends in February 2021 and carries none of the rerouting since: Red Sea diversions, Panama Canal drought restrictions, or any other change after that date."
+  },
+  "maritime:raster_grid": {
+    "width": 71999,
+    "height": 33998,
+    "pixel_size_degrees": 0.005,
+    "unit": "count of AIS position reports",
+    "nodata": 2147483647.0,
+    "overview_levels": 7,
+    "layers": [
+      "data",
+      "commercial",
+      "fishing",
+      "passenger",
+      "oil-and-gas",
+      "leisure"
+    ]
+  }
+}

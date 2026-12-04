@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "AIS position density: commercial ships",
+  "metadata": {
+    "portolan:collection": "shipping-traffic/worldbank-shipping-traffic-density",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "shipping-traffic-worldbank-shipping-traffic-density": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fshipping-traffic%2Fworldbank-shipping-traffic-density%2Fworldbank-ship-density-commercial.tif&colormap=%5B%5B%5B0%2C1%5D%2C%5B0%2C0%2C0%2C0%5D%5D%2C%5B%5B1%2C10%5D%2C%5B246%2C220%2C233%2C255%5D%5D%2C%5B%5B10%2C100%5D%2C%5B232%2C179%2C207%2C255%5D%5D%2C%5B%5B100%2C1000%5D%2C%5B217%2C138%2C181%2C255%5D%5D%2C%5B%5B1000%2C10000%5D%2C%5B199%2C98%2C154%2C255%5D%5D%2C%5B%5B10000%2C100000%5D%2C%5B166%2C44%2C107%2C255%5D%5D%2C%5B%5B100000%2C1000000%5D%2C%5B131%2C32%2C79%2C255%5D%5D%2C%5B%5B1000000%2C10000000%5D%2C%5B94%2C22%2C64%2C255%5D%5D%2C%5B%5B10000000%2C100000000%5D%2C%5B58%2C12%2C39%2C255%5D%5D%5D"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 11,
+      "attribution": "World Bank, Global Shipping Traffic Density (CC BY 4.0); derived from the IMF's World Seaborne Trade Monitoring System (Cerdeiro, Komaromi, Liu and Saeed, 2020)",
+      "bounds": [
+        -179.995311,
+        -84.987352,
+        179.999689,
+        85.002648
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "shipping-traffic-worldbank-shipping-traffic-density-raster",
+      "type": "raster",
+      "source": "shipping-traffic-worldbank-shipping-traffic-density",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}

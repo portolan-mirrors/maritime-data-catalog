@@ -11,6 +11,8 @@ post-2021 rerouting is in it.
 """
 from __future__ import annotations
 
+import argparse
+import datetime as dt
 import math
 import sys
 import zipfile
@@ -21,11 +23,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import marcommon as m  # noqa: E402
 
 CID = "worldbank-shipping-traffic-density"
-SRC = m.SOURCES / CID
-TMP = m.TMP / CID
-OUT = m.PUBLISH / m.coll_path(CID)
+SRC = m.source_dir(CID)
+TMP = m.tmp_dir(CID)
+OUT = m.publish_dir(CID)
 
 BASE = "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5"
+
+# The AIS window the producer states: "hourly AIS positions received between
+# Jan-2015 and Feb-2021". Used to turn a cell value into a rate per second, which
+# is what shows that the magnitudes cannot be a literal message tally (README
+# quirk 4).
+AIS_START, AIS_END = dt.date(2015, 1, 1), dt.date(2021, 3, 1)
+AIS_SECONDS = (AIS_END - AIS_START).days * 86400
 
 # key -> (asset key, zip name, download path, member .tif, published COG name, label)
 LAYERS = [
@@ -66,12 +75,27 @@ VESSEL_TYPES = {
     "leisure": "YACHT, SAILING VESSEL",
 }
 
+# What a style description can say about a grouping without becoming a wall of
+# text: the short groupings are listed in full, and `commercial`, which is 43
+# AIS ship types, is summarised with a pointer to the full list in AGENTS.md.
+VESSEL_TYPES_SHORT = {
+    "data": "all ship types combined.",
+    "commercial": ("43 AIS ship types, from bulk carriers, container ships and every kind of "
+                   "tanker to tugs, dredgers and survey vessels; the full list is in the "
+                   "[agent guide](AGENTS.md)."),
+    "fishing": "FISHING VESSEL, TRAWLER.",
+    "oil-and-gas": ("PLATFORM, FLOATING STORAGE/PRODUCTION, DRILLING JACK UP, DRILLING RIG, "
+                    "WELL STIMULATION VESSEL, so structures and drilling units rather than "
+                    "tankers."),
+    "passenger": "PASSENGER SHIP, RO-RO/PASSENGER SHIP.",
+    "leisure": "YACHT, SAILING VESSEL.",
+}
+
 # Magenta/fuchsia, the shipping-traffic group family (docs/research/styles-plan.md),
 # pale to deep so high-traffic lanes read dark on a light basemap. One colour per
 # decade of AIS position count; cells with no positions are left transparent.
 DECADES = ["#f6dce9", "#e8b3cf", "#d98ab5", "#c7629a", "#a62c6b", "#83204f",
            "#5e1640", "#3a0c27"]
-NODATA = 2147483647
 
 
 def rgba(hex_colour: str) -> list[int]:
@@ -99,37 +123,51 @@ def decade_words(vmax: float) -> str:
     return ", ".join(f"{edges[i]:,}-{edges[i + 1]:,}" for i in range(len(edges) - 1))
 
 
+# Chosen by sampling candidates against the built COGs and keeping the ones that
+# make a point: four chokepoints an order of magnitude apart, one piece of open
+# ocean away from any lane, and one inland position that must read zero. Points
+# that looked like chokepoints but landed on the shore were dropped rather than
+# published with a misleading zero.
 SAMPLE_POINTS = [
-    (1.26, 51.05, "Dover Strait: the busiest shipping lane in the world"),
-    (32.35, 31.0, "Suez Canal approach, Port Said"),
-    (-79.55, 8.95, "Panama Canal, Caribbean approach"),
+    (1.26, 51.05, "Dover Strait, the busiest lane in the world"),
+    (-5.6, 35.95, "Strait of Gibraltar"),
+    (55.3, 26.0, "Strait of Hormuz"),
+    (103.8, 1.22, "Singapore Strait"),
     (-30.0, 20.0, "mid-Atlantic, away from any lane"),
-    (2.35, 48.86, "Paris: inland, expect no positions"),
+    (2.35, 48.86, "Paris: inland, so no positions"),
 ]
 
 
-def build() -> None:
+def build(refresh: bool = False) -> None:
     TMP.mkdir(parents=True, exist_ok=True)
     facts: dict[str, dict] = {}
     assets: dict[str, dict] = {}
     bbox = None
 
     for key, zip_name, path, member, cog_name, label in LAYERS:
-        m.log(CID, f"{key}: downloading {zip_name}")
+        cog_path = OUT / cog_name
+        # Each layer is a 9.8 GB extraction and a full COG rewrite, so a built
+        # layer is left alone unless --refresh says otherwise. That makes a
+        # documentation-only rerun cheap: it re-reads the COGs and rewrites
+        # collection.json, the README, the agent guide and the styles.
+        rebuild = refresh or not cog_path.exists()
+        m.log(CID, f"{key}: {'building' if rebuild else 'already built, reading it back'}")
         zip_path = m.download(f"{BASE}/{path}", SRC / zip_name, timeout=7200)
 
-        # Only the .tif and its world file are extracted. The archives also carry a
-        # 3.3 GB .ovr pyramid, which is rebuilt by the COG writer, and an .aux.xml
-        # holding the statistics, which gdalinfo -stats recomputes.
+        # Only the .tif is extracted. The archives also carry a 3.3 GB .ovr
+        # pyramid, which the COG writer rebuilds, and an .aux.xml of statistics.
         raw = TMP / member
-        if not raw.exists():
+        if rebuild and not raw.exists():
             m.log(CID, f"{key}: extracting {member} ({zip_name})")
             with zipfile.ZipFile(zip_path) as zf:
                 with zf.open(member) as fh, raw.open("wb") as out:
                     while chunk := fh.read(1 << 22):
                         out.write(chunk)
 
-        pre = m.gdal_info(raw)
+        # Grid only, so no statistics pass: that would read all 2.4 billion
+        # pixels and leave a .aux.xml behind. Read through /vsizip when the
+        # layer is already built and nothing was extracted.
+        pre = m.gdal_info(raw if rebuild else f"/vsizip/{zip_path}/{member}", stats=False)
         # The producer's grid overhangs the antimeridian: it starts about 0.0153
         # degrees west of -180 and ends about 0.0147 degrees east of 180, so its
         # own corners are outside the valid longitude range and so would a STAC
@@ -145,20 +183,18 @@ def build() -> None:
         window = ["-srcwin", str(first), "0", str(last - first), str(size[1])]
         m.log(CID, f"{key}: native {size[0]}x{size[1]}, cropping to columns {first}..{last}")
 
-        clipped = TMP / f"{key}-clipped.tif"
-        m.run(["gdal_translate", "-q", "-of", "GTiff", *window,
-               "-co", "TILED=YES", "-co", "COMPRESS=DEFLATE", "-co", "PREDICTOR=2",
-               "-co", "BIGTIFF=YES", "-co", "NUM_THREADS=ALL_CPUS", raw, clipped])
-
-        cog_path = OUT / cog_name
-        cmd = m.cog(clipped, cog_path, extra=["--overview-resampling", "average",
-                                              "--blocksize", "512",
-                                              "--co", "BIGTIFF=YES",
-                                              "--co", "PREDICTOR=2",
-                                              "--co", "NUM_THREADS=ALL_CPUS"])
-        m.log(CID, f"{key}: COG written with {cmd}")
-        clipped.unlink(missing_ok=True)
-        raw.unlink(missing_ok=True)
+        if rebuild:
+            clipped = TMP / f"{key}-clipped.tif"
+            m.run(["gdal_translate", "-q", "-of", "GTiff", *window,
+                   "-co", "TILED=YES", "-co", "COMPRESS=DEFLATE", "-co", "PREDICTOR=2",
+                   "-co", "BIGTIFF=YES", "-co", "NUM_THREADS=ALL_CPUS", raw, clipped])
+            cmd = m.cog(clipped, cog_path, extra=["--blocksize", "512",
+                                                  "--co", "BIGTIFF=YES",
+                                                  "--co", "PREDICTOR=2",
+                                                  "--co", "NUM_THREADS=ALL_CPUS"])
+            m.log(CID, f"{key}: COG written with {cmd}")
+            clipped.unlink(missing_ok=True)
+            raw.unlink(missing_ok=True)
 
         info = m.gdal_info(cog_path)
         band = info["bands"][0]
@@ -176,7 +212,7 @@ def build() -> None:
             "nodata": band.get("noDataValue"),
             "min": float(st["STATISTICS_MINIMUM"]), "max": float(st["STATISTICS_MAXIMUM"]),
             "mean": float(st["STATISTICS_MEAN"]), "stddev": float(st["STATISTICS_STDDEV"]),
-            "ovr": band.get("overviews", []), "blocks": band.get("block"),
+            "ovr": m.overview_widths(band), "blocks": band.get("block"),
             "bytes": cog_path.stat().st_size, "src_bytes": zip_path.stat().st_size,
             "native_width": size[0], "native_height": size[1],
             "native_west": x0, "native_east": x0 + size[0] * dx,
@@ -191,15 +227,18 @@ def build() -> None:
             cog_path,
             f"AIS position count 2015 to Feb 2021, {label} ({f['px']:g} degree COG)",
             description=(
-                f"Total number of AIS positions reported by {label} in each "
-                f"{f['px']:g}-degree cell between January 2015 and February 2021. "
+                f"Shipping intensity for {label} in each {f['px']:g}-degree cell "
+                "between January 2015 and February 2021, which the producer describes "
+                "as the total number of AIS positions reported in the cell. "
                 f"{f['dtype']} pixels on a {f['width']:,} x {f['height']:,} grid, "
                 f"nodata {f['nodata']:,.0f}, values from {f['min']:,.0f} to "
                 f"{f['max']:,.0f}, {f['blocks'][0]}x{f['blocks'][1]} internal tiles, "
                 f"{len(f['ovr'])} overview levels. Vessel types in this grouping, in the "
-                f"producer's own words: {VESSEL_TYPES[key]}. A count, not a rate: it was "
-                "never divided by time or area, and it mixes moving and stationary "
-                "vessels, so a crowded anchorage outscores a busy lane."),
+                f"producer's own words: {VESSEL_TYPES[key]}. Read the values as a "
+                "relative index and compare them by ratio: the magnitudes do not "
+                "reconcile with a literal count of AIS messages (README quirk 2), "
+                "nothing was divided by time or area, and moving and stationary "
+                "vessels are mixed, so a crowded anchorage outscores a busy lane."),
             key=key,
         )
         assets[akey] = asset
@@ -291,6 +330,10 @@ def build() -> None:
     m.write_readme(CID, readme_body(facts))
     (m.catalog_dir(CID) / "AGENTS.md").write_text(agents_md(facts, sample_block(facts)))
     total = sum(f["bytes"] for f in facts.values())
+    # gdalinfo -stats leaves a .aux.xml beside each raster, caching the statistics.
+    # It is a build artifact, not something to publish, so it goes before the run ends.
+    for junk in OUT.glob("*.aux.xml"):
+        junk.unlink()
     m.log(CID, f"wrote collection.json, README.md, AGENTS.md and {len(styles[0])} styles; "
                f"{len(facts)} COGs, {total / 1e9:,.2f} GB total")
 
@@ -311,7 +354,9 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
         f = facts[key]
         is_default = key == "data"
         fn = "default.json" if is_default else f"{key}.json"
-        params = {"colormap": decade_colormap(f["max"]), "nodata": NODATA}
+        # The COG declares nodata itself, so the tiler masks it without a
+        # `nodata` query parameter; passing one would only risk a dtype clash.
+        params = {"colormap": decade_colormap(f["max"])}
         if is_default:
             default_params = params
         docs[fn] = m.raster_style_doc(
@@ -319,7 +364,7 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
             attribution=attribution, bounds=f["bbox"], maxzoom=11)
         entries.append({
             "file": fn,
-            "title": (f"AIS position density: {label}" + (" (default)" if is_default else "")),
+            "title": f"AIS position density: {label}",
             "default": is_default,
             "description": (
                 f"{'Default. ' if is_default else ''}AIS position counts for {label}, "
@@ -328,7 +373,7 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
                 f"positions are transparent, so the shape of the traffic is the shape of "
                 f"the data. This grid tops out at {f['max']:,.0f} positions in a single "
                 f"{f['px']:g}-degree cell. Vessel types in this grouping, in the "
-                f"producer's words: {VESSEL_TYPES[key]}. Remember the basis: January 2015 "
+                f"producer's words: {VESSEL_TYPES_SHORT[key]} Remember the basis: January 2015 "
                 f"to February 2021, so this is where these ships used to go. {no_legend}"),
         })
 
@@ -336,8 +381,7 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
     docs["any-traffic.json"] = m.raster_style_doc(
         CID, f["cog"], "Any AIS traffic at all",
         params={"colormap": [[[0, 1], [0, 0, 0, 0]],
-                             [[1, int(f["max"]) + 1], rgba("#a62c6b")]],
-                "nodata": NODATA},
+                             [[1, int(f["max"]) + 1], rgba("#a62c6b")]]},
         attribution=attribution, bounds=f["bbox"], maxzoom=11)
     entries.append({
         "file": "any-traffic.json",
@@ -357,14 +401,15 @@ def build_styles(facts: dict) -> tuple[dict, list, dict]:
 
 def sample_block(facts: dict) -> str:
     """Run the AGENTS.md recipe against the local COGs and return its real output."""
-    import rasterio
-
     cogs = [(key, OUT / facts[key]["cog"]) for key in ("data", "commercial", "fishing")]
     pts = [(lon, lat) for lon, lat, _ in SAMPLE_POINTS]
     cols = {}
-    for key, path in cogs:
-        with rasterio.open(path) as src:
-            cols[key] = [int(v) for (v,) in src.sample(pts)]
+    with m.rasterio_proj():
+        import rasterio
+
+        for key, path in cogs:
+            with rasterio.open(path) as src:
+                cols[key] = [int(v) for (v,) in src.sample(pts)]
     head = f"{'lon':>8} {'lat':>7} {'all':>12} {'commercial':>12} {'fishing':>10}  where"
     lines = [head, "-" * len(head)]
     for i, (lon, lat, why) in enumerate(SAMPLE_POINTS):
@@ -377,7 +422,7 @@ def readme_body(facts: dict) -> str:
     f = facts["data"]
     rows = "\n".join(
         f"| `{k}` | {facts[k]['label']} | {facts[k]['max']:,.0f} | "
-        f"{facts[k]['mean']:,.0f} | {facts[k]['bytes'] / 1e6:,.0f} MB |"
+        f"{facts[k]['mean']:,.1f} | {facts[k]['bytes'] / 1e6:,.0f} MB |"
         for k in facts)
     return f"""## The caveat first: this series ends in February 2021
 
@@ -443,15 +488,31 @@ Every number in this README was read back out of the published COGs with
 
 1. **The series stops in February 2021.** See the top of this page. It is the
    single most important fact about this collection.
-2. **Latitude stops at about 85 degrees.** The grid runs from
-   {f['bbox'][3]:.4f} degrees north to {f['bbox'][1]:.4f} degrees south and no
-   further. There is no Arctic Ocean above that line and no Antarctic coast
+2. **The magnitudes do not reconcile with a literal count of AIS messages, and
+   this catalog could not resolve why.** The producer's wording is quoted above
+   and is reproduced faithfully, but the arithmetic is worth seeing before you
+   quote a number from these grids. The all-vessels grid has
+   {f['width'] * f['height']:,} cells and a mean of {f['mean']:,.0f}, which implies
+   about {f['mean'] * f['width'] * f['height']:.3g} positions in total; and its
+   busiest single {f['px']:g}-degree cell holds {f['max']:,.0f}, which over the
+   {AIS_SECONDS / 86400 / 365.25:.1f} years of the window is one position every
+   {AIS_SECONDS / f['max']:.1f} seconds, continuously, from that one 500 m square.
+   Neither figure is impossible to explain - the IMF method interpolates vessel
+   routes between received positions, so one position can contribute to many
+   cells - but the producer does not document a scaling, and no scale factor or
+   unit is recorded anywhere in the GeoTIFFs. **Treat the values as a relative
+   index of shipping intensity, which is how the producer's own sentence reads
+   ("analogous to the general intensity of shipping activity"), and not as a
+   message tally.** Ratios between cells and between layers are the useful part.
+3. **Latitude stops at about 85 degrees.** The grid runs from
+   {f['bbox'][3]:.4f} degrees north to {abs(f['bbox'][1]):.4f} degrees south and
+   no further. There is no Arctic Ocean above that line and no Antarctic coast
    below it: outside the grid is not the same as no traffic.
-3. **Nodata is {f['nodata']:,.0f}**, the maximum of a signed 32-bit integer, and it
+4. **Nodata is {f['nodata']:,.0f}**, the maximum of a signed 32-bit integer, and it
    is not the same as zero. A cell can legitimately hold 0, meaning "in the
    grid, no positions reported". Code that treats nodata as a number will
    produce enormous nonsense totals.
-4. **The producer's grid overhangs the antimeridian** by about 0.015 degrees at
+5. **The producer's grid overhangs the antimeridian** by about 0.015 degrees at
    each end, so its own corner coordinates fall outside the valid longitude
    range. The COGs published here are cropped to the largest whole-pixel window
    inside -180 to 180, dropping {f['dropped_west']} columns in the west and
@@ -460,14 +521,14 @@ Every number in this README was read back out of the published COGs with
    need that sliver, take it from the World Bank download, whose native extent
    is {f['native_west']:.6f} to {f['native_east']:.6f} degrees of longitude at
    {f['native_width']:,} x {f['native_height']:,} cells.
-5. **Satellite and terrestrial AIS are mixed and not separated.** Coverage far
+6. **Satellite and terrestrial AIS are mixed and not separated.** Coverage far
    from shore depends on satellite reception during the window, so a faint
    mid-ocean lane is a reception artefact as much as a traffic measurement.
-6. **Vessels that do not transmit AIS are invisible**, including most small
+7. **Vessels that do not transmit AIS are invisible**, including most small
    fishing craft, naval vessels, and anyone who switched a transponder off. Do
    not read this as a census of activity at sea; read it as a census of
    *reported* activity.
-7. **The dynamic range is extreme** ({f['min']:,.0f} to {f['max']:,.0f} in one
+8. **The dynamic range is extreme** ({f['min']:,.0f} to {f['max']:,.0f} in one
    cell). Any linear colour ramp over it shows one bright dot and nothing else,
    which is why every style here steps by decade.
 
@@ -514,10 +575,13 @@ join key, no geometry: you sample them at a coordinate.
 1. **The AIS basis is January 2015 to February 2021.** Never present a figure
    from this collection as current traffic. Anything that changed routing after
    February 2021 is absent, and any derived product inherits the cut-off.
-2. **A pixel is a count of AIS position reports, not a rate and not a vessel
-   count.** It mixes moving and stationary vessels, so anchorages score high.
-   Do not divide it by anything and call it traffic per day; nothing in the
-   source supports that.
+2. **A pixel is a relative intensity, not a rate and not a vessel count.** The
+   producer calls it a count of AIS positions, but the magnitudes do not
+   reconcile with a literal message tally (README quirk 2 shows the
+   arithmetic), and no scale factor is recorded in the files. Compare cells and
+   layers by ratio. Do not divide a value by anything and call the result
+   traffic per day, and do not report an absolute total. The grid also mixes
+   moving and stationary vessels, so anchorages score as high as lanes.
 
 ## The assets
 
@@ -583,7 +647,9 @@ Run against the published COGs at build time, the three layers gave:
 {sample_out}
 ```
 
-Read those numbers as six years of accumulated position reports, not as ships.
+Read those numbers as six years of accumulated shipping intensity, not as
+ships and not as messages: Gibraltar is about three and a half times Dover, and
+that ratio is what the data supports.
 
 ## Sampling it: GDAL on the command line
 
@@ -606,7 +672,7 @@ rows = con.sql(\"\"\"
     SELECT * FROM (VALUES
         ('vessel-a', 1.26, 51.05),
         ('vessel-b', -30.00, 20.00),
-        ('vessel-c', 32.35, 31.00)
+        ('vessel-c', -5.60, 35.95)
     ) AS t(mmsi, lon, lat)
 \"\"\").fetchall()
 
@@ -618,8 +684,9 @@ for (mmsi, lon, lat), v in zip(rows, vals):
     print(mmsi, lon, lat, f"{{v:,}}", "in a historically busy cell" if v >= BUSY else "")
 ```
 
-`tests/test_queries.py` runs the rasterio recipe against the local COGs and
-checks that the Dover Strait sample is far above the mid-Atlantic one.
+`tests/test_raster_samples.py` runs every Python fence on this page against
+the local COGs and fails the gates if one stops running or prints nothing, so
+these recipes are tested, not illustrative.
 
 ## What not to do with it
 
@@ -650,13 +717,16 @@ checks that the Dover Strait sample is far above the mid-Atlantic one.
 - Only the `.tif` was taken from each archive. The archives also ship a 3.3 GB
   `.ovr` pyramid and an `.aux.xml` of statistics; the COG writer rebuilds both.
 - `gdal_translate -srcwin` to the largest whole-pixel window inside -180 to 180
-  (README quirk 4), then `rio cogeo create` with DEFLATE, PREDICTOR=2,
+  (README quirk 5), then `rio cogeo create` with DEFLATE, PREDICTOR=2,
   BIGTIFF=YES, 512-pixel internal tiles and average-resampled overviews.
 - Builder:
-  `tools/collections/build_{CID.replace('-', '_')}.py`. Pixel values are
+  `tools/collections/build_{CID}.py`. Pixel values are
   unchanged from the World Bank files.
 """
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true",
+                        help="rewrite every COG even when it is already built")
+    build(refresh=parser.parse_args().refresh)

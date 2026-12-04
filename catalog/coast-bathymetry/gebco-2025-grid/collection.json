@@ -1,0 +1,341 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+  ],
+  "id": "coast-bathymetry/gebco-2025-grid",
+  "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second)",
+  "description": "The GEBCO_2025 Grid: a continuous global terrain model at 15 arc-second intervals (about 450 m at the equator), as one 3.27 GB Cloud-Optimized GeoTIFF of 86,400 by 43,200 cells (3.73 billion of them). Values are **elevation in whole metres, positive up**: negative is depth below mean sea level, positive is height of land or, over Greenland and Antarctica, of the ice surface. The grid runs from -10,930 m to 8,627 m.\n\nGEBCO is compiled by the [GEBCO Bathymetric Compilation Group](https://www.gebco.net/) under the [Nippon Foundation-GEBCO Seabed 2030](https://seabed2030.org/) project, from multibeam and single-beam surveys, regional compilations and satellite-derived bathymetry. **It is an interpolated model, not a chart.** Only about a quarter of the sea floor has been measured at modern resolution; everywhere else the surface is predicted, and the companion [Type Identifier (TID) grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid) is what tells you which is which. GEBCO's own disclaimer says the grid must not be used for navigation or for any purpose involving safety at sea.\n\nFor a vessel position this answers \"how deep is the water here\" with one raster sample: shallow enough to anchor, deep enough for a laden tanker, or on land and therefore a bad position. Pair it with [coast-bathymetry/nasa-dist2coast](../nasa-dist2coast/collection.json) for distance from shore. The [agent guide](AGENTS.md) has the sampling recipes, the ice-surface caveat and the limits of a 15 arc-second grid in shallow water.",
+  "license": "other",
+  "keywords": [
+    "bathymetry",
+    "depth",
+    "elevation",
+    "terrain",
+    "seafloor",
+    "gebco",
+    "seabed 2030",
+    "raster",
+    "cog",
+    "global",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "GEBCO Bathymetric Compilation Group",
+      "description": "Compiles the GEBCO grid under the Seabed 2030 project.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.gebco.net/"
+    },
+    {
+      "name": "Nippon Foundation-GEBCO Seabed 2030 Project",
+      "description": "Funds and coordinates the compilation of the global grid.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://seabed2030.org/"
+    },
+    {
+      "name": "CEDA Archive",
+      "description": "Hosts GEBCO's published grids for the British Oceanographic Data Centre.",
+      "roles": [
+        "host"
+      ],
+      "url": "https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "GEBCO Compilation Group (2025), GEBCO 2025 Grid",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-08-06T00:00:00Z",
+          "2025-08-06T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-03T23:40:00Z",
+  "assets": {
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hypsometric depth and land height",
+      "description": "Default. The classic depth map: eight cyan steps from the deepest trenches (below -6000 m) through -4000, -2000, -1000, -200, -50 and -20 m to the palest band for 0 to -20 m, with land in five neutral tans and near-whites above 0, 200, 1000, 2500 and 4000 m. Shallow water reads pale, so port approaches and banks stand out against the open ocean. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer, so the breaks are listed here instead.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1732,
+      "file:checksum": "12205183b254c08f8b5764bbd30c1166366943b0436a9028bfe2662c09c63cd21783"
+    },
+    "style-ocean-depth-only": {
+      "href": "./styles/ocean-depth-only.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ocean depth only, land transparent",
+      "description": "The same eight cyan depth steps, with every cell at or above 0 m left fully transparent. This is the style to put over a basemap: the land comes from the basemap and the ocean from GEBCO, so coastlines stay legible and vessel points drawn on top are not lost against a tan continent. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1485,
+      "file:checksum": "1220a1c48a2ce89a176560fd242a89bf065c3a047b49f2ff0dd3bedf988bfb3c5205"
+    },
+    "style-shallow-water-risk": {
+      "href": "./styles/shallow-water-risk.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Shallow water risk: under 20 m",
+      "description": "A hard cut at 20 m: everything shallower than 20 m in amber, the 20 to 200 m shelf in mid cyan, everything deeper in one dark cyan, land transparent. Amber is the grounding-and-anchoring band, where a deep-draught vessel has no business and an anchored one probably does. Read it as a flag, not a chart: the grid is 15 arc-seconds (about 450 m at the equator) and interpolated from mixed-quality soundings, so it will miss individual shoals and wrecks. Never use it for navigation. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1208,
+      "file:checksum": "12202f03801960286666e4062d959f6eb19253ca92cbeac666fdec2e0a4f66ade39e"
+    },
+    "style-seafloor-hillshade": {
+      "href": "./styles/seafloor-hillshade.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Seafloor hillshade (terrain shape)",
+      "description": "Greyscale hillshade computed from the elevation band by the tiler, with no colour ramp at all. Reading shape rather than value makes mid-ocean ridges, fracture zones, seamounts, trenches and the shelf break obvious, and it also makes the seams of the compilation obvious: smooth featureless patches are interpolated bathymetry where no survey exists, and the sharp-edged corridors are multibeam survey tracks. That contrast is the most honest view of how much of the ocean floor has actually been measured. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1010,
+      "file:checksum": "122018dc52b6b2f07cd2c6d702ef63785c83e2bcfca20bbfa55bbff73ac66a3f0a81"
+    },
+    "style-land-and-ice-elevation": {
+      "href": "./styles/land-and-ice-elevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Land and ice-surface elevation only",
+      "description": "Only the positive side of the grid, in five steps above 0, 200, 1000, 2500 and 4000 m, with all water transparent. GEBCO is a terrain model of the whole planet, not only the sea floor, and this grid is the ice-surface variant, so Greenland and Antarctica show the top of the ice sheet rather than the rock beneath it. Use this style to confirm that a position reported on land really is on land, and how high up. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1336,
+      "file:checksum": "1220f67943fa79da83a8d37fa473e31bb27ade012df2acdb54b6fefd87048f7a9c91"
+    },
+    "geotiff-tiles": {
+      "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip",
+      "type": "application/zip",
+      "title": "GEBCO_2025 ice-surface elevation, eight 90-by-90-degree GeoTIFF tiles bundled as one zip (verified live 2026-12-03)",
+      "roles": [
+        "source"
+      ]
+    },
+    "geotiff-tile-directory": {
+      "href": "https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff",
+      "type": "text/html",
+      "title": "The same eight tiles as loose files, which is what this collection downloads: the zip stream from this host dies mid-transfer, the loose tiles support HTTP range requests and resume",
+      "roles": [
+        "source"
+      ]
+    },
+    "netcdf": {
+      "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/netcdf/GEBCO_2025.nc",
+      "type": "application/x-netcdf",
+      "title": "GEBCO_2025 ice-surface elevation as one global netCDF (7.5 GB per GEBCO's product page)",
+      "roles": [
+        "source"
+      ]
+    },
+    "tid-grid": {
+      "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/type_identifier_grid/geotiff/gebco_2025_tid_geotiff.zip",
+      "type": "application/zip",
+      "title": "GEBCO_2025 Type Identifier (TID) grid: what kind of data lies behind each cell. Not mirrored here; the only way to tell measured from predicted bathymetry",
+      "roles": [
+        "source"
+      ]
+    },
+    "documentation": {
+      "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/GEBCO_Grid_documentation.pdf",
+      "type": "application/pdf",
+      "title": "GEBCO Grid documentation (grid definition, compilation method)",
+      "roles": [
+        "source"
+      ]
+    },
+    "terms-pdf": {
+      "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/GEBCO_Grid_terms_of_use.pdf",
+      "type": "application/pdf",
+      "title": "GEBCO Grid terms of use, as shipped beside the data",
+      "roles": [
+        "source"
+      ]
+    },
+    "gebco-download-app": {
+      "href": "https://download.gebco.net/",
+      "type": "text/html",
+      "title": "GEBCO download app, for a user-defined area (netCDF, GeoTIFF, Esri ASCII)",
+      "roles": [
+        "source"
+      ]
+    },
+    "data": {
+      "href": "./gebco-2025-elevation.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "GEBCO_2025 elevation, 15 arc-second global grid (COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3273740551,
+      "file:checksum": "122029a27a65570ab0f97a21a11712037ee5f244411d0eaa9636719438bb2477cfee",
+      "proj:shape": [
+        43200,
+        86400
+      ],
+      "proj:transform": [
+        -180.0,
+        0.0041666666666667,
+        0.0,
+        90.0,
+        0.0,
+        -0.0041666666666667
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int16",
+          "nodata": -32767.0,
+          "statistics": {
+            "minimum": -10930.0,
+            "maximum": 8627.0,
+            "mean": -1899.059296338,
+            "stddev": 2653.6135846172
+          }
+        }
+      ],
+      "description": "Single-band elevation in metres, positive up, Int16 pixels on a 86,400 x 43,200 grid at 0.004167 degrees (15 arc-seconds), 512x512 internal tiles and 7 overview levels. Nodata is -32,767, carried over from GEBCO's own tiles, but no cell holds it: the minimum is -10,930 m, so the grid is complete and every cell carries an elevation. This is the ice-surface variant, so the Greenland and Antarctic cells are the top of the ice sheet; GEBCO publishes a separate sub-ice topography grid, which this catalog does not mirror. Mosaicked from GEBCO's 8 published 90-by-90-degree GeoTIFF tiles with gdalbuildvrt and written as a COG with rio-cogeo; pixel values are unchanged."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-2025-grid/collection.json",
+      "type": "application/json",
+      "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gebco-2025-grid.png",
+      "type": "image/png",
+      "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2025-grid",
+      "type": "text/html",
+      "title": "GEBCO_2025 Grid (15 arc-second, elevation and bathymetry) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "type": "text/html",
+      "title": "GEBCO Grid terms of use (public domain)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/gebco-2025-grid/collection.json",
+      "type": "text/html",
+      "title": "GEBCO 2025 global bathymetry and elevation grid (15 arc-second) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "xyz",
+      "href": "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fcoast-bathymetry%2Fgebco-2025-grid%2Fgebco-2025-elevation.tif&colormap=%5B%5B%5B-11500%2C-6000%5D%2C%5B9%2C37%2C58%2C255%5D%5D%2C%5B%5B-6000%2C-4000%5D%2C%5B13%2C58%2C96%2C255%5D%5D%2C%5B%5B-4000%2C-2000%5D%2C%5B20%2C83%2C130%2C255%5D%5D%2C%5B%5B-2000%2C-1000%5D%2C%5B28%2C111%2C165%2C255%5D%5D%2C%5B%5B-1000%2C-200%5D%2C%5B57%2C142%2C192%2C255%5D%5D%2C%5B%5B-200%2C-50%5D%2C%5B94%2C174%2C215%2C255%5D%5D%2C%5B%5B-50%2C-20%5D%2C%5B143%2C203%2C234%2C255%5D%5D%2C%5B%5B-20%2C0%5D%2C%5B191%2C227%2C245%2C255%5D%5D%2C%5B%5B0%2C200%5D%2C%5B206%2C199%2C166%2C255%5D%5D%2C%5B%5B200%2C1000%5D%2C%5B186%2C170%2C128%2C255%5D%5D%2C%5B%5B1000%2C2500%5D%2C%5B158%2C134%2C95%2C255%5D%5D%2C%5B%5B2500%2C4000%5D%2C%5B196%2C188%2C180%2C255%5D%5D%2C%5B%5B4000%2C9000%5D%2C%5B238%2C238%2C240%2C255%5D%5D%5D",
+      "type": "image/png",
+      "title": "Raster tiles rendered from the COG by TiTiler (hypsometric default)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29",
+      "type": "text/html",
+      "title": "GEBCO_2025 Grid DOI"
+    },
+    {
+      "rel": "related",
+      "href": "../nasa-dist2coast/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest coastline at the same position"
+    }
+  ],
+  "maritime:source_release": "GEBCO_2025 (release note dated 2025-08-06; CEDA archive files dated 2025-08-04)",
+  "sci:doi": "10.5285/37c52e96-24ea-67ce-e063-7086abc05f29",
+  "sci:citation": "GEBCO Compilation Group (2025) GEBCO 2025 Grid (doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29)",
+  "maritime:raster_grid": {
+    "width": 86400,
+    "height": 43200,
+    "pixel_size_degrees": 0.0041666666666667,
+    "pixel_size_arcseconds": 15.0,
+    "unit": "m",
+    "sign_convention": "elevation positive up; negative is depth below mean sea level",
+    "variant": "ice surface elevation (not sub-ice topography)",
+    "overview_levels": 7
+  }
+}

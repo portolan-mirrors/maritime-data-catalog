@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Coastal band, 0 to 24 km",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/nasa-dist2coast",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "coast-bathymetry-nasa-dist2coast": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fcoast-bathymetry%2Fnasa-dist2coast%2Fnasa-dist2coast-km.tif&colormap=%5B%5B%5B-3000%2C0%5D%2C%5B0%2C0%2C0%2C0%5D%5D%2C%5B%5B0%2C2%5D%2C%5B214%2C240%2C250%2C255%5D%5D%2C%5B%5B2%2C6%5D%2C%5B151%2C207%2C235%2C255%5D%5D%2C%5B%5B6%2C12%5D%2C%5B78%2C163%2C209%2C255%5D%5D%2C%5B%5B12%2C24%5D%2C%5B25%2C104%2C157%2C255%5D%5D%2C%5B%5B24%2C3000%5D%2C%5B0%2C0%2C0%2C0%5D%5D%5D"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf; distributed by PacIOOS, part of the U.S. Integrated Ocean Observing System",
+      "bounds": [
+        -180.0,
+        -89.999961,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "coast-bathymetry-nasa-dist2coast-raster",
+      "type": "raster",
+      "source": "coast-bathymetry-nasa-dist2coast",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}

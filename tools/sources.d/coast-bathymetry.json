@@ -3,7 +3,7 @@
     {
       "id": "osm-water-polygons",
       "group": "coast-bathymetry",
-      "built": false,
+      "built": true,
       "tier": 1,
       "join_role": "label point as water vs land (at sea vs on land/in port)",
       "geometry": "polygon",
@@ -13,11 +13,11 @@
       "license": "ODbL-1.0",
       "license_title": "Open Database License (ODbL) 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "Page states: \"Data is copyright OpenStreetMap contributors and available under the ODbL. [More...](/info/license.html)\" Share-alike applies to derived databases. Host usage policy for bulk redistribution is UNVERIFIED.",
-      "notes": "The coastline is the boundary of these polygons: the water and land polygons are the same osmdata.openstreetmap.de product cut two ways, and the coastline is their shared edge, recoverable with ST_Boundary (or ST_ExteriorRing per part). The former osm-coastlines collection folded in here on 2026-12-03 (docs/research/gap-analysis.md section 4); the distance-to-coastline role it carried belongs to coast-bathymetry/nasa-dist2coast and derived/distance-fields. Document the ST_Boundary recipe in this collection's AGENTS.md so a reader looking for a coastline line layer finds it.",
+      "license_note": "The dataset page states: “Data is copyright OpenStreetMap contributors and available under the ODbL.” The licence page adds: “As required by this license all files containing data directly based on the original OpenStreetMap data are available under the same license as the original OpenStreetMap data, the Open Database License (ODbL).” Share-alike: credit “© OpenStreetMap contributors”, and a derived database must be ODbL too. Resolved 2026-12-04: the host asks for no attribution of its own and places no restriction on redistribution — “If you are using this data we'd be happy if you mention this site or link to it. But you are not required to do so.”",
+      "notes": "The coastline is the boundary of these polygons: the water and land polygons are the same osmdata.openstreetmap.de product cut two ways, and the coastline is their shared edge, recoverable with ST_Boundary (or ST_ExteriorRing per part). The former osm-coastlines collection folded in here on 2026-12-03 (docs/research/gap-analysis.md section 4); the distance-to-coastline role it carried belongs to coast-bathymetry/nasa-dist2coast and derived/distance-fields. Document the ST_Boundary recipe in this collection's AGENTS.md so a reader looking for a coastline line layer finds it. BUILT 2026-12-04: the ST_Boundary recipe is in the collection's AGENTS.md, and two facts were established by measurement because the producer documents neither: the undocumented `x`/`y` columns are the integer lon/lat corner of the 1-degree cell each piece is clipped to, and the producer's “slight overlap” between neighbouring chunks is about 0.057 degrees, so a position near a cell edge matches more than one row.",
       "attribution": "© OpenStreetMap contributors",
       "citation": "OpenStreetMap contributors, water-polygons (osmdata.openstreetmap.de)",
-      "release": "UNVERIFIED (regenerated periodically; no date on page)",
+      "release": "2026-12-03 (zip Last-Modified Thu, 03 Dec 2026 01:53:47 GMT; DBF_DATE_LAST_UPDATE 2026-12-03)",
       "providers": [
         {
           "name": "OpenStreetMap contributors",
@@ -39,22 +39,28 @@
       ],
       "source_assets": [
         {
-          "key": "water-polygons-split-4326",
+          "key": "source-water-split-4326",
           "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip",
           "type": "application/zip",
-          "title": "Water polygons, split, EPSG:4326 (~910 MB)"
+          "title": "Water polygons, split, EPSG:4326 (~910 MB) — the file this collection mirrors"
         },
         {
-          "key": "water-polygons-split-3857",
+          "key": "source-water-split-3857",
           "href": "https://osmdata.openstreetmap.de/download/water-polygons-split-3857.zip",
           "type": "application/zip",
           "title": "Water polygons, split, EPSG:3857 (~935 MB)"
         },
         {
-          "key": "simplified-water-polygons-split-3857",
+          "key": "source-water-simplified-3857",
           "href": "https://osmdata.openstreetmap.de/download/simplified-water-polygons-split-3857.zip",
           "type": "application/zip",
           "title": "Simplified water polygons, EPSG:3857, for zoom 0-9 (~24 MB)"
+        },
+        {
+          "key": "source-coastlines",
+          "href": "https://osmdata.openstreetmap.de/download/coastlines-split-4326.zip",
+          "type": "application/zip",
+          "title": "Coastlines as linestrings, split, EPSG:4326 (the same rings as a line layer)"
         }
       ],
       "links": [
@@ -62,6 +68,18 @@
           "rel": "about",
           "href": "https://osmdata.openstreetmap.de/data/water-polygons.html",
           "title": "Dataset page"
+        },
+        {
+          "rel": "about",
+          "href": "https://osmdata.openstreetmap.de/processing/coastline.html",
+          "type": "text/html",
+          "title": "How the coastline polygons are assembled and repaired"
+        },
+        {
+          "rel": "about",
+          "href": "https://osmcode.org/osmcoastline/",
+          "type": "text/html",
+          "title": "OSMCoastline, the program that builds these polygons"
         }
       ],
       "license_class": "share-alike"
@@ -69,21 +87,21 @@
     {
       "id": "osm-land-polygons",
       "group": "coast-bathymetry",
-      "built": false,
+      "built": true,
       "tier": 3,
       "join_role": "cross-check land test for points; land/water decision with osm-water-polygons",
       "geometry": "polygon",
       "source_cache": "osmdata.openstreetmap.de",
-      "source_name": "OpenStreetMap land polygons (complete, EPSG:4326)",
-      "source_page": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+      "source_name": "OpenStreetMap land polygons (split, EPSG:4326)",
+      "source_page": "https://osmdata.openstreetmap.de/data/land-polygons.html",
       "license": "ODbL-1.0",
       "license_title": "Open Database License (ODbL) 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "Same OSM-derived license as osm-water-polygons. Land-polygon page link was not read; the download was HEAD-checked only.",
-      "notes": "DEMOTED to tier 3 on 2026-12-03 (docs/research/gap-analysis.md section 4): this is the strict complement of coast-bathymetry/osm-water-polygons, from the same osmdata.openstreetmap.de build, so one of the two plus an ST_Difference (or a negated ST_Intersects) recipe answers the land/water question on its own. Build it only if a reader needs the land side as its own indexed table; otherwise point them at osm-water-polygons.",
+      "license_note": "Resolved 2026-12-04 by reading the land-polygon page itself, which the dossier had only HEAD-checked: it carries the same sentence as the water page, “Data is copyright OpenStreetMap contributors and available under the ODbL.” Share-alike: credit “© OpenStreetMap contributors”, and a derived database must be ODbL too.",
+      "notes": "DEMOTED to tier 3 on 2026-12-03 (docs/research/gap-analysis.md section 4): this is the strict complement of coast-bathymetry/osm-water-polygons, from the same osmdata.openstreetmap.de build, so one of the two plus an ST_Difference (or a negated ST_Intersects) recipe answers the land/water question on its own. Build it only if a reader needs the land side as its own indexed table; otherwise point them at osm-water-polygons. BUILT 2026-12-04 anyway, lean (parquet + subdivided companion + tiles + 3 styles): the split 4326 variant, not the “complete” one, so the rows match the water collection's 1-degree chunking piece for piece. The README's “which of the two do I want” table is the answer for a reader who lands here first.",
       "attribution": "© OpenStreetMap contributors",
       "citation": "OpenStreetMap contributors, land-polygons (osmdata.openstreetmap.de)",
-      "release": "UNVERIFIED (regenerated periodically; no date on page)",
+      "release": "2026-12-03 (zip Last-Modified Thu, 03 Dec 2026 01:51:02 GMT; DBF_DATE_LAST_UPDATE 2026-12-03)",
       "providers": [
         {
           "name": "OpenStreetMap contributors",
@@ -105,13 +123,33 @@
       ],
       "source_assets": [
         {
-          "key": "land-polygons-complete-4326",
+          "key": "source-land-split-4326",
+          "href": "https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip",
+          "type": "application/zip",
+          "title": "Land polygons, split, EPSG:4326 (~932 MB) — the file this collection mirrors"
+        },
+        {
+          "key": "source-land-complete-4326",
           "href": "https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip",
           "type": "application/zip",
-          "title": "Land polygons, complete, EPSG:4326 (~927 MB)"
+          "title": "Land polygons, complete (unsplit), EPSG:4326 (~927 MB)"
         }
       ],
-      "license_class": "share-alike"
+      "license_class": "share-alike",
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://osmdata.openstreetmap.de/data/land-polygons.html",
+          "type": "text/html",
+          "title": "Dataset page"
+        },
+        {
+          "rel": "about",
+          "href": "https://osmcode.org/osmcoastline/",
+          "type": "text/html",
+          "title": "OSMCoastline, the program that builds these polygons"
+        }
+      ]
     },
     {
       "id": "natural-earth-marine-polys",
@@ -174,7 +212,7 @@
       "attribution": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf; distributed by PacIOOS, part of the U.S. Integrated Ocean Observing System",
       "citation": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf. 2012. Distance to Nearest Coastline: 0.01-Degree Grid. Distributed by the Pacific Islands Ocean Observing System (PacIOOS). http://pacioos.org/metadata/dist2coast_1deg.html. Accessed 2026-12-03.",
       "release": "NASA OBPG grid created 2012-03-19 (PacIOOS date_created and date_issued); nominal time coverage 2009-06-01; PacIOOS metadata last modified 2026-06-24",
-      "changes_note": "Changes from the source: the PacIOOS ERDDAP netCDF was converted to one global Cloud-Optimized GeoTIFF with gdal_translate and rio-cogeo (DEFLATE, 512-pixel internal tiles, average-resampled overviews). Pixel values are unchanged. One deliberate metadata change: the source declares _FillValue = 0 on the `dist` variable, but the grid is complete and 0 km means \"on the coastline\", so the COG carries no nodata value.",
+      "changes_note": "Changes from the source: the PacIOOS ERDDAP netCDF was read with scipy, written to a tiled GeoTIFF with rasterio and converted to one global Cloud-Optimized GeoTIFF with rio-cogeo (DEFLATE, 512-pixel internal tiles, average-resampled overviews). Pixel values are unchanged. Two deliberate metadata decisions: the source declares _FillValue = 0 on the `dist` variable, but the grid is complete and 0 km means \"on the coastline\", so the COG carries no nodata value; and the netCDF coordinate variables are read as cell edges rather than centres, which is what makes 18000 x 36000 cells of 0.01 degrees cover exactly -90..90 and -180..180 (read as centres, the grid would reach 90.005 degrees north, which cannot be).",
       "providers": [
         {
           "name": "NASA Ocean Biology Processing Group",
@@ -213,7 +251,7 @@
           "title": "PacIOOS ISO metadata record: abstract, lineage, use limitation and suggested citation"
         }
       ],
-      "notes": "VERIFIED LIVE 2026-12-03 and built. The ERDDAP griddap netCDF download works (the dossier recorded it UNVERIFIED): one request returns the whole 36000 x 18000 grid. Attested from the ERDDAP global attributes and the PacIOOS ISO record: signed kilometres, negative over land including land-locked water; computed by NASA OBPG with GMT from GMT's intermediate-resolution coastline (source GSHHS) on a 0.04 degree grid, then bilinearly interpolated to 0.01 degrees; \"an uncertainty of up to 1 km in the computed distance at any given point\". The dataset id says `1deg` and the grid is 0.01 degree; that mismatch is the producer's. _FillValue is declared as 0, which would blank every coastal cell: dropped, see changes_note.",
+      "notes": "VERIFIED LIVE 2026-12-03 and built. The ERDDAP griddap netCDF download works (the dossier recorded it UNVERIFIED): one request returns the whole 36000 x 18000 grid. Attested from the ERDDAP global attributes and the PacIOOS ISO record: signed kilometres, negative over land including land-locked water; computed by NASA OBPG with GMT from GMT's intermediate-resolution coastline (source GSHHS) on a 0.04 degree grid, then bilinearly interpolated to 0.01 degrees; \"an uncertainty of up to 1 km in the computed distance at any given point\". The dataset id says `1deg` and the grid is 0.01 degree; that mismatch is the producer's. _FillValue is declared as 0, which would blank every coastal cell: dropped, see changes_note. NOT BUILT YET, AND THE REASON IS THROUGHPUT, measured 2026-12-04. The builder is complete and tested, but the only live source is slow. The PacIOOS ERDDAP host serves a griddap request at 40 to 85 kB/s, accepts about two concurrent requests, and supports no byte ranges, so the 1.30 GB grid (18000 x 36000 int16) needs 5 to 9 hours and a dropped transfer loses everything: a 168 MB single-request attempt stalled and was abandoned. The NOAA ERDDAP at upwell.pfeg.noaa.gov redirects to the same PacIOOS host, so it is not an alternative. THREDDS fileServer returns 404 and NCSS returns the same 84 kB/s. NASA's own oceancolor.gsfc.nasa.gov/docs/distfromcoast page 301-redirects to the Earthdata OB.DAAC landing page, so the original files are no longer downloadable. GMT's @earth_dist grids are a different product (GSHHG-based), not this one. `tools/collections/build_nasa-dist2coast.py` therefore downloads 18 chunks of 1,000 rows, two at a time, validates each chunk's row count, and skips chunks already on disk, so a rerun resumes. BUILT 2026-12-04: all 18 chunks were already on disk (1,298,771,420 bytes), so the run went straight to conversion. One builder bug found and fixed during this run: `netcdf_to_geotiff`'s chunk-order guard computed the grid step (`dy`) from a two-sample difference within the first chunk, which inherited that chunk's float32 coordinate rounding (measured 0.01000214 against a true 0.01) and compounded across rows, falsely flagging dist-03000.nc as out of order at row 3000. Fixed to average the step over the whole first chunk's span (`(lat[-1]-lat[0])/(len(lat)-1)`), which is accurate to about 2e-9 degrees. A second, separate rounding effect remained after that fix: the corrected pixel size is still about 1.5e-9 degrees larger than exactly 0.01, so 36,000 columns from -180 land the right edge at 180.0000055, not 180.0, which the collection schema's bbox bound rejects; the builder now clamps the reported bbox to -180..180 / -90..90 (the COG's own georeferencing is untouched). Published COG: `nasa-dist2coast-km.tif`, 36,000 x 18,000, Int16, no nodata (by design, see changes_note), DEFLATE, 512-pixel tiles, 6 overview levels, 74,218,950 bytes, range -2,513 to 2,695 km, mean 190.55 km, verified with `gdalinfo -stats`. `tests/test_stac_valid.py` (40 objects, 0 errors) and `tests/test_raster_samples.py` (7 recipes, up from 5) both pass.",
       "license_class": "open"
     },
     {
@@ -266,7 +304,13 @@
           "key": "geotiff-tiles",
           "href": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff/gebco_2025_geotiff.zip",
           "type": "application/zip",
-          "title": "GEBCO_2025 ice-surface elevation, eight 90-by-90-degree GeoTIFF tiles (the download this collection converts; verified live 2026-12-03)"
+          "title": "GEBCO_2025 ice-surface elevation, eight 90-by-90-degree GeoTIFF tiles bundled as one zip (verified live 2026-12-03)"
+        },
+        {
+          "key": "geotiff-tile-directory",
+          "href": "https://data.ceda.ac.uk/bodc/gebco/global/gebco_2025/ice_surface_elevation/geotiff",
+          "type": "text/html",
+          "title": "The same eight tiles as loose files, which is what this collection downloads: the zip stream from this host dies mid-transfer, the loose tiles support HTTP range requests and resume"
         },
         {
           "key": "netcdf",

@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Land and ice-surface elevation",
+  "metadata": {
+    "portolan:collection": "coast-bathymetry/gebco-2025-grid",
+    "portolan:legend": "none (raster layer)"
+  },
+  "sources": {
+    "coast-bathymetry-gebco-2025-grid": {
+      "type": "raster",
+      "tiles": [
+        "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fcoast-bathymetry%2Fgebco-2025-grid%2Fgebco-2025-elevation.tif&colormap=%5B%5B%5B0%2C200%5D%2C%5B206%2C199%2C166%2C255%5D%5D%2C%5B%5B200%2C1000%5D%2C%5B186%2C170%2C128%2C255%5D%5D%2C%5B%5B1000%2C2500%5D%2C%5B158%2C134%2C95%2C255%5D%5D%2C%5B%5B2500%2C4000%5D%2C%5B196%2C188%2C180%2C255%5D%5D%2C%5B%5B4000%2C9000%5D%2C%5B238%2C238%2C240%2C255%5D%5D%2C%5B%5B-11500%2C0%5D%2C%5B0%2C0%2C0%2C0%5D%5D%5D"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "GEBCO Compilation Group (2025), GEBCO 2025 Grid",
+      "bounds": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "coast-bathymetry-gebco-2025-grid-raster",
+      "type": "raster",
+      "source": "coast-bathymetry-gebco-2025-grid",
+      "paint": {
+        "raster-opacity": 1.0,
+        "raster-resampling": "nearest"
+      }
+    }
+  ]
+}

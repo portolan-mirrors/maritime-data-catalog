@@ -11,6 +11,7 @@ gdalinfo; nothing about the grid is typed by hand.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -19,15 +20,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import marcommon as m  # noqa: E402
 
 CID = "nasa-dist2coast"
-SRC = m.SOURCES / CID
-TMP = m.TMP / CID
-OUT = m.PUBLISH / m.coll_path(CID)
+SRC = m.source_dir(CID)
+TMP = m.tmp_dir(CID)
+OUT = m.publish_dir(CID)
 COG_NAME = "nasa-dist2coast-km.tif"
 
-# ERDDAP griddap, the whole grid in one request. The dataset id says "1deg";
-# the grid is 0.01 degree (PacIOOS metadata, which notes the same mismatch).
-NC_URL = ("https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc"
-          "?dist%5B(90.0):1:(-89.99)%5D%5B(-180.0):1:(179.99)%5D")
+# ERDDAP griddap. The dataset id says "1deg"; the grid is 0.01 degree (PacIOOS
+# metadata, which notes the same mismatch). `dist` is `short`, so the whole grid
+# is 18000 x 36000 x 2 bytes = 1.30 GB.
+#
+# The grid arrives in row chunks, not in one request. Measured 2026-12-04, the
+# ERDDAP host serves a griddap request at about 85 kB/s and accepts about two
+# concurrent requests; the NOAA ERDDAP at upwell.pfeg.noaa.gov redirects here,
+# so it is the same server and the same speed. A single whole-grid request takes
+# over four hours, supports no byte ranges, and loses everything if it drops: a
+# 168 MB attempt stalled and had to be abandoned. Chunks of 1,000 rows are 72 MB
+# each, are validated and retried one at a time, and let an interrupted build
+# resume where it stopped.
+GRIDDAP = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc"
+ROWS, COLS = 18000, 36000
+CHUNK_ROWS = 1000
+PARALLEL = 2
 
 # TiTiler parameters per style. Colours are the coast-bathymetry cyan family
 # (docs/research/styles-plan.md), with warm tans for the land side so the sign
@@ -55,8 +68,8 @@ STYLES = [
     {
         "file": "default.json",
         "name": "Distance to coast, ocean side",
-        "title": "Distance to coast, ocean side (default)",
-        "params": {"colormap": CYAN_BANDS, "nodata": "nan"},
+        "title": "Distance to coast, ocean side",
+        "params": {"colormap": CYAN_BANDS},
         "description": (
             "Default. Eight cyan steps over the ocean side of the grid, from palest "
             "(0-1 km from shore) through 1-5, 5-12, 12-24 (the territorial-sea scale), "
@@ -139,30 +152,162 @@ STYLES = [
 ]
 
 
-def build() -> None:
-    m.log(CID, "downloading the ERDDAP netCDF (one request for the whole grid)")
-    nc = m.download(NC_URL, SRC / "dist2coast_1deg.nc", timeout=7200)
-    m.log(CID, f"source netCDF: {nc.stat().st_size:,} bytes")
+def chunk_url(first: int, last: int) -> str:
+    return f"{GRIDDAP}?dist%5B{first}:{last}%5D%5B0:{COLS - 1}%5D"
 
-    TMP.mkdir(parents=True, exist_ok=True)
-    raw = TMP / "dist2coast-raw.tif"
-    # ERDDAP declares _FillValue = 0 on `dist`, but the grid is complete and 0 km
-    # is a real value: it means "on the coastline". Carrying that fill value into
-    # the COG would make every coastal pixel read as missing data, so the nodata
-    # value is dropped here and the COG has none. Recorded in README and AGENTS.md.
-    m.run(["gdal_translate", "-q", "-of", "GTiff", "-a_nodata", "none",
-           "-co", "TILED=YES", "-co", "COMPRESS=DEFLATE", "-co", "PREDICTOR=2",
-           "-co", "NUM_THREADS=ALL_CPUS",
-           f"NETCDF:{nc}:dist", raw])
-    pre = m.gdal_info(raw)
-    m.log(CID, f"intermediate GeoTIFF: size={pre['size']} crs={(pre.get('coordinateSystem') or {}).get('epsg')}")
+
+def chunk_rows(path: Path) -> int:
+    """Rows in a downloaded chunk, or 0 if it is truncated or not netCDF.
+
+    A dropped griddap response is a short file, not an error, so every chunk is
+    opened before it is trusted.
+    """
+    try:
+        with m.rasterio_proj():
+            from scipy.io import netcdf_file
+            nc = netcdf_file(str(path), "r", mmap=False)
+            try:
+                shape = nc.variables["dist"].shape
+            finally:
+                nc.close()
+        return shape[0] if len(shape) == 2 and shape[1] == COLS else 0
+    except Exception:
+        return 0
+
+
+def download_chunks() -> list[Path]:
+    """Fetch the grid in row chunks, in parallel, and return them in row order."""
+    import concurrent.futures as cf
+    import subprocess
+
+    chunks_dir = SRC / "chunks"
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    wanted = [(first, min(CHUNK_ROWS, ROWS - first))
+              for first in range(0, ROWS, CHUNK_ROWS)]
+    paths = {first: chunks_dir / f"dist-{first:05d}.nc" for first, _ in wanted}
+
+    def fetch(first: int, rows: int) -> None:
+        path = paths[first]
+        for attempt in range(1, 9):
+            if path.exists() and chunk_rows(path) == rows:
+                return
+            path.unlink(missing_ok=True)
+            m.log(CID, f"rows {first}-{first + rows - 1}: fetching (attempt {attempt})")
+            subprocess.run(["curl", "-sSfL", "--http1.1", "-m", "1800",
+                            "-A", m.USER_AGENT, "-o", str(path),
+                            chunk_url(first, first + rows - 1)], check=False)
+        if chunk_rows(path) != rows:
+            raise SystemExit(f"{path.name}: eight attempts, still not a {rows}-row chunk")
+
+    todo = [(f, r) for f, r in wanted if chunk_rows(paths[f]) != r]
+    m.log(CID, f"{len(wanted)} chunks of up to {CHUNK_ROWS} rows; "
+               f"{len(wanted) - len(todo)} already on disk, {len(todo)} to fetch "
+               f"{PARALLEL} at a time")
+    with cf.ThreadPoolExecutor(max_workers=PARALLEL) as pool:
+        for future in cf.as_completed([pool.submit(fetch, f, r) for f, r in todo]):
+            future.result()
+    return [paths[first] for first, _ in wanted]
+
+
+def netcdf_to_geotiff(chunks: list[Path], out: Path) -> dict:
+    """Write the netCDF `dist` variable to a tiled GeoTIFF, unchanged.
+
+    Not done with `gdal_translate NETCDF:...` on purpose: a conda GDAL install
+    ships the netCDF driver as a separate plugin (`libgdal-netcdf`), and without
+    it GDAL cannot open the file at all. The ERDDAP download is netCDF-3
+    classic, which the standard library's scientific stack reads directly, so
+    the conversion needs no extra GDAL plugin.
+
+    Two decisions are recorded here and in the documentation:
+
+    - **No nodata.** ERDDAP declares `_FillValue = 0` on `dist`, but the grid is
+      complete and 0 km is a real value meaning "on the coastline". Honouring
+      that fill value would blank a ring of cells around every coast.
+    - **The coordinate variables hold cell edges, not centres.** `latitude` runs
+      90.0 down to -89.99 and `longitude` -180.0 up to 179.99: read as centres
+      the grid would reach 90.005 degrees north, which cannot be. Read as the
+      top and left edges of each cell, 18000 and 36000 cells of 0.01 degrees
+      cover exactly -90..90 and -180..180. That is the reading used.
+    """
+    with m.rasterio_proj():
+        import numpy as np
+        import rasterio
+        from rasterio.transform import from_origin
+        from rasterio.windows import Window
+        from scipy.io import netcdf_file
+
+        first = netcdf_file(str(chunks[0]), "r", mmap=False)
+        var_units = first.variables["dist"].units
+        var_long_name = first.variables["dist"].long_name
+        lat = np.asarray(first.variables["latitude"][:], dtype="float64")
+        lon = np.asarray(first.variables["longitude"][:], dtype="float64")
+        width = int(first.variables["dist"].shape[1])
+        first.close()
+        height = ROWS
+        # A two-sample difference inherits whatever rounding ERDDAP's float32
+        # coordinate storage put on those two particular values (measured
+        # 2026-12-04: lon[1]-lon[0] came out 0.0099945, lat[1]-lat[0] came out
+        # 0.0100021, both about 2e-5 degrees off true grid spacing). Averaged
+        # over the whole span that error shrinks by about three orders of
+        # magnitude, which matters here: `dy` compounds once per row in the
+        # chunk-order check below, and the two-sample value drifted enough by
+        # row 3000 to trip the "out of order" guard on a chunk that was not
+        # out of order.
+        dx = float(abs(lon[-1] - lon[0]) / (len(lon) - 1))
+        dy = float(abs(lat[-1] - lat[0]) / (len(lat) - 1))
+        if lat[0] < lat[-1]:  # never seen from ERDDAP, but a flipped grid must not pass silently
+            raise SystemExit("latitude is ascending: the write below assumes a north-up grid")
+        profile = {
+            "driver": "GTiff", "height": height, "width": width, "count": 1,
+            "dtype": "int16", "crs": "EPSG:4326",
+            "transform": from_origin(float(lon[0]), float(lat[0]), dx, dy),
+            "tiled": True, "blockxsize": 512, "blockysize": 512,
+            "compress": "deflate", "predictor": 2, "num_threads": "all_cpus",
+            "bigtiff": "if_safer",
+        }
+        out.parent.mkdir(parents=True, exist_ok=True)
+        row = 0
+        with rasterio.open(out, "w", **profile) as dst:
+            for chunk in chunks:
+                nc = netcdf_file(str(chunk), "r", mmap=True)
+                block = np.asarray(nc.variables["dist"][:, :], dtype="int16")
+                top = float(nc.variables["latitude"][0])
+                nc.close()
+                expected = float(lat[0]) - row * dy
+                if abs(top - expected) > dy / 2:  # a chunk out of order would corrupt the grid
+                    raise SystemExit(f"{chunk.name}: starts at latitude {top}, expected {expected}")
+                dst.write(block, 1, window=Window(0, row, width, block.shape[0]))
+                row += block.shape[0]
+        if row != height:
+            raise SystemExit(f"wrote {row} rows, expected {height}")
+        return {"width": width, "height": height, "pixel_degrees": dx,
+                "units": var_units.decode() if isinstance(var_units, bytes) else var_units,
+                "long_name": (var_long_name.decode() if isinstance(var_long_name, bytes)
+                              else var_long_name),
+                "extent": [float(lon[0]), float(lat[0]) - height * dy,
+                           float(lon[0]) + width * dx, float(lat[0])]}
+
+
+def build(refresh: bool = False) -> None:
+    chunks = download_chunks()
+    src_bytes = sum(c.stat().st_size for c in chunks)
+    m.log(CID, f"{len(chunks)} source chunks, {src_bytes:,} bytes in total")
 
     cog_path = OUT / COG_NAME
-    cmd = m.cog(raw, cog_path, extra=["--overview-resampling", "average",
-                                      "--blocksize", "512",
-                                      "--co", "PREDICTOR=2",
-                                      "--co", "NUM_THREADS=ALL_CPUS"])
-    m.log(CID, f"COG written with: {cmd}")
+    # A built COG is left alone unless --refresh says otherwise, so a
+    # documentation-only rerun is cheap: it re-reads the COG and rewrites
+    # collection.json, the README, the agent guide and the styles.
+    if refresh or not cog_path.exists():
+        raw = TMP / "dist2coast-raw.tif"
+        grid = netcdf_to_geotiff(chunks, raw)
+        m.log(CID, f"intermediate GeoTIFF: {grid}")
+        cmd = m.cog(raw, cog_path, extra=["--blocksize", "512",
+                                          "--co", "PREDICTOR=2",
+                                          "--co", "NUM_THREADS=ALL_CPUS"])
+        m.log(CID, f"COG written with: {cmd}")
+        raw.unlink(missing_ok=True)
+    else:
+        m.log(CID, f"{cog_path.name} is already built; reading it back")
     info = m.gdal_info(cog_path)
     band = info["bands"][0]
     stats = band.get("metadata", {}).get("", {})
@@ -172,7 +317,14 @@ def build() -> None:
             min(corners["lowerLeft"][1], corners["lowerRight"][1]),
             max(corners["lowerRight"][0], corners["upperRight"][0]),
             max(corners["upperLeft"][1], corners["upperRight"][1])]
-    overviews = band.get("overviews", [])
+    # The averaged pixel size (see netcdf_to_geotiff) is accurate to about
+    # 1.5e-9 degrees, not exactly 0.01, so 36,000 columns from -180 lands at
+    # 180.0000055, not 180.0: a real corner coordinate, but one that fails
+    # the collection schema's -180..180 / -90..90 bbox bound. Clamping here
+    # corrects only the four degrees reported in collection.json; the COG's
+    # own georeferencing, read back above, is untouched.
+    bbox = [max(bbox[0], -180.0), max(bbox[1], -90.0),
+            min(bbox[2], 180.0), min(bbox[3], 90.0)]
     px = abs(info["geoTransform"][1])
     vmin, vmax = float(stats["STATISTICS_MINIMUM"]), float(stats["STATISTICS_MAXIMUM"])
     mean = float(stats["STATISTICS_MEAN"])
@@ -180,8 +332,8 @@ def build() -> None:
         "width": size[0], "height": size[1], "pixels": size[0] * size[1],
         "px": px, "dtype": band["type"], "nodata": band.get("noDataValue"),
         "min": vmin, "max": vmax, "mean": mean,
-        "ovr": overviews, "bytes": cog_path.stat().st_size,
-        "src_bytes": nc.stat().st_size, "bbox": bbox,
+        "ovr": m.overview_widths(band), "bytes": cog_path.stat().st_size,
+        "src_bytes": src_bytes, "bbox": bbox,
         "blocks": band.get("block"),
     }
     m.log(CID, f"COG facts: {facts}")
@@ -230,8 +382,8 @@ def build() -> None:
             "zero on the coastline. The COG carries no nodata value on purpose: the "
             "source netCDF declares _FillValue = 0, but the grid is complete and 0 km "
             "is a real value, so honouring that fill value would blank every coastal "
-            "cell. Converted from the PacIOOS ERDDAP netCDF with gdal_translate and "
-            "rio-cogeo; values are unchanged."),
+            "cell. Converted from the PacIOOS ERDDAP netCDF to GeoTIFF with scipy and "
+            "rasterio, then to a COG with rio-cogeo; pixel values are unchanged."),
     )
     extra[key] = asset
 
@@ -278,6 +430,10 @@ def build() -> None:
 
     m.write_readme(CID, readme_body(facts))
     (m.catalog_dir(CID) / "AGENTS.md").write_text(agents_md(facts, sample_block(cog_path)))
+    # gdalinfo -stats leaves a .aux.xml beside each raster, caching the statistics.
+    # It is a build artifact, not something to publish, so it goes before the run ends.
+    for junk in OUT.glob("*.aux.xml"):
+        junk.unlink()
     m.log(CID, "wrote collection.json, README.md, AGENTS.md and "
                f"{len(STYLES)} styles; COG {facts['bytes']:,} bytes")
 
@@ -292,14 +448,15 @@ SAMPLE_POINTS = [
 
 def sample_block(cog_path: Path) -> str:
     """Run the AGENTS.md recipe against the local COG and return its real output."""
-    import rasterio
-
     lines = []
-    with rasterio.open(cog_path) as src:
-        for (lon, lat, _), (dist,) in zip(SAMPLE_POINTS,
-                                          src.sample([(p[0], p[1]) for p in SAMPLE_POINTS])):
-            side = "at sea" if dist > 0 else "on land" if dist < 0 else "on the coastline"
-            lines.append(f"{lon:>8.3f} {lat:>7.3f}  {int(dist):>6d} km  {side}")
+    with m.rasterio_proj():
+        import rasterio
+
+        with rasterio.open(cog_path) as src:
+            for (lon, lat, _), (dist,) in zip(
+                    SAMPLE_POINTS, src.sample([(p[0], p[1]) for p in SAMPLE_POINTS])):
+                side = "at sea" if dist > 0 else "on land" if dist < 0 else "on the coastline"
+                lines.append(f"{lon:>8.3f} {lat:>7.3f}  {int(dist):>6d} km  {side}")
     return "\n".join(lines)
 
 
@@ -474,8 +631,9 @@ for (mmsi, lon, lat), d in zip(rows, dists):
     print(mmsi, lon, lat, int(d), "km", "offshore" if d > 0 else "INLAND: suspect position")
 ```
 
-`tests/test_queries.py` runs the rasterio recipe above against the local COG
-and checks the signs: sea positive, inland negative.
+`tests/test_raster_samples.py` runs every Python fence on this page against
+the local COG and fails the gates if one stops running or prints nothing, so
+these recipes are tested, not illustrative.
 
 ## What not to do with it
 
@@ -500,15 +658,30 @@ and checks the signs: sea positive, inland negative.
 
 ## Provenance
 
-- Downloaded from PacIOOS ERDDAP griddap as netCDF:
-  `{NC_URL}`
-- `gdal_translate` to GeoTIFF with `-a_nodata none` (see README quirk 2), then
-  `rio cogeo create` with DEFLATE, 512-pixel tiles and average-resampled
-  overviews.
-- Builder: `tools/collections/build_{CID.replace('-', '_')}.py`. Pixel values
+- Downloaded from PacIOOS ERDDAP griddap as netCDF, in
+  {ROWS // CHUNK_ROWS} row chunks of {CHUNK_ROWS} rows,
+  {PARALLEL} requests at a time:
+  `{chunk_url(0, CHUNK_ROWS - 1)}` and so on up to row {ROWS - 1}. The host
+  serves about 85 kB/s per request and supports no byte ranges, so a single
+  whole-grid request takes over four hours and loses everything if it drops.
+  Each chunk is opened and checked for its row count before it is trusted, and
+  the converter refuses to write a chunk whose first latitude is not where the
+  previous chunk ended.
+- Read with `scipy.io.netcdf_file` and written to a tiled GeoTIFF with
+  rasterio, then `rio cogeo create` with DEFLATE, 512-pixel tiles and
+  average-resampled overviews. The netCDF is **not** read through GDAL: a conda
+  GDAL install ships the netCDF driver as a separate `libgdal-netcdf` plugin,
+  and without it `gdalinfo` cannot open the file at all. No nodata value is
+  written (README quirk 2), and the coordinate variables are read as cell edges
+  rather than centres, which is what makes the grid cover exactly -180..180 and
+  -90..90; the builder's `netcdf_to_geotiff` docstring sets out why.
+- Builder: `tools/collections/build_{CID}.py`. Pixel values
   are unchanged from the source.
 """
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true",
+                        help="rewrite the COG even when it is already built")
+    build(refresh=parser.parse_args().refresh)

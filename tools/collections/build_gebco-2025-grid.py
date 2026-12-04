@@ -11,8 +11,8 @@ This COG is the input for the planned `derived/depth-bands` and
 """
 from __future__ import annotations
 
+import argparse
 import sys
-import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -20,16 +20,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import marcommon as m  # noqa: E402
 
 CID = "gebco-2025-grid"
-SRC = m.SOURCES / CID
-TMP = m.TMP / CID
-OUT = m.PUBLISH / m.coll_path(CID)
+SRC = m.source_dir(CID)
+TMP = m.tmp_dir(CID)
+OUT = m.publish_dir(CID)
 COG_NAME = "gebco-2025-elevation.tif"
 
 # GEBCO moved its downloads from BODC to the CEDA archive; the old
-# bodc.ac.uk/data/open_download/gebco/gebco_2025/... paths now 404. The GeoTIFF
-# download is the ice-surface-elevation grid as eight 90x90 degree tiles.
-ZIP_URL = ("https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/"
-           "ice_surface_elevation/geotiff/gebco_2025_geotiff.zip")
+# bodc.ac.uk/data/open_download/gebco/gebco_2025/... paths now 404. GEBCO's
+# GeoTIFF download is the ice-surface elevation grid as eight 90-by-90-degree
+# tiles, offered both as one zip and as the loose tiles.
+#
+# The tiles are fetched one by one rather than through the zip because the zip
+# stream from dap.ceda.ac.uk repeatedly died mid-transfer ("HTTP/2 stream was not
+# closed cleanly: CANCEL"), while the loose tiles answer with accept-ranges and
+# resume cleanly. Same bytes, and a failure costs one tile instead of 4 GB.
+TILE_BASE = ("https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/"
+             "ice_surface_elevation/geotiff")
+ZIP_URL = f"{TILE_BASE}/gebco_2025_geotiff.zip"
+TILES = [f"gebco_2025_{ns}_{we}.tif"
+         for ns in ("n90.0_s0.0", "n0.0_s-90.0")
+         for we in ("w-180.0_e-90.0", "w-90.0_e0.0", "w0.0_e90.0", "w90.0_e180.0")]
 DOI = "10.5285/37c52e96-24ea-67ce-e063-7086abc05f29"
 
 # Ocean bands: the coast-bathymetry cyan sequential family, deep to shallow
@@ -59,7 +69,7 @@ STYLES = [
     {
         "file": "default.json",
         "name": "Hypsometric: depth and land height",
-        "title": "Hypsometric depth and land height (default)",
+        "title": "Hypsometric depth and land height",
         "params": {"colormap": OCEAN + LAND},
         "description": (
             "Default. The classic depth map: eight cyan steps from the deepest trenches "
@@ -150,50 +160,45 @@ SAMPLE_POINTS = [
 
 def sample_block(cog_path: Path) -> str:
     """Run the AGENTS.md recipe against the local COG and return its real output."""
-    import rasterio
-
     out = []
-    with rasterio.open(cog_path) as src:
-        for (lon, lat, why), (z,) in zip(SAMPLE_POINTS,
-                                         src.sample([(p[0], p[1]) for p in SAMPLE_POINTS])):
-            kind = f"{abs(int(z)):,} m deep" if z < 0 else f"{int(z):,} m above sea level"
-            out.append(f"{lon:>8.3f} {lat:>7.3f}  {int(z):>7d}  {kind:<24} {why}")
+    with m.rasterio_proj():
+        import rasterio
+
+        with rasterio.open(cog_path) as src:
+            for (lon, lat, why), (z,) in zip(
+                    SAMPLE_POINTS, src.sample([(p[0], p[1]) for p in SAMPLE_POINTS])):
+                kind = f"{abs(int(z)):,} m deep" if z < 0 else f"{int(z):,} m above sea level"
+                out.append(f"{lon:>8.3f} {lat:>7.3f}  {int(z):>7d}  {kind:<24} {why}")
     return "\n".join(out)
 
 
-def build() -> None:
-    m.log(CID, "downloading the GEBCO_2025 GeoTIFF tiles from the CEDA archive")
-    zip_path = m.download(ZIP_URL, SRC / "gebco_2025_geotiff.zip", timeout=7200)
-    m.log(CID, f"source zip: {zip_path.stat().st_size:,} bytes")
-
+def build(refresh: bool = False) -> None:
+    m.log(CID, f"downloading {len(TILES)} GEBCO_2025 GeoTIFF tiles from the CEDA archive")
     tiles_dir = SRC / "tiles"
     tiles_dir.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(zip_path) as zf:
-        names = [n for n in zf.namelist() if n.lower().endswith(".tif")]
-        for name in names:
-            target = tiles_dir / Path(name).name
-            if not target.exists():
-                with zf.open(name) as fh, target.open("wb") as out:
-                    while chunk := fh.read(1 << 22):
-                        out.write(chunk)
-    tiles = sorted(tiles_dir.glob("*.tif"))
-    m.log(CID, f"{len(tiles)} tiles: {', '.join(t.name for t in tiles)}")
-
-    TMP.mkdir(parents=True, exist_ok=True)
-    vrt = TMP / "gebco-2025.vrt"
-    m.run(["gdalbuildvrt", "-q", "-overwrite", vrt, *tiles])
+    tiles = [m.download(f"{TILE_BASE}/{name}", tiles_dir / name, timeout=7200)
+             for name in TILES]
+    total = sum(t.stat().st_size for t in tiles)
+    m.log(CID, f"{len(tiles)} tiles, {total:,} bytes: {', '.join(t.name for t in tiles)}")
 
     cog_path = OUT / COG_NAME
     # 86,400 x 43,200 int16 is 7.5 GB before compression, past the 4 GB classic
     # TIFF limit, so BIGTIFF is mandatory. PREDICTOR=2 (horizontal differencing)
     # suits a smooth integer elevation surface; average-resampled overviews keep a
     # zoomed-out view honest for a continuous field.
-    cmd = m.cog(vrt, cog_path, extra=["--overview-resampling", "average",
-                                      "--blocksize", "512",
-                                      "--co", "BIGTIFF=YES",
-                                      "--co", "PREDICTOR=2",
-                                      "--co", "NUM_THREADS=ALL_CPUS"])
-    m.log(CID, f"COG written with: {cmd}")
+    # A built COG is left alone unless --refresh says otherwise, so a
+    # documentation-only rerun is cheap: it re-reads the COG and rewrites
+    # collection.json, the README, the agent guide and the styles.
+    if refresh or not cog_path.exists():
+        vrt = TMP / "gebco-2025.vrt"
+        m.run(["gdalbuildvrt", "-q", "-overwrite", vrt, *tiles])
+        cmd = m.cog(vrt, cog_path, extra=["--blocksize", "512",
+                                          "--co", "BIGTIFF=YES",
+                                          "--co", "PREDICTOR=2",
+                                          "--co", "NUM_THREADS=ALL_CPUS"])
+        m.log(CID, f"COG written with: {cmd}")
+    else:
+        m.log(CID, f"{cog_path.name} is already built; reading it back")
 
     info = m.gdal_info(cog_path)
     band = info["bands"][0]
@@ -208,8 +213,8 @@ def build() -> None:
         "nodata": band.get("noDataValue"),
         "min": float(stats["STATISTICS_MINIMUM"]), "max": float(stats["STATISTICS_MAXIMUM"]),
         "mean": float(stats["STATISTICS_MEAN"]), "stddev": float(stats["STATISTICS_STDDEV"]),
-        "ovr": band.get("overviews", []), "blocks": band.get("block"),
-        "bytes": cog_path.stat().st_size, "src_bytes": zip_path.stat().st_size,
+        "ovr": m.overview_widths(band), "blocks": band.get("block"),
+        "bytes": cog_path.stat().st_size, "src_bytes": total,
         "tiles": len(tiles), "bbox": bbox,
     }
     facts["arcsec"] = facts["px"] * 3600
@@ -255,8 +260,10 @@ def build() -> None:
             f"Single-band elevation in metres, positive up, {facts['dtype']} pixels on a "
             f"{facts['width']:,} x {facts['height']:,} grid at {facts['px']:.6f} degrees "
             f"({facts['arcsec']:.0f} arc-seconds), {facts['blocks'][0]}x{facts['blocks'][1]} "
-            f"internal tiles and {len(facts['ovr'])} overview levels. No nodata value: the "
-            "grid is complete, every cell carries an elevation. This is the ice-surface "
+            f"internal tiles and {len(facts['ovr'])} overview levels. Nodata is "
+            f"{facts['nodata']:,.0f}, carried over from GEBCO's own tiles, but no cell "
+            f"holds it: the minimum is {facts['min']:,.0f} m, so the grid is complete and "
+            "every cell carries an elevation. This is the ice-surface "
             "variant, so the Greenland and Antarctic cells are the top of the ice sheet; "
             "GEBCO publishes a separate sub-ice topography grid, which this catalog does "
             f"not mirror. Mosaicked from GEBCO's {len(tiles)} published 90-by-90-degree "
@@ -311,6 +318,10 @@ def build() -> None:
 
     m.write_readme(CID, readme_body(facts))
     (m.catalog_dir(CID) / "AGENTS.md").write_text(agents_md(facts, sample_block(cog_path)))
+    # gdalinfo -stats leaves a .aux.xml beside each raster, caching the statistics.
+    # It is a build artifact, not something to publish, so it goes before the run ends.
+    for junk in OUT.glob("*.aux.xml"):
+        junk.unlink()
     m.log(CID, f"wrote collection.json, README.md, AGENTS.md and {len(STYLES)} styles; "
                f"COG {facts['bytes']:,} bytes")
 
@@ -322,8 +333,10 @@ One cell of a {f['arcsec']:.0f} arc-second grid ({f['px']:.6f} degrees, about 45
 the equator and narrowing with latitude), holding **elevation in whole metres,
 positive up**. Negative is depth below mean sea level; positive is the height of
 land, or of the ice surface over Greenland and Antarctica. The grid is
-pixel-centre registered and complete: there is no nodata value and every one of
-the {f['pixels'] / 1e9:,.2f} billion cells carries a value.
+pixel-centre registered and complete. GEBCO's tiles declare a nodata value of
+{f['nodata']:,.0f} and the COG keeps it, but no cell holds it: the minimum
+elevation in the grid is {f['min']:,.0f} m, so every one of the
+{f['pixels'] / 1e9:,.2f} billion cells carries a real elevation.
 
 This is the **ice-surface elevation** variant of GEBCO_2025. GEBCO also
 publishes a sub-ice topography and bathymetry grid, which this catalog does not
@@ -339,12 +352,12 @@ mirror; if you need bedrock under the ice sheets, take it from
 | CRS | EPSG:4326, longitudes -180 to 180 |
 | Extent | {f['bbox'][0]:g}, {f['bbox'][1]:g} to {f['bbox'][2]:g}, {f['bbox'][3]:g} |
 | Pixel type | {f['dtype']}, metres, positive up |
-| Nodata | {f['nodata'] if f['nodata'] is not None else 'none: the grid is complete'} |
+| Nodata | {f['nodata']:,.0f} (declared by GEBCO's tiles, used by no cell) |
 | Value range | {f['min']:,.0f} m to {f['max']:,.0f} m |
 | Mean / standard deviation | {f['mean']:,.1f} m / {f['stddev']:,.1f} m |
 | Internal tiles | {f['blocks'][0]} x {f['blocks'][1]} |
 | Overview levels | {len(f['ovr'])} ({', '.join(f"{w:,}" for w in f['ovr'])} px wide) |
-| COG size | {f['bytes'] / 1e9:,.2f} GB, mosaicked from {f['tiles']} source tiles ({f['src_bytes'] / 1e9:,.2f} GB zipped) |
+| COG size | {f['bytes'] / 1e9:,.2f} GB, mosaicked from {f['tiles']} source tiles ({f['src_bytes'] / 1e9:,.2f} GB of GeoTIFF) |
 
 Every row of that table was read back out of the published COG with
 `gdalinfo -json -stats`; none of it is typed by hand.
@@ -431,7 +444,7 @@ sounding, and never use it for navigation.
 | Size | {f['width']:,} x {f['height']:,} ({f['pixels']:,} cells) |
 | Pixel size | {f['px']:.6f} degrees ({f['arcsec']:.0f} arc-seconds) |
 | Pixel type | {f['dtype']}, metres, positive up |
-| Nodata | none; the grid is complete |
+| Nodata | {f['nodata']:,.0f}, declared but unused; the grid is complete |
 | Range | {f['min']:,.0f} to {f['max']:,.0f} m |
 | Internal tiles | {f['blocks'][0]} x {f['blocks'][1]} |
 | Overviews | {len(f['ovr'])} levels |
@@ -520,17 +533,18 @@ for (mmsi, lon, lat), z in zip(rows, depths):
     print(mmsi, lon, lat, z, "m", "ON LAND: suspect position" if z >= 0 else "")
 ```
 
-`tests/test_queries.py` runs the rasterio recipe against the local COG and
-checks that the Challenger Deep sample is below -10,000 m and the Paris sample
-is above 0.
+`tests/test_raster_samples.py` runs every Python fence on this page against
+the local COG and fails the gates if one stops running or prints nothing, so
+these recipes are tested, not illustrative.
 
 ## What not to do with it
 
 - Never for navigation, passage planning or any safety-at-sea purpose. That is
   the producer's own instruction, not a hedge added here.
 - Do not read it as a charted depth: no tidal or datum reduction is applied.
-- Do not infer "no data" from a smooth area. Smoothness means interpolated, and
-  the grid has no nodata; the TID grid is the only way to tell.
+- Do not infer "no data" from a smooth area. Smoothness means interpolated. No
+  cell is nodata, so nothing in this grid marks a gap in measurement; the TID
+  grid is the only way to tell measurement from prediction.
 - Do not use positive values as a land mask near the ice sheets; see the
   ice-surface variant note in the README.
 
@@ -545,17 +559,24 @@ is above 0.
 
 ## Provenance
 
-- Downloaded from the CEDA archive: `{ZIP_URL}`
-  ({f['tiles']} GeoTIFF tiles of 90 by 90 degrees, ice-surface elevation variant).
+- Downloaded from the CEDA archive: the {f['tiles']} loose 90-by-90-degree
+  GeoTIFF tiles of the ice-surface elevation variant, under
+  `{TILE_BASE}/`.
+  GEBCO also offers them bundled as `{ZIP_URL}`; the builder fetches the loose
+  tiles because that zip stream repeatedly died mid-transfer from this host,
+  while the tiles answer with `accept-ranges` and resume.
 - `gdalbuildvrt` over the tiles, then `rio cogeo create` with DEFLATE,
   PREDICTOR=2, BIGTIFF=YES, 512-pixel internal tiles and average-resampled
   overviews. {f['width']:,} x {f['height']:,} int16 is 7.5 GB uncompressed, past the
   classic TIFF 4 GB limit, hence BIGTIFF.
 - DOI `{DOI}`. Builder:
-  `tools/collections/build_{CID.replace('-', '_')}.py`. Pixel values are
+  `tools/collections/build_{CID}.py`. Pixel values are
   unchanged from GEBCO's published tiles.
 """
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true",
+                        help="rewrite the COG even when it is already built")
+    build(refresh=parser.parse_args().refresh)

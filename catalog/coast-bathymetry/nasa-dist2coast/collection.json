@@ -1,0 +1,296 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+  ],
+  "id": "coast-bathymetry/nasa-dist2coast",
+  "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree)",
+  "description": "Distance from every point on Earth to the nearest coastline, as one global Cloud-Optimized GeoTIFF on a 0.01-degree grid (36,000 by 18,000 pixels, 648 million cells). Values are whole kilometres and are **signed**: positive at sea, negative on land, including over land-locked bodies of water. Zero means the cell sits on the coastline.\n\nNASA's [Ocean Biology Processing Group](https://oceancolor.gsfc.nasa.gov/) computed the grid with [Generic Mapping Tools](https://www.generic-mapping-tools.org/) from GMT's intermediate-resolution coastline, which comes from the [GSHHS shoreline database](https://www.soest.hawaii.edu/pwessel/gshhg/). Distances were computed on a 0.04-degree grid and then bilinearly interpolated to 0.01 degrees, so **the computed distance carries an uncertainty of up to 1 km at any given point** and the kilometre values are integers: do not read it as a precise metre-level distance to shore. It is served here through the [PacIOOS ERDDAP mirror](https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html) because NASA's own documentation page now redirects away.\n\nFor a vessel position this is the cheapest \"how far out is it\" answer in the catalog: one raster sample, no polygon join. Sample it alongside [coast-bathymetry/gebco-2025-grid](../gebco-2025-grid/collection.json) for depth and [coast-bathymetry/osm-water-polygons](../osm-water-polygons/collection.json) for the land-or-water test; the [agent guide](AGENTS.md) has the sampling recipes and the caveats.",
+  "license": "other",
+  "keywords": [
+    "coast",
+    "coastline",
+    "distance to shore",
+    "bathymetry context",
+    "raster",
+    "cog",
+    "nasa",
+    "obpg",
+    "pacioos",
+    "gshhs",
+    "global",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NASA Ocean Biology Processing Group",
+      "description": "Producer of the distance-to-coast grid.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://oceancolor.gsfc.nasa.gov/"
+    },
+    {
+      "name": "PacIOOS (University of Hawaii)",
+      "description": "ERDDAP mirror and distribution.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NASA Ocean Biology Processing Group (OBPG) and R.P. Stumpf; distributed by PacIOOS, part of the U.S. Integrated Ocean Observing System",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -89.999961,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2009-06-01T00:00:00Z",
+          "2009-06-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T09:14:54Z",
+  "assets": {
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distance to coast, ocean side",
+      "description": "Default. Eight cyan steps over the ocean side of the grid, from palest (0-1 km from shore) through 1-5, 5-12, 12-24 (the territorial-sea scale), 24-50, 50-120 and 120-370 km to the darkest band beyond 370 km, which is roughly the 200-nautical-mile exclusive-economic-zone limit. The land side (negative values) is left transparent so a basemap shows through. No legend renders for this style, or for any style of a raster collection: the data browser derives a legend only from a fill or circle layer coloured by a match or step expression, and this is a raster layer.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1509,
+      "file:checksum": "1220381c0bcc4c80ca36bcccaf1351b5799c944cc72dd29d76312484648cf359c3c8"
+    },
+    "style-signed-land-and-sea": {
+      "href": "./styles/signed-land-and-sea.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Signed distance: land and sea",
+      "description": "The whole signed grid: warm tans inland (negative kilometres, deepening inland through -12, -50, -200 and -500 km) against the same cyan ocean steps. Use it to read the sign convention off the map and to see that land-locked water bodies are treated as land. No legend renders for a raster layer; the breaks are listed here instead.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1777,
+      "file:checksum": "12203dee2822f4e9f718f9bea4fa1a3a43ccf7c86fe862253bd4edf7519256bd76bb"
+    },
+    "style-coastal-band-24km": {
+      "href": "./styles/coastal-band-24km.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coastal band, 0 to 24 km",
+      "description": "Only the first 24 km of sea, in four steps (0-2, 2-6, 6-12, 12-24 km), everything else transparent. 24 km is the outer edge of the contiguous zone and 22.2 km is the 12-nautical-mile territorial-sea limit, so this is the band where a vessel position is most likely to be inside a coastal state's jurisdiction. Pair it with the maritime-zones collections for the legal answer; this style only shows geometric distance. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1392,
+      "file:checksum": "1220af9510ccc30d7521e0c6724088d3ba59092e3eda184e3773b03ee344a0f5af1b"
+    },
+    "style-beyond-eez-limit": {
+      "href": "./styles/beyond-eez-limit.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Beyond the 200 nautical mile limit",
+      "description": "A single threshold: everything farther than 370 km from the nearest coast painted one magenta, everything else transparent. 370 km is about 200 nautical miles, so the painted area approximates waters that cannot be within any state's exclusive economic zone measured from a mainland coast. It is a geometric approximation only: real EEZ limits run from baselines and islands, and are claimed, not computed. Magenta rather than cyan because this reading is about traffic and jurisdiction, not depth. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1211,
+      "file:checksum": "12200beb59bc0cf61e1b20d4147881c2cd0609bba31a3c27d4fcaf2e549719fabe8b"
+    },
+    "style-inland-only": {
+      "href": "./styles/inland-only.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Land side only: distance inland",
+      "description": "The negative half of the grid alone, in five tan steps (0 to -12, -12 to -50, -50 to -200, -200 to -500 and beyond -500 km), with all sea transparent. Useful as a sanity check when a position is reported on land: the darker the tan, the deeper inland the reported position is, which is a strong signal of a bad AIS position rather than a vessel in a port. No legend renders for a raster layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1402,
+      "file:checksum": "122069dc214e101b9b951d0878b2a916b8dee041e52d69f9dd44234ed68890898edd"
+    },
+    "erddap-netcdf": {
+      "href": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dist2coast_1deg.nc?dist%5B(90.0):1:(-89.99)%5D%5B(-180.0):1:(179.99)%5D",
+      "type": "application/x-netcdf",
+      "title": "PacIOOS ERDDAP griddap: the whole grid as netCDF (verified live 2026-12-03; the download this collection converts)",
+      "roles": [
+        "source"
+      ]
+    },
+    "erddap-info": {
+      "href": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+      "type": "text/html",
+      "title": "ERDDAP dataset page: variable list and global attributes",
+      "roles": [
+        "source"
+      ]
+    },
+    "iso-metadata": {
+      "href": "https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html",
+      "type": "text/html",
+      "title": "PacIOOS ISO metadata record: abstract, lineage, use limitation and suggested citation",
+      "roles": [
+        "source"
+      ]
+    },
+    "data": {
+      "href": "./nasa-dist2coast-km.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Distance to nearest coastline, signed kilometres (global COG)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 74218950,
+      "file:checksum": "1220af6d6129a001c37e4f59bac79f61bec827a3c22d819a9d08119f9bac9ad570c2",
+      "proj:shape": [
+        18000,
+        36000
+      ],
+      "proj:transform": [
+        -180.0,
+        0.0100000001525921,
+        0.0,
+        90.0,
+        0.0,
+        -0.0099999978616312
+      ],
+      "proj:code": "EPSG:4326",
+      "raster:bands": [
+        {
+          "data_type": "int16",
+          "statistics": {
+            "minimum": -2513.0,
+            "maximum": 2695.0,
+            "mean": 190.54749782077,
+            "stddev": 752.56382104395
+          }
+        }
+      ],
+      "description": "Single-band signed distance in kilometres on a 0.01-degree grid, Int16 pixels, 512x512 internal tiles, 6 overview levels. Negative inland, positive at sea, zero on the coastline. The COG carries no nodata value on purpose: the source netCDF declares _FillValue = 0, but the grid is complete and 0 km is a real value, so honouring that fill value would blank every coastal cell. Converted from the PacIOOS ERDDAP netCDF to GeoTIFF with scipy and rasterio, then to a COG with rio-cogeo; pixel values are unchanged."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coast and bathymetry"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/nasa-dist2coast/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/nasa-dist2coast.png",
+      "type": "image/png",
+      "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://pae-paha.pacioos.hawaii.edu/erddap/info/dist2coast_1deg/index.html",
+      "type": "text/html",
+      "title": "NASA OBPG distance to coast, 0.01 degree (dist2coast_1deg) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.pacioos.hawaii.edu/metadata/dist2coast_1deg.html",
+      "type": "text/html",
+      "title": "PacIOOS use limitation: free use and redistribution, not for legal use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/nasa-dist2coast/collection.json",
+      "type": "text/html",
+      "title": "Distance to the nearest coastline (NASA OBPG, 0.01 degree) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "xyz",
+      "href": "https://titiler.xyz/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=https%3A%2F%2Fdata.source.coop%2Fportolan-mirrors%2Fmaritime-data-catalog%2Fcoast-bathymetry%2Fnasa-dist2coast%2Fnasa-dist2coast-km.tif&colormap=%5B%5B%5B0%2C1%5D%2C%5B191%2C227%2C245%2C255%5D%5D%2C%5B%5B1%2C5%5D%2C%5B143%2C203%2C234%2C255%5D%5D%2C%5B%5B5%2C12%5D%2C%5B94%2C174%2C215%2C255%5D%5D%2C%5B%5B12%2C24%5D%2C%5B57%2C142%2C192%2C255%5D%5D%2C%5B%5B24%2C50%5D%2C%5B28%2C111%2C165%2C255%5D%5D%2C%5B%5B50%2C120%5D%2C%5B20%2C83%2C130%2C255%5D%5D%2C%5B%5B120%2C370%5D%2C%5B13%2C58%2C96%2C255%5D%5D%2C%5B%5B370%2C3000%5D%2C%5B9%2C37%2C58%2C255%5D%5D%5D",
+      "type": "image/png",
+      "title": "Raster tiles rendered from the COG by TiTiler (default style)"
+    },
+    {
+      "rel": "related",
+      "href": "../gebco-2025-grid/collection.json",
+      "type": "application/json",
+      "title": "GEBCO 2025 grid: depth at the same position"
+    },
+    {
+      "rel": "related",
+      "href": "../osm-water-polygons/collection.json",
+      "type": "application/json",
+      "title": "OSM water polygons: the land-or-water test"
+    }
+  ],
+  "maritime:source_release": "NASA OBPG grid created 2012-03-19 (PacIOOS date_created and date_issued); nominal time coverage 2009-06-01; PacIOOS metadata last modified 2026-06-24",
+  "maritime:raster_grid": {
+    "width": 36000,
+    "height": 18000,
+    "pixel_size_degrees": 0.0100000001525921,
+    "unit": "km",
+    "sign_convention": "negative inland, positive at sea, zero on the coastline",
+    "overview_levels": 6
+  }
+}
