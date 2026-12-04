@@ -1,0 +1,345 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "derived/sensitive-areas",
+  "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)",
+  "description": "20,712 sensitive areas in one table, normalized here from seven collections in this catalog: 5,403 marine protected areas (NOAA and Natura 2000), 4,722 submarine cable corridors, 8,934 platform/installation safety zones, 1,231 offshore wind farms and 422 US danger zones and restricted areas. Answers 'is this vessel somewhere it should not be loitering or anchoring' - anchor-drag risk over a cable, fishing inside an MPA, drifting into a platform's 500 m safety zone - in one `ST_Intersects`. Platform safety zones and most EMODnet cable corridors are buffers this catalog computed (`buffer_m` records the radius); MPAs, US restricted areas, NOAA's own charted cable corridors and most wind-farm outlines are a producer's polygon, passed through unbuffered. **Coverage is the US and European seas only, not global**: `protected-areas/protectedseas-navigator`, the one source that would add global MPA coverage, is not yet built (see HANDOFF), and cables/platforms/wind farms are US+EU+Gulf of Mexico by construction. `coverage_region` is on every row so a reader does not mistake a gap for safety. See the [agent guide](AGENTS.md) for the join keys and tested queries, and the [design note](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md) for why this collection exists.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "sensitive areas",
+    "marine protected areas",
+    "mpa",
+    "cable corridors",
+    "platform safety zones",
+    "wind farms",
+    "restricted areas",
+    "danger zones",
+    "derived",
+    "vessel context",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Portolan maritime-data-catalog",
+      "description": "Builds this collection from the source collections listed in inputs.",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Derived by the Portolan maritime-data-catalog from ProtectedSeas, NOAA, EEA, BOEM and EMODnet sources; see the inputs table in the collection README.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.999989,
+          -33.828734,
+          180.0,
+          72.553484
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T12:10:23Z",
+          "2026-12-04T12:10:23Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T12:10:24Z",
+  "assets": {
+    "data": {
+      "href": "./sensitive-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Sensitive areas, GeoParquet (one polygon per area)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 326512566,
+      "file:checksum": "122014973a5a5be0a5ffd0d31de3a72c05ec4aaeb00aeeb27a45ebd8995ac1031786",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 20712
+    },
+    "pmtiles": {
+      "href": "./sensitive-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sensitive areas, PMTiles (layer: sensitive-areas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 123770315,
+      "file:checksum": "122022c407e4d3406ebe6117ddcfe210890d78bdd54574bd66aacd48310716d7821d",
+      "pmtiles:layers": [
+        "sensitive-areas"
+      ]
+    },
+    "style-sensitivity-kind": {
+      "href": "./styles/sensitivity-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensitivity kind",
+      "description": "Default. `match` on `sensitivity_kind`: crimson MPAs, burnt-amber cable corridors, alarm-red platform safety zones, ochre wind farms and near-black restricted areas. One normalized vocabulary over seven producers' schemas - the legend is this collection's point.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3364,
+      "file:checksum": "12202635e17c27bac6e25a7e07e3469d382cc8ee8a9970d67983b87c7e21cb8dbffa"
+    },
+    "style-coverage-region": {
+      "href": "./styles/coverage-region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coverage region",
+      "description": "`match` on `coverage_region` (`us`, `eu`, `gom`): a provenance read showing this collection's three real footprints side by side, which the README's coverage caveat asks every reader to check before reading a gap as safety.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2851,
+      "file:checksum": "12203bf066482cc793fa62cbb8aded6f01e38fbfd3a87eaec1b2462d5670d7c6caf3"
+    },
+    "style-buffered": {
+      "href": "./styles/buffered.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Buffered vs. pass-through",
+      "description": "`match` on the derived `is_buffered` flag (`buffer_m IS NOT NULL`): alarm red for a geometric safety margin this catalog computed (platform and most wind-farm zones, EMODnet cable corridors), crimson for a polygon a producer published directly (MPAs, restricted areas, NOAA's own charted cable corridors, wind-farm outlines).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2690,
+      "file:checksum": "12202e8be4b6eb089a253e322b43af334761dba03fd4d2de90ba6f5a97171e40cea0"
+    },
+    "style-source-collection": {
+      "href": "./styles/source-collection.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Source collection (QA)",
+      "description": "Colour by `source_collection`. A provenance read: shows each of the seven inputs' coverage footprint separately, so a reader can see which producer any given polygon traces back to before trusting its `protection_level` or `authority` wording.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4537,
+      "file:checksum": "1220cd38ba0f78c198e176dda82079dcbcce178b2779c96af109ed8aeb9c48fb1db6"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One crimson colour for every sensitive area. Use it as a backdrop under a vessel track or an anchor-drag analysis; it carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1549,
+      "file:checksum": "122000eaf041da7a8115a3974348318f1f374818398c8b358d5bcda575cc6ff5c1e7"
+    },
+    "subdivided": {
+      "href": "./sensitive-areas-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Sensitive areas, subdivided companion GeoParquet (~256 vertices per part)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 375594230,
+      "file:checksum": "12200628511ca9235f4837addbf9563787bd3182c3f5b5c15be66608a16f70fc586f",
+      "description": "The same rows, exploded to ~256-vertex parts for a fast point-in-polygon join over AIS-scale point counts, especially for the largest MPAs. `part_index` groups parts of one `sensitive_id` back together; the plain asset above stays the default for everything else.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 309449
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: products built here"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json",
+      "type": "application/json",
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/sensitive-areas.png",
+      "type": "image/png",
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Sensitive areas: MPAs, cable and pipeline corridors, safety zones (derived here) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (inherited; attribute every input producer)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sensitive-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sensitive areas, PMTiles (layer: sensitive-areas)",
+      "pmtiles:layers": [
+        "sensitive-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json",
+      "type": "text/html",
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 20712,
+  "table:columns": [
+    {
+      "name": "sensitive_id",
+      "type": "string",
+      "description": "Derived. The stable key of this table: `<source prefix>:<the producer's own id>` (`noaa-mpa:`, `natura2000:`, `mc-danger:`, `noaa-cable:`, `emodnet-telecom:`, `emodnet-power:`, `os-safety:`, `os-wf:`). The five rows whose source geometry spans the antimeridian carry an `#e`/`#w` suffix (README 'What a row is'). Unique across all seven inputs; a producer's own id is not, so never join on `source_id` alone."
+    },
+    {
+      "name": "sensitivity_kind",
+      "type": "string",
+      "description": "Derived. What kind of sensitive area this is, in one vocabulary over seven producers' schemas: `mpa`, `cable_corridor`, `platform_safety_zone`, `wind_farm`, `restricted_area`. `pipeline_corridor` is in the design's vocabulary but occurs in NO row this build: `infrastructure/boem-gom-pipelines` is built but not read this release (module docstring of the builder). Reserved, to be appended later without renumbering anything."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "The area's name, as its producer published it. Populated on 17,422 of 20,712 rows. Most unnamed rows are cable or platform records, which most producers publish with no name at all; see each input's own README."
+    },
+    {
+      "name": "protection_level",
+      "type": "string",
+      "description": "Each producer's own level or type field, carried through unchanged; populated on 5,825 of 20,712 rows, `mpa` and `restricted_area` only. NOT one cross-walked vocabulary across sources - README 'protection_level: each producer's own field, not one scale' explains why, and lists every value."
+    },
+    {
+      "name": "buffer_m",
+      "type": "double",
+      "description": "Derived. The buffer radius in metres this catalog applied to compute the geometry, or null where the row is a producer's own polygon unbuffered. Non-null on 11,470 of 20,712 rows: 500 m for `platform_safety_zone` and for a `wind_farm` row with no published outline (UNCLOS article 60(5)'s 500 m maximum), 463 m (0.25 nmi) for an EMODnet cable corridor. README 'Buffers: computed here vs. a producer's own polygon' has the full rule per kind."
+    },
+    {
+      "name": "is_buffered",
+      "type": "boolean",
+      "description": "Derived. `buffer_m IS NOT NULL`, materialized as its own column (rather than left for a reader to compute) because it is this collection's 'buffered vs. pass-through' map style's `match` field, and a tiled property must exist as a real column."
+    },
+    {
+      "name": "authority",
+      "type": "string",
+      "description": "The managing agency (MPAs, restricted areas) or commercial owner/operator (cables, platforms), as the producer names it; populated on 8,649 of 20,712 rows. Not a uniform concept across kinds - README 'Quirks and unfit uses' explains the per-source meaning."
+    },
+    {
+      "name": "source_collection",
+      "type": "string",
+      "description": "Derived. The STAC collection path of the input this row came from: `protected-areas/noaa-mpa-inventory`, `protected-areas/eea-natura2000-marine`, `derived/offshore-structures`, `infrastructure/noaa-submarine-cables-us`, `infrastructure/emodnet-telecom-cables`, `infrastructure/emodnet-power-cables`, `maritime-security/marinecadastre-danger-zones-restricted-areas`. Half of the provenance key; follow it to the columns this table drops."
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "description": "The producer's own identifier, exactly as the input collection publishes it (`site_id`, `site_code`, `boundary_identifier`, `objectid`, `cable_id` or `structure_id`, depending on `source_collection`). Unique within an input, not across them, and not always unique within one input either (`boundary_identifier` repeats; see `sensitive_id`): join on `source_collection` and `source_id` together, or use `sensitive_id` alone."
+    },
+    {
+      "name": "coverage_region",
+      "type": "string",
+      "description": "Derived. The input footprint the row is in: `us`, `eu`, `gom`. `global` is a reserved value with no row this build (would need `protected-areas/protectedseas-navigator`, not built; README 'Coverage: not global, and silence is not absence')."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-3 code of the publishing or charting jurisdiction, populated on 20,712 of 20,712 rows. Not a sovereignty claim over the position; for that, join the `maritime-zones` collections."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Polygon area in square kilometres, `ST_Area` on `ST_Transform(geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true)` (equal-area; never degrees, never EPSG:3857). For a buffered row this is the buffered polygon's area, not the original point's or line's extent."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon or MultiPolygon (WKB, OGC:CRS84), `ST_MakeValid`, split at the antimeridian (the five affected rows only; see `sensitive_id`)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "rebuilt when an input changes; carries derived_at and input_versions",
+  "maritime:inputs": [
+    "protected-areas/noaa-mpa-inventory",
+    "protected-areas/eea-natura2000-marine",
+    "derived/offshore-structures",
+    "infrastructure/noaa-submarine-cables-us",
+    "infrastructure/emodnet-telecom-cables",
+    "infrastructure/emodnet-power-cables",
+    "maritime-security/marinecadastre-danger-zones-restricted-areas"
+  ],
+  "maritime:input_versions": {
+    "protected-areas/noaa-mpa-inventory": "feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release",
+    "protected-areas/eea-natura2000-marine": "EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)",
+    "derived/offshore-structures": "rebuilt when an input changes; carries derived_at and input_versions",
+    "infrastructure/noaa-submarine-cables-us": "data through 2024-09-30; file 2025-02-19",
+    "infrastructure/emodnet-telecom-cables": "2026-11-02, dataset EMODnet_HA_Cables_Telecommunication_20261102 (record dateStamp 2026-11-04; annual)",
+    "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
+    "maritime-security/marinecadastre-danger-zones-restricted-areas": "zip Last-Modified 2022-10-27"
+  },
+  "maritime:derived_at": "2026-12-04T12:10:23Z",
+  "maritime:platform_safety_zone_m": 500.0,
+  "maritime:cable_buffer_m": 463.0
+}

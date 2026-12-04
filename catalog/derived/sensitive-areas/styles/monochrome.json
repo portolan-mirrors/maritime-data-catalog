@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Sensitive areas",
+  "metadata": {
+    "portolan:collection": "derived/sensitive-areas"
+  },
+  "sources": {
+    "sensitive-areas": {
+      "type": "vector",
+      "url": "pmtiles://../sensitive-areas.pmtiles",
+      "attribution": "Derived by the Portolan maritime-data-catalog from ProtectedSeas, NOAA, EEA, BOEM and EMODnet sources; see the inputs table in the collection README."
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "fill-color": "#9c2b3a",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "line-color": "#9c2b3a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "circle-color": "#9c2b3a",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.6
+      }
+    }
+  ]
+}

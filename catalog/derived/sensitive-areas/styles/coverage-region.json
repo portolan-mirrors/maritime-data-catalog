@@ -1,0 +1,145 @@
+{
+  "version": 8,
+  "name": "Sensitive areas by coverage region",
+  "metadata": {
+    "portolan:collection": "derived/sensitive-areas"
+  },
+  "sources": {
+    "sensitive-areas": {
+      "type": "vector",
+      "url": "pmtiles://../sensitive-areas.pmtiles",
+      "attribution": "Derived by the Portolan maritime-data-catalog from ProtectedSeas, NOAA, EEA, BOEM and EMODnet sources; see the inputs table in the collection README."
+    }
+  },
+  "layers": [
+    {
+      "id": "region",
+      "type": "fill",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "coverage_region"
+          ],
+          "us",
+          "#7a1f3d",
+          "eu",
+          "#b85c2e",
+          "gom",
+          "#c9372c",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "region-outline",
+      "type": "line",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "coverage_region"
+          ],
+          "us",
+          "#7a1f3d",
+          "eu",
+          "#b85c2e",
+          "gom",
+          "#c9372c",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "region-dot",
+      "type": "circle",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "coverage_region"
+          ],
+          "us",
+          "#7a1f3d",
+          "eu",
+          "#b85c2e",
+          "gom",
+          "#c9372c",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "coverage_region"
+          ],
+          "us",
+          "rgba(255,255,255,0.85)",
+          "eu",
+          "rgba(20,20,20,0.6)",
+          "gom",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

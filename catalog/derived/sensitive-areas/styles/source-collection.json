@@ -1,0 +1,177 @@
+{
+  "version": 8,
+  "name": "Sensitive areas by source collection",
+  "metadata": {
+    "portolan:collection": "derived/sensitive-areas"
+  },
+  "sources": {
+    "sensitive-areas": {
+      "type": "vector",
+      "url": "pmtiles://../sensitive-areas.pmtiles",
+      "attribution": "Derived by the Portolan maritime-data-catalog from ProtectedSeas, NOAA, EEA, BOEM and EMODnet sources; see the inputs table in the collection README."
+    }
+  },
+  "layers": [
+    {
+      "id": "source",
+      "type": "fill",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "source_collection"
+          ],
+          "protected-areas/noaa-mpa-inventory",
+          "#7a1f3d",
+          "protected-areas/eea-natura2000-marine",
+          "#b85c2e",
+          "derived/offshore-structures",
+          "#2e6b73",
+          "infrastructure/noaa-submarine-cables-us",
+          "#8c6b2e",
+          "infrastructure/emodnet-telecom-cables",
+          "#c9372c",
+          "infrastructure/emodnet-power-cables",
+          "#6b3fa0",
+          "maritime-security/marinecadastre-danger-zones-restricted-areas",
+          "#4a1420",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "source-outline",
+      "type": "line",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "source_collection"
+          ],
+          "protected-areas/noaa-mpa-inventory",
+          "#7a1f3d",
+          "protected-areas/eea-natura2000-marine",
+          "#b85c2e",
+          "derived/offshore-structures",
+          "#2e6b73",
+          "infrastructure/noaa-submarine-cables-us",
+          "#8c6b2e",
+          "infrastructure/emodnet-telecom-cables",
+          "#c9372c",
+          "infrastructure/emodnet-power-cables",
+          "#6b3fa0",
+          "maritime-security/marinecadastre-danger-zones-restricted-areas",
+          "#4a1420",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "source-dot",
+      "type": "circle",
+      "source": "sensitive-areas",
+      "source-layer": "sensitive-areas",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "source_collection"
+          ],
+          "protected-areas/noaa-mpa-inventory",
+          "#7a1f3d",
+          "protected-areas/eea-natura2000-marine",
+          "#b85c2e",
+          "derived/offshore-structures",
+          "#2e6b73",
+          "infrastructure/noaa-submarine-cables-us",
+          "#8c6b2e",
+          "infrastructure/emodnet-telecom-cables",
+          "#c9372c",
+          "infrastructure/emodnet-power-cables",
+          "#6b3fa0",
+          "maritime-security/marinecadastre-danger-zones-restricted-areas",
+          "#4a1420",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "source_collection"
+          ],
+          "protected-areas/noaa-mpa-inventory",
+          "rgba(255,255,255,0.85)",
+          "protected-areas/eea-natura2000-marine",
+          "rgba(20,20,20,0.6)",
+          "derived/offshore-structures",
+          "rgba(255,255,255,0.85)",
+          "infrastructure/noaa-submarine-cables-us",
+          "rgba(255,255,255,0.85)",
+          "infrastructure/emodnet-telecom-cables",
+          "rgba(255,255,255,0.85)",
+          "infrastructure/emodnet-power-cables",
+          "rgba(255,255,255,0.85)",
+          "maritime-security/marinecadastre-danger-zones-restricted-areas",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
