@@ -97,17 +97,44 @@ def is_data_publishable(rel: Path) -> bool:
     return is_publishable(rel) and rel.suffix.lower() in PUBLISHABLE_SUFFIXES
 
 
+def held_collection_dirs(root: Path = ROOT) -> dict[str, str]:
+    """Staged collection dirs (``<group>/<id>``) that must not upload.
+
+    Two registry conditions hold a collection's staged bytes back:
+    ``data_held: true`` (the producer's terms block rehosting until the
+    maintainer records an answer, e.g. Marine Regions) and ``built: false``
+    (a builder is mid-run, so the staged files may be partial). The registry
+    is the one home for both facts; this script only reads it. A root with
+    no registry (the test fixture) holds nothing back.
+    """
+    if not (root / "tools" / "marcommon.py").is_file():
+        return {}
+    sys.path.insert(0, str(root / "tools"))
+    from marcommon import registry  # noqa: E402
+
+    held = {}
+    for entry in registry()["collections"]:
+        if entry.get("data_held"):
+            held[f"{entry['group']}/{entry['id']}"] = "data_held"
+        elif not entry.get("built"):
+            held[f"{entry['group']}/{entry['id']}"] = "not built"
+    return held
+
+
 def collect_data_uploads(
     config: dict[str, str], root: Path = ROOT
-) -> list[Upload]:
-    """Every staged data file that would be uploaded, in sorted order.
+) -> tuple[list[Upload], dict[str, str]]:
+    """Staged data files to upload, and the collection dirs held back.
 
     The walk is rooted at ``data_dir`` and nothing else. Keys go under the
     same ``write_prefix`` the catalog publishes to, so the data sits beside
-    the metadata that describes it.
+    the metadata that describes it. A file under a held collection dir
+    (see ``held_collection_dirs``) is skipped and reported.
     """
     _, prefix = split_s3_uri(config["write_prefix"])
     base = data_root(config, root)
+    held = held_collection_dirs(root)
+    held_hit = {}
     uploads = []
     for path in sorted(base.rglob("*")):
         if not path.is_file():
@@ -115,9 +142,13 @@ def collect_data_uploads(
         rel = path.relative_to(base)
         if not is_data_publishable(rel):
             continue
+        coll = "/".join(rel.parts[:2])
+        if coll in held:
+            held_hit[coll] = held[coll]
+            continue
         key = f"{prefix}/{rel.as_posix()}" if prefix else rel.as_posix()
         uploads.append(Upload(path, key, content_type_for(path)))
-    return uploads
+    return uploads, held_hit
 
 
 def main() -> int:
@@ -147,7 +178,9 @@ def main() -> int:
         return 1
 
     bucket, prefix = split_s3_uri(config["write_prefix"])
-    uploads = collect_data_uploads(config)
+    uploads, held = collect_data_uploads(config)
+    for coll, reason in sorted(held.items()):
+        print(f"held back ({reason}): {coll}")
     if not uploads:
         print(f"nothing under {base}/ to upload", file=sys.stderr)
         return 1

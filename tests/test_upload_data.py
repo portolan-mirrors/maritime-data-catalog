@@ -102,8 +102,9 @@ with tempfile.TemporaryDirectory() as tmp:
         "publish_dir": "catalog",
         "data_dir": "staging",
     }
-    uploads = collect_data_uploads(config, root)
+    uploads, held = collect_data_uploads(config, root)
     keys = {u.key for u in uploads}
+    check(held == {}, "a root with no registry holds nothing back")
 
     expected = {
         "a/prefix/roads/part-0.parquet",
@@ -133,7 +134,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # The bare-prefix case: no prefix at all.
     flat = dict(config, write_prefix="s3://a-bucket")
     check(
-        {u.key for u in collect_data_uploads(flat, root)}
+        {u.key for u in collect_data_uploads(flat, root)[0]}
         == {k.removeprefix("a/prefix/") for k in expected},
         "keys are wrong when write_prefix names no prefix",
     )
@@ -141,7 +142,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # An absolute data_dir works too.
     absolute = dict(config, data_dir=str(root / "staging"))
     check(
-        {u.key for u in collect_data_uploads(absolute, root)} == expected,
+        {u.key for u in collect_data_uploads(absolute, root)[0]} == expected,
         "an absolute data_dir walks the same tree",
     )
 
