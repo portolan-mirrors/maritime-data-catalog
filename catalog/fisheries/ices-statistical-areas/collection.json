@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:57:09Z",
+  "updated": "2026-12-04T10:48:45Z",
   "assets": {
     "data": {
       "href": "./ices-statistical-areas.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1653,
       "file:checksum": "1220e09ff23004d4468398adfd54a7e15bc1327698b1a1af8d87d4a9138a40313461"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 845784,
+      "file:checksum": "1220ac670cd5ec59cd75f75cc8e9d5b29361d515d8e29c74c5bcffc2966cfde03b56"
     },
     "areas": {
       "href": "https://gis.ices.dk/shapefiles/ICES_areas.zip",

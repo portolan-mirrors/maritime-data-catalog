@@ -81,7 +81,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T09:14:48Z",
+  "updated": "2026-12-04T10:45:49Z",
   "assets": {
     "data": {
       "href": "./un-locode.parquet",
@@ -174,6 +174,16 @@
       ],
       "file:size": 969,
       "file:checksum": "122007e3827373da7defca8a4b62538bde237ae37940962611bbfea669f86fc71344"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 617861,
+      "file:checksum": "1220815cb07e32290dac51fda1fb8c3eb0c999754cae47bf42596f1209f0c95454cf"
     },
     "code-list-improved": {
       "href": "https://raw.githubusercontent.com/cristan/improved-un-locodes/main/data/code-list-improved.csv",

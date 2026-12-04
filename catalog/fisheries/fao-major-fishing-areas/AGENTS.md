@@ -126,9 +126,9 @@ or 24 splits have run. One sliver part reaches that split limit with
 305 vertices; every other part is at or under 256. Tiles:
 
 ```
-tylertoo tiles fao-major-fishing-areas.parquet fao-major-fishing-areas.pmtiles --layer-name fao-major-fishing-areas --max-zoom 8 --name "FAO major fishing areas" --description "FAO Major Fishing Areas for Statistical Purposes: 370 polygons across five nested levels, marine areas only" --attribution "(c) FAO" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --feature-order area_level_rank:asc --include-property fao_id --include-property fao_code --include-property area_level --include-property area_level_desc --include-property area_level_rank --include-property status --include-property status_desc --include-property name_en --include-property ocean --include-property subocean --include-property subocean_label --include-property area_code --include-property subarea_code --include-property division_code --include-property is_leaf
+(skipped)
 ```
 
 Tiles cover z0-z8; the largest z0 tile is
-36,900 bytes and the largest tile at any zoom is
-36,900 bytes.
+0 bytes and the largest tile at any zoom is
+0 bytes.

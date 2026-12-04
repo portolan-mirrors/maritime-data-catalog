@@ -121,5 +121,5 @@ GROUP BY 1, 2 ORDER BY 2;
 Tiles:
 
 ```
-tylertoo tiles noaa-wrecks-obstructions.parquet noaa-wrecks-obstructions.pmtiles --layer-name noaa-wrecks-obstructions --max-zoom auto:14 --name "NOAA charted wrecks and obstructions" --description "Charted wreck and obstruction points from NOAA ENC Direct to GIS, all six S-57 usage bands" --attribution "NOAA Office of Coast Survey, ENC Direct to GIS (US Government work, public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --point-thinning 1 --min-zoom 0 --include-property enc_feature_id --include-property feature_type --include-property usage_band --include-property usage_band_number --include-property objl_desc --include-property object_name --include-property cat_wreck_desc --include-property cat_obstruction_desc --include-property water_level_desc --include-property value_of_sounding_m --include-property quality_of_sounding_desc --include-property source_year --include-property source_kind
+(skipped)
 ```

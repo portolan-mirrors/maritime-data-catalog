@@ -65,7 +65,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:03:59Z",
+  "updated": "2026-12-04T10:53:56Z",
   "assets": {
     "data": {
       "href": "./boem-gom-pipelines.parquet",
@@ -147,6 +147,16 @@
       ],
       "file:size": 1830,
       "file:checksum": "12204b0b0c97fdf7bdbda80ca5e764156aa8671b4e3359f1c4f5cf76ad20223f35d6"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 850868,
+      "file:checksum": "1220043a4dcb683ddc0df995d5e790b35633e50a111f8c005110c85eb4ce0f13ff71"
     },
     "gdb": {
       "href": "https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip",

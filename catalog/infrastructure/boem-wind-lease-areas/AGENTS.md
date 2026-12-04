@@ -152,7 +152,7 @@ ORDER BY km2 DESC LIMIT 5;
 Tiles:
 
 ```
-tylertoo tiles boem-wind-lease-areas.parquet boem-wind-lease-areas.pmtiles --layer-name boem-wind-lease-areas --max-zoom 12 --name "BOEM offshore wind lease outlines" --description "Offshore wind leases, research leases and export-cable easements on the US Outer Continental Shelf (BOEM)" --attribution "Bureau of Ocean Energy Management (BOEM), Office of Renewable Energy Programs (OREP)" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --include-property lease_area_id --include-property lease_number --include-property lease_type --include-property company --include-property state --include-property state_code --include-property lease_date --include-property lease_year --include-property lease_term --include-property acres --include-property area_km2 --include-property project_name_1 --include-property protraction_name --include-property fast41_url
+(skipped)
 ```
 
-Largest tile 4,383 bytes; z0 1,263 bytes.
+Largest tile 0 bytes; z0 0 bytes.

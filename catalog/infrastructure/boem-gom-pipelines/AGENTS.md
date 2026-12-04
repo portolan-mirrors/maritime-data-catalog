@@ -185,13 +185,13 @@ legend is the dots'.
 Tiles:
 
 ```
-tylertoo tiles boem-gom-pipelines.parquet boem-gom-pipelines.pmtiles --layer-name boem-gom-pipelines --max-zoom auto:13 --name "BSEE Gulf of Mexico pipelines" --description "Pipeline, flowline, umbilical and cable segments on the Gulf of Mexico federal OCS (BSEE/BOEM)" --attribution "BSEE/BOEM Data Center" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --include-property segment_num --include-property row_number --include-property status_code --include-property status_desc --include-property prod_code --include-property prod_desc --include-property prod_group --include-property ppl_size_code --include-property diameter_in --include-property aprv_code --include-property aprv_desc --include-property operator_name --include-property length_km
+(skipped)
 ```
 
 ```
-tylertoo tiles boem-gom-pipelines-endpoints.parquet boem-gom-pipelines-endpoints.pmtiles --layer-name boem-gom-pipelines-endpoints --max-zoom auto:13 --name "BSEE Gulf of Mexico pipeline endpoints" --description "Both ends of every BSEE Gulf of Mexico pipeline segment, carrying the segment's attributes" --attribution "BSEE/BOEM Data Center" --spill-dir <tmp dir> --memory-limit 1500MB -f --point-thinning 1 --min-zoom 0 --include-property segment_num --include-property endpoint_role --include-property status_code --include-property status_desc --include-property prod_code --include-property prod_desc --include-property prod_group --include-property diameter_in --include-property aprv_code --include-property operator_name --include-property length_km
+(skipped)
 ```
 
-Largest line tile 143,056 bytes (z0
-3,340); largest endpoint tile
-9,331 bytes (z0 7,223).
+Largest line tile 0 bytes (z0
+0); largest endpoint tile
+0 bytes (z0 0).

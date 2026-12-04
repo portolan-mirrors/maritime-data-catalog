@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:24:14Z",
+  "updated": "2026-12-04T11:08:46Z",
   "assets": {
     "style-sovereign": {
       "href": "./styles/sovereign.json",
@@ -123,6 +123,16 @@
       ],
       "file:size": 1675,
       "file:checksum": "12201bc841a60503703813de7257c09890fb5b286ed1496d4eb3c4ca4d844a0ad436"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1353049,
+      "file:checksum": "12208ee74cbef5ed4a50191207aa83e6b24db09558dc3256815909f6bb1048b66194"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_Archipelagic_Waters_v4_20231025_gpkg.zip",

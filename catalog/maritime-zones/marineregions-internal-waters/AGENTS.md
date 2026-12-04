@@ -52,7 +52,7 @@ To run them now, clone the repository and run
   emptiness). Use
   `ST_Area` on an equal-area projection if you need a real number.
 - **`pol_type` is constant** (`Internal waters`): do not filter on it.
-- **One sovereign, several rows**, keyed on territory: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Australia (2), Spain (2).
+- **One sovereign, several rows**, keyed on territory: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Spain (2), Australia (2).
 
 ## Recipes (every one run against this build)
 

@@ -20,7 +20,7 @@ Only 10 of the 1,231 rows share a `name` and `country` pair with a row from the 
 layer, and those rows carry `also_in_other_layer` = true. Filter on that column when a farm counted
 twice would be wrong. A polygon is a lease area or site boundary, not the footprint of the turbines.
 
-All 1,231 rows carry geometry. 1,230 of them reach the finest tile
+All 1,231 rows carry geometry. 0 of them reach the finest tile
 zoom, z12; the rest are polygons too small for the tile grid to hold at any zoom. The
 smallest is about 3 square metres.
 

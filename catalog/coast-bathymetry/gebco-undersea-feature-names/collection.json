@@ -3,8 +3,8 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "coast-bathymetry/gebco-undersea-feature-names",
@@ -65,13 +65,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-03T00:00:00Z",
-          "2026-12-03T00:00:00Z"
+          "2026-12-04T00:00:00Z",
+          "2026-12-04T00:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-03T22:35:06Z",
+  "updated": "2026-12-04T10:39:49Z",
   "assets": {
     "data": {
       "href": "./gebco-undersea-feature-names.parquet",
@@ -131,6 +131,16 @@
       ],
       "file:size": 931,
       "file:checksum": "12208d44f7ef58a1cc4e27a8c40cbbcefe1ff124dd4ade819855120b456c8a769b0d"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1562520,
+      "file:checksum": "1220e91bdcb72226dd4258d0532f1bb1d43813bffb348d66136ef9c15a5ebe52eb86"
     },
     "featureserver": {
       "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/ArcGIS/rest/services/Undersea_Features/FeatureServer",

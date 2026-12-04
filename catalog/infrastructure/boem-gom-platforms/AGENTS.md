@@ -128,8 +128,8 @@ ORDER BY install_year DESC LIMIT 10;
 Tiles:
 
 ```
-tylertoo tiles boem-gom-platforms.parquet boem-gom-platforms.pmtiles --layer-name boem-gom-platforms --max-zoom auto:13 --name "BSEE Gulf of Mexico platforms" --description "Oil and gas structures on the Gulf of Mexico federal OCS (BSEE/BOEM)" --attribution "BSEE/BOEM Data Center" --spill-dir <tmp dir> --memory-limit 1500MB -f --point-thinning 1 --min-zoom 0 --include-property structure_id --include-property structure_name --include-property status --include-property install_year --include-property removal_year --include-property structure_type_code --include-property structure_type_desc --include-property major_structure_flag --include-property deck_count --include-property slot_count --include-property structures_in_complex --include-property area_code --include-property area_name --include-property block_number --include-property authority_number --include-property authority_status
+(skipped)
 ```
 
-Largest tile in the set: 9,437 bytes; the z0 tile is
-6,691 bytes, which is the whole Gulf in one request.
+Largest tile in the set: 0 bytes; the z0 tile is
+0 bytes, which is the whole Gulf in one request.

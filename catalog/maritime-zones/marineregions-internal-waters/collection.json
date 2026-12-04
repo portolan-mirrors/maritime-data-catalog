@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:34:02Z",
+  "updated": "2026-12-04T11:07:41Z",
   "assets": {
     "style-sovereign": {
       "href": "./styles/sovereign.json",
@@ -124,6 +124,16 @@
       ],
       "file:size": 1635,
       "file:checksum": "122014c6253102672a05db625b8db176510ab1a6e9f5980d44cfff6fa0ffa4488434"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1477106,
+      "file:checksum": "12203d0e74afa3291afdd643a1ffb366c08189dddcc9ff1d04164dc8701bb63fddd9"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_Internal_Waters_v4_20231025_gpkg.zip",

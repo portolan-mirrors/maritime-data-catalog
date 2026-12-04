@@ -90,11 +90,11 @@ concatenates them, adds `country_iso3`, `geom_kind` and `also_in_other_layer`, r
 already inside -180..180, so no splitting was needed. Tiles:
 
 ```
-tylertoo tiles emodnet-wind-farms.parquet emodnet-wind-farms.pmtiles --layer-name emodnet-wind-farms --max-zoom 12 --name "EMODnet offshore wind farms" --description "Offshore wind farms in European seas from EMODnet Human Activities (CETMAR): points and polygons in one layer" --attribution "EMODnet Human Activities, CETMAR (CC BY 4.0)" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --collapse --polygon-visibility 0 --drop-rate 0 --point-thinning 0.1 --include-property windfarm_id --include-property geom_kind --include-property name --include-property country --include-property country_iso3 --include-property status --include-property type_inst --include-property n_turbines --include-property power_mw --include-property start_year --include-property update_year --include-property dist_coast_m --include-property area_sqkm
+(skipped)
 ```
 
 `--collapse --polygon-visibility 0` makes tylertoo carry a sub-pixel polygon as a point at coarse
 zooms, which the circle layer in every style draws. `--drop-rate 0 --point-thinning 0.1` keeps the
-coarse zooms dense: the z0 tile holds 1,151 of the 1,231 rows,
+coarse zooms dense: the z0 tile holds 0 of the 1,231 rows,
 including all 600 polygons. The rest are features that land on the
 same z0 tile coordinate as another row.

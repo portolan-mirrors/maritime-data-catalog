@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:28:08Z",
+  "updated": "2026-12-04T11:03:29Z",
   "assets": {
     "style-sovereign": {
       "href": "./styles/sovereign.json",
@@ -125,6 +125,16 @@
       ],
       "file:size": 1681,
       "file:checksum": "1220fc91acbafc3306d6be06148990c26e398838597c4f12d705893944e59dc88707"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1477754,
+      "file:checksum": "122044ea9dc037ad79d1de639e1a943f9278cd91ee43eddee8cb71b1b880cdabecb6"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_12NM_v4_20231025_gpkg.zip",

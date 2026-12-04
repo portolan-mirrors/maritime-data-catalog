@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:32:25Z",
+  "updated": "2026-12-04T11:09:49Z",
   "assets": {
     "style-line-type": {
       "href": "./styles/line-type.json",
@@ -125,6 +125,16 @@
       ],
       "file:size": 971,
       "file:checksum": "122063eaeb94ad00b7d4836d45969c73c429d3c3b031e89185e9217a0bdad52e6bb7"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1573080,
+      "file:checksum": "12200d4b69fbbdd0162d3874bf05294fa2977801bcb730754de5e698116978db4144"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",
@@ -278,7 +288,7 @@
     {
       "name": "line_type",
       "type": "string",
-      "description": "Source column `LINE_TYPE`. VLIZ documents all 15 values on its [line types page](https://marineregions.org/eezlinetype.php), and all 15 occur in this file: `Straight baseline` 1,147, `Connection line` 353, `Treaty` 272, `Median line` 215, `200 NM` 146, `Archipelagic baseline` 66, `Unsettled median line (land)` 44, `Court ruling` 25, `Joint regime` 21, `Unilateral claim (undisputed)` 15, `Unsettled (maritime)` 15, `Unsettled median line (maritime)` 11, `Unsettled (land)` 10, `Normal baseline (official)` 8, `12 NM` 1."
+      "description": "Source column `LINE_TYPE`. VLIZ documents all 15 values on its [line types page](https://marineregions.org/eezlinetype.php), and all 15 occur in this file: `Straight baseline` 1,147, `Connection line` 353, `Treaty` 272, `Median line` 215, `200 NM` 146, `Archipelagic baseline` 66, `Unsettled median line (land)` 44, `Court ruling` 25, `Joint regime` 21, `Unsettled (maritime)` 15, `Unilateral claim (undisputed)` 15, `Unsettled median line (maritime)` 11, `Unsettled (land)` 10, `Normal baseline (official)` 8, `12 NM` 1."
     },
     {
       "name": "line_type_desc",

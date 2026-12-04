@@ -65,7 +65,7 @@
       ]
     }
   },
-  "updated": "2026-12-04T10:27:43Z",
+  "updated": "2026-12-04T10:45:10Z",
   "assets": {
     "data": {
       "href": "./natural-earth-marine-polys.parquet",
@@ -125,6 +125,16 @@
       ],
       "file:size": 1090,
       "file:checksum": "1220610183c49827f389d4bf83d7113f7a43defcd04fc9448e629bb52bf306105396"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1239939,
+      "file:checksum": "1220d0185af15f23008adc128cc85d25cc904f94b9dfec88066c521e2494229f66d7"
     },
     "ne_10m_geography_marine_polys": {
       "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip",

@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:58:15Z",
+  "updated": "2026-12-04T10:42:52Z",
   "assets": {
     "data": {
       "href": "./emodnet-oil-gas-installations.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1012,
       "file:checksum": "12209d3f31f57cdbc545af91738156a573c91b785401ebf039efda6984505e5f306e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1042046,
+      "file:checksum": "1220482c7b9b5c6a85c696a7c4e5282afa96b4dedb3072a2110872e66b045743e1a0"
     },
     "wfs": {
       "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:platforms&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",

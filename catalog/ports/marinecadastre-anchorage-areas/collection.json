@@ -70,7 +70,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:10:45Z",
+  "updated": "2026-12-04T10:45:19Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-anchorage-areas.parquet",
@@ -152,6 +152,16 @@
       ],
       "file:size": 1655,
       "file:checksum": "1220108a34541cf56efd58bbc552b000419a14139958892b216e09a386045e66d103"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1053500,
+      "file:checksum": "1220da600a3a93b59e04cf6404ae8f50642dbfab78cfdb5495d118ff794c3aeba08a"
     },
     "zip": {
       "href": "https://marinecadastre.gov/downloads/data/mc/Anchorage.zip",

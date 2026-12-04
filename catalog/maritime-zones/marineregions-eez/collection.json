@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:31:40Z",
+  "updated": "2026-12-04T11:00:42Z",
   "assets": {
     "style-polygon-type": {
       "href": "./styles/polygon-type.json",
@@ -135,6 +135,16 @@
       ],
       "file:size": 1515,
       "file:checksum": "1220ed62515a563c261e01fbb41f545aebaa5ff87b24a81a250cde65a05547d2d351"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1550148,
+      "file:checksum": "12205578be0908e609b92168b25ade8bef957d24ed439c9d34a565a3cd8339719e90"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_EEZ_v12_20231025_gpkg.zip",

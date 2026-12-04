@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:10:47Z",
+  "updated": "2026-12-04T10:45:27Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-pilot-boarding-areas.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1679,
       "file:checksum": "122050951beee34dd9e94943be4e33910db444f60ec4105f146252f0d5e46aa31438"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1024441,
+      "file:checksum": "122038358f19030658c9f3891994962c4468ef810b95902fa3f7c081352915e2e245"
     },
     "zip": {
       "href": "https://marinecadastre.gov/downloads/data/mc/PilotBoardingArea.zip",

@@ -142,15 +142,15 @@ along the longer side of its bounding box until every part holds at most 256
 vertices. Tiles:
 
 ```
-tylertoo tiles ices-statistical-areas.parquet ices-statistical-areas.pmtiles --layer-name ices-statistical-areas --max-zoom 9 --name "ICES statistical areas" --description "ICES statistical areas: 66 division, subdivision and unit polygons inside FAO major fishing area 27" --attribution "ICES Spatial Facility, ICES, Copenhagen." --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --feature-order area_level_rank:asc --include-property area_full --include-property area_27 --include-property subarea --include-property division --include-property subdivision --include-property unit --include-property area_level --include-property area_level_rank --include-property fao_subarea_code --include-property area_km2
+(skipped)
 ```
 
 ```
-tylertoo tiles ices-statistical-rectangles.parquet ices-statistical-rectangles.pmtiles --layer-name ices-statistical-rectangles --max-zoom 9 --name "ICES statistical rectangles" --description "ICES statistical rectangles: 11074 cells of 0.5 degrees latitude by 1 degree longitude, each mapped to its ICES areas" --attribution "ICES Spatial Facility, ICES, Copenhagen." --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --include-property ices_name --include-property rect_row --include-property rect_column --include-property area_27 --include-property area_full --include-property subarea --include-property area_count --include-property max_overlap_pct_rounded --include-property area_km2
+(skipped)
 ```
 
 Area tiles cover z0-z9, largest z0 tile
-5,408 bytes, largest tile 35,596 bytes.
+0 bytes, largest tile 0 bytes.
 Rectangle tiles cover z0-z9, largest z0 tile
-121,999 bytes, largest tile
-121,999 bytes.
+0 bytes, largest tile
+0 bytes.

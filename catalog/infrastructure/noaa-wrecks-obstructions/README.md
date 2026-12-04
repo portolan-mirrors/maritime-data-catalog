@@ -144,8 +144,8 @@ Category of obstruction (obstruction rows only, top values):
 | fish haven | 502 |
 | boom | 87 |
 | foul ground | 42 |
-| diffuser | 14 |
 | ground tackle | 14 |
+| diffuser | 14 |
 
 ## Quirks
 

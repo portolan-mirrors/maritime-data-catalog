@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:05:40Z",
+  "updated": "2026-12-04T10:48:52Z",
   "assets": {
     "data": {
       "href": "./boem-gom-platforms.parquet",
@@ -157,6 +157,16 @@
       ],
       "file:size": 861,
       "file:checksum": "1220ea6b73ba2b60739ed40b44325cf701e63b5cd1620ab47e99134ca46f8677825e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 872282,
+      "file:checksum": "1220510855a853c0352bb7ba8847bf4caba9c862dcfca824efbe5605683f77856d9a"
     },
     "gdb": {
       "href": "https://www.data.boem.gov/Mapping/Files/Platforms.gdb.zip",

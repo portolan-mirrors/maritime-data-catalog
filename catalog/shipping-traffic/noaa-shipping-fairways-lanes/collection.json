@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:59:49Z",
+  "updated": "2026-12-04T10:45:56Z",
   "assets": {
     "data": {
       "href": "./noaa-shipping-fairways-lanes.parquet",
@@ -159,6 +159,16 @@
       ],
       "file:size": 1634,
       "file:checksum": "122008108ee5a8175a5116cfec4a88c14d94e3c0d79fae3a7387108e0cfc6be458d0"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1062161,
+      "file:checksum": "122085aad74dc98483f0663bef6bb9bbaf3bec3cf34294fb5357bed6e42875d3b7ac"
     },
     "zip": {
       "href": "https://encdirect.noaa.gov/theme_layers/data/shipping_lanes/shippinglanes.zip",

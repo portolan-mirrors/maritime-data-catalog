@@ -71,7 +71,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:55:53Z",
+  "updated": "2026-12-04T10:44:59Z",
   "assets": {
     "data": {
       "href": "./marinecadastre-danger-zones-restricted-areas.parquet",
@@ -153,6 +153,16 @@
       ],
       "file:size": 1804,
       "file:checksum": "12208f73694d5193a336d9185857ee6bffed4422acfbd62092a2a7e07a5baedd8b3b"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1052845,
+      "file:checksum": "1220debe0860034e1d6ab7a7474ed8bbb9c843da2f8da3bf6816adfbfdd87eaee9c9"
     },
     "zip": {
       "href": "https://marinecadastre.gov/downloads/data/mc/DangerZoneRestrictedArea.zip",

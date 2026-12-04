@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:31:54Z",
+  "updated": "2026-12-04T11:09:00Z",
   "assets": {
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -102,6 +102,16 @@
       ],
       "file:size": 1118,
       "file:checksum": "1220d1e3a3b57b8466481791c311106343ee8189b0eb82114508849a5261c193458f"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1468412,
+      "file:checksum": "1220782429a10303524352368ff297b6c4e630fdb7ca5f4cca828e6c0e0af6561d85"
     },
     "source-download": {
       "href": "https://www.marineregions.org/download_file.php?name=World_High_Seas_v2_20241010_gpkg.zip",

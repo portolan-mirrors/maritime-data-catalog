@@ -62,7 +62,7 @@ and the layer abstract:
 `pol_type` is constant: every row carries `Internal waters`.
 
 A state can appear more than once, because VLIZ keys the polygon on the territory rather
-than on the state: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Australia (2), Spain (2).
+than on the state: France (13), United Kingdom (5), Norway (4), Denmark (3), Kiribati (3), Portugal (3), Ecuador (2), Spain (2), Australia (2).
 
 ## Where this sits among the six
 

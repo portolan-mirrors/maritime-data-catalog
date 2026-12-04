@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:58:43Z",
+  "updated": "2026-12-04T10:47:27Z",
   "assets": {
     "data": {
       "href": "./fao-major-fishing-areas.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1050,
       "file:checksum": "122029d70c63fa3d9654ab4929ad15aee3eb0bf2b4808670b664f89bffcfc6124fc0"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 901440,
+      "file:checksum": "1220ef6564ac0868beeb7be881b3934e23073aa72a8dcc7e3b41375ba46873c4eac9"
     },
     "source-shapefile": {
       "href": "https://www.fao.org/fishery/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=fifao:FAO_AREAS_ERASE&outputFormat=SHAPE-ZIP",

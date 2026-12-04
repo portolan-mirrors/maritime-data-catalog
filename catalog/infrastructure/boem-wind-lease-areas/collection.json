@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:04:04Z",
+  "updated": "2026-12-04T10:54:06Z",
   "assets": {
     "data": {
       "href": "./boem-wind-lease-areas.parquet",
@@ -156,6 +156,16 @@
       ],
       "file:size": 1555,
       "file:checksum": "1220a532384ba92700b9297f67ba92a4658baa5c97bf7450e55b60d871cd7b9e428b"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 846242,
+      "file:checksum": "1220a350b733ff23daf9fa89fcd0c9fbba51fe5d6fe6d698be5d3fc4d1188a2e0d07"
     },
     "wind-lease-outlines": {
       "href": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/ArcGIS/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer",

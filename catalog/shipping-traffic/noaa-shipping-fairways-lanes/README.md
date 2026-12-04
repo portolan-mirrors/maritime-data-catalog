@@ -189,5 +189,5 @@ Attribution: *NOAA Office of Coast Survey; MarineCadastre.gov*
 
 Cite as: *NOAA Office of Coast Survey. Shipping Fairways, Lanes, and Zones for US waters.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

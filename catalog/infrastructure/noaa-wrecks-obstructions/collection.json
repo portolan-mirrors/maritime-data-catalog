@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T23:05:45Z",
+  "updated": "2026-12-04T10:44:28Z",
   "assets": {
     "data": {
       "href": "./noaa-wrecks-obstructions.parquet",
@@ -157,6 +157,16 @@
       ],
       "file:size": 951,
       "file:checksum": "1220c28ecb48160584d0a93c8aac46bbede213d37d607072ef6e3a5d041e5a76f877"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1049982,
+      "file:checksum": "1220fe2d6d17c30273917402eb08a71f5ec1358d2af221d10a7a3f4089615eb346ea"
     },
     "rest": {
       "href": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect",

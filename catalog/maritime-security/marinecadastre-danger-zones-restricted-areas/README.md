@@ -32,10 +32,10 @@ those definitions verbatim and is null for the rest:
 | Danger Area | 5 | 2165.1 | 374.55 |
 | Prohibited Area | 3 | 3.6 | 0.61 |
 | Restricted Airspace | 2 | 255.0 | 127.52 |
-| Missile Testing Area | 1 | 431482.2 | 431482.2 |
-| Naval Operations Area | 1 | 48.3 | 48.29 |
-| Test Area | 1 | 10.8 | 10.78 |
 | Torpedo Testing Area | 1 | 16.0 | 16.02 |
+| Naval Operations Area | 1 | 48.3 | 48.29 |
+| Missile Testing Area | 1 | 431482.2 | 431482.2 |
+| Test Area | 1 | 10.8 | 10.78 |
 
 By the agency the water is reserved for (`agency_primary`, the first agency named):
 
@@ -48,10 +48,10 @@ By the agency the water is reserved for (`agency_primary`, the first agency name
 | (null) | 19 | 2286.8 |
 | U.S. Coast Guard | 11 | 26.6 |
 | NASA | 6 | 3321.6 |
-| Virginia National Guard | 1 | 2.8 |
-| U.S. Armed Forces | 1 | 35.3 |
 | Air National Guard | 1 | 3238.2 |
+| Virginia National Guard | 1 | 2.8 |
 | Missile Defense Agency | 1 | 2.6 |
+| U.S. Armed Forces | 1 | 35.3 |
 
 By state or territory, the twelve with the most areas:
 
@@ -66,8 +66,8 @@ By state or territory, the twelve with the most areas:
 | WA | 17 | 333.0 |
 | AK | 12 | 22646.9 |
 | PR | 11 | 804.1 |
-| ME | 9 | 71.5 |
 | HI | 9 | 1497.5 |
+| ME | 9 | 71.5 |
 | GU | 5 | 30.9 |
 
 The largest areas, which are the offshore operating areas rather than the coastal ranges:
@@ -160,10 +160,10 @@ all of them is [eCFR part 334](https://www.ecfr.gov/current/title-33/chapter-II/
 | http://www.gpo.gov/fdsys/pkg/CFR-2013-title33-vol3/pdf/CFR-2013-title33-… | 11 | 200 |
 | https://www.gpo.gov/fdsys/pkg/CFR-2015-title33-vol3/pdf/CFR-2015-title33… | 5 | 200 |
 | http://www.gpo.gov/fdsys/pkg/CFR-2014-title33-vol3/pdf/CFR-2014-title33-… | 4 | 200 |
-| http://www.gpo.gov/fdsys/pkg/FR-2004-06-09/pdf/04-12968.pdf | 2 | 200 |
 | http://www.ngs.noaa.gov/NSDE/ | 2 | 200 |
-| https://www.gpo.gov/fdsys/pkg/CFR-2017-title33-vol3/pdf/CFR-2017-title33… | 1 | 200 |
+| http://www.gpo.gov/fdsys/pkg/FR-2004-06-09/pdf/04-12968.pdf | 2 | 200 |
 | https://www.gpo.gov/fdsys/pkg/CFR-2016-title33-vol2/pdf/CFR-2016-title33… | 1 | 200 |
+| https://www.gpo.gov/fdsys/pkg/CFR-2017-title33-vol3/pdf/CFR-2017-title33… | 1 | 200 |
 
 ## Accuracy and fitness
 
@@ -230,5 +230,5 @@ Attribution: *U.S. Army Corps of Engineers (33 CFR 334); NOAA Office for Coastal
 
 Cite as: *NOAA Office for Coastal Management. Danger Zones and Restricted Areas. MarineCadastre.gov. Retrieved <date>.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.

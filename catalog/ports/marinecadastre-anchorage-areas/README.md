@@ -38,11 +38,11 @@ By the producer's `anchorage_type`:
 | temporary | 19 | 123.8 | 1.003 |
 | restricted | 13 | 73.0 | 0.475 |
 | small craft | 6 | 0.9 | 0.139 |
-| quarantine | 4 | 13.5 | 3.73 |
 | emergency | 4 | 62.5 | 7.198 |
 | (null) | 4 | 1.2 | 0.177 |
-| dead ship | 1 | 0.4 | 0.419 |
+| quarantine | 4 | 13.5 | 3.73 |
 | security zone | 1 | 0.7 | 0.657 |
+| dead ship | 1 | 0.4 | 0.419 |
 | safety zone | 1 | 27.4 | 27.444 |
 
 The producer publishes no definition for these words. What does have a legal definition is the
@@ -63,8 +63,8 @@ regulated navigation areas, 150 is deepwater ports:
 | 110 | 645 | 0 |
 | 166 | 28 | 0 |
 | (null) | 4 | 0 |
-| 150 | 1 | 0 |
 | 165 | 1 | 0 |
+| 150 | 1 | 0 |
 
 [33 CFR 110.1(a)](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-D/part-110) says of subpart A: "The areas described in subpart A of this part are
 designated as special anchorage areas for the purposes of rule 30 (33 CFR 83.30) and rule 35

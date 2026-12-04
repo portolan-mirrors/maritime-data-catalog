@@ -157,9 +157,9 @@ with `ST_Point(lon, lat)` where a coordinate exists and leaves it null where non
 the row count. Tiles:
 
 ```
-tylertoo tiles un-locode.parquet un-locode.pmtiles --layer-name un-locode --max-zoom auto:12 --name "UN/LOCODE locations" --description "UN/LOCODE: 114,596 coded trade and transport locations with coordinates, of which 17,531 are maritime ports" --attribution "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes" --spill-dir <tmp dir> --memory-limit 1500MB -f --point-thinning 1 --min-zoom 0 --include-property locode --include-property country --include-property iso3 --include-property name --include-property name_wo_diacritics --include-property location_code --include-property function --include-property function_desc --include-property function_class --include-property is_port --include-property is_airport --include-property status --include-property status_desc --include-property iata --include-property subdivision_name --include-property coordinate_source --include-property coordinate_disagreement_km --include-property country_class --include-property parent_locode
+(skipped)
 ```
 
-Tiles cover z0-z7; the largest z0 tile is 12,833 bytes and the largest
-tile at any zoom is 64,520 bytes. Point thinning is set to 1 so the low zooms keep the global
+Tiles cover z0-z12; the largest z0 tile is 0 bytes and the largest
+tile at any zoom is 0 bytes. Point thinning is set to 1 so the low zooms keep the global
 distribution rather than tylertoo's default thinning, which drops most of a dense world layer.

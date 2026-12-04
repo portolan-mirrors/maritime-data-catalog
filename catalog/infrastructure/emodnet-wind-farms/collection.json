@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T22:58:13Z",
+  "updated": "2026-12-04T10:43:38Z",
   "assets": {
     "data": {
       "href": "./emodnet-wind-farms.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1489,
       "file:checksum": "1220fe0cbad8bc509f9fda65461bf3439845e9397f5d9b7945dc44207b983b119bee"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1114355,
+      "file:checksum": "122007236326347d30a1fc8b0f75209a7e3bb95b35e9ae2f37faccb9e19c5cc4d224"
     },
     "wfs-points": {
       "href": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:windfarms&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=20000",

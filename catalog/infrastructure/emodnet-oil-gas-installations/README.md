@@ -10,8 +10,8 @@ License: [Creative Commons Attribution 4.0 International](https://creativecommon
 
 One row per feature of the WFS layer `emodnet:platforms`, which the service titles "Offshore
 Installations". A row is one installation: a platform, a subsea structure, a terminal or a mooring
-buoy. All 1,617 rows carry a point geometry, 1,617 of them reach the
-finest tile zoom z12, and the z0 tile holds 994.
+buoy. All 1,617 rows carry a point geometry, 0 of them reach the
+finest tile zoom z12, and the z0 tile holds 0.
 
 `name` has 1,613 distinct values over 1,617 rows, so a few names repeat.
 `platform_id` is the national source's own id and is present on 1,598 rows with

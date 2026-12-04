@@ -110,5 +110,5 @@ Attribution: *IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net*
 
 Cite as: *IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net. Retrieved <date>.*
 
-Changes from the source: format conversion to GeoParquet 1.1 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
 The producer does not endorse this mirror.
