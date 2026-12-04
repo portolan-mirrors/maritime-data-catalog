@@ -1,4 +1,4 @@
-# Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)
+# Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json) · [Source repository](https://github.com/portolan-mirrors/maritime-data-catalog) · [Report a problem](https://github.com/portolan-mirrors/maritime-data-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/maritime-data-catalog)
 
@@ -52,7 +52,7 @@ Input versions pinned into this build (`maritime:input_versions` in
 - [`infrastructure/emodnet-power-cables`](../../infrastructure/emodnet-power-cables/README.md): **2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)**
 - [`maritime-security/marinecadastre-danger-zones-restricted-areas`](../../maritime-security/marinecadastre-danger-zones-restricted-areas/README.md): **zip Last-Modified 2022-10-27**
 
-Built at `2026-12-04T22:30:44Z` (`maritime:derived_at`). Rebuild it whenever an input is
+Built at `2026-12-04T23:24:14Z` (`maritime:derived_at`). Rebuild it whenever an input is
 rebuilt; nothing here is fetched from a producer.
 
 ## What a row is
@@ -172,8 +172,8 @@ under one column name:
 | restricted_area | Danger Area | 5 |
 | restricted_area | Prohibited Area | 3 |
 | restricted_area | Restricted Airspace | 2 |
-| restricted_area | Test Area | 1 |
 | restricted_area | Naval Operations Area | 1 |
+| restricted_area | Test Area | 1 |
 | restricted_area | Missile Testing Area | 1 |
 | restricted_area | Torpedo Testing Area | 1 |
 

@@ -1,4 +1,4 @@
-# Agent guide: sensitive areas (derived)
+# Agent guide: sensitive areas
 
 20,712 rows, one per sensitive area, normalized from seven collections in this catalog.
 GeoParquet 2.0, polygon geometry in OGC:CRS84, `bbox` covering column, Hilbert-sorted, zstd.

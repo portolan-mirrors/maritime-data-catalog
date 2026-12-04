@@ -9,7 +9,7 @@ Self: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/c
 | id | Collection | License | Class | Rows | Data file |
 |---|---|---|---|---:|---|
 | `derived/mmsi-mid-flag-states` | MMSI Maritime Identification Digits to flag state | other | `open` | 294 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/mmsi-mid-flag-states.parquet` |
-| `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
+| `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a
 nested collection: `derived/mmsi-mid-flag-states`, not `mmsi-mid-flag-states`.

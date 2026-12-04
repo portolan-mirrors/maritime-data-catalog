@@ -7,7 +7,7 @@
   "id": "derived",
   "title": "Cross-theme aggregates",
   "description": "Collections computed from inputs in several of this catalog's themes, where no single theme fits: `sensitive-areas`, one polygon table of zones a vessel position can be screened against (protected areas, platform safety zones, cable corridors, restricted areas, from seven collections); `mmsi-mid-flag-states`, the MMSI Maritime Identification Digits to flag-state lookup; and the planned `maritime-zones-lookup`, one flat subdivided polygon table over the zone collections. Aggregates computed from one theme's inputs live in that theme: see `coast-bathymetry/depth-bands`, `coast-bathymetry/distance-fields`, `ports/port-approaches` and `infrastructure/offshore-structures`. Each collection here lists every input with its license and carries the most restrictive license class of its inputs; non-commercial inputs are excluded from `maritime-zones-lookup`. The design notes are in [docs/research/derived-collections.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md).",
-  "updated": "2026-12-04T22:41:53Z",
+  "updated": "2026-12-04T23:24:14Z",
   "links": [
     {
       "rel": "root",
@@ -85,7 +85,7 @@
       "rel": "child",
       "href": "./sensitive-areas/collection.json",
       "type": "application/json",
-      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)"
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas"
     }
   ]
 }

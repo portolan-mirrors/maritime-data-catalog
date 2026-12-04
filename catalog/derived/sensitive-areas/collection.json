@@ -8,7 +8,7 @@
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "derived/sensitive-areas",
-  "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)",
+  "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas",
   "description": "20,712 sensitive areas in one table, normalized here from seven collections in this catalog: 5,403 marine protected areas (NOAA and Natura 2000), 4,722 submarine cable corridors, 8,934 platform/installation safety zones, 1,231 offshore wind farms and 422 US danger zones and restricted areas. Answers 'is this vessel somewhere it should not be loitering or anchoring' - anchor-drag risk over a cable, fishing inside an MPA, drifting into a platform's 500 m safety zone - in one `ST_Intersects`. Platform safety zones and most EMODnet cable corridors are buffers this catalog computed (`buffer_m` records the radius); MPAs, US restricted areas, NOAA's own charted cable corridors and most wind-farm outlines are a producer's polygon, passed through unbuffered. **Coverage is the US and European seas only, not global**: `protected-areas/protectedseas-navigator`, the one source that would add global MPA coverage, is not yet built (see HANDOFF), and cables/platforms/wind farms are US+EU+Gulf of Mexico by construction. `coverage_region` is on every row so a reader does not mistake a gap for safety. See the [agent guide](AGENTS.md) for the join keys and tested queries, and the [design note](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md) for why this collection exists.",
   "license": "CC-BY-4.0",
   "keywords": [
@@ -60,13 +60,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-04T22:30:44Z",
-          "2026-12-04T22:30:44Z"
+          "2026-12-04T23:24:14Z",
+          "2026-12-04T23:24:14Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-04T22:30:45Z",
+  "updated": "2026-12-04T23:24:14Z",
   "assets": {
     "data": {
       "href": "./sensitive-areas.parquet",
@@ -75,8 +75,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 326512841,
-      "file:checksum": "12206e982413e5d88131a12df2bfce8872bb743861507171d53c3b62a8517c95bf13",
+      "file:size": 326512098,
+      "file:checksum": "12201e6693696c280a9c9d8b2ba9c77ed80a851963f50252d5dda7264a1d19536af1",
       "table:primary_geometry": "geometry",
       "table:row_count": 20712
     },
@@ -166,8 +166,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 375610591,
-      "file:checksum": "12200a01f01f9907222519af9baedce3167963e03288e4ccee9d12aa523bf7eb8f89",
+      "file:size": 375609574,
+      "file:checksum": "1220ac6427dca1e011972978741077a951447c8ad6865b927d2b1da136b6a6813382",
       "description": "The same rows, exploded to ~256-vertex parts for a fast point-in-polygon join over AIS-scale point counts, especially for the largest MPAs. `part_index` groups parts of one `sensitive_id` back together; the plain asset above stays the default for everything else.",
       "table:primary_geometry": "geometry",
       "table:row_count": 309449
@@ -190,13 +190,13 @@
       "rel": "self",
       "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json",
       "type": "application/json",
-      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)"
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas"
     },
     {
       "rel": "icon",
       "href": "../../_assets/icons/sensitive-areas.png",
       "type": "image/png",
-      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) icon"
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas icon"
     },
     {
       "rel": "describedby",
@@ -235,7 +235,7 @@
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json",
       "type": "text/html",
-      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) in the Portolan data browser"
+      "title": "Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas in the Portolan data browser"
     },
     {
       "rel": "vcs",
@@ -349,7 +349,7 @@
     "infrastructure/emodnet-power-cables": "2026-11-02, dataset EMODnet_HA_Cables_Power_20261102 (record dateStamp 2026-11-04; annual)",
     "maritime-security/marinecadastre-danger-zones-restricted-areas": "zip Last-Modified 2022-10-27"
   },
-  "maritime:derived_at": "2026-12-04T22:30:44Z",
+  "maritime:derived_at": "2026-12-04T23:24:14Z",
   "maritime:platform_safety_zone_m": 500.0,
   "maritime:cable_buffer_m": 463.0
 }

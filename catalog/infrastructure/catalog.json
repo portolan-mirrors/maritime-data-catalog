@@ -7,7 +7,7 @@
   "id": "infrastructure",
   "title": "Offshore infrastructure",
   "description": "Fixed offshore structures: oil and gas platforms, wind farms, submarine telecom and power cables and their landing points, pipelines, cable protection areas, and charted wrecks and obstructions, plus one table that merges and deduplicates the structure layers across sources. Proximity to a fixed structure distinguishes service traffic and hazards from open-water activity. Coverage follows the authoritative regional sources: [EMODnet Human Activities](https://emodnet.ec.europa.eu/en/human-activities) for European seas, [BOEM](https://www.data.boem.gov/) for the US Gulf of Mexico, and [NOAA](https://www.nauticalcharts.noaa.gov/) for US waters. The global cable map (TeleGeography) is non-commercial and not mirrored here.",
-  "updated": "2026-12-04T22:41:53Z",
+  "updated": "2026-12-04T23:24:14Z",
   "links": [
     {
       "rel": "root",

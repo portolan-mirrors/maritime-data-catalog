@@ -7,7 +7,7 @@
   "id": "shipping-traffic",
   "title": "Shipping traffic",
   "description": "Observed and designated shipping traffic: the [World Bank global traffic density rasters](https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density) built from AIS, [NOAA's designated fairways and shipping lanes](https://www.fisheries.noaa.gov/inport/item/39986) for US waters, the IMF PortWatch chokepoints, and corridor polygons vectorized from the density rasters. The density layers describe where traffic has been observed; the fairways and separation schemes describe where it is directed. A position can be compared against both.",
-  "updated": "2026-12-04T22:41:53Z",
+  "updated": "2026-12-04T23:24:14Z",
   "links": [
     {
       "rel": "root",

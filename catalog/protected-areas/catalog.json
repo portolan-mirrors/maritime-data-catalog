@@ -7,7 +7,7 @@
   "id": "protected-areas",
   "title": "Marine protected areas",
   "description": "Areas where fishing, anchoring or transit is restricted for conservation: marine protected areas, Ramsar wetlands, UNESCO marine World Heritage sites and regional inventories such as the [NOAA MPA Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) for US waters and [Natura 2000](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/ac911c34-1692-4642-a031-87bcb5822158) for European seas. The largest global set, the [World Database on Protected Areas](https://www.protectedplanet.net/), forbids redistribution and is carried as a `link-only` collection: metadata, a link to the producer's own download, and pointers to the open alternatives in this group. License terms vary more here than in any other group; each collection's license line states its terms.",
-  "updated": "2026-12-04T22:41:53Z",
+  "updated": "2026-12-04T23:24:14Z",
   "links": [
     {
       "rel": "root",

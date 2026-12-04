@@ -9,7 +9,7 @@ Collections computed from inputs in several of this catalog's themes, where no s
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
 | [MMSI Maritime Identification Digits to flag state](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/collection.json) | [ITU Table of Maritime Identification Digits (GLAD allocation database)](https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx) | [ITU copyright notice: "ITU holds copyright in the information available on this Web site, unless otherwise stated"](https://www.itu.int/en/Pages/copyright.aspx) | `open` | 294 | [README](mmsi-mid-flag-states/README.md) · [agent guide](mmsi-mid-flag-states/AGENTS.md) |
-| [Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json) | [Sensitive areas: MPAs, cable and pipeline corridors, safety zones (derived here)](https://github.com/portolan-mirrors/maritime-data-catalog) | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` | 20,712 | [README](sensitive-areas/README.md) · [agent guide](sensitive-areas/AGENTS.md) |
+| [Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/collection.json) | [Sensitive areas: MPAs, cable and pipeline corridors, safety zones (derived here)](https://github.com/portolan-mirrors/maritime-data-catalog) | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` | 20,712 | [README](sensitive-areas/README.md) · [agent guide](sensitive-areas/AGENTS.md) |
 
 Each collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -35,7 +35,7 @@ producer's own download page, and a link to the open alternative in this catalog
 | Collection | Group | License | Class |
 |---|---|---|---|
 | [MMSI Maritime Identification Digits to flag state](mmsi-mid-flag-states/README.md) | derived | [ITU copyright notice: "ITU holds copyright in the information available on this Web site, unless otherwise stated"](https://www.itu.int/en/Pages/copyright.aspx) | `open` |
-| [Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived)](sensitive-areas/README.md) | derived | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| [Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas](sensitive-areas/README.md) | derived | [Creative Commons Attribution 4.0 International (inherited; attribute every input producer)](https://creativecommons.org/licenses/by/4.0/) | `open` |
 
 ## The other groups
 

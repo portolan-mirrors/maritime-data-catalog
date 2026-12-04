@@ -470,7 +470,7 @@ TILE_PROPS = list(SCHEMA)
 
 def build_tiles() -> dict:
     t = mc.tylertoo(
-        PARQUET, PMTILES, layer=ID, name="Sensitive areas (derived)",
+        PARQUET, PMTILES, layer=ID, name="Sensitive areas",
         description="Places a vessel should not be loitering or anchoring - MPAs, cable and "
                     "power-cable corridors, platform safety zones, wind farms and US danger "
                     "zones/restricted areas - normalized from seven source collections",
@@ -814,7 +814,7 @@ def agents_md(f, tiles) -> str:
     url = f"{mc.PUBLIC_BASE}/{mc.coll_path(ID)}/{PARQUET.name}"
     sub_url = f"{mc.PUBLIC_BASE}/{mc.coll_path(ID)}/{SUBDIV.name}"
     kinds = dict(f["by_kind"])
-    return f"""# Agent guide: sensitive areas (derived)
+    return f"""# Agent guide: sensitive areas
 
 {f['n']:,} rows, one per sensitive area, normalized from seven collections in this catalog.
 GeoParquet 2.0, polygon geometry in OGC:CRS84, `bbox` covering column, Hilbert-sorted, zstd.
@@ -952,7 +952,7 @@ def main() -> int:
     prov = f["prov"]
     dc.finish(
         ID, title="Sensitive areas: MPAs, cable corridors, platform safety zones and "
-                  "restricted areas (derived)",
+                  "restricted areas",
         description=description(f),
         keywords=["sensitive areas", "marine protected areas", "mpa", "cable corridors",
                   "platform safety zones", "wind farms", "restricted areas", "danger zones",

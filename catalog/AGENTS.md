@@ -61,7 +61,7 @@ collection under its theme. A collection id is its path from the root, for examp
 | `coast-bathymetry/depth-bands` | Depth bands: polygonized isobaths from GEBCO | other | `open` | 148,477 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/depth-bands/depth-bands.parquet` |
 | `coast-bathymetry/distance-fields` | Distance fields: multi-band distance and depth raster | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/coast-bathymetry/distance-fields/distance-fields.tif` |
 | `derived/mmsi-mid-flag-states` | MMSI Maritime Identification Digits to flag state | other | `open` | 294 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/mmsi-mid-flag-states/mmsi-mid-flag-states.parquet` |
-| `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas (derived) | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
+| `derived/sensitive-areas` | Sensitive areas: MPAs, cable corridors, platform safety zones and restricted areas | CC-BY-4.0 | `open` | 20,712 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet` |
 
 ## How to read it
 
