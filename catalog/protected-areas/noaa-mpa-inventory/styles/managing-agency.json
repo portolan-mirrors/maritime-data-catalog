@@ -1,0 +1,193 @@
+{
+  "version": 8,
+  "name": "US marine protected areas by managing agency",
+  "metadata": {
+    "portolan:collection": "protected-areas/noaa-mpa-inventory"
+  },
+  "sources": {
+    "noaa-mpa-inventory": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-mpa-inventory.pmtiles",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries"
+    }
+  },
+  "layers": [
+    {
+      "id": "agency",
+      "type": "fill",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "managing_agency"
+          ],
+          "U.S. Fish and Wildlife Service",
+          "#0d4a2e",
+          "California Department of Fish and Wildlife",
+          "#1f7a4d",
+          "Florida Department of Environmental Protection",
+          "#4ea87a",
+          "National Park Service",
+          "#2e6f3f",
+          "North Carolina Department of Environment and Natural Resources",
+          "#7fc9a2",
+          "Florida Fish and Wildlife Conservation Commission",
+          "#a9dcc1",
+          "Puerto Rico Department of Natural and Environmental Resources",
+          "#5a8f36",
+          "Oregon Department of Fish and Wildlife",
+          "#8fd9b0",
+          "NOAA National Marine Sanctuary Program",
+          "#124d63",
+          "#b9b2a4"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "agency-outline",
+      "type": "line",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "managing_agency"
+          ],
+          "U.S. Fish and Wildlife Service",
+          "#0d4a2e",
+          "California Department of Fish and Wildlife",
+          "#1f7a4d",
+          "Florida Department of Environmental Protection",
+          "#4ea87a",
+          "National Park Service",
+          "#2e6f3f",
+          "North Carolina Department of Environment and Natural Resources",
+          "#7fc9a2",
+          "Florida Fish and Wildlife Conservation Commission",
+          "#a9dcc1",
+          "Puerto Rico Department of Natural and Environmental Resources",
+          "#5a8f36",
+          "Oregon Department of Fish and Wildlife",
+          "#8fd9b0",
+          "NOAA National Marine Sanctuary Program",
+          "#124d63",
+          "#b9b2a4"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "agency-dot",
+      "type": "circle",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "managing_agency"
+          ],
+          "U.S. Fish and Wildlife Service",
+          "#0d4a2e",
+          "California Department of Fish and Wildlife",
+          "#1f7a4d",
+          "Florida Department of Environmental Protection",
+          "#4ea87a",
+          "National Park Service",
+          "#2e6f3f",
+          "North Carolina Department of Environment and Natural Resources",
+          "#7fc9a2",
+          "Florida Fish and Wildlife Conservation Commission",
+          "#a9dcc1",
+          "Puerto Rico Department of Natural and Environmental Resources",
+          "#5a8f36",
+          "Oregon Department of Fish and Wildlife",
+          "#8fd9b0",
+          "NOAA National Marine Sanctuary Program",
+          "#124d63",
+          "#b9b2a4"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "managing_agency"
+          ],
+          "U.S. Fish and Wildlife Service",
+          "rgba(255,255,255,0.85)",
+          "California Department of Fish and Wildlife",
+          "rgba(255,255,255,0.85)",
+          "Florida Department of Environmental Protection",
+          "rgba(20,20,20,0.6)",
+          "National Park Service",
+          "rgba(255,255,255,0.85)",
+          "North Carolina Department of Environment and Natural Resources",
+          "rgba(20,20,20,0.6)",
+          "Florida Fish and Wildlife Conservation Commission",
+          "rgba(20,20,20,0.6)",
+          "Puerto Rico Department of Natural and Environmental Resources",
+          "rgba(20,20,20,0.6)",
+          "Oregon Department of Fish and Wildlife",
+          "rgba(20,20,20,0.6)",
+          "NOAA National Marine Sanctuary Program",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": 8,
+  "name": "US marine protected areas by legal designation",
+  "metadata": {
+    "portolan:collection": "protected-areas/noaa-mpa-inventory"
+  },
+  "sources": {
+    "noaa-mpa-inventory": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-mpa-inventory.pmtiles",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries"
+    }
+  },
+  "layers": [
+    {
+      "id": "designation",
+      "type": "fill",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "designation"
+          ],
+          "National Wildlife Refuge",
+          "#0d4a2e",
+          "State Park",
+          "#4ea87a",
+          "State Marine Conservation Area",
+          "#1f7a4d",
+          "Wildlife Management Area",
+          "#7fc9a2",
+          "State Marine Reserve",
+          "#08301d",
+          "Aquatic Preserve",
+          "#a9dcc1",
+          "Natural Reserve",
+          "#2e6f3f",
+          "National Estuarine Research Reserve",
+          "#124d63",
+          "Natural Area Preserve",
+          "#8fd9b0",
+          "#b9b2a4"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "designation-outline",
+      "type": "line",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "designation"
+          ],
+          "National Wildlife Refuge",
+          "#0d4a2e",
+          "State Park",
+          "#4ea87a",
+          "State Marine Conservation Area",
+          "#1f7a4d",
+          "Wildlife Management Area",
+          "#7fc9a2",
+          "State Marine Reserve",
+          "#08301d",
+          "Aquatic Preserve",
+          "#a9dcc1",
+          "Natural Reserve",
+          "#2e6f3f",
+          "National Estuarine Research Reserve",
+          "#124d63",
+          "Natural Area Preserve",
+          "#8fd9b0",
+          "#b9b2a4"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "designation-dot",
+      "type": "circle",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "designation"
+          ],
+          "National Wildlife Refuge",
+          "#0d4a2e",
+          "State Park",
+          "#4ea87a",
+          "State Marine Conservation Area",
+          "#1f7a4d",
+          "Wildlife Management Area",
+          "#7fc9a2",
+          "State Marine Reserve",
+          "#08301d",
+          "Aquatic Preserve",
+          "#a9dcc1",
+          "Natural Reserve",
+          "#2e6f3f",
+          "National Estuarine Research Reserve",
+          "#124d63",
+          "Natural Area Preserve",
+          "#8fd9b0",
+          "#b9b2a4"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "designation"
+          ],
+          "National Wildlife Refuge",
+          "rgba(255,255,255,0.85)",
+          "State Park",
+          "rgba(20,20,20,0.6)",
+          "State Marine Conservation Area",
+          "rgba(255,255,255,0.85)",
+          "Wildlife Management Area",
+          "rgba(20,20,20,0.6)",
+          "State Marine Reserve",
+          "rgba(255,255,255,0.85)",
+          "Aquatic Preserve",
+          "rgba(20,20,20,0.6)",
+          "Natural Reserve",
+          "rgba(255,255,255,0.85)",
+          "National Estuarine Research Reserve",
+          "rgba(255,255,255,0.85)",
+          "Natural Area Preserve",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

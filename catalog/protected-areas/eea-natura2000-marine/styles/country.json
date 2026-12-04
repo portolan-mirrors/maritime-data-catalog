@@ -1,0 +1,201 @@
+{
+  "version": 8,
+  "name": "Marine Natura 2000 sites by Member State",
+  "metadata": {
+    "portolan:collection": "protected-areas/eea-natura2000-marine"
+  },
+  "sources": {
+    "eea-natura2000-marine": {
+      "type": "vector",
+      "url": "pmtiles://../eea-natura2000-marine.pmtiles",
+      "attribution": "Natura 2000 spatial data: European Environment Agency (data reported by EU Member States to DG Environment). Marine and coastal subset and marine/coastal calculation: Cogea Srl for EMODnet Human Activities."
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "fill",
+      "source": "eea-natura2000-marine",
+      "source-layer": "eea-natura2000-marine",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "country_code"
+          ],
+          "SE",
+          "#0d4a2e",
+          "IT",
+          "#2f8f4e",
+          "ES",
+          "#8cc63f",
+          "HR",
+          "#4fae8a",
+          "FR",
+          "#1b6b3a",
+          "IE",
+          "#78c98a",
+          "FI",
+          "#145f52",
+          "GR",
+          "#a8dd7b",
+          "DK",
+          "#3d9a63",
+          "DE",
+          "#6f8f2a",
+          "#b3b9ab"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "country-outline",
+      "type": "line",
+      "source": "eea-natura2000-marine",
+      "source-layer": "eea-natura2000-marine",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "country_code"
+          ],
+          "SE",
+          "#0d4a2e",
+          "IT",
+          "#2f8f4e",
+          "ES",
+          "#8cc63f",
+          "HR",
+          "#4fae8a",
+          "FR",
+          "#1b6b3a",
+          "IE",
+          "#78c98a",
+          "FI",
+          "#145f52",
+          "GR",
+          "#a8dd7b",
+          "DK",
+          "#3d9a63",
+          "DE",
+          "#6f8f2a",
+          "#b3b9ab"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "country-dot",
+      "type": "circle",
+      "source": "eea-natura2000-marine",
+      "source-layer": "eea-natura2000-marine",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country_code"
+          ],
+          "SE",
+          "#0d4a2e",
+          "IT",
+          "#2f8f4e",
+          "ES",
+          "#8cc63f",
+          "HR",
+          "#4fae8a",
+          "FR",
+          "#1b6b3a",
+          "IE",
+          "#78c98a",
+          "FI",
+          "#145f52",
+          "GR",
+          "#a8dd7b",
+          "DK",
+          "#3d9a63",
+          "DE",
+          "#6f8f2a",
+          "#b3b9ab"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "country_code"
+          ],
+          "SE",
+          "rgba(255,255,255,0.85)",
+          "IT",
+          "rgba(20,20,20,0.6)",
+          "ES",
+          "rgba(20,20,20,0.6)",
+          "HR",
+          "rgba(20,20,20,0.6)",
+          "FR",
+          "rgba(255,255,255,0.85)",
+          "IE",
+          "rgba(20,20,20,0.6)",
+          "FI",
+          "rgba(255,255,255,0.85)",
+          "GR",
+          "rgba(20,20,20,0.6)",
+          "DK",
+          "rgba(20,20,20,0.6)",
+          "DE",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

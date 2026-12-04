@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "US marine protected areas by fishing restriction",
+  "metadata": {
+    "portolan:collection": "protected-areas/noaa-mpa-inventory"
+  },
+  "sources": {
+    "noaa-mpa-inventory": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-mpa-inventory.pmtiles",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries"
+    }
+  },
+  "layers": [
+    {
+      "id": "fishing",
+      "type": "fill",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "fishing_restrictions"
+          ],
+          "Commercial and Recreational Fishing Prohibited",
+          "#08301d",
+          "Commercial Fishing Prohibited and Recreational Fishing Restricted",
+          "#15603a",
+          "Commercial Fishing Prohibited",
+          "#1f7a4d",
+          "Commercial and Recreational Fishing Restricted",
+          "#4ea87a",
+          "Commercial Fishing Restricted",
+          "#7fc9a2",
+          "Recreational Fishing Restricted",
+          "#a9dcc1",
+          "No Site Restrictions",
+          "#e4f3ea",
+          "Restrictions Unknown",
+          "#9aa3a0",
+          "#c3b8a8"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "fishing-outline",
+      "type": "line",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "fishing_restrictions"
+          ],
+          "Commercial and Recreational Fishing Prohibited",
+          "#08301d",
+          "Commercial Fishing Prohibited and Recreational Fishing Restricted",
+          "#15603a",
+          "Commercial Fishing Prohibited",
+          "#1f7a4d",
+          "Commercial and Recreational Fishing Restricted",
+          "#4ea87a",
+          "Commercial Fishing Restricted",
+          "#7fc9a2",
+          "Recreational Fishing Restricted",
+          "#a9dcc1",
+          "No Site Restrictions",
+          "#e4f3ea",
+          "Restrictions Unknown",
+          "#9aa3a0",
+          "#c3b8a8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "fishing-dot",
+      "type": "circle",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fishing_restrictions"
+          ],
+          "Commercial and Recreational Fishing Prohibited",
+          "#08301d",
+          "Commercial Fishing Prohibited and Recreational Fishing Restricted",
+          "#15603a",
+          "Commercial Fishing Prohibited",
+          "#1f7a4d",
+          "Commercial and Recreational Fishing Restricted",
+          "#4ea87a",
+          "Commercial Fishing Restricted",
+          "#7fc9a2",
+          "Recreational Fishing Restricted",
+          "#a9dcc1",
+          "No Site Restrictions",
+          "#e4f3ea",
+          "Restrictions Unknown",
+          "#9aa3a0",
+          "#c3b8a8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "fishing_restrictions"
+          ],
+          "Commercial and Recreational Fishing Prohibited",
+          "rgba(255,255,255,0.85)",
+          "Commercial Fishing Prohibited and Recreational Fishing Restricted",
+          "rgba(255,255,255,0.85)",
+          "Commercial Fishing Prohibited",
+          "rgba(255,255,255,0.85)",
+          "Commercial and Recreational Fishing Restricted",
+          "rgba(20,20,20,0.6)",
+          "Commercial Fishing Restricted",
+          "rgba(20,20,20,0.6)",
+          "Recreational Fishing Restricted",
+          "rgba(20,20,20,0.6)",
+          "No Site Restrictions",
+          "rgba(20,20,20,0.6)",
+          "Restrictions Unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

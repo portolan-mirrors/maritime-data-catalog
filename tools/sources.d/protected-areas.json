@@ -72,10 +72,11 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Terms page: 'licensed under a Creative Commons Attribution 4.0 International License'; also says data 'may be subject to additional terms' and requires indemnity on distribution. Obtain written confirmation before mirroring. Data by request (no stable URL).",
+      "license_note": "Verified 2026-12-04 on https://navigatormap.org/data-request/ and https://www.protectedseas.net/terms. The data-request page offers no bulk-download link: 'Please contact our team to request Navigator data in your preferred format' (shapefile, CSV, GeoJSON, geodatabase, REST API, vector tiles - all on request through a Contact Us form). The terms page states 'ProtectedSeas Navigator is licensed under a Creative Commons Attribution 4.0 International License' but also: data is provided 'AS-IS' with no warranty it is correct, complete or accurate; 'the Data may be subject to additional terms and conditions, including, without limitation, ownership and/or restrictions on the use, copying, or distribution of the Data'; redistribution requires the user to 'indemnify and hold Anthropocene Institute harmless from any losses, costs, liabilities, and expenses... relating to or arising out of your distribution of the Data'; and the Terms of Use may not be assigned 'without the prior written consent of Anthropocene Institute'. Those clauses sit awkwardly with a plain CC BY grant and there is no stable URL to fetch from, so this entry stays built:false until ProtectedSeas confirms in writing that mirroring under CC BY is fine and provides a request/download path a build script can use repeatably.",
       "attribution": "The ProtectedSeas Navigator Map of Conservation Regulations, ProtectedSeas, https://mpa.protectedseas.net/",
       "citation": "Navigator Data Download, ProtectedSeas, https://protectedseas.net/mpa-download-data (last visited date)",
       "release": "Esri layers last updated 2026-07-14",
+      "notes": "Investigated 2026-12-04 per docs/research/protected-areas.md open question 2: no public bulk download exists, only the Contact Us request form at https://navigatormap.org/data-request/ (formats: shapefile+CSV, GeoJSON, Esri geodatabase, REST API, database view, vector tiles, Esri Living Atlas feature services). Process to unblock: (1) submit the data-request form or email the Anthropocene Institute, naming this catalog and the intended public CC BY redistribution; (2) get written confirmation that the indemnity and 'additional terms' clauses in https://www.protectedseas.net/terms do not override the stated CC BY 4.0 license for a public mirror; (3) obtain a stable download (a dated export, not a live service) so the build is repeatable. Do not build from a one-off manual export without that confirmation. noaa-mpa-inventory's `protectedseas_id` column is ready to join against this collection once it exists.",
       "providers": [
         {
           "name": "ProtectedSeas (Anthropocene Institute)",
@@ -105,25 +106,27 @@
     {
       "id": "noaa-mpa-inventory",
       "group": "protected-areas",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "label point inside a US marine protected area with managing agency and protection level",
       "geometry": "polygon",
       "source_cache": "protected-areas/noaa-mpa-inventory",
-      "source_name": "NOAA Marine Protected Areas Inventory 2023",
+      "source_name": "NOAA Marine Protected Areas Inventory (IUCN MPAs, feature service)",
       "source_page": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
       "license": "LicenseRef-US-Gov-Public-Domain",
       "license_title": "US Government work, public domain",
       "license_url": "https://www.fisheries.noaa.gov/inport/item/69506",
-      "license_note": "InPort: 'These data are in the Public domain. The data are not to be used for navigation.'",
-      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior",
-      "citation": "NOAA National MPA Center. Marine Protected Areas (MPA) Inventory 2023. https://www.fisheries.noaa.gov/inport/item/69506",
-      "release": "2023 (revised 2024; newer v2024 hub item exists)",
+      "license_note": "InPort: 'These data are in the Public domain. The data are not to be used for navigation.' The producer's AGOL download item adds 'The MPA Center shall not be held liable for improper or incorrect use of the data... These data and related graphics are not legal documents and are not intended to be used as such.' (verified 2026-12-04 on https://www.arcgis.com/sharing/rest/content/items/b63cfce03a1e4ca2b09ac1f0b0e6952e?f=json).",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries",
+      "citation": "NOAA National MPA Center. Marine Protected Areas (MPA) Inventory. https://www.fisheries.noaa.gov/inport/item/69506",
+      "changes_note": "Changes from the source: paged from the producer's feature service to GeoJSON in EPSG:4326 at six decimal places, converted to GeoParquet 2.0 and PMTiles, columns renamed to snake_case, whitespace trimmed, the source's `0` sentinels in Estab_Yr and WDPA_Cd read as null, polygons passed through shapely.make_valid and cut at the antimeridian, and a `-subdivided` companion added. The producer's FID, Longitude, Latitude, VxCount, SHAPE_Leng, Shape__Area and Shape__Length columns are replaced by columns derived here from the published geometry (see the README). Columns marked *Derived.* are computed by this catalog; every other value is as published.",
+      "release": "feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release",
+      "notes": "Built 2026-12-04 from the MPA Center's feature service https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0 rather than the 2023 zip on the inventory page, because the service is newer (981 sites against the zip's 979) and is the layer the producer's AGOL download item is exported from. Verified 2026-12-04: the service's capabilities are 'Query' only (no Extract), maxRecordCount 2000, and its layer metadata carries a description for every field. The published layer is the IUCN-MPA subset: 'NOTE that this data layer represents IUCN MPAs only' (download item b63cfce03a1e4ca2b09ac1f0b0e6952e). Dossier correction: the registry previously named the 2023 release and the dossier's open question 3 ('use the 2023 zip or the newer 2024 hub version') is answered here in favour of the service.",
       "providers": [
         {
           "name": "NOAA National Marine Protected Areas Center",
-          "description": "Producer",
+          "description": "Producer of the MPA Inventory, with the US Department of the Interior",
           "roles": [
             "producer",
             "licensor"
@@ -133,66 +136,132 @@
       ],
       "source_assets": [
         {
-          "key": "data",
+          "key": "source-service",
+          "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0",
+          "type": "application/json",
+          "title": "Feature service layer this collection is paged from (981 sites, Query-only, read 2026-12-04)"
+        },
+        {
+          "key": "source-service-item",
+          "href": "https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291",
+          "type": "text/html",
+          "title": "ArcGIS Online item for the feature service, 'NOAA Marine Protected Areas Inventory 2024'"
+        },
+        {
+          "key": "source-download-item",
+          "href": "https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e",
+          "type": "text/html",
+          "title": "The producer's own shapefile download item, NOAA_MPA_Inventory2025.zip (79 MB), with the use constraints"
+        },
+        {
+          "key": "source-fgdb-2023",
           "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.zip",
           "type": "application/zip",
-          "title": "Zipped file geodatabase (25.9 MB)"
+          "title": "Zipped file geodatabase, 2023 release (25,921,124 bytes, Last-Modified 2023-06-22, checked 2026-12-04): the older file the inventory page links, counted at build time for the vintage note"
         },
         {
-          "key": "spreadsheet",
+          "key": "source-spreadsheet",
           "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.xlsx",
           "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "title": "Excel attributes"
+          "title": "The 2023 release's attributes as an Excel workbook (242,862 bytes, checked 2026-12-04)"
         },
         {
-          "key": "metadata",
+          "key": "source-metadata-pdf",
+          "href": "https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf",
+          "type": "application/pdf",
+          "title": "MPA Inventory metadata document: the attribute and classification definitions (HTTP 200, checked 2026-12-04)"
+        },
+        {
+          "key": "source-inport",
           "href": "https://www.fisheries.noaa.gov/inport/item/69506",
           "type": "text/html",
-          "title": "InPort metadata"
+          "title": "InPort metadata record 69506, with the public-domain use constraint"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/wdpa-marine/collection.json",
+          "title": "protected-areas/wdpa-marine: the global MPA database this collection's `wdpa_id` joins to, metadata only because its terms forbid mirroring."
         }
       ]
     },
     {
       "id": "eea-natura2000-marine",
       "group": "protected-areas",
-      "built": false,
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "label point inside a Natura 2000 site (marine subset)",
       "geometry": "polygon",
       "source_cache": "protected-areas/eea-natura2000-marine",
-      "source_name": "Natura 2000 (vector) end 2024",
-      "source_page": "https://www.eea.europa.eu/data-and-maps/data/natura-12",
+      "source_name": "Natura 2000 (vector), end-2024 EEA release, marine and coastal subset via EMODnet Human Activities",
+      "source_page": "https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/ac911c34-1692-4642-a031-87bcb5822158",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "EEA SDI records for earlier versions state 'License CC-BY 4.0'; end-2024 record not read (EEA services down on 2026-12-03). UNVERIFIED for this version.",
-      "attribution": "European Environment Agency, Natura 2000 data (DG ENV / member states)",
-      "citation": "European Environment Agency. Natura 2000 (vector) - version end 2024.",
-      "release": "end 2024 (a Dec 2025 release possible; UNVERIFIED)",
+      "license_note": "Verified 2026-12-04 on the EMODnet Human Activities metadata record (https://emodnet.ec.europa.eu/geonetwork/srv/api/records/ac911c34-1692-4642-a031-87bcb5822158, redirected from the api/records path): license 'Creative Commons CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)', 'No limitations on public access', with the required acknowledgement 'This data was downloaded from the EMODnet Portal. The data originator is Cogea Srl.' Cross-checked the same day against the EEA's own general legal notice (https://www.eea.europa.eu/en/legal-notice), which states 'EEA materials are published under the CC-BY license' and reuse is free for commercial and non-commercial purposes with acknowledgement. The EEA's own end-2024 catalogue record (sdi.eea.europa.eu) could not be read directly: both sdi.eea.europa.eu and discomap.eea.europa.eu returned HTTP 503 with a 'Temporary disruption to European Environment Agency online services' page on 2026-12-03 and again on 2026-12-04, so this collection is built from the EMODnet republication instead (see the collection's own README, section 'Where this release comes from, and why not from the EEA directly'). Rebuild from the EEA release directly and compare row counts once EEA services return.",
+      "attribution": "Natura 2000 spatial data: European Environment Agency (data reported by EU Member States to DG Environment). Marine and coastal subset and marine/coastal calculation: Cogea Srl for EMODnet Human Activities.",
+      "citation": "European Environment Agency. Natura 2000 (vector) - version end 2024, as republished by EMODnet Human Activities (EMODnet_HA_Environment_Natura2000_end2024_20260206). This data was downloaded from the EMODnet Portal. The data originator is Cogea Srl.",
+      "release": "EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)",
+      "notes": "Built 2026-12-04 by reading the EEA's end-2024 Natura 2000 release through the EMODnet Human Activities WFS layer emodnet:natura2000areas, because the EEA's own download hosts (sdi.eea.europa.eu, discomap.eea.europa.eu) were returning HTTP 503 on both 2026-12-03 and 2026-12-04. EMODnet's layer is already the marine-and-coastal subset (COAST_MAR=1: marine area percentage > 0, or within 1 km of the EEA coastline), which is exactly the filter this collection needs, so the detour also saves a re-implementation of that filter. 4,418 sites across 22 EU Member States (no GBR; the UK left the EU 2020-01-31). Dossier correction: docs/research/protected-areas.md open question 4 ('confirm end-2024 licence and download link') is answered here via the EMODnet metadata record rather than the EEA's own, which stayed unreachable through the build.",
       "providers": [
         {
           "name": "European Environment Agency",
-          "description": "Publisher; data from DG ENV and member states",
+          "description": "Producer of the Natura 2000 spatial data, from DG Environment and EU Member State reporting",
           "roles": [
             "producer",
             "licensor"
           ],
           "url": "https://www.eea.europa.eu/"
+        },
+        {
+          "name": "Cogea Srl for EMODnet Human Activities",
+          "description": "Republishes the EEA release as a marine-and-coastal subset with the EEA's marine-area percentage and its own coastline calculation attached",
+          "roles": [
+            "processor",
+            "host"
+          ],
+          "url": "https://emodnet.ec.europa.eu/"
         }
       ],
       "source_assets": [
         {
-          "key": "record",
-          "href": "https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8",
-          "type": "text/html",
-          "title": "EEA SDI catalogue record"
+          "key": "source-emodnet-record",
+          "href": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/ac911c34-1692-4642-a031-87bcb5822158",
+          "type": "application/xml",
+          "title": "EMODnet Human Activities metadata record ac911c34-1692-4642-a031-87bcb5822158 (release EMODnet_HA_Environment_Natura2000_end2024_20260206), with the license and lineage statement this collection quotes (checked 2026-12-04)"
         },
         {
-          "key": "landing",
+          "key": "source-emodnet-wfs",
+          "href": "https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:natura2000areas&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+          "type": "application/json",
+          "title": "The WFS layer this collection is fetched from (4,418 features, checked 2026-12-04)"
+        },
+        {
+          "key": "source-eea-record",
+          "href": "https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8",
+          "type": "text/html",
+          "title": "EEA SDI catalogue record for the end-2024 release: returned HTTP 503 ('Temporary disruption to European Environment Agency online services') on 2026-12-03 and 2026-12-04; rebuild from this record once the EEA's services return"
+        },
+        {
+          "key": "source-eea-landing",
           "href": "https://www.eea.europa.eu/data-and-maps/data/natura-12",
           "type": "text/html",
-          "title": "EEA data page"
+          "title": "EEA data page for Natura 2000 (vector): unreachable through the same outage, checked 2026-12-04"
+        },
+        {
+          "key": "terms",
+          "href": "https://www.eea.europa.eu/en/legal-notice",
+          "type": "text/html",
+          "title": "EEA legal notice: general CC BY reuse terms, read directly (not through the failing hosts), checked 2026-12-04"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/collection.json",
+          "title": "protected-areas/noaa-mpa-inventory: the US equivalent, with protection level and fishing restrictions per site, which Natura 2000 does not carry."
         }
       ]
     },

@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "US marine protected areas, single colour",
+  "metadata": {
+    "portolan:collection": "protected-areas/noaa-mpa-inventory"
+  },
+  "sources": {
+    "noaa-mpa-inventory": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-mpa-inventory.pmtiles",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries"
+    }
+  },
+  "layers": [
+    {
+      "id": "all",
+      "type": "fill",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "fill-color": "#1f7a4d",
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "all-outline",
+      "type": "line",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "line-color": "#1f7a4d",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "all-dot",
+      "type": "circle",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "circle-color": "#1f7a4d",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.7
+      }
+    }
+  ]
+}

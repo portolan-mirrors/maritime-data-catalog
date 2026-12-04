@@ -1,0 +1,511 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "protected-areas/noaa-mpa-inventory",
+  "title": "Marine protected areas in US waters (NOAA MPA Inventory)",
+  "description": "981 marine protected area polygons in United States waters, from the [NOAA Marine Protected Areas Inventory](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) — the MPA Center's catalogue of federal, state, territorial, local and tribal place-based conservation sites that meet the IUCN definition of a protected area. Each row carries NOAA's own classification: the level of protection (`protection_level`, from `No Access` to `Uniform Multiple Use`), what the site does to commercial and recreational fishing (`fishing_restrictions`), the managing agency, the legal designation, the [IUCN category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories), and how much of the site is marine. The join this exists for is \"is this vessel inside a US marine protected area, and what is allowed there\": a fishing vessel working inside a `No Take` site is a different event from the same track inside a `Uniform Multiple Use` one. Covers US jurisdiction only (45 state and territory codes, 107 distinct designations); **80 sites have no marine area at all** and are in the inventory for their coastal interface, so filter on `marine_area_percent` before treating a row as ocean. Geometry is CRS84, cut at the antimeridian, with a `noaa-mpa-inventory-subdivided.parquet` companion for point-in-polygon joins. **Public domain, and not to be used for navigation.** See the [agent guide](AGENTS.md) for the join recipes and the quirks. [MPA Inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) · [InPort metadata record](https://www.fisheries.noaa.gov/inport/item/69506) · [feature service](https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291) · [use constraints](https://www.fisheries.noaa.gov/inport/item/69506).",
+  "license": "LicenseRef-US-Gov-Public-Domain",
+  "keywords": [
+    "marine protected areas",
+    "MPA",
+    "conservation",
+    "no-take",
+    "IUCN",
+    "United States",
+    "NOAA",
+    "fishing restrictions",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Marine Protected Areas Center",
+      "description": "Producer of the MPA Inventory, with the US Department of the Interior",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://marineprotectedareas.noaa.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.999989,
+          -15.386142,
+          179.999989,
+          70.16978
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1903-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T10:47:56Z",
+  "assets": {
+    "data": {
+      "href": "./noaa-mpa-inventory.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US marine protected areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 34215246,
+      "file:checksum": "1220aafd802336d7fcc56dd63e1967ffb77c740676fe5694a333f96c9ec42360f156",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 981
+    },
+    "pmtiles": {
+      "href": "./noaa-mpa-inventory.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US marine protected areas, PMTiles (layer: noaa-mpa-inventory)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 425661544,
+      "file:checksum": "1220d4a9322895de1d7a01b1ec3e68878068d7f0909272283022d775486a1d86262e",
+      "pmtiles:layers": [
+        "noaa-mpa-inventory"
+      ]
+    },
+    "style-protection-level": {
+      "href": "./styles/protection-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "NOAA level of protection",
+      "description": "Colour by `protection_level`, darkest where least is allowed: near-black green for No Access, through No Impact and No Take, to pale green for Uniform Multiple Use. The headline reading of the inventory, and the one legend worth memorising.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3680,
+      "file:checksum": "1220cf124b02ba1d1a00cf9e64aa0d8e0b9c34164bd290ecb3630c2168e0405e6c8c"
+    },
+    "style-fishing-restrictions": {
+      "href": "./styles/fishing-restrictions.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fishing restrictions",
+      "description": "Colour by `fishing_restrictions` over the eight populated values: dark green where both commercial and recreational fishing are prohibited, pale green where the site restricts nothing, grey where the inventory has not recorded the answer. Grey is 'unknown', not 'unrestricted'.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4807,
+      "file:checksum": "12209ccc66a0cd8df834f037d8d3b29097ad8506a91633f3266ec6722315f7e40a68"
+    },
+    "style-managing-agency": {
+      "href": "./styles/managing-agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Managing agency",
+      "description": "The nine agencies that manage the most sites each take a swatch; the other 85 agencies in the data share the grey 'other' colour, so the legend stays readable. A co-managed site lists several agencies in one string and falls to grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5339,
+      "file:checksum": "12207bde00b75a28068b3dceff34f3365d3f6d6d1ae5d94a16cfb85e7022cf00cbc5"
+    },
+    "style-designation": {
+      "href": "./styles/designation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Legal designation",
+      "description": "The nine most common values of `designation` — National Wildlife Refuge, State Park, State Marine Conservation Area and so on — each take a swatch, and the remaining 100 designations share grey. Shows how much of the inventory is one federal refuge system plus California's and Florida's state networks.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4576,
+      "file:checksum": "1220b3da8296e158485c6c2df76cb35ace659f2d8f8217713dba9058b38e801f87df"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the site",
+      "description": "Stepped green by geodesic area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates a one-reef state reserve from the Pacific monuments, which hold almost all the area.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3150,
+      "file:checksum": "1220d86fa8762c30168ee290bffbfb46a53132d15b138cc155978f11408300f88a18"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every site in one forest green: a plain overlay to put under a vessel track or a traffic-density raster. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1618,
+      "file:checksum": "122052889738fbc2db1156b6ba8b9bab1b32c798dba97a8b9c2ee59e2aa1a9cee3ca"
+    },
+    "source-service": {
+      "href": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0",
+      "type": "application/json",
+      "title": "Feature service layer this collection is paged from (981 sites, Query-only, read 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-service-item": {
+      "href": "https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291",
+      "type": "text/html",
+      "title": "ArcGIS Online item for the feature service, 'NOAA Marine Protected Areas Inventory 2024'",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-download-item": {
+      "href": "https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e",
+      "type": "text/html",
+      "title": "The producer's own shapefile download item, NOAA_MPA_Inventory2025.zip (79 MB), with the use constraints",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-fgdb-2023": {
+      "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.zip",
+      "type": "application/zip",
+      "title": "Zipped file geodatabase, 2023 release (25,921,124 bytes, Last-Modified 2023-06-22, checked 2026-12-04): the older file the inventory page links, counted at build time for the vintage note",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-spreadsheet": {
+      "href": "https://marineprotectedareas.noaa.gov/media/data/NOAA_Marine_Protected_Areas_Inventory_2023.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "The 2023 release's attributes as an Excel workbook (242,862 bytes, checked 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-metadata-pdf": {
+      "href": "https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf",
+      "type": "application/pdf",
+      "title": "MPA Inventory metadata document: the attribute and classification definitions (HTTP 200, checked 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-inport": {
+      "href": "https://www.fisheries.noaa.gov/inport/item/69506",
+      "type": "text/html",
+      "title": "InPort metadata record 69506, with the public-domain use constraint",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./noaa-mpa-inventory-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "US marine protected areas, subdivided for point-in-polygon joins",
+      "description": "The same polygons as the default asset, cut into parts of at most 256 vertices each with `tools/collections/fisheries_subdivide.py`, with the key columns repeated on every part and a 0-based `part_index` added. 981 polygons become 66,968 parts (mean 74.3 vertices, largest 256). Use this file for a point-in-polygon join over many positions: a bbox filter skips almost all of it, where the un-subdivided file has to read whole coastline-following rings. A point can match several parts of one site, so `SELECT DISTINCT` on the key or `GROUP BY` it. Areas and perimeters on this file are the **parent's**, not the part's.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 39002216,
+      "file:checksum": "1220487f533f2081c52ef22b05ca535b3ecf7b116dcc78522c39dc398fc1f5c81edb",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 66968
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Marine protected areas"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/collection.json",
+      "type": "application/json",
+      "title": "Marine protected areas in US waters (NOAA MPA Inventory)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/noaa-mpa-inventory.png",
+      "type": "image/png",
+      "title": "Marine protected areas in US waters (NOAA MPA Inventory) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
+      "type": "text/html",
+      "title": "NOAA Marine Protected Areas Inventory (IUCN MPAs, feature service) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fisheries.noaa.gov/inport/item/69506",
+      "type": "text/html",
+      "title": "US Government work, public domain"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/wdpa-marine/collection.json",
+      "title": "protected-areas/wdpa-marine: the global MPA database this collection's `wdpa_id` joins to, metadata only because its terms forbid mirroring."
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./noaa-mpa-inventory.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "US marine protected areas, PMTiles (layer: noaa-mpa-inventory)",
+      "pmtiles:layers": [
+        "noaa-mpa-inventory"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/collection.json",
+      "type": "text/html",
+      "title": "Marine protected areas in US waters (NOAA MPA Inventory) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 981,
+  "table:columns": [
+    {
+      "name": "site_id",
+      "type": "string",
+      "description": "Source column `Site_ID`, with surrounding whitespace trimmed and a blank value read as null. NOAA's own site identifier, for example `AK25` or `NPS10`: a state or agency prefix and a number. Unique across the release (verified at build time) and the key to join on. The service's `FID` is a row number in the service and is not published here. Field list: [field descriptions published on the feature service's own layer metadata](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0?f=json)."
+    },
+    {
+      "name": "site_name",
+      "type": "string",
+      "description": "Source column `Site_Name`, with surrounding whitespace trimmed and a blank value read as null. The site's name as the managing agency writes it, for example 'Papahanaumokuakea Marine National Monument'. Unique in this release, but a name is not a stable key: use `site_id`."
+    },
+    {
+      "name": "designation",
+      "type": "string",
+      "description": "Source column `Design`, with surrounding whitespace trimmed and a blank value read as null. The legal designation the site holds, for example 'National Wildlife Refuge', 'State Marine Reserve' or 'Aquatic Preserve'. 109 distinct values in this release, because every state names its own instruments; the counts are in the README. NOAA publishes no closed code list for it."
+    },
+    {
+      "name": "gov_level",
+      "type": "string",
+      "description": "Source column `Gov_Level`, with surrounding whitespace trimmed and a blank value read as null. Which level of government manages the site: `Federal`, `State`, `Territorial`, `Local` or `Partnership` (co-managed). This is the first filter most readers want, because a federal site and a state site are created under different law."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Source column `State`, with surrounding whitespace trimmed and a blank value read as null. The two-letter USPS abbreviation of the state or territory the site lies in (`FL`, `CA`, `PR`, `GU`, `AS`, `MP`, `VI`, ...). A site in federal waters off a state still carries that state's code. Counts per code are in the README."
+    },
+    {
+      "name": "sovereign_iso3",
+      "type": "string",
+      "description": "Derived. Always `USA`: the inventory covers United States federal, state, territorial, local and tribal sites only. Present so this collection joins to the AIS flag state and to the catalog's other collections on one column name, per the catalog's [AGENTS.md](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/AGENTS.md) \"Built for the join\"."
+    },
+    {
+      "name": "managing_agency",
+      "type": "string",
+      "description": "Source column `Mgmt_Agen`, with surrounding whitespace trimmed and a blank value read as null. The agency that manages the site, spelled out. 94 distinct values; co-managed sites carry several agencies in one string separated by '; ', so match with `LIKE` rather than `=` when you want every site an agency touches."
+    },
+    {
+      "name": "management_plan",
+      "type": "string",
+      "description": "Source column `Mgmt_Plan`, with surrounding whitespace trimmed and a blank value read as null. What kind of management plan governs the site: `Site-Specific Management Plan`, `MPA Programmatic Management Plan`, `No Management Plan`, one of the three `Non-MPA Programmatic ... Management Plan` values, or `Community Agreement`. This is one of the classification attributes the MPA Center defines; see the [inventory page](https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/) and the [2014 metadata document](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf)."
+    },
+    {
+      "name": "protection_level",
+      "type": "string",
+      "description": "Source column `Prot_Lvl`, with surrounding whitespace trimmed and a blank value read as null. The MPA Center's level-of-protection class, and the single most useful column here. Six values occur in this release, strictest first: `No Access` (entry prohibited), `No Impact` (entry allowed, no extraction or alteration at all), `No Take` (no extraction of resources), `Zoned w/No Take Areas` (a multiple-use site containing no-take zones), `Zoned Multiple Use` (zoned, none of the zones no-take) and `Uniform Multiple Use` (one set of rules across the site, extraction allowed). The service's own description of the field is \"Level of protection afforded at the marine protected area site\" ([field descriptions published on the feature service's own layer metadata](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0?f=json)); the class definitions are in the [2014 metadata document](https://marineprotectedareas.noaa.gov/pdf/helpful-resources/inventory/mpa_inventory_2014_metadata.pdf). Counts are in the README. **The level is the site's, not the water's**: a `Uniform Multiple Use` site can still forbid fishing under another instrument, and `fishing_restrictions` is the column that says so."
+    },
+    {
+      "name": "protection_focus",
+      "type": "string",
+      "description": "Source column `Prot_Focus`, with surrounding whitespace trimmed and a blank value read as null. Whether the site protects a whole `Ecosystem` or a `Focal Resource` (a named species or habitat). Two rows read `Focal` rather than `Focal Resource`; that is the producer's own inconsistency and is passed through unchanged."
+    },
+    {
+      "name": "primary_conservation_focus",
+      "type": "string",
+      "description": "Source column `Pri_Con_Fo`, with surrounding whitespace trimmed and a blank value read as null. The site's main conservation purpose, `Natural Heritage` or `Cultural Heritage`. Nearly every site is the former; the counts are in the README."
+    },
+    {
+      "name": "conservation_focus",
+      "type": "string",
+      "description": "Source column `Cons_Focus`, with surrounding whitespace trimmed and a blank value read as null. The full set of conservation purposes, as a joined string over `Natural Heritage`, `Cultural Heritage` and `Sustainable Production`, for example 'Natural Heritage and Sustainable Production'. Three rows read 'Cultural Herittge', the producer's typo, kept as published so the mirror stays faithful."
+    },
+    {
+      "name": "fishing_restrictions",
+      "type": "string",
+      "description": "Source column `Fish_Rstr`, with surrounding whitespace trimmed and a blank value read as null. What the site does to fishing, over commercial and recreational fishing separately: eleven values occur, from `No Site Restrictions` through `Commercial Fishing Restricted` and `Commercial and Recreational Fishing Restricted` to `Commercial and Recreational Fishing Prohibited`, plus `Restrictions Unknown`. For a fishing-vessel behaviour question this is the column to read, not `protection_level`. **`Restrictions Unknown` is not 'unrestricted'**: it means the inventory has not recorded the answer."
+    },
+    {
+      "name": "anchoring_restrictions",
+      "type": "string",
+      "description": "Source column `Anchor`, with surrounding whitespace trimmed and a blank value read as null. `Unrestricted`, `Restricted` or `Prohibited`, and null on the sites where the inventory records nothing (a single space in the source, over half the rows). A null is an unrecorded value, not permission to anchor."
+    },
+    {
+      "name": "vessel_restrictions",
+      "type": "string",
+      "description": "Source column `Vessel`, with surrounding whitespace trimmed and a blank value read as null. `Unrestricted`, `Restricted` or `Prohibited` for vessel operation, null where unrecorded, on the same footing as `anchoring_restrictions`. The nearest thing in this collection to a 'can a ship be here at all' flag, and it is unrecorded more often than not."
+    },
+    {
+      "name": "permanence",
+      "type": "string",
+      "description": "Source column `Permanence`, with surrounding whitespace trimmed and a blank value read as null. `Permanent` or `Conditional`: whether the designation is open-ended or depends on a condition being met."
+    },
+    {
+      "name": "constancy",
+      "type": "string",
+      "description": "Source column `Constancy`, with surrounding whitespace trimmed and a blank value read as null. `Year-round` or `Seasonal`. A seasonal site's rules do not apply on every date, and this collection carries no dates for the season, so a vessel inside a `Seasonal` site is not necessarily inside a restriction. Counts in the README."
+    },
+    {
+      "name": "established_year",
+      "type": "int32",
+      "description": "Source column `Estab_Yr`, with surrounding whitespace trimmed and a blank value read as null. The calendar year the site was established. The source writes `0` where the year is unknown, which this collection reads as null; the count of nulls is in the README. The range in this release is reported there too."
+    },
+    {
+      "name": "iucn_category",
+      "type": "string",
+      "description": "Source column `IUCNcat`, with surrounding whitespace trimmed and a blank value read as null. The [IUCN protected-area management category](https://iucn.org/resources/publication/guidelines-applying-protected-area-management-categories) assigned to the site. Four occur here: `Ia` (strict nature reserve), `IV` (habitat/species management area), `V` (protected landscape/seascape) and `VI` (protected area with sustainable use of natural resources). No site in this release carries `Ib`, `II` or `III`."
+    },
+    {
+      "name": "is_iucn_mpa",
+      "type": "boolean",
+      "description": "Source column `IUCN_MPA`, with surrounding whitespace trimmed and a blank value read as null. True where the site meets the IUCN definition of a protected area. **True on every row in this release**: the published inventory is the IUCN-MPA subset, as the producer's own download item states (\"NOTE that this data layer represents IUCN MPAs only\", [item page](https://www.arcgis.com/home/item.html?id=b63cfce03a1e4ca2b09ac1f0b0e6952e)). The column is kept so the constant is visible rather than implied, and so a later release that includes non-IUCN sites does not change the schema."
+    },
+    {
+      "name": "inventory_category",
+      "type": "string",
+      "description": "Source column `Category`, with surrounding whitespace trimmed and a blank value read as null. The inventory's own category for the record. Constant `IUCN MPA` across this release, for the reason given under `is_iucn_mpa`."
+    },
+    {
+      "name": "marine_setting",
+      "type": "string",
+      "description": "Source column `Marine`, with surrounding whitespace trimmed and a blank value read as null. Whether the site is wholly `Marine`, `Mixed` (marine and terrestrial) or `Interface` (a shoreline strip). Seven rows read `MIxed`, the producer's own casing error, kept as published. Pair it with `marine_area_percent`, which is the numeric version of the same idea and has no such problem."
+    },
+    {
+      "name": "source_area_km2",
+      "type": "double",
+      "description": "Source column `AreaKm`, with surrounding whitespace trimmed and a blank value read as null. The producer's own total area of the site in square kilometres, marine and terrestrial together. Kept beside the derived `area_km2` so a reader can compare the two; they differ where the producer measured a different boundary version. The README reports how far apart they run."
+    },
+    {
+      "name": "source_marine_area_km2",
+      "type": "double",
+      "description": "Source column `AreaMar`, with surrounding whitespace trimmed and a blank value read as null. The producer's marine part of `source_area_km2`, in square kilometres. `0` where the site has no marine area at all."
+    },
+    {
+      "name": "marine_area_percent",
+      "type": "int32",
+      "description": "Source column `MarPercent`, with surrounding whitespace trimmed and a blank value read as null. The share of the site that is marine, 0 to 100, as the producer calculates it. `0` on the sites the inventory includes for their coastal interface rather than for marine area (the count is in the README). Filter on this when you want genuinely marine sites."
+    },
+    {
+      "name": "source_no_take_area_km2",
+      "type": "double",
+      "description": "Source column `AreaNT`, with surrounding whitespace trimmed and a blank value read as null. The producer's no-take area inside the site, in square kilometres, where extraction is prohibited. `0` on the sites with no no-take zone. This is the only column that quantifies partial protection inside a zoned site; the geometry of the zone itself is not published."
+    },
+    {
+      "name": "wdpa_id",
+      "type": "int64",
+      "description": "Source column `WDPA_Cd`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa), which the inventory records where the site is registered there. The source writes `0` for 'no WDPA record', which this collection reads as null. Use it to line this collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."
+    },
+    {
+      "name": "protectedseas_id",
+      "type": "string",
+      "description": "Source column `ProSeasID`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [ProtectedSeas Navigator](https://navigatormap.org/) database, where the inventory records one. In this release it equals `site_id` on almost every row; the exceptions and the null count are in the README. Use it to line up with `protected-areas/protectedseas-navigator` when that collection is built."
+    },
+    {
+      "name": "info_url",
+      "type": "string",
+      "description": "Source column `URL`, with surrounding whitespace trimmed and a blank value read as null. The managing agency's own page for the site, as the inventory records it. Not checked for liveness by this builder, and several sites share one URL (an agency index page). The null count is in the README."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon on the WGS 84 ellipsoid in square kilometres, from [`pyproj.Geod.geometry_area_perimeter`](https://pyproj4.github.io/pyproj/stable/api/geod.html) over the published CRS84 geometry. A true geodesic area, not a planar one in square degrees. Computed here rather than with DuckDB `ST_Area_Spheroid`, which reads its coordinates in the opposite order and returns `nan` past 90 degrees of longitude."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from `pyproj.Geod.geometry_length` on the same geometry."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts, from `shapely.get_num_geometries`. More than one means the site covers separated patches."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the published geometry, from `shapely.get_num_coordinates`. Read it with the `*-subdivided` companion asset: a point-in-polygon join over millions of vessel positions should use that file, not this one, wherever this number is large."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude in CRS84 of a representative point inside the polygon, from `shapely.representative_point`, rounded to six decimals. A label position, not a regulatory point."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same representative point."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84 (longitude, latitude), passed through `shapely.make_valid` and cut at the antimeridian so no ring spans more than 180 degrees of longitude. Longitudes are -180..180."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "feature service titled 'NOAA Marine Protected Areas Inventory 2024', AGOL item modified 2026-10-22 (read 2026-12-04); the zip on the inventory page is still the 2023 release",
+  "maritime:subdivided_max_vertices": 256,
+  "maritime:geometry_precision_decimals": 6
+}

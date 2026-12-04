@@ -1,0 +1,169 @@
+{
+  "version": 8,
+  "name": "US marine protected areas by NOAA level of protection",
+  "metadata": {
+    "portolan:collection": "protected-areas/noaa-mpa-inventory"
+  },
+  "sources": {
+    "noaa-mpa-inventory": {
+      "type": "vector",
+      "url": "pmtiles://../noaa-mpa-inventory.pmtiles",
+      "attribution": "NOAA Marine Protected Areas Center in joint effort with the US Department of the Interior, NOAA, National Ocean Service, Office of National Marine Sanctuaries"
+    }
+  },
+  "layers": [
+    {
+      "id": "level",
+      "type": "fill",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "protection_level"
+          ],
+          "No Access",
+          "#08301d",
+          "No Impact",
+          "#0d4a2e",
+          "No Take",
+          "#1f7a4d",
+          "Zoned w/No Take Areas",
+          "#3f9d6c",
+          "Zoned Multiple Use",
+          "#74c49a",
+          "Uniform Multiple Use",
+          "#b5e3c9",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "level-outline",
+      "type": "line",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "protection_level"
+          ],
+          "No Access",
+          "#08301d",
+          "No Impact",
+          "#0d4a2e",
+          "No Take",
+          "#1f7a4d",
+          "Zoned w/No Take Areas",
+          "#3f9d6c",
+          "Zoned Multiple Use",
+          "#74c49a",
+          "Uniform Multiple Use",
+          "#b5e3c9",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "level-dot",
+      "type": "circle",
+      "source": "noaa-mpa-inventory",
+      "source-layer": "noaa-mpa-inventory",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "protection_level"
+          ],
+          "No Access",
+          "#08301d",
+          "No Impact",
+          "#0d4a2e",
+          "No Take",
+          "#1f7a4d",
+          "Zoned w/No Take Areas",
+          "#3f9d6c",
+          "Zoned Multiple Use",
+          "#74c49a",
+          "Uniform Multiple Use",
+          "#b5e3c9",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "protection_level"
+          ],
+          "No Access",
+          "rgba(255,255,255,0.85)",
+          "No Impact",
+          "rgba(255,255,255,0.85)",
+          "No Take",
+          "rgba(255,255,255,0.85)",
+          "Zoned w/No Take Areas",
+          "rgba(20,20,20,0.6)",
+          "Zoned Multiple Use",
+          "rgba(20,20,20,0.6)",
+          "Uniform Multiple Use",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

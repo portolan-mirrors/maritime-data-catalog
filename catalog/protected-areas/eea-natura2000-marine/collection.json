@@ -1,0 +1,439 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "protected-areas/eea-natura2000-marine",
+  "title": "Marine and coastal Natura 2000 sites (EEA, end 2024)",
+  "description": "4,418 [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm) sites with a marine area or lying within a kilometre of the coast, across 22 EU Member States — the marine and coastal subset of the European Environment Agency's end-2024 release. Natura 2000 is the EU's protected-area network: Special Protection Areas designated under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm) and Sites of Community Importance and Special Areas of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm). Each row carries the site code the rest of the Natura 2000 world joins on (`site_code`), the site type (`site_type`, A/B/C, decoded), the Member State, the share of the site that is sea (`marine_area_percent`) and the designation dates. The join this exists for is \"is this vessel inside a European protected site, under which directive, and how much of that site is actually sea\". **1,617 sites have no marine area at all** and are included for their coastline proximity, so filter on `marine_area_percent` before treating a match as an at-sea event; the collection carries no information on what any site permits, because Natura 2000 measures are national and are not in this dataset. Geometry is CRS84, with a `eea-natura2000-marine-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for the recipes and the quirks. [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158) · [EEA Datahub](https://www.eea.europa.eu/en/datahub) · [Natura 2000 viewer](https://natura2000.eea.europa.eu/) · [licence](https://creativecommons.org/licenses/by/4.0/).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Natura 2000",
+    "marine protected areas",
+    "Birds Directive",
+    "Habitats Directive",
+    "Special Protection Area",
+    "Special Area of Conservation",
+    "European Union",
+    "EEA",
+    "polygons",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "European Environment Agency",
+      "description": "Producer of the Natura 2000 spatial data, from DG Environment and EU Member State reporting",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.eea.europa.eu/"
+    },
+    {
+      "name": "Cogea Srl for EMODnet Human Activities",
+      "description": "Republishes the EEA release as a marine-and-coastal subset with the EEA's marine-area percentage and its own coastline calculation attached",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://emodnet.ec.europa.eu/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Natura 2000 spatial data: European Environment Agency (data reported by EU Member States to DG Environment). Marine and coastal subset and marine/coastal calculation: Cogea Srl for EMODnet Human Activities.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -32.368057,
+          24.588733,
+          34.101485,
+          69.109782
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1900-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T11:18:09Z",
+  "assets": {
+    "data": {
+      "href": "./eea-natura2000-marine.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Marine and coastal Natura 2000 sites, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 257622989,
+      "file:checksum": "1220b773e30d3184c4d520ee76cac05d45fe214330c4a0e6440460b85f170c02e8f4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 4418
+    },
+    "pmtiles": {
+      "href": "./eea-natura2000-marine.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Marine and coastal Natura 2000 sites, PMTiles (layer: eea-natura2000-marine)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23397690,
+      "file:checksum": "12203ed7d03f6ee81365f24a7b97eb3521f215bad9dd0a97921af6dde231743e0f4e",
+      "pmtiles:layers": [
+        "eea-natura2000-marine"
+      ]
+    },
+    "style-site-type": {
+      "href": "./styles/site-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Natura 2000 site type",
+      "description": "Colour by the EEA's `site_type` code: grass green for `A` (Special Protection Areas, Birds Directive), deep green for `B` (Sites of Community Importance and Special Areas of Conservation, Habitats Directive), light green for `C` (both). The network's own structure, and the first thing to know about a site.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2923,
+      "file:checksum": "1220be273f0d678ab069a178fcfc267e9c3050079deafe89b0db27dfb0e757d2f60a"
+    },
+    "style-directive": {
+      "href": "./styles/directive.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Directive",
+      "description": "The same three classes read as law rather than as a code: Birds Directive, Habitats Directive, or both. Use this legend when the audience does not know the A/B/C codes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3380,
+      "file:checksum": "1220304d89319361f3b5753b7d150eae79e68fb243630bf471b4aa85e2e3cea58917"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Member State",
+      "description": "The ten Member States with the most marine sites each take a swatch and the other twelve share grey, so the legend stays readable. Shows how unevenly the marine network is distributed: Sweden alone holds about a fifth of the sites.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4080,
+      "file:checksum": "122041238ae8a846dcf594cee7ed5f741a7262669d21ea38c40fb2fa56016810fc11"
+    },
+    "style-marine-share": {
+      "href": "./styles/marine-share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Share of the site that is sea",
+      "description": "Stepped green by `marine_area_percent`: 0 (a coastal site with no marine area, included for its proximity to the coastline), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. The style to read before joining vessel positions — the palest band is land.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3273,
+      "file:checksum": "12208dc95989a59c315f151764db3b27667a07d79293c27fff0bcb3452f32a43af8f"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the site",
+      "description": "Stepped green by geodesic area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000. Separates a one-islet bird site from the large offshore Habitats Directive sites in the Baltic and the Bay of Biscay.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3220,
+      "file:checksum": "12202c373bd5a08eeb92f59726e13fa262e460f259c7b56c4df36f96af29b7b3efe6"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every site in one green: a plain overlay to put under a vessel track or a traffic-density raster. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1692,
+      "file:checksum": "1220a55a3e7c65db82a2b0832fb33d33479516eb42d849f3e492d357d660c30b112f"
+    },
+    "source-emodnet-record": {
+      "href": "https://emodnet.ec.europa.eu/geonetwork/srv/api/records/ac911c34-1692-4642-a031-87bcb5822158",
+      "type": "application/xml",
+      "title": "EMODnet Human Activities metadata record ac911c34-1692-4642-a031-87bcb5822158 (release EMODnet_HA_Environment_Natura2000_end2024_20260206), with the license and lineage statement this collection quotes (checked 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-emodnet-wfs": {
+      "href": "https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:natura2000areas&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+      "type": "application/json",
+      "title": "The WFS layer this collection is fetched from (4,418 features, checked 2026-12-04)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-eea-record": {
+      "href": "https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8",
+      "type": "text/html",
+      "title": "EEA SDI catalogue record for the end-2024 release: returned HTTP 503 ('Temporary disruption to European Environment Agency online services') on 2026-12-03 and 2026-12-04; rebuild from this record once the EEA's services return",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-eea-landing": {
+      "href": "https://www.eea.europa.eu/data-and-maps/data/natura-12",
+      "type": "text/html",
+      "title": "EEA data page for Natura 2000 (vector): unreachable through the same outage, checked 2026-12-04",
+      "roles": [
+        "source"
+      ]
+    },
+    "terms": {
+      "href": "https://www.eea.europa.eu/en/legal-notice",
+      "type": "text/html",
+      "title": "EEA legal notice: general CC BY reuse terms, read directly (not through the failing hosts), checked 2026-12-04",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./eea-natura2000-marine-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Marine Natura 2000 sites, subdivided for point-in-polygon joins",
+      "description": "The same polygons as the default asset, cut into parts of at most 256 vertices each with `tools/collections/fisheries_subdivide.py`, with the key columns repeated on every part and a 0-based `part_index` added. 4,418 polygons become 215,177 parts (mean 112.0 vertices, largest 297). Use this file for a point-in-polygon join over many positions: a bbox filter skips almost all of it, where the un-subdivided file has to read whole coastline-following rings. A point can match several parts of one site, so `SELECT DISTINCT` on the key or `GROUP BY` it. Areas and perimeters on this file are the **parent's**, not the part's.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 271650809,
+      "file:checksum": "12204441abba3dfb601a63abec3ff9186a6065ba2fa5acdd3458e864041308a249e2",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 215177
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Marine protected areas"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/collection.json",
+      "type": "application/json",
+      "title": "Marine and coastal Natura 2000 sites (EEA, end 2024)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/eea-natura2000-marine.png",
+      "type": "image/png",
+      "title": "Marine and coastal Natura 2000 sites (EEA, end 2024) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/ac911c34-1692-4642-a031-87bcb5822158",
+      "type": "text/html",
+      "title": "Natura 2000 (vector), end-2024 EEA release, marine and coastal subset via EMODnet Human Activities (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/collection.json",
+      "title": "protected-areas/noaa-mpa-inventory: the US equivalent, with protection level and fishing restrictions per site, which Natura 2000 does not carry."
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./eea-natura2000-marine.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Marine and coastal Natura 2000 sites, PMTiles (layer: eea-natura2000-marine)",
+      "pmtiles:layers": [
+        "eea-natura2000-marine"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/collection.json",
+      "type": "text/html",
+      "title": "Marine and coastal Natura 2000 sites (EEA, end 2024) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 4418,
+  "table:columns": [
+    {
+      "name": "site_code",
+      "type": "string",
+      "description": "Source column `SITECODE`. The Natura 2000 site code reported by the Member State, for example `SE0430147` or `ITA010001`: the two-letter country code and a national serial. Unique across this release (verified at build time) and the key every other Natura 2000 dataset joins on, including the EEA's own Standard Data Forms at [the Natura 2000 viewer](https://natura2000.eea.europa.eu/)."
+    },
+    {
+      "name": "site_name",
+      "type": "string",
+      "description": "Source column `SITENAME`. The site's name in the Member State's own language and script, as reported, for example 'Jonstorp-Vegeåns mynning'. Not unique and not transliterated: use `site_code` as the key."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "Source column `COUNTRY`. The Member State's name in English, as EMODnet spells it."
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "description": "Source column `MS`. The Member State's ISO 3166-1 alpha-2 code (`SE`, `IT`, `GR`, ...). 22 codes occur; counts are in the README. The United Kingdom is absent: it left the EU on 2020-01-31 and, as the producer's own abstract puts it, \"ceased to be part of the EEA's institutional networks and governance\"."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Derived. The ISO 3166-1 alpha-3 code for `country_code`, from the table in this collection's builder, so the collection joins to the rest of this catalog and to an AIS flag state on one column name. The build fails if a country code is not in the table."
+    },
+    {
+      "name": "site_type",
+      "type": "string",
+      "description": "Source column `SITETYPE`. The Natura 2000 site type as the EEA codes it: `A` a Special Protection Area under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm), `B` a Site of Community Importance or Special Area of Conservation under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm), `C` a site that is both. Decoded in `site_type_desc`. Counts are in the README."
+    },
+    {
+      "name": "site_type_desc",
+      "type": "string",
+      "description": "Source column `SITEDESC`: the producer's own decoding of `site_type`, one of `SPA (Special Protection Areas)`, `SCI (Special Conservation Interest)` or `Both SPA and SCI`. Carried through rather than re-worded, so the pair is the producer's own code list and not this catalog's reading of it."
+    },
+    {
+      "name": "directive_url",
+      "type": "string",
+      "description": "Source column `DIRECTIVE`. The producer's link to the directive the site is designated under, which is a third encoding of `site_type`. Decoded in `directive`. Note the URLs are the producer's and are `http://`; the current pages are at [Natura 2000](https://ec.europa.eu/environment/nature/natura2000/index_en.htm)."
+    },
+    {
+      "name": "directive",
+      "type": "string",
+      "description": "Derived from `directive_url`, with the mapping written out in this collection's builder: `Birds Directive 2009/147/EC`, `Habitats Directive 92/43/EEC`, or `both directives (the site is designated under each)`. Use this rather than parsing the URL. The directive texts are at [the Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm) and [the Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm)."
+    },
+    {
+      "name": "source_area_ha",
+      "type": "double",
+      "description": "Source column `AREA_HA`. The site's total area in hectares as reported by the Member State, land and sea together. Kept beside the derived `area_km2` so a reader can compare the reported figure with a measurement of the published boundary; the README says how far apart they run."
+    },
+    {
+      "name": "marine_area_percent",
+      "type": "double",
+      "description": "Source column `MAR_PERC`. The share of the site that is marine, 0 to 100, as calculated by the EEA. **This is the column that makes the collection a marine subset**, and `0` on a large minority of rows: see `is_marine_or_coastal` and the README's \"What the marine filter is\" section. A site at `0` is here for its coastline proximity, not for marine area."
+    },
+    {
+      "name": "is_marine_or_coastal",
+      "type": "boolean",
+      "description": "Source column `COAST_MAR`, as a boolean. **True on every row**, because this layer is the subset EMODnet selected with it. The producer's own definition, verbatim from the lineage statement in the [EMODnet metadata record](https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/ac911c34-1692-4642-a031-87bcb5822158): \"Marine and coastal areas are (i) the ones with a marine area percentage higher than 0 (as reported by the EEA) and (ii) the ones that, ev[en if not identified as marine by the EEA], intersect the coastline or that are within a distance of 1 km from the coastline (using a 1 km inner buffer), as by Cogea's calculation. In both cases the COAST_MAR field value=1.\" The coastline used is the [EEA coastline for analysis](https://www.eea.europa.eu/data-and-maps/data/eea-coastline-for-analysis-2). The column is kept so the constant is visible rather than implied."
+    },
+    {
+      "name": "release_date",
+      "type": "date",
+      "description": "Source column `RELEASE_DA`. The date of the EEA release in which this site's record last changed — a per-site vintage, not the vintage of the dataset. The range and the null count are in the README, and they are the honest answer to \"how current is this site\"."
+    },
+    {
+      "name": "date_spa",
+      "type": "date",
+      "description": "Source column `DATE_SPA`. The date the site was classified as a Special Protection Area under the [Birds Directive](http://ec.europa.eu/environment/nature/legislation/birdsdirective/index_en.htm), where it has been. Null on the sites that are not SPAs and on SPAs whose date the Member State has not reported."
+    },
+    {
+      "name": "date_sci",
+      "type": "date",
+      "description": "Source column `DATE_SCI`. The date the site was confirmed as a Site of Community Importance under the [Habitats Directive](http://ec.europa.eu/environment/nature/legislation/habitatsdirective/index_en.htm), where it has been."
+    },
+    {
+      "name": "date_sac",
+      "type": "date",
+      "description": "Source column `DATE_SAC`. The date the site was designated a Special Area of Conservation — the step after SCI, by which the Member State must have put conservation measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not yet designated; the counts are in the README."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon on the WGS 84 ellipsoid in square kilometres, from [`pyproj.Geod.geometry_area_perimeter`](https://pyproj4.github.io/pyproj/stable/api/geod.html) over the published CRS84 geometry. A true geodesic area, not a planar one in square degrees. Computed here rather than with DuckDB `ST_Area_Spheroid`, which reads its coordinates in the opposite order and returns `nan` past 90 degrees of longitude."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from `pyproj.Geod.geometry_length` on the same geometry."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts, from `shapely.get_num_geometries`. More than one means the site covers separated patches."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the published geometry, from `shapely.get_num_coordinates`. Read it with the `*-subdivided` companion asset: a point-in-polygon join over millions of vessel positions should use that file, not this one, wherever this number is large."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude in CRS84 of a representative point inside the polygon, from `shapely.representative_point`, rounded to six decimals. A label position, not a regulatory point."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same representative point."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84 (longitude, latitude), passed through `shapely.make_valid` and cut at the antimeridian so no ring spans more than 180 degrees of longitude. Longitudes are -180..180."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "EEA end-2024 release, as processed by Cogea for EMODnet Human Activities on 2026-02-06 (release id EMODnet_HA_Environment_Natura2000_end2024_20260206)",
+  "maritime:subdivided_max_vertices": 256,
+  "maritime:source_release_id": "EMODnet_HA_Environment_Natura2000_end2024_20260206"
+}

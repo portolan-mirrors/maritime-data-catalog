@@ -166,10 +166,15 @@ def fetch(cid: str, layer: str, *, force: bool = False) -> Path:
 
 def read_layer(cid: str, layer: str, *, force: bool = False):
     """One WFS layer as a GeoDataFrame in EPSG:4326, with the WFS feature id kept."""
+    import os
+
     import geopandas as gpd
 
     path = fetch(cid, layer, force=force)
     raw = json.loads(path.read_text())
+    # A coastline-following polygon (the Natura 2000 marine layer carries some) can exceed
+    # GDAL's default 200 MB single-feature guard well before the whole file does.
+    os.environ["OGR_GEOJSON_MAX_OBJ_SIZE"] = "0"
     g = gpd.read_file(path)
     g = g.set_crs(4326, allow_override=True)
     g["_fid"] = [f.get("id") for f in raw["features"]]
