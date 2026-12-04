@@ -71,6 +71,10 @@ Work around them: a degree-box prefilter plus `ST_Distance_Sphere` for
 point-to-point, `ST_Transform` to a metric CRS for point-to-line,
 `pyproj.Geod` for lengths and areas, and
 `tools/collections/fisheries_subdivide.py` (shapely) for subdivision.
+In `ST_Transform`, the source CRS label for this catalog's lon/lat
+geometry is `'OGC:CRS84'`, never `'EPSG:4326'`. The EPSG:4326 axis
+order is lat/lon, so that label silently swaps the axes and returns
+infinity for |longitude| > 90 (found by the depth-bands build).
 
 ## Tiles and styles
 

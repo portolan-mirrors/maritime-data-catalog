@@ -34,7 +34,10 @@ collection is reproducible only when its inputs are pinned.
 
 **Geometry rules.** DuckDB `ST_Buffer` on degrees is planar and wrong at
 latitude. Every buffer below is
-`ST_Transform(geom, 'EPSG:4326', 'EPSG:6933')` → buffer in metres →
+`ST_Transform(geom, 'OGC:CRS84', 'EPSG:6933')` → buffer in metres →
+(never the source label `'EPSG:4326'`: its official axis order is
+lat/lon, so duckdb-spatial silently swaps the axes of this catalog's
+lon/lat geometry, and returns infinity for |longitude| > 90) →
 transform back (equal-area, <2% radius error at these radii), never
 EPSG:3857. All outputs CRS84, `ST_MakeValid`, split at ±180,
 Hilbert-sorted GeoParquet 1.1, with `*-subdivided` (~256 vertices/part)
