@@ -288,13 +288,16 @@ them with the styles here. There is no `staging/publish/` copy.
 
 ## Example queries
 
-Offshore wind phases within 0.5 degrees of a vessel point:
+Offshore wind phases within 0.5 degrees of a vessel point. DuckDB's
+`ST_Distance_Sphere` reads (latitude, longitude), so both points are flipped.
+Vessel 1 sits on the Cabo Frio turbine, so its first row is 0 m:
 
 ```sql
 INSTALL spatial; LOAD spatial;
-WITH vessels(mmsi, lon, lat) AS (VALUES (1, 3.0, 54.0), (2, 1.9, 53.2))
+WITH vessels(mmsi, lon, lat) AS (VALUES (1, -41.6597, -23.3454), (2, -41.5, -23.3))
 SELECT v.mmsi, w.project_name, w.phase_name, w.installation_type, w.status,
-       round(ST_Distance_Sphere(ST_Point(v.lon, v.lat), w.geometry)) AS metres
+       round(ST_Distance_Sphere(ST_FlipCoordinates(ST_Point(v.lon, v.lat)),
+                           ST_FlipCoordinates(w.geometry))) AS metres
 FROM vessels v
 JOIN read_parquet('{WIND_PQ}') w
   ON w.installation_type LIKE 'Offshore%'
@@ -304,12 +307,11 @@ ORDER BY metres
 LIMIT 10;
 ```
 
-Is a vessel point inside a mapped offshore field outline (zero rows when no point is inside one):
+Is a vessel point inside a mapped offshore field outline (vessel 1 is inside an Argentine field outline, vessel 2 is in no outline):
 
-<!-- empty-ok -->
 ```sql
 INSTALL spatial; LOAD spatial;
-WITH vessels(mmsi, lon, lat) AS (VALUES (1, 2.0, 56.5), (2, 1.9, 53.2))
+WITH vessels(mmsi, lon, lat) AS (VALUES (1, -68.09118, -52.64738), (2, 2.0, 56.5))
 SELECT v.mmsi, o.unit_id, o.unit_name, o.fuel_type, o.status
 FROM vessels v
 JOIN read_parquet('{OUTLINES_PQ}') o
