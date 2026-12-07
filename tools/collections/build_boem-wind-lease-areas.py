@@ -249,7 +249,6 @@ def build_parquet(f: dict) -> dict:
     import geopandas as gpd
     import pandas as pd
     from pyproj import Geod
-    from shapely import to_wkb
 
     OUT.mkdir(parents=True, exist_ok=True)
     frames = [gpd.read_file(p) for p in f["pages"]]

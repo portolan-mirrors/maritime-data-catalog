@@ -162,10 +162,10 @@ COLUMNS = [
      f"Source column `DATE_SCI`. The date the site was confirmed as a Site of Community "
      f"Importance under the [Habitats Directive]({HABITATS}), where it has been."),
     ("date_sac", "date",
-     f"Source column `DATE_SAC`. The date the site was designated a Special Area of "
-     f"Conservation, the step after SCI, by which the Member State must have put conservation "
-     f"measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not "
-     f"yet designated; the counts are in the README."),
+     "Source column `DATE_SAC`. The date the site was designated a Special Area of "
+     "Conservation, the step after SCI, by which the Member State must have put conservation "
+     "measures in place. A site with a `date_sci` but no `date_sac` has been recognised but not "
+     "yet designated; the counts are in the README."),
     *pa.DERIVED_COLUMNS,
 ]
 

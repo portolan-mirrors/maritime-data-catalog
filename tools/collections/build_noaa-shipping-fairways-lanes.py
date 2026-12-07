@@ -93,8 +93,8 @@ COLUMNS = [
      "from the definitions NOAA gives in its abstract; `theme_layer` carries the producer's own "
      "word unchanged."),
     ("objl", "int32",
-     f"Source column `OBJL` (as text in the shapefile, parsed to an integer here). The numeric "
-     f"S-57 object class of the charted feature. Eight values occur: "
+     "Source column `OBJL` (as text in the shapefile, parsed to an integer here). The numeric "
+     "S-57 object class of the charted feature. Eight values occur: "
      + ", ".join(f"{c} {a}" for c, (a, _) in OBJECT_CLASSES.items())
      + f". Code list: {S57_LINK} (chapter 1)."),
     ("objl_acronym", "string",
@@ -311,7 +311,6 @@ def description(f) -> str:
 
 
 def readme_body(f, tiles) -> str:
-    t = entry(ID)
     notes = "\n".join(f"- *{n[0].strip()}…*" for n in f["notes"])
     return f"""
 {description(f)}

@@ -21,7 +21,6 @@ different format — a zipped shapefile already in EPSG:4326 from NOAA ENC Direc
 """
 from __future__ import annotations
 
-import json
 import zipfile
 from pathlib import Path
 

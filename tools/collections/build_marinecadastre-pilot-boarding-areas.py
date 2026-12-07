@@ -233,7 +233,6 @@ def description(f) -> str:
 
 
 def readme_body(f, tiles) -> str:
-    t = entry(ID)
     dupes = ", ".join(f"{n} ({c})" for n, c in f["dupes"])
     return f"""
 {description(f)}

@@ -383,7 +383,6 @@ def description(f) -> str:
 
 
 def readme_body(f, tiles) -> str:
-    t = entry(ID)
     url_rows = [(u[:72] + ("…" if len(u) > 72 else ""), n, f["url_status"][u])
                 for u, n in f["urls"]]
     return f"""

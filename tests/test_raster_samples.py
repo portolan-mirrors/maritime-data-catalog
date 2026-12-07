@@ -22,6 +22,7 @@ Run: python3 tests/test_raster_samples.py
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 import re
 import subprocess
@@ -46,9 +47,7 @@ if os.environ.get("CI_LIGHT") == "1" and not remote:
     print("skip: CI_LIGHT is set and MARITIME_QUERY_REMOTE is not; no rasters to sample")
     raise SystemExit(0)
 
-try:
-    import rasterio  # noqa: F401
-except ImportError:
+if importlib.util.find_spec("rasterio") is None:
     print("error  rasterio is not installed: pip install rasterio")
     raise SystemExit(1)
 

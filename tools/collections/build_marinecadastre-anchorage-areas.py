@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -164,7 +163,6 @@ def subpart_sql() -> str:
 
 
 def build_parquet() -> dict:
-    import duckdb
 
     gpkg = mcad.fetch_gpkg(ID, ZIP, force=ARGS.refresh)
     live, in_110 = cfr_sections(force=ARGS.refresh)
@@ -330,7 +328,6 @@ def description(f) -> str:
 
 
 def readme_body(f, tiles) -> str:
-    t = entry(ID)
     return f"""
 {description(f)}
 

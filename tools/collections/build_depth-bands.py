@@ -476,8 +476,6 @@ def readme_body(f, tiles, raster) -> str:
          for i, c, lo, hi in BANDS for cc, n in [(c, raster["px_by_class"].get(i, 0))]
          for c in [cc]],
         ("Class", "`band_code`", "Pixels (900 m grid)", "Equatorial-pixel estimate, km²"))
-    versions = "\n".join(f"- {dc.input_link(cid)}: **{f_prov}**"
-                         for cid, f_prov in [(GEBCO, GEBCO_VERSION)])
     return f"""
 {description(f)}
 

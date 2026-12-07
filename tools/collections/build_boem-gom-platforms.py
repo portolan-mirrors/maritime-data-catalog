@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools" / "collections"))
 import boem  # noqa: E402
 import eunat  # noqa: E402
 from marcommon import (  # noqa: E402
-    PUBLIC_BASE, catalog_dir, coll_path, download, entry, gpio_sort, log as _log, match,
+    PUBLIC_BASE, catalog_dir, coll_path, download, gpio_sort, log as _log, match,
     publish_dir, run, source_dir, step, style_doc, tmp_dir, tylertoo, write_style_files,
 )
 
@@ -260,7 +260,6 @@ def build_parquet(f: dict[str, Path]) -> dict:
              "-lco", "COORDINATE_PRECISION=9", *args])
 
     g = gpd.read_file(wgs84).set_crs(4326, allow_override=True)
-    native = gpd.read_file(nad27)
     log(f"read {len(g)} platform points")
     g.columns = [c.lower() if c != "geometry" else c for c in g.columns]
     g["install_date"] = pd.to_datetime(g["install_date"], utc=True, format="mixed").dt.tz_localize(None)

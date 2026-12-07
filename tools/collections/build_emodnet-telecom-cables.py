@@ -153,7 +153,6 @@ EP_COLUMNS = ["cable_id", "source_layer", "provider", "provider_country_iso3", "
 
 
 def build_parquet() -> dict:
-    import duckdb
     import geopandas as gpd
     import pandas as pd
 

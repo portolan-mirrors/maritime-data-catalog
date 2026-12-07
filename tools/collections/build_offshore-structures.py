@@ -472,7 +472,6 @@ def description(f) -> str:
 
 def readme_body(f, tiles) -> str:
     rows = {cid: dict(f["per_source"]).get(mc.coll_path(cid), 0) for cid in INPUTS}
-    kinds = dict(f["by_kind"])
     inputs_tbl = dc.inputs_table(INPUTS, rows)
     kind_tbl = eunat.md_table([(k, n, eunat.pct(n, f["n"])) for k, n in f["by_kind"]],
                               ("`structure_kind`", "Rows", "Share"))

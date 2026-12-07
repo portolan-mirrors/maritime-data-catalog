@@ -36,8 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from marcommon import (  # noqa: E402
-    BIN, PUBLIC_BASE, browser_url, catalog_dir, coll_path, data_asset, download, gpio_sort,
-    log as _log, match, now_iso, publish_dir, run, source_dir, step, style_doc, tmp_dir,
+    PUBLIC_BASE, browser_url, catalog_dir, coll_path, data_asset, download, gpio_sort,
+    log as _log, match, publish_dir, source_dir, style_doc, tmp_dir,
     tylertoo, write_collection, write_readme, write_style_files,
 )
 

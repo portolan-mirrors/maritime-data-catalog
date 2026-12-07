@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "collections"))
 from marcommon import (  # noqa: E402
     PUBLIC_BASE, browser_url, catalog_dir, checksum, coll_path, download, gpio_sort,
-    log as _log, match, publish_dir, source_dir, step, style_doc, tmp_dir, tylertoo,
+    log as _log, match, publish_dir, source_dir, style_doc, tmp_dir, tylertoo,
     write_collection, write_readme, write_style_files,
 )
 from fisheries_subdivide import MAX_VERTICES, subdivide_rows  # noqa: E402
