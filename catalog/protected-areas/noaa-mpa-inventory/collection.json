@@ -289,8 +289,8 @@
     },
     {
       "rel": "related",
-      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/wdpa-marine/collection.json",
-      "title": "protected-areas/wdpa-marine: the global MPA database this collection's `wdpa_id` joins to, metadata only because its terms forbid mirroring."
+      "href": "https://www.protectedplanet.net/",
+      "title": "Protected Planet: the global MPA database this collection's `wdpa_id` joins to. Not mirrored, because its terms forbid it (issue #1)."
     },
     {
       "rel": "pmtiles",
@@ -461,7 +461,7 @@
     {
       "name": "wdpa_id",
       "type": "int64",
-      "description": "Source column `WDPA_Cd`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa), which the inventory records where the site is registered there. The source writes `0` for 'no WDPA record', which this collection reads as null. This column lines the collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."
+      "description": "Source column `WDPA_Cd`, with surrounding whitespace trimmed and a blank value read as null. The site's identifier in the [World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa), which the inventory records where the site is registered there. The source writes `0` for 'no WDPA record', which this collection reads as null. This column lines the collection up with WDPA (https://www.protectedplanet.net/) without redistributing any WDPA data."
     },
     {
       "name": "protectedseas_id",

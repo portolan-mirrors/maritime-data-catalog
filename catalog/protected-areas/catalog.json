@@ -83,12 +83,6 @@
     },
     {
       "rel": "child",
-      "href": "./wdpa-marine/collection.json",
-      "type": "application/json",
-      "title": "World Database on Protected Areas (WDPA) — marine subset"
-    },
-    {
-      "rel": "child",
       "href": "./noaa-mpa-inventory/collection.json",
       "type": "application/json",
       "title": "Marine protected areas in US waters (NOAA MPA Inventory)"

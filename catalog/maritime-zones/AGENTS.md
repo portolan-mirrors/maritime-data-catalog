@@ -17,7 +17,6 @@ Self: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-
 | `maritime-zones/marineregions-high-seas` | High Seas, Marine Regions v2 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-eez-boundaries` | Maritime Boundaries (EEZ boundary lines), Marine Regions v12 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-iho-sea-areas` | IHO Sea Areas (Marine Regions) | CC-BY-NC-SA-4.0 | `link-only` | — | none (link-only) |
-| `maritime-zones/sar-regions` | Search and Rescue Regions (AMSA/IMO) | other | `link-only` | — | none (link-only) |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a
 nested collection: `maritime-zones/natural-earth-marine-polys`, not `natural-earth-marine-polys`.

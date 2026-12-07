@@ -84,13 +84,13 @@ gates. Do not invent new tooling where the sibling has it; copy and rename
 Groups split by **what the data is**, because a reader navigates by theme
 ("I need ports"), not by license. A collection lives at
 `catalog/<group>/<id>/` and its STAC id is `<group>/<id>`. The collection id
-names the source (`nga-world-port-index`, `osm-harbours`, `wdpa-marine`), so
+names the source (`nga-world-port-index`, `osm-harbours`, `ramsar-sites`), so
 several sources for one theme sit side by side and the reader compares them.
 
 | Group | Holds |
 |---|---|
 | `maritime-zones` | EEZ, territorial seas, contiguous zones, internal and archipelagic waters, high seas, ECS, IHO sea areas, ECAs, Longhurst, ecoregions |
-| `protected-areas` | MPAs: WDPA (link-only), ProtectedSeas, OSM, regional sets |
+| `protected-areas` | MPAs: ProtectedSeas, OSM, regional sets |
 | `ports` | ports, harbours, anchorages, UN/LOCODE |
 | `infrastructure` | offshore platforms, wind farms, oil and gas, submarine cables and landing points, pipelines |
 | `shipping-traffic` | traffic density rasters, fairways, traffic separation schemes, chokepoints |

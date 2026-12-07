@@ -8,9 +8,7 @@ Self: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-
 
 | id | Collection | License | Class | Rows | Data file |
 |---|---|---|---|---:|---|
-| `maritime-security/imb-piracy-reports` | ICC IMB Piracy Reporting Centre incident reports | other | `link-only` | — | none (link-only) |
-| `maritime-security/recaap-incidents` | ReCAAP ISC piracy and armed robbery incident reports | other | `link-only` | — | none (link-only) |
 | `maritime-security/marinecadastre-danger-zones-restricted-areas` | Danger zones and restricted areas in US waters (33 CFR 334) | other | `open` | 422 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/marinecadastre-danger-zones-restricted-areas/marinecadastre-danger-zones-restricted-areas.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a
-nested collection: `maritime-security/imb-piracy-reports`, not `imb-piracy-reports`.
+nested collection: `maritime-security/marinecadastre-danger-zones-restricted-areas`, not `marinecadastre-danger-zones-restricted-areas`.

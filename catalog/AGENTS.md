@@ -23,15 +23,12 @@ collection under its theme. A collection id is its path from the root, for examp
 | `maritime-zones/marineregions-high-seas` | High Seas, Marine Regions v2 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-eez-boundaries` | Maritime Boundaries (EEZ boundary lines), Marine Regions v12 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-iho-sea-areas` | IHO Sea Areas (Marine Regions) | CC-BY-NC-SA-4.0 | `link-only` | — | none (link-only) |
-| `maritime-zones/sar-regions` | Search and Rescue Regions (AMSA/IMO) | other | `link-only` | — | none (link-only) |
 | `protected-areas/ramsar-sites` | Ramsar Sites Information Service | other | `link-only` | — | none (link-only) |
-| `protected-areas/wdpa-marine` | World Database on Protected Areas (WDPA) — marine subset | other | `link-only` | — | none (link-only) |
 | `protected-areas/noaa-mpa-inventory` | Marine protected areas in US waters (NOAA MPA Inventory) | LicenseRef-US-Gov-Public-Domain | `open` | 981 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/noaa-mpa-inventory.parquet` |
 | `protected-areas/eea-natura2000-marine` | Marine and coastal Natura 2000 sites (EEA, end 2024) | CC-BY-4.0 | `open` | 4,418 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/eea-natura2000-marine.parquet` |
 | `ports/port-approaches` | Port approaches: berth, anchorage and fairway partition | ODbL-1.0 | `share-alike` | 29,793 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/port-approaches/port-approaches.parquet` |
 | `ports/marinecadastre-anchorage-areas` | Anchorage areas in US waters (MarineCadastre, 33 CFR 110) | other | `open` | 679 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-anchorage-areas/marinecadastre-anchorage-areas.parquet` |
 | `ports/osm-harbours` | OpenStreetMap harbours, ports, anchorages and marinas | ODbL-1.0 | `share-alike` | 49,558 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/osm-harbours/osm-harbours.parquet` |
-| `ports/imf-portwatch-ports` | IMF PortWatch ports database | other | `link-only` | — | none (link-only) |
 | `ports/un-locode` | UN/LOCODE locations | other | `share-alike` | 116,095 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet` |
 | `ports/marinecadastre-pilot-boarding-areas` | Pilot boarding areas in US waters (MarineCadastre) | other | `open` | 168 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/marinecadastre-pilot-boarding-areas/marinecadastre-pilot-boarding-areas.parquet` |
 | `infrastructure/noaa-submarine-cables-us` | NOAA submarine cables (US waters) | other | `open` | 2,816 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/noaa-submarine-cables-us/noaa-submarine-cables-us.parquet` |
@@ -47,9 +44,6 @@ collection under its theme. A collection id is its path from the root, for examp
 | `infrastructure/boem-wind-lease-areas` | Offshore wind lease areas, US Outer Continental Shelf (BOEM) | other | `open` | 52 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-wind-lease-areas/boem-wind-lease-areas.parquet` |
 | `shipping-traffic/noaa-shipping-fairways-lanes` | Shipping fairways, lanes and zones in US waters (NOAA) | other | `open` | 332 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/noaa-shipping-fairways-lanes/noaa-shipping-fairways-lanes.parquet` |
 | `shipping-traffic/worldbank-shipping-traffic-density` | Global shipping traffic density, AIS positions 2015 to February 2021 | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/worldbank-shipping-traffic-density/worldbank-ship-density-all.tif` |
-| `shipping-traffic/imf-portwatch-chokepoints` | IMF PortWatch chokepoints | other | `link-only` | — | none (link-only) |
-| `maritime-security/imb-piracy-reports` | ICC IMB Piracy Reporting Centre incident reports | other | `link-only` | — | none (link-only) |
-| `maritime-security/recaap-incidents` | ReCAAP ISC piracy and armed robbery incident reports | other | `link-only` | — | none (link-only) |
 | `maritime-security/marinecadastre-danger-zones-restricted-areas` | Danger zones and restricted areas in US waters (33 CFR 334) | other | `open` | 422 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-security/marinecadastre-danger-zones-restricted-areas/marinecadastre-danger-zones-restricted-areas.parquet` |
 | `fisheries/fao-major-fishing-areas` | FAO major fishing areas | CC-BY-4.0 | `open` | 370 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/fao-major-fishing-areas/fao-major-fishing-areas.parquet` |
 | `fisheries/ices-statistical-areas` | ICES statistical areas and rectangles | other | `open` | 66 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/fisheries/ices-statistical-areas/ices-statistical-areas.parquet` |

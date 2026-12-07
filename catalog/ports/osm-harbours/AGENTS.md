@@ -163,8 +163,6 @@ ORDER BY rows DESC;
   inside US waters.
 - [marinecadastre-pilot-boarding-areas](../marinecadastre-pilot-boarding-areas/README.md):
   where a pilot boards, which is often where a port call starts.
-- [imf-portwatch-ports](../imf-portwatch-ports/README.md): port-level trade volumes
-  (metadata only; the producer forbids redistribution).
 
 ## How this file was built
 

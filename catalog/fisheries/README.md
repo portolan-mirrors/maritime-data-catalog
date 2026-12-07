@@ -39,12 +39,12 @@ producer's own download page, and a link to the open alternative in this catalog
 
 ## The other groups
 
-- [Maritime zones](../maritime-zones/README.md), 10 collections
-- [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Maritime zones](../maritime-zones/README.md), 9 collections
+- [Marine protected areas](../protected-areas/README.md), 3 collections
+- [Ports, harbours and anchorages](../ports/README.md), 5 collections
 - [Offshore infrastructure](../infrastructure/README.md), 11 collections
-- [Shipping traffic](../shipping-traffic/README.md), 3 collections
-- [Maritime security](../maritime-security/README.md), 3 collections
+- [Shipping traffic](../shipping-traffic/README.md), 2 collections
+- [Maritime security](../maritime-security/README.md), 1 collection
 - [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
 - [Cross-theme aggregates](../derived/README.md), 2 collections
 

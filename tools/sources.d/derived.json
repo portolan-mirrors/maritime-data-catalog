@@ -34,7 +34,7 @@
         "ices-statistical-areas",
         "marinecadastre-danger-zones-restricted-areas"
       ],
-      "notes": "BLOCKED on HANDOFF open decision 1 (VLIZ rehosting): this is the only one of the nine derived collections that is hard-blocked, because its spine is Marine Regions. The other eight are buildable without it. Build it LAST among the unblocked work regardless, since it is a convenience over the source collections and never a replacement. Schema: zone_id, zone_kind, name, sovereign, source_collection, plus overlap_count and contested (so the rejected derived/eez-disputes idea is delivered as a flag here and as a style on the EEZ collections, per derived-collections.md). zone_kind values: eez, territorial_sea, contiguous_zone, internal_waters, archipelagic_waters, high_seas, extended_continental_shelf, fao_area, ices_area, restricted_area (gap-analysis section 3 item 6 also suggested sar_region, which cannot be included: other-candidates/sar-regions is link-only). One flat table, ST_MakeValid, CRS84, split at the antimeridian, Hilbert-sorted GeoParquet with a `-subdivided` companion at about 256 vertices per part - the un-subdivided file stays the default asset.",
+      "notes": "BLOCKED on HANDOFF open decision 1 (VLIZ rehosting): this is the only one of the nine derived collections that is hard-blocked, because its spine is Marine Regions. The other eight are buildable without it. Build it LAST among the unblocked work regardless, since it is a convenience over the source collections and never a replacement. Schema: zone_id, zone_kind, name, sovereign, source_collection, plus overlap_count and contested (so the rejected derived/eez-disputes idea is delivered as a flag here and as a style on the EEZ collections, per derived-collections.md). zone_kind values: eez, territorial_sea, contiguous_zone, internal_waters, archipelagic_waters, high_seas, extended_continental_shelf, fao_area, ices_area, restricted_area (gap-analysis section 3 item 6 also suggested sar_region, which cannot be included: the SAR regions have no redistribution license, see issue #4). One flat table, ST_MakeValid, CRS84, split at the antimeridian, Hilbert-sorted GeoParquet with a `-subdivided` companion at about 256 vertices per part - the un-subdivided file stays the default asset.",
       "providers": [
         {
           "name": "Portolan maritime-data-catalog",
@@ -407,7 +407,7 @@
       "license": "other",
       "license_title": "Public domain (NGA ASAM) plus digitized-fact derivatives; see the inputs table",
       "license_url": "https://www.usa.gov/government-works",
-      "license_note": "maritime-security/imb-piracy-reports and maritime-security/recaap-incidents are link-only and therefore EXCLUDED: the README must name them as incident sources this collection cannot include, so a reader knows the incident counts are ASAM-only. NOT OFFICIAL AND NOT FOR UNDERWRITING - carry that notice, and a hatched style plus an `approximate` flag on every row whose geometry came from an approximation.",
+      "license_note": "IMB piracy reports (issue #2) and ReCAAP incidents (issue #3) have no redistribution license and are therefore EXCLUDED: the README must name them as incident sources this collection cannot include, so a reader knows the incident counts are ASAM-only. NOT OFFICIAL AND NOT FOR UNDERWRITING - carry that notice, and a hatched style plus an `approximate` flag on every row whose geometry came from an approximation.",
       "attribution": "Derived by the Portolan maritime-data-catalog from NGA ASAM, JWC circulars, UKMTO and MDAT-GoG publications and VLIZ Marine Regions; see the inputs table in the collection README.",
       "citation": "Portolan maritime-data-catalog. derived/risk-areas. Built from the collections listed in its inputs field, with every digitized vertex cited to its circular.",
       "release": "one row per area per circular; rebuilt when a circular is issued",
@@ -522,7 +522,7 @@
       "name": "Canal and chokepoint transit geometry",
       "url": "https://www.openstreetmap.org/",
       "verdict": "deferred",
-      "reason": "OSM waterway=canal has 816,916 objects globally (verified taginfo 2026-12-03), almost all inland, so an OSM extraction is the wrong approach; shipping-traffic/imf-portwatch-chokepoints is already in the registry as link-only. If a chokepoint layer is wanted, hand-build about 30 cited polygons as a derived collection. See docs/research/gap-analysis.md section 2."
+      "reason": "OSM waterway=canal has 816,916 objects globally (verified taginfo 2026-12-03), almost all inland, so an OSM extraction is the wrong approach; IMF PortWatch chokepoints cannot be mirrored (issue #6). If a chokepoint layer is wanted, hand-build about 30 cited polygons as a derived collection. See docs/research/gap-analysis.md section 2."
     }
   ]
 }

@@ -53,48 +53,6 @@
       ]
     },
     {
-      "id": "sar-regions",
-      "group": "maritime-zones",
-      "built": true,
-      "tier": 2,
-      "license_class": "link-only",
-      "join_role": "label point with its search and rescue region name",
-      "geometry": "polygon",
-      "source_cache": "services.arcgis.com/UpqbsAzIhYvD0Asu",
-      "source_name": "Search and Rescue Regions (ArcGIS view)",
-      "source_page": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer",
-      "license": "other",
-      "license_title": "No published license; ArcGIS service copyright field only (UNVERIFIED)",
-      "license_url": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2?f=json",
-      "license_note": "Verified 2026-12-03: service copyright field (layer 2 JSON) reads \"Australian Maritime Safety Authority, International Maritime Organisation\" (an attribution string, not a license grant). amsa.gov.au and the IMO site returned HTTP 403 to automated fetch this session, so no license page could be read; still link-only until AMSA or IMO confirm terms in writing. Layer 2 ('Search and Rescue Regions') description: 'An SRR is an area of defined dimensions associated with a Rescue Coordination Centre (RCC)', and gives RCC New Zealand as an example covering 'one of the largest search and rescue areas in the world' at about 30 million square kilometres. The 7-feature layer's own reported extent is -180 to 180 longitude, -89.99 to 3.49 latitude: this view holds the Southern Hemisphere RCC regions (including Antarctic waters), not a full world partition - do not assume it is the complete global SAR region set.",
-      "attribution": "Australian Maritime Safety Authority, International Maritime Organisation",
-      "citation": "AMSA and IMO, Search and Rescue Regions (ArcGIS view; version UNVERIFIED)",
-      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
-      "release": "UNVERIFIED",
-      "providers": [
-        {
-          "name": "Australian Maritime Safety Authority",
-          "description": "Co-credited producer of the SAR region boundaries.",
-          "roles": ["producer"],
-          "url": "https://www.amsa.gov.au/"
-        },
-        {
-          "name": "International Maritime Organization",
-          "description": "Co-credited producer of the SAR region boundaries.",
-          "roles": ["producer"],
-          "url": "https://www.imo.org/"
-        }
-      ],
-      "source_assets": [
-        {
-          "key": "sar-regions-layer-2",
-          "href": "https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2",
-          "type": "application/json",
-          "title": "ArcGIS FeatureServer layer 2, polygon, 7 features, field Name"
-        }
-      ]
-    },
-    {
       "id": "nsidc-sea-ice-index",
       "group": "coast-bathymetry",
       "built": false,

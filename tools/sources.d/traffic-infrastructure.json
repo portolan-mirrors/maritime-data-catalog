@@ -544,45 +544,6 @@
       "license_class": "link-only"
     },
     {
-      "id": "imf-portwatch-chokepoints",
-      "group": "shipping-traffic",
-      "built": true,
-      "tier": 3,
-      "join_role": "none (metadata only)",
-      "geometry": "none",
-      "source_cache": "sources/imf-portwatch-chokepoints/",
-      "source_name": "IMF PortWatch chokepoints",
-      "source_page": "https://portwatch.imf.org/",
-      "license": "other",
-      "license_title": "IMF Copyright and Usage terms",
-      "license_url": "https://www.imf.org/en/about/copyright-and-terms",
-      "license_note": "Verified 2026-12-03 on https://www.imf.org/en/about/copyright-and-terms (the same terms page governs the whole IMF PortWatch item set, ports and chokepoints alike): \"IMF written permission must be obtained for other uses, including: Copying or downloading IMF Content in any systematic way\", and \"Re-using, publishing, and disseminating a substantial amount beyond 'Fair Use,' whether for commercial or noncommercial purposes\" also needs permission. The chokepoints FeatureServer's live count, queried 2026-12-03 with returnCountOnly, is exactly 28 features, matching the figure already on file. No open, global, named-chokepoint collection exists elsewhere in this registry to link as a `related` alternative: shipping-traffic/noaa-shipping-fairways-lanes is US-only and shipping-traffic/worldbank-shipping-traffic-density is a traffic-density raster, not named chokepoints, so neither is a real substitute. Note that in README rather than force a weak related link.",
-      "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)",
-      "citation": "IMF PortWatch, UN Global Platform.",
-      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
-      "release": "weekly",
-      "providers": [
-        {
-          "name": "IMF PortWatch",
-          "description": "With UN Global Platform",
-          "roles": [
-            "producer",
-            "licensor"
-          ],
-          "url": "https://portwatch.imf.org/"
-        }
-      ],
-      "source_assets": [
-        {
-          "key": "featureserver",
-          "href": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0",
-          "type": "application/json",
-          "title": "Chokepoints FeatureServer (28 points, verified live by query 2026-12-03)"
-        }
-      ],
-      "license_class": "link-only"
-    },
-    {
       "id": "boem-wind-lease-areas",
       "group": "infrastructure",
       "built": true,

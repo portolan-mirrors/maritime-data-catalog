@@ -117,8 +117,8 @@ ORDER BY km2 DESC LIMIT 10;
 
 - `protected-areas/noaa-mpa-inventory`: the US equivalent, and unlike this one it carries
   protection level and fishing restrictions per site.
-- `protected-areas/wdpa-marine`: the global protected-area database, metadata only (its terms
-  forbid mirroring). Natura 2000 sites appear there too, keyed differently.
+- [Protected Planet](https://www.protectedplanet.net/): the global protected-area database. Its
+  terms forbid mirroring, so the catalog does not carry it (issue #1). Natura 2000 sites appear there too, keyed differently.
 - `protected-areas/protectedseas-navigator`: the global open MPA layer with regulation
   attributes, pending the producer's confirmation.
 - `infrastructure/emodnet-wind-farms` and `infrastructure/emodnet-oil-gas-installations`: from

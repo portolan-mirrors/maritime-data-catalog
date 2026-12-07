@@ -211,7 +211,7 @@ COLUMNS = [
      f"[World Database on Protected Areas](https://www.protectedplanet.net/en/thematic-areas/wdpa)"
      f", which the inventory records where the site is registered there. The source writes `0` "
      f"for 'no WDPA record', which this collection reads as null. This column lines the "
-     f"collection up with `protected-areas/wdpa-marine` without redistributing any WDPA data."),
+     f"collection up with WDPA (https://www.protectedplanet.net/) without redistributing any WDPA data."),
     ("protectedseas_id", "string",
      f"{fld('ProSeasID')} The site's identifier in the "
      f"[ProtectedSeas Navigator](https://navigatormap.org/) database, where the inventory "
@@ -781,7 +781,7 @@ Subdivided companion ({f['sub']['rows']:,} parts, at most {MAX_VERTICES} vertice
 | Column | Use |
 |---|---|
 | `site_id` | NOAA's site identifier (`AK25`, `NPS10`). Unique over all {f['n']:,} rows: the primary key. |
-| `wdpa_id` | WDPA identifier where the site is registered there; null on {f['nulls'][1]:,} rows. Joins to `protected-areas/wdpa-marine` without mirroring WDPA data. |
+| `wdpa_id` | WDPA identifier where the site is registered there; null on {f['nulls'][1]:,} rows. Joins to WDPA (https://www.protectedplanet.net/), which this catalog does not mirror (see issue #1). |
 | `protectedseas_id` | ProtectedSeas Navigator identifier; null on {f['nulls'][2]:,} rows, equal to `site_id` on all but {f['ps_mismatch']}. |
 | `state` | USPS state or territory code, for joining to US state data. |
 | `sovereign_iso3` | Always `USA`, for joining to AIS flag state and to this catalog's other collections. |
@@ -895,8 +895,8 @@ ORDER BY area_km2 DESC LIMIT 10;
 
 ## Related collections in this catalog
 
-- `protected-areas/wdpa-marine`: the global MPA database, metadata only, its terms forbid
-  mirroring. `wdpa_id` here is the join key.
+- [Protected Planet](https://www.protectedplanet.net/): the global MPA database. Its terms forbid
+  mirroring, so this catalog does not carry it (issue #1). `wdpa_id` here is the join key.
 - `protected-areas/protectedseas-navigator`: the global open MPA layer with protection-level and
   fishing-regulation attributes, pending the producer's confirmation. `protectedseas_id` is the
   join key.

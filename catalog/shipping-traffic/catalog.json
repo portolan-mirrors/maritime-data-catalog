@@ -86,12 +86,6 @@
       "href": "./worldbank-shipping-traffic-density/collection.json",
       "type": "application/json",
       "title": "Global shipping traffic density, AIS positions 2015 to February 2021"
-    },
-    {
-      "rel": "child",
-      "href": "./imf-portwatch-chokepoints/collection.json",
-      "type": "application/json",
-      "title": "IMF PortWatch chokepoints"
     }
   ]
 }

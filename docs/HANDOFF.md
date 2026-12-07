@@ -156,8 +156,8 @@ fishing effort (`noncommercial`, but the Zenodo record needs no login).
 - `noncommercial` class: TeleGeography cables and landing points
   (CC BY-NC-SA 3.0), GFW anchorages and offshore infrastructure
   (CC BY-NC 4.0, login).
-- `link-only` class: WDPA/WDOECM, IHO sea areas, IMB Piracy Reporting
-  Centre, ReCAAP, IMF PortWatch, ISA contract areas.
+- `link-only` class: IHO sea areas, ISA contract areas. WDPA, IMB, ReCAAP,
+  IMF PortWatch and the SAR regions were removed (issues #1 to #5, #6, #4).
 - Hand-digitized: UKMTO/JWC high-risk areas (text and PDF only), now on
   an explicit hold — see decision 3.
 
@@ -169,7 +169,7 @@ that read it), `ports/gfw-distance-from-port` (superseded by
 `coast-bathymetry/osm-coastlines` (the coastline is the boundary of the
 water and land polygons; folded into `osm-water-polygons`), and
 `protected-areas/mpatlas` (a second link-only pointer to the same
-question; now a `related` link on `wdpa-marine`).
+question; its MPAtlas terms match WDPA, which was removed in issue #1).
 `maritime-zones/marineregions-iho-sea-areas` was demoted to `link-only`
 rather than cut, and `coast-bathymetry/osm-land-polygons` and
 `coast-bathymetry/nsidc-sea-ice-index` to tier 3.

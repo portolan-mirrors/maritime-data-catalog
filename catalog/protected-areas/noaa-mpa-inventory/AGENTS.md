@@ -12,7 +12,7 @@ Subdivided companion (66,968 parts, at most 256 vertices each): `https://data.so
 | Column | Use |
 |---|---|
 | `site_id` | NOAA's site identifier (`AK25`, `NPS10`). Unique over all 981 rows: the primary key. |
-| `wdpa_id` | WDPA identifier where the site is registered there; null on 364 rows. Joins to `protected-areas/wdpa-marine` without mirroring WDPA data. |
+| `wdpa_id` | WDPA identifier where the site is registered there; null on 364 rows. Joins to WDPA (https://www.protectedplanet.net/), which this catalog does not mirror (see issue #1). |
 | `protectedseas_id` | ProtectedSeas Navigator identifier; null on 6 rows, equal to `site_id` on all but 77. |
 | `state` | USPS state or territory code, for joining to US state data. |
 | `sovereign_iso3` | Always `USA`, for joining to AIS flag state and to this catalog's other collections. |
@@ -126,8 +126,8 @@ ORDER BY area_km2 DESC LIMIT 10;
 
 ## Related collections in this catalog
 
-- `protected-areas/wdpa-marine`: the global MPA database, metadata only, its terms forbid
-  mirroring. `wdpa_id` here is the join key.
+- [Protected Planet](https://www.protectedplanet.net/): the global MPA database. Its terms forbid
+  mirroring, so this catalog does not carry it (issue #1). `wdpa_id` here is the join key.
 - `protected-areas/protectedseas-navigator`: the global open MPA layer with protection-level and
   fishing-regulation attributes, pending the producer's confirmation. `protectedseas_id` is the
   join key.

@@ -128,12 +128,6 @@
       "href": "./marineregions-iho-sea-areas/collection.json",
       "type": "application/json",
       "title": "IHO Sea Areas (Marine Regions)"
-    },
-    {
-      "rel": "child",
-      "href": "./sar-regions/collection.json",
-      "type": "application/json",
-      "title": "Search and Rescue Regions (AMSA/IMO)"
     }
   ]
 }

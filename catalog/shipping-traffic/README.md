@@ -10,7 +10,6 @@ Observed and designated shipping traffic: the [World Bank global traffic density
 |---|---|---|---|---:|---|
 | [Shipping fairways, lanes and zones in US waters (NOAA)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/noaa-shipping-fairways-lanes/collection.json) | [NOAA Shipping Fairways, Lanes, and Zones for US waters](https://www.fisheries.noaa.gov/inport/item/39986) | [US Government work; use constraint: coastal and ocean use planning, not for navigation](https://www.fisheries.noaa.gov/inport/item/39986) | `open` | 332 | [README](noaa-shipping-fairways-lanes/README.md) · [agent guide](noaa-shipping-fairways-lanes/AGENTS.md) |
 | [Global shipping traffic density, AIS positions 2015 to February 2021](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/worldbank-shipping-traffic-density/collection.json) | [World Bank Global Shipping Traffic Density](https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | — | [README](worldbank-shipping-traffic-density/README.md) · [agent guide](worldbank-shipping-traffic-density/AGENTS.md) |
-| [IMF PortWatch chokepoints](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/imf-portwatch-chokepoints/collection.json) | [IMF PortWatch chokepoints](https://portwatch.imf.org/) | [IMF Copyright and Usage terms](https://www.imf.org/en/about/copyright-and-terms) | `link-only` | — | [README](imf-portwatch-chokepoints/README.md) · [agent guide](imf-portwatch-chokepoints/AGENTS.md) |
 
 Each collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -37,15 +36,14 @@ producer's own download page, and a link to the open alternative in this catalog
 |---|---|---|---|
 | [Shipping fairways, lanes and zones in US waters (NOAA)](noaa-shipping-fairways-lanes/README.md) | shipping-traffic | [US Government work; use constraint: coastal and ocean use planning, not for navigation](https://www.fisheries.noaa.gov/inport/item/39986) | `open` |
 | [Global shipping traffic density, AIS positions 2015 to February 2021](worldbank-shipping-traffic-density/README.md) | shipping-traffic | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
-| [IMF PortWatch chokepoints](imf-portwatch-chokepoints/README.md) | shipping-traffic | [IMF Copyright and Usage terms](https://www.imf.org/en/about/copyright-and-terms) | `link-only` |
 
 ## The other groups
 
-- [Maritime zones](../maritime-zones/README.md), 10 collections
-- [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Maritime zones](../maritime-zones/README.md), 9 collections
+- [Marine protected areas](../protected-areas/README.md), 3 collections
+- [Ports, harbours and anchorages](../ports/README.md), 5 collections
 - [Offshore infrastructure](../infrastructure/README.md), 11 collections
-- [Maritime security](../maritime-security/README.md), 3 collections
+- [Maritime security](../maritime-security/README.md), 1 collection
 - [Fishing areas](../fisheries/README.md), 2 collections
 - [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
 - [Cross-theme aggregates](../derived/README.md), 2 collections

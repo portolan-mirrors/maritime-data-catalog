@@ -95,12 +95,6 @@
     },
     {
       "rel": "child",
-      "href": "./imf-portwatch-ports/collection.json",
-      "type": "application/json",
-      "title": "IMF PortWatch ports database"
-    },
-    {
-      "rel": "child",
       "href": "./un-locode/collection.json",
       "type": "application/json",
       "title": "UN/LOCODE locations"
