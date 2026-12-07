@@ -109,8 +109,8 @@
         "style",
         "default"
       ],
-      "file:size": 2923,
-      "file:checksum": "1220be273f0d678ab069a178fcfc267e9c3050079deafe89b0db27dfb0e757d2f60a"
+      "file:size": 3105,
+      "file:checksum": "1220d04869ca6f94270d2d834002975a1812dab577a8f2beb04e7abe91ac81b74edc"
     },
     "style-directive": {
       "href": "./styles/directive.json",
@@ -120,8 +120,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3380,
-      "file:checksum": "1220304d89319361f3b5753b7d150eae79e68fb243630bf471b4aa85e2e3cea58917"
+      "file:size": 3562,
+      "file:checksum": "12205161b9b4546412015f342f7fc525d2eb71ddcd7de9c3bbddb8be9f8010974864"
     },
     "style-country": {
       "href": "./styles/country.json",
@@ -131,8 +131,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4080,
-      "file:checksum": "122041238ae8a846dcf594cee7ed5f741a7262669d21ea38c40fb2fa56016810fc11"
+      "file:size": 4262,
+      "file:checksum": "12208852233d3d1d29389b81e7f6268d03d638f220c78de732880f02e5192b0a29dc"
     },
     "style-marine-share": {
       "href": "./styles/marine-share.json",
@@ -142,8 +142,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3273,
-      "file:checksum": "12208dc95989a59c315f151764db3b27667a07d79293c27fff0bcb3452f32a43af8f"
+      "file:size": 3455,
+      "file:checksum": "12205a2fb35a0db85f5a5c023b0c5a6d4dc7b97418263141419dff767c8031398b11"
     },
     "style-area-size": {
       "href": "./styles/area-size.json",
@@ -153,8 +153,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3220,
-      "file:checksum": "12202c373bd5a08eeb92f59726e13fa262e460f259c7b56c4df36f96af29b7b3efe6"
+      "file:size": 3402,
+      "file:checksum": "1220304c4550e4e69616067776b7f8c34a026a3c13d26bf316d64e5fe88161fa3ed8"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -164,8 +164,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1692,
-      "file:checksum": "1220a55a3e7c65db82a2b0832fb33d33479516eb42d849f3e492d357d660c30b112f"
+      "file:size": 1874,
+      "file:checksum": "122089485b103f51a4fba3bf99aacc40b4bf4b815860e9843f783791af67e66911fc"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

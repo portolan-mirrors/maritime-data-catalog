@@ -102,8 +102,8 @@
         "style",
         "default"
       ],
-      "file:size": 3105,
-      "file:checksum": "1220cc7d77c77fd311aeb48243fef7357165d755edbedca5e65387351dfd0bfeff12"
+      "file:size": 3287,
+      "file:checksum": "122099048d7b788b94ddaeb7ece2dafa3c25d81a60d7197bf51e6dd4fb958ce5e65a"
     },
     "style-harbour-category": {
       "href": "./styles/harbour-category.json",
@@ -113,8 +113,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3965,
-      "file:checksum": "12202ae64a8761209b5ecfb3d17e14953468abcb085c3a50a8c507964bb5279b61c6"
+      "file:size": 4147,
+      "file:checksum": "12202862ad7effa43844eccce1d129b0e7df5e7021c4eb40f3484681b00bbaba9411"
     },
     "style-source-tag": {
       "href": "./styles/source-tag.json",
@@ -124,8 +124,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3746,
-      "file:checksum": "12204a380db9116b645bef4bd7e13f012cfdd1898c8c26864d939b44702f677d6516"
+      "file:size": 3928,
+      "file:checksum": "1220b99a661a32014412950ca356d32e01ff508d0ee7a2845ceff4c669f8e8e1a312"
     },
     "style-geometry-kind": {
       "href": "./styles/geometry-kind.json",
@@ -135,8 +135,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2712,
-      "file:checksum": "1220b0d755a06ca843aad1459059cff79ba3a974b3c79b9c3fb2d8313ba5f704800c"
+      "file:size": 2894,
+      "file:checksum": "1220a7033afe4679a20856abf2a7cf11712b08b8c1cde5610a0d776fef63b8f5565f"
     },
     "style-area-size": {
       "href": "./styles/area-size.json",
@@ -146,8 +146,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2855,
-      "file:checksum": "1220589ac52a41ef4f2e2cc34cf634d3554249dc5f7ab06816fdd6d19c90cfe7863e"
+      "file:size": 3037,
+      "file:checksum": "1220bd034d68d21742f863791e9a56bee16149428a4d9e691179a9d9e0bd6f58ba35"
     },
     "style-name-presence": {
       "href": "./styles/name-presence.json",
@@ -157,8 +157,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2549,
-      "file:checksum": "12204481c05e61ac574bb796a6750da20bd7ea4dba4d2d0d604cd9ca9b0c58b0f6d0"
+      "file:size": 2731,
+      "file:checksum": "1220b2b394fb1fb2330072395ec9cfe540f57447aedd3a90cec0e2f909d0781e8788"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -168,8 +168,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1420,
-      "file:checksum": "12203aab6314de9960a87c812409abe795a062a8dcdd253e1388252b5f2e73482657"
+      "file:size": 1602,
+      "file:checksum": "1220dd6610868a3751606b2ce2e55c71e2cf2e3ac84f33f79e6fccc7fa98372043eb"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

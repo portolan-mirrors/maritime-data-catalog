@@ -109,8 +109,8 @@
         "style",
         "default"
       ],
-      "file:size": 1498,
-      "file:checksum": "1220502821af456c8a1129ffe2f7ba1d469a5e1dc9fee85bfb10d7700aba9a93f1bd"
+      "file:size": 1680,
+      "file:checksum": "1220022b01ec8e9c0abd7020bb4dcf1079a98a2aa13345d2fa141ac33d32df9d0477"
     },
     "style-polygon-size": {
       "href": "./styles/polygon-size.json",
@@ -120,8 +120,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2957,
-      "file:checksum": "12200caa1fe719781c939447a7d42dc54fd90199eac19f703538cb0742d4ae9cfe39"
+      "file:size": 3139,
+      "file:checksum": "122011242478a36cd822d5a4e07d533bfb609ad15956ab6dda281cc13c9c47afad19"
     },
     "style-overlay": {
       "href": "./styles/overlay.json",
@@ -131,8 +131,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1513,
-      "file:checksum": "12208dd60cbabfb49edb7d322b9d48e9aa5210b8be115ced216859f1c9d4a4233a94"
+      "file:size": 1695,
+      "file:checksum": "1220a8d304903a8c86a933ee955db53bd5dd6601adab949609b2684575e0661959bf"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

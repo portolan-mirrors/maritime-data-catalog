@@ -313,7 +313,8 @@ def geometry_kinds(parquet: Path) -> set[str]:
 #   so the sibling's `--collapse` would be wrong for them. A builder whose polygons *are*
 #   sub-pixel at low zoom (harbour and anchorage areas, cable protection zones, small MPAs)
 #   passes `--collapse --polygon-visibility 0` itself and gives its styles the circle layer
-#   from `eunat.poly_layers` that draws the collapsed point.
+#   from `eunat.poly_layers` that draws the collapsed point. That layer keeps to point
+#   features (eunat.POINT_ONLY): an unfiltered circle layer draws every polygon vertex.
 # - Lines: left alone (submarine cables, pipelines, fairways, traffic separation schemes).
 #   tylertoo has no line-to-point collapse.
 # Each entry gives the flags to add, and the flags that mean the builder decides this itself.

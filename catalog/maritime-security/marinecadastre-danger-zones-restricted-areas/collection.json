@@ -107,8 +107,8 @@
         "style",
         "default"
       ],
-      "file:size": 4520,
-      "file:checksum": "1220d1f37880997dba76bc4d8c6142576b15a7e18aef2fa506705c136b59fb2e63a7"
+      "file:size": 4702,
+      "file:checksum": "1220af1b5975a8f2218ceee1e4364fb10572fba34b68edd290bc9414eb0e6b1475f7"
     },
     "style-agency": {
       "href": "./styles/agency.json",
@@ -118,8 +118,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 5632,
-      "file:checksum": "1220361d33b8fb7b22937770cae9882e1de69750e5fc6cc5d9cc8cea4b406a60ff26"
+      "file:size": 6108,
+      "file:checksum": "12200b85071bcc77d5d46d8cfdc1e509d7efbdec934f6d9550088658b48e4e9cb3ce"
     },
     "style-area-size": {
       "href": "./styles/area-size.json",
@@ -129,8 +129,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3332,
-      "file:checksum": "1220791d5afcbd994492489d5fb00749134a5036b380f6570b4eecd0b29eb92aa936"
+      "file:size": 3514,
+      "file:checksum": "12208ff27e511beb564997ffad2fc7e88fe4f2e567ac5c6b6b87e33a9fb26747bfdd"
     },
     "style-boundary-source": {
       "href": "./styles/boundary-source.json",
@@ -140,8 +140,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3627,
-      "file:checksum": "1220019317c357a5f4da88402f4c0a5d6facd421860ebd4be5ed568ea02de6cebc78"
+      "file:size": 3809,
+      "file:checksum": "12203670f27030867e4ab92a4c31ae611b4f33bf269b4724ae8dbef13880ce5e9896"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -151,8 +151,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1804,
-      "file:checksum": "12208f73694d5193a336d9185857ee6bffed4422acfbd62092a2a7e07a5baedd8b3b"
+      "file:size": 1986,
+      "file:checksum": "12205240069945c859958346b1335136da57bc4d6af854e3f62558b0e5f0220ec28b"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

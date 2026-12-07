@@ -99,8 +99,8 @@
         "style",
         "default"
       ],
-      "file:size": 3393,
-      "file:checksum": "122095947e5ed4bca697f63aee76ac799379f5e208700898d205a478af7b20d40300"
+      "file:size": 3575,
+      "file:checksum": "1220e28f2c18b8d8d9134ffae217fee3c8d135f30aba52093593609db20efcf0805b"
     },
     "style-capacity": {
       "href": "./styles/capacity.json",
@@ -110,8 +110,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3050,
-      "file:checksum": "1220789cbffed2dea81b5058a1e9035983e378aad1ff43f0a01b39a6064e7e3c6928"
+      "file:size": 3232,
+      "file:checksum": "12209a54166820acee7fe0aa0a130fb187003ad36d39b3356c02fcf92181cdc25ef0"
     },
     "style-country": {
       "href": "./styles/country.json",
@@ -121,8 +121,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3731,
-      "file:checksum": "1220c49f8a071f49b75a9d975caf998325e9983888b1d88225ba427aca47d137f244"
+      "file:size": 3913,
+      "file:checksum": "12208d3330963d81781222b74095effba4e44ffd9373bf4b9d21d5b54a319da4eab4"
     },
     "style-installation-type": {
       "href": "./styles/installation-type.json",
@@ -132,8 +132,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2636,
-      "file:checksum": "122024b345a5faf1fdb9c2c4d7c8a89b334b7ad5705399943f4b706c6b4337a19410"
+      "file:size": 2818,
+      "file:checksum": "12207c230169debf447e52ff0194ea8459f9ce3a58a18edd9028b426985ff2eaa0b4"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -143,8 +143,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1489,
-      "file:checksum": "1220fe0cbad8bc509f9fda65461bf3439845e9397f5d9b7945dc44207b983b119bee"
+      "file:size": 1671,
+      "file:checksum": "1220fd91ee26be1cebda813d7b21dd5e143e700ff53cc6394084d314c59654c57b09"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

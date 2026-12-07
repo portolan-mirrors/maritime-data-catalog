@@ -69,7 +69,19 @@
           3.2
         ],
         "circle-opacity": 0.55
-      }
+      },
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Point",
+          "MultiPoint"
+        ],
+        true,
+        false
+      ]
     }
   ]
 }

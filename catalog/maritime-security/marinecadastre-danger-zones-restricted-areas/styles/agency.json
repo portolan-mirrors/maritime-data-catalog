@@ -173,8 +173,23 @@
         ]
       },
       "filter": [
-        "has",
-        "agency_primary"
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "agency_primary"
+        ]
       ]
     },
     {
@@ -250,10 +265,25 @@
         "circle-opacity": 0.65
       },
       "filter": [
-        "!",
+        "all",
         [
-          "has",
-          "agency_primary"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "agency_primary"
+          ]
         ]
       ]
     }

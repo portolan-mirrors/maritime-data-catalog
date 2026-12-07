@@ -89,6 +89,10 @@ infinity for |longitude| > 90 (found by the depth-bands build).
   layer; line layers (cables, lanes) get none, so say so in the style
   description or tile a companion point layer (landing points).
 - Every `match` branch value must occur in the data.
+- A `circle` layer on a polygon or line source needs a geometry-type
+  filter (`eunat.POINT_ONLY`). MapLibre draws a circle layer at every
+  vertex of a polygon or line, not only at points. `eunat.poly_layers`
+  adds the filter, and `tests/test_styles.py` fails a style without it.
 
 ## Docs
 

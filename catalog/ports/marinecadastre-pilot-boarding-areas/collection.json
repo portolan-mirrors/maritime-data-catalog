@@ -99,8 +99,8 @@
         "style",
         "default"
       ],
-      "file:size": 3032,
-      "file:checksum": "1220bc36f918bb4e040ece1958ea10348b4021603798f02183128d0d080673b9d955"
+      "file:size": 3214,
+      "file:checksum": "1220e29443b22a9a7aef510935fc7b375ae3bef72c7f3c0f6d910ff800ff89dda01c"
     },
     "style-description-kind": {
       "href": "./styles/description-kind.json",
@@ -110,8 +110,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3165,
-      "file:checksum": "1220ce1d2eeca79c52a3e4cde9ee6e8a30512e8d6b5b3d931ad954f0affd3fe3b0bc"
+      "file:size": 3347,
+      "file:checksum": "12209ca2355efc0861ace25851cf3beed219c53a79d76c6de2c05bdd5c5ee2388ed5"
     },
     "style-offset-distance": {
       "href": "./styles/offset-distance.json",
@@ -121,8 +121,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4883,
-      "file:checksum": "122062cad9acd9dd9b4f98e3c46a673800418aa65388cbfe65ca94d9db6ebc7eab62"
+      "file:size": 5359,
+      "file:checksum": "12209a574a34e9c1ab264709ec1c3b3ddba45bb42a00bc20ed9e7f4f4a3934ca4efa"
     },
     "style-cited-position": {
       "href": "./styles/cited-position.json",
@@ -132,8 +132,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2834,
-      "file:checksum": "12207432850dfe4aec5123023dc0a3078f0b728c6f6a05f3a904c968e5f9fbd77771"
+      "file:size": 3016,
+      "file:checksum": "12202c265755286498bfad5bc91513c9c0b90ee4deb6ccfc412cad4be201460638d2"
     },
     "style-monochrome": {
       "href": "./styles/monochrome.json",
@@ -143,8 +143,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1679,
-      "file:checksum": "122050951beee34dd9e94943be4e33910db444f60ec4105f146252f0d5e46aa31438"
+      "file:size": 1861,
+      "file:checksum": "1220c9c97f839e0072e1e17354a2fa017097c6cda2d400948d073a36fe82d586f8a4"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

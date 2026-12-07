@@ -159,17 +159,32 @@
         ]
       },
       "filter": [
-        "match",
+        "all",
         [
-          "get",
-          "band_code"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
         [
-          "50_200",
-          "200_1000"
-        ],
-        true,
-        false
+          "match",
+          [
+            "get",
+            "band_code"
+          ],
+          [
+            "50_200",
+            "200_1000"
+          ],
+          true,
+          false
+        ]
       ]
     }
   ]
