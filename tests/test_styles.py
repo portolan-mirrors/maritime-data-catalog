@@ -82,6 +82,10 @@ def attr_filter(f):
     return None if is_geometry_filter(f) else f
 
 
+def is_remote(href: str) -> bool:
+    return href.startswith(("http://", "https://"))
+
+
 def sql_value(v):
     if isinstance(v, str):
         return "'" + v.replace("'", "''") + "'"
@@ -137,9 +141,14 @@ def main() -> int:
         # legend. Every PMTiles asset of the collection is therefore a legitimate
         # style source, and every layer any of them carries a legitimate
         # source-layer.
-        tilesets = {Path(v["href"]).name: v.get("pmtiles:layers", [])
+        # A collection that points at another catalog's files (infrastructure/gem-offshore-
+        # wind-and-fields-link) has absolute hrefs. Its style sources are then
+        # pmtiles://<absolute href>, and its value checks read the remote GeoParquet.
+        tilesets = {(v["href"] if is_remote(v["href"]) else Path(v["href"]).name): v.get("pmtiles:layers", [])
                     for v in coll["assets"].values()
                     if str(v.get("type", "")).endswith("pmtiles")}
+        parquets = {v["href"] for v in coll["assets"].values()
+                    if str(v.get("type", "")).endswith("parquet") and is_remote(v["href"])}
         if held:
             # A data-held collection (maritime:data_held, see tools/mrcommon.py
             # HELD_ASSETS) ships styles but no data or pmtiles asset, because the
@@ -156,7 +165,8 @@ def main() -> int:
                 if not tilesets:
                     errors.append(f"{cid}: data_held, but no PMTiles under {stage}")
         else:
-            data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
+            data_href = coll["assets"]["data"]["href"]
+            data = PUBLISH / cid / Path(data_href).name if not is_remote(data_href) else None
         # A held collection under CI_LIGHT has no staged PMTiles to compare with.
         skip_tiles = held and CI_LIGHT
         layers = sorted({ly for lys in tilesets.values() for ly in lys})
@@ -175,10 +185,11 @@ def main() -> int:
             if style.get("version") != 8:
                 errors.append(f"{name}: version is not 8")
             for sname, src in style.get("sources", {}).items():
+                allowed = [f"pmtiles://{n}" if is_remote(n) else f"pmtiles://../{n}" for n in pm_names]
                 if (not skip_tiles and src.get("type") == "vector"
-                        and src.get("url") not in [f"pmtiles://../{n}" for n in pm_names]):
+                        and src.get("url") not in allowed):
                     errors.append(f"{name}: source {sname} url {src.get('url')} is not one of "
-                                  + ", ".join(f"pmtiles://../{n}" for n in pm_names))
+                                  + ", ".join(allowed))
             for layer in style.get("layers", []):
                 sl = layer.get("source-layer")
                 if sl and not skip_tiles and sl not in layers:
@@ -199,10 +210,24 @@ def main() -> int:
                     errors.append(f"{name} [{ly['id']}]: circle layer on a polygon/line source "
                                   "has no geometry-type filter, so it draws every vertex")
 
-            if con is None or not data.exists():
+            if con is None or (data is not None and not data.exists()):
                 continue
-            src = data.as_posix()
+            if data is None and CI_LIGHT:
+                continue  # remote files: CI_LIGHT stays offline
+            if data is None:
+                con.execute("INSTALL httpfs; LOAD httpfs")
             for layer, expr in coloured(style):
+                if data is None:
+                    # <dir of the source's PMTiles>/<source-layer>.parquet, which must be
+                    # one of the collection's own data assets.
+                    base = style["sources"][layer["source"]]["url"].removeprefix("pmtiles://").rsplit("/", 1)[0]
+                    src = f"{base}/{layer['source-layer']}.parquet"
+                    if src not in parquets:
+                        errors.append(f"{name} [{layer['id']}]: no data asset {src} for source-layer "
+                                      f"{layer['source-layer']}")
+                        continue
+                else:
+                    src = data.as_posix()
                 field = field_of(expr[1])
                 if field is None:
                     continue

@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Offshore oil and gas fields by status",
+  "metadata": {
+    "portolan:collection": "infrastructure/gem-offshore-wind-and-fields-link"
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fields",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "#8c510a",
+          "in-development",
+          "#d8b365",
+          "discovered",
+          "#f6e8c3",
+          "exploration",
+          "#c7eae5",
+          "mothballed",
+          "#5ab4ac",
+          "decommissioning",
+          "#01665e",
+          "abandoned",
+          "#636363",
+          "cancelled",
+          "#b2182b",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          5,
+          3.3,
+          10,
+          5.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "in-development",
+          "rgba(20,20,20,0.6)",
+          "discovered",
+          "rgba(20,20,20,0.6)",
+          "exploration",
+          "rgba(20,20,20,0.6)",
+          "mothballed",
+          "rgba(20,20,20,0.6)",
+          "decommissioning",
+          "rgba(255,255,255,0.85)",
+          "abandoned",
+          "rgba(255,255,255,0.85)",
+          "cancelled",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

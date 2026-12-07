@@ -93,6 +93,56 @@ def getter(g, props):
     return g
 
 
+def remote_circles(coll: dict, style: dict) -> list[tuple[gpd.GeoDataFrame, str]]:
+    """Circle layers of a collection whose assets are another catalog's files (absolute hrefs).
+
+    Each layer reads <dir of its PMTiles URL>/<source-layer>.parquet over HTTP, keeps the
+    rows its `match` filter keeps, and is coloured by its colour expression."""
+    import duckdb
+    import shapely
+    con = duckdb.connect()
+    con.execute("INSTALL httpfs; LOAD httpfs")
+    out = []
+    for layer in style["layers"]:
+        if layer["type"] != "circle":
+            continue
+        base = style["sources"][layer["source"]]["url"].removeprefix("pmtiles://").rsplit("/", 1)[0]
+        url = f"{base}/{layer['source-layer']}.parquet"
+        where = "TRUE"
+        flt = layer.get("filter")
+        if isinstance(flt, list) and flt[:1] == ["match"]:
+            vals = flt[2] if isinstance(flt[2], list) else [flt[2]]
+            where = f'"{flt[1][1]}" IN ({", ".join(repr(v) for v in vals)})'
+        df = con.execute(f"SELECT * EXCLUDE (geometry, bbox), ST_AsWKB(geometry) AS wkb "
+                         f"FROM read_parquet('{url}') WHERE geometry IS NOT NULL AND {where}").df()
+        gdf = gpd.GeoDataFrame(df.drop(columns="wkb"),
+                               geometry=shapely.from_wkb(df["wkb"].map(bytes)), crs="EPSG:4326")
+        expr = layer["paint"]["circle-color"]
+        cols = [c for c in gdf.columns if c != "geometry"]
+        gdf["_c"] = [colour_for(expr, dict(zip(cols, row))) for row in gdf[cols].itertuples(index=False)]
+        out.append((gdf, layer["id"]))
+    return out
+
+
+def draw_remote(coll, style, cid, args) -> None:
+    minx, miny, maxx, maxy = map(float, args.window.split(","))
+    fig = plt.figure(figsize=(6, 4), dpi=150, facecolor="#dfe6ec")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_facecolor("#dfe6ec")
+    land().plot(ax=ax, color="#f6f4ef", edgecolor="#c9c4b8", linewidth=0.2)
+    for gdf, _ in remote_circles(coll, style):
+        gdf.plot(ax=ax, color=gdf["_c"], markersize=args.size * 2, linewidth=0)
+    w, h = maxx - minx, maxy - miny
+    cy = (miny + maxy) / 2
+    miny, maxy = cy - w / 3, cy + w / 3
+    ax.set_xlim(minx, maxx)
+    ax.set_ylim(miny, maxy)
+    ax.set_axis_off()
+    out = CATALOG / cid / "thumbnail.png"
+    fig.savefig(out, dpi=150, facecolor=fig.get_facecolor())
+    print(f"wrote {out} ({out.stat().st_size // 1024} KB) from remote files")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("collection")
@@ -107,6 +157,9 @@ def main() -> int:
     coll = json.loads((CATALOG / cid / "collection.json").read_text())
     default = next(a for a in coll["assets"].values() if "default" in a.get("roles", []))
     style = json.loads((CATALOG / cid / default["href"]).read_text())
+    if coll["assets"]["data"]["href"].startswith(("http://", "https://")):
+        draw_remote(coll, style, cid, args)
+        return 0
     layer = next(lyr for lyr in style["layers"] if lyr["type"] in ("circle", "line", "fill"))
     key = {"circle": "circle-color", "line": "line-color", "fill": "fill-color"}[layer["type"]]
     expr = layer["paint"][key]

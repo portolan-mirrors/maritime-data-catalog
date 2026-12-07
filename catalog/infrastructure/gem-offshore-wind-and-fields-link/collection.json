@@ -3,11 +3,12 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "infrastructure/gem-offshore-wind-and-fields-link",
-  "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer, not a restriction case: [Global Energy Monitor](https://globalenergymonitor.org/)'s trackers are already built, converted and published under CC BY 4.0 by the sibling [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog), maintained by the same team. Copying that data into this catalog would duplicate it for no benefit, so this entry links to it instead.\n\n[renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind) carries the Global Wind Power Tracker, February 2026 release: 33,248 phases at 27,010 project locations in 165 countries and areas, with an installation_type column that classes offshore projects, confirmed live 2026-12-03. [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction) carries the Global Oil and Gas Extraction Tracker, March 2026 release: 7,673 fields in 95 countries and areas (6,481 operating, 455 discovered, 240 mothballed) plus 972 mapped field outlines, with an onshore/offshore style, also confirmed live 2026-12-03. Join vessel points against those collections directly for offshore wind and oil/gas infrastructure; do not wait for a copy here. See [AGENTS.md](AGENTS.md) for the exact cross-catalog recipe.",
+  "title": "Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog)",
+  "description": "Offshore wind phases and oil and gas fields from [Global Energy Monitor](https://globalenergymonitor.org/) (GEM), CC BY 4.0. **No data is copied here.** The sibling [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog) already publishes these files. The assets of this collection point at them by absolute URL, and the styles draw only their offshore rows.\n\n[renewables-and-other-power/wind](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind): Global Wind Power Tracker, February 2026 release, 33,248 phases. Filter `installation_type` to the three `Offshore` values for 2,077 offshore phases. [oil-and-gas/oil-gas-extraction](https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction): Global Oil and Gas Extraction Tracker, March 2026 release, 7,673 fields (2,049 offshore) and 972 mapped outlines (486 offshore). Filter `onshore_offshore = 'offshore'`. Join vessel points to those files directly. See [AGENTS.md](AGENTS.md) for the recipes.",
   "license": "CC-BY-4.0",
   "keywords": [
     "offshore wind",
@@ -15,7 +16,7 @@
     "Global Energy Monitor",
     "cross-catalog",
     "infrastructure",
-    "license:link-only"
+    "license:open"
   ],
   "providers": [
     {
@@ -58,22 +59,134 @@
       ]
     }
   },
-  "updated": "2026-12-04T22:42:56Z",
+  "updated": "2026-12-07T11:09:56Z",
   "assets": {
-    "sibling-wind": {
-      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind",
-      "type": "text/html",
-      "title": "Sibling catalog: Global Wind Power Tracker collection page (confirmed live 2026-12-03)",
+    "style-offshore-wind-and-oil-gas": {
+      "href": "./styles/offshore-wind-and-oil-gas.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offshore wind and oil/gas",
+      "description": "Offshore wind phases by installation type, over offshore oil and gas fields and their mapped outlines. Onshore rows are hidden.",
       "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3923,
+      "file:checksum": "12209162c6121fb81b1dc3824523772d5b66ee5feb300c797c80739ab999d7f7b64a"
+    },
+    "style-wind-installation-type": {
+      "href": "./styles/wind-installation-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offshore wind by installation type",
+      "description": "Offshore wind phases: hard mount, floating or mount unknown.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2074,
+      "file:checksum": "12207114142b6d149f52308410d009d67ec3ed8cd515bf9848a10d9a23684234ef86"
+    },
+    "style-wind-status": {
+      "href": "./styles/wind-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offshore wind by status",
+      "description": "Offshore wind phases by GEM development status, from pre-construction to retired.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2645,
+      "file:checksum": "1220290a9a920c3e20afde3b3e3908e813203633726f475d907470b50010c27f276a"
+    },
+    "style-fields-status": {
+      "href": "./styles/fields-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offshore oil and gas fields by status",
+      "description": "Offshore fields by GEM status. Fields with no status draw in the fallback colour.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2459,
+      "file:checksum": "1220b83de80373bbba8718f2e8bc21df1fe1ba03d48ac5eaa9fb665e066748843644"
+    },
+    "style-fields-fuel-type": {
+      "href": "./styles/fields-fuel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Offshore oil and gas fields and outlines by fuel type",
+      "description": "Offshore fields as points and mapped outlines as polygons, by fuel type.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3252,
+      "file:checksum": "1220cdf0c3a65a67f850f9010447df475cbca801e06f9bda7ba3b01136c00779184a"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 123290,
+      "file:checksum": "1220cf35cfeed3c23c977383cd8662635e1f0ee4f379aa9fdb7799e315f783b0d59c"
+    },
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Wind power phases, GeoParquet, all 33,248 rows (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "roles": [
+        "data",
         "source"
+      ],
+      "file:size": 2435699,
+      "file:checksum": "1220788f40b1bbbda72ed21b233a21a08dea7f94d336d518f1ab56616169f02cbd10"
+    },
+    "wind-pmtiles": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind power phases, PMTiles (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "roles": [
+        "visual",
+        "source"
+      ],
+      "file:size": 12705603,
+      "file:checksum": "12208e9c1fdf4840bec89064c437d1849847e28ddb1c744db6f0309f0eb14702eac0",
+      "pmtiles:layers": [
+        "wind"
       ]
     },
-    "sibling-oil-gas": {
-      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction",
-      "type": "text/html",
-      "title": "Sibling catalog: Global Oil and Gas Extraction Tracker collection page (confirmed live 2026-12-03)",
+    "oil-gas-fields": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Oil and gas fields, GeoParquet, all 7,673 rows (served by the sibling global-energy-monitor-catalog, not copied here)",
       "roles": [
+        "data",
         "source"
+      ],
+      "file:size": 614761,
+      "file:checksum": "1220a5c84c0b755cf42eb3f7587f61ef96cd36dbd4b58c3f391959df4812a0baddf9"
+    },
+    "oil-gas-outlines": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction-outlines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Oil and gas field outlines, GeoParquet, all 972 polygons (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "roles": [
+        "data",
+        "source"
+      ],
+      "file:size": 2204406,
+      "file:checksum": "122047079997eb69a731a5004fdd02a0604d053b519c6a535c43e6b4378e445f2733"
+    },
+    "oil-gas-pmtiles": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and gas fields and outlines, PMTiles (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "roles": [
+        "visual",
+        "source"
+      ],
+      "file:size": 5526221,
+      "file:checksum": "1220f79149c33ac526e0f03329174f2cf51f0d71b098ac13e2e0358b33fa454af9d9",
+      "pmtiles:layers": [
+        "oil-gas-extraction",
+        "oil-gas-extraction-outlines"
       ]
     }
   },
@@ -94,13 +207,13 @@
       "rel": "self",
       "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/gem-offshore-wind-and-fields-link/collection.json",
       "type": "application/json",
-      "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)"
+      "title": "Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog)"
     },
     {
       "rel": "icon",
       "href": "../../_assets/icons/gem-offshore-wind-and-fields-link.png",
       "type": "image/png",
-      "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog) icon"
+      "title": "Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog) icon"
     },
     {
       "rel": "describedby",
@@ -145,7 +258,7 @@
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/gem-offshore-wind-and-fields-link/collection.json",
       "type": "text/html",
-      "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog) in the Portolan data browser"
+      "title": "Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog) in the Portolan data browser"
     },
     {
       "rel": "vcs",
@@ -164,6 +277,25 @@
       "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind power phases, PMTiles (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "pmtiles:layers": [
+        "wind"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and gas fields and outlines, PMTiles (served by the sibling global-energy-monitor-catalog, not copied here)",
+      "pmtiles:layers": [
+        "oil-gas-extraction",
+        "oil-gas-extraction-outlines"
+      ]
     }
   ],
   "maritime:source_release": "Feb 2026 / Mar 2026"

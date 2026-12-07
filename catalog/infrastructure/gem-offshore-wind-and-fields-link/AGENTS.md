@@ -2,60 +2,72 @@
 
 ## Overview
 
-This collection carries **no data** of its own. It points to two
-collections already built and published in the sibling
-[global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog):
-`renewables-and-other-power/wind` and `oil-and-gas/oil-gas-extraction`,
-both CC BY 4.0. There is no GeoParquet, no PMTiles and no join key in this
-collection itself.
+This collection holds **no data** of its own. Its assets are absolute URLs of
+files that the sibling
+[global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog)
+publishes, CC BY 4.0. It exists so a reader of this catalog finds offshore
+wind and offshore oil and gas next to the other infrastructure, and can map
+them with the styles here. There is no `staging/publish/` copy.
 
-## Accessing the data
+## Assets
 
-Query the sibling catalog's published GeoParquet directly over HTTP, the
-same way you would query any collection in this catalog:
+| Key | File | Holds |
+|---|---|---|
+| `data` | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet` | 33,248 wind phase points |
+| `wind-pmtiles` | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.pmtiles` | layer `wind` |
+| `oil-gas-fields` | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.parquet` | 7,673 fields; 618 with no geometry |
+| `oil-gas-outlines` | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction-outlines.parquet` | 972 polygons |
+| `oil-gas-pmtiles` | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles` | layers `oil-gas-extraction`, `oil-gas-extraction-outlines` |
 
-```sql
--- Offshore wind phases (adjust the installation-type filter to the
--- sibling catalog's actual column values; confirm them with a GROUP BY
--- before relying on this filter).
-SELECT *
-FROM read_parquet(
-  'https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet'
-)
-WHERE installation_type ILIKE '%offshore%';
-```
+## Join keys and filters
 
-```sql
--- Oil and gas fields, with their mapped outlines where available.
-SELECT *
-FROM read_parquet(
-  'https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.parquet'
-);
-```
-
-Both file paths follow this catalog's own `PUBLIC_BASE` convention, applied
-to the sibling catalog's bucket. Confirm the exact asset file names on the
-sibling catalog's own collection pages before running these in production;
-they have not been verified against a downloaded file from this builder.
-
-## Schema & field notes
-
-None in this collection. See the sibling catalog's own `AGENTS.md` for each
-collection's column meanings once you are joining against it directly.
-
-## Data quality & usage notes
-
-Treat this as a standing cross-reference, not a snapshot: the sibling
-catalog's row counts and release dates will move ahead of the numbers
-quoted in this collection's README as GEM publishes new tracker releases.
+- Wind: `gem_phase_id` (one row per phase), `gem_location_id` (one per
+  project location). Offshore: `installation_type` in `Offshore hard mount`,
+  `Offshore mount unknown`, `Offshore floating`.
+- Fields: `unit_id`. Offshore: `onshore_offshore = 'offshore'`. Outlines repeat
+  `unit_id` and `onshore_offshore`.
+- Read the sibling collections' own AGENTS.md for column meanings.
 
 ## Example queries
 
-See "Accessing the data" above; both queries run against the sibling
-catalog's own published files, not against anything in this repository.
+Offshore wind phases within 0.5 degrees of a vessel point:
+
+```sql
+INSTALL spatial; LOAD spatial;
+WITH vessels(mmsi, lon, lat) AS (VALUES (1, 3.0, 54.0), (2, 1.9, 53.2))
+SELECT v.mmsi, w.project_name, w.phase_name, w.installation_type, w.status,
+       round(ST_Distance_Sphere(ST_Point(v.lon, v.lat), w.geometry)) AS metres
+FROM vessels v
+JOIN read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet') w
+  ON w.installation_type LIKE 'Offshore%'
+ AND w.bbox.xmin BETWEEN v.lon - 0.5 AND v.lon + 0.5
+ AND w.bbox.ymin BETWEEN v.lat - 0.5 AND v.lat + 0.5
+ORDER BY metres
+LIMIT 10;
+```
+
+Is a vessel point inside a mapped offshore field outline (zero rows when no point is inside one):
+
+<!-- empty-ok -->
+```sql
+INSTALL spatial; LOAD spatial;
+WITH vessels(mmsi, lon, lat) AS (VALUES (1, 2.0, 56.5), (2, 1.9, 53.2))
+SELECT v.mmsi, o.unit_id, o.unit_name, o.fuel_type, o.status
+FROM vessels v
+JOIN read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction-outlines.parquet') o
+  ON o.onshore_offshore = 'offshore'
+ AND ST_Contains(o.geometry, ST_Point(v.lon, v.lat));
+```
+
+## Data quality and usage notes
+
+Treat this as a standing cross-reference. The sibling's counts and release
+dates move when GEM publishes. `file:size` and `file:checksum` in
+`collection.json` are the values fetched on 2026-12-07.
 
 ## Related collections
 
 - `renewables-and-other-power/wind` and `oil-and-gas/oil-gas-extraction` in
-  [global-energy-monitor-catalog](https://github.com/portolan-mirrors/global-energy-monitor-catalog):
-  the actual data.
+  the sibling catalog: the same files, with all rows and their own styles.
+- `infrastructure/offshore-structures` in this catalog: platforms from other
+  sources.

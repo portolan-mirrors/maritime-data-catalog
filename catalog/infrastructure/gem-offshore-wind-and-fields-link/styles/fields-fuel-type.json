@@ -1,0 +1,165 @@
+{
+  "version": 8,
+  "name": "Offshore oil and gas fields and outlines by fuel type",
+  "metadata": {
+    "portolan:collection": "infrastructure/gem-offshore-wind-and-fields-link"
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "outline-fill",
+      "type": "fill",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction-outlines",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "fuel_type"
+          ],
+          "oil and gas",
+          "#9e7a4e",
+          "oil",
+          "#5b2a06",
+          "gas",
+          "#e0a526",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "outline-line",
+      "type": "line",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction-outlines",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#3d1c00",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          12,
+          1.4
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "fields",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fuel_type"
+          ],
+          "oil and gas",
+          "#9e7a4e",
+          "oil",
+          "#5b2a06",
+          "gas",
+          "#e0a526",
+          "gas and condensate",
+          "#2c7bb6",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          5,
+          3.3,
+          10,
+          5.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "fuel_type"
+          ],
+          "oil and gas",
+          "rgba(20,20,20,0.6)",
+          "oil",
+          "rgba(255,255,255,0.85)",
+          "gas",
+          "rgba(20,20,20,0.6)",
+          "gas and condensate",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

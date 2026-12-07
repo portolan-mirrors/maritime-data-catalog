@@ -17,7 +17,7 @@ Self: `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastru
 | `infrastructure/boem-gom-pipelines` | Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM) | other | `open` | 15,592 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/boem-gom-pipelines.parquet` |
 | `infrastructure/emodnet-wind-farms` | Offshore wind farms in European seas (EMODnet Human Activities) | CC-BY-4.0 | `open` | 1,231 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-wind-farms/emodnet-wind-farms.parquet` |
 | `infrastructure/emodnet-oil-gas-installations` | Offshore oil and gas installations in European seas (EMODnet Human Activities) | CC-BY-4.0 | `open` | 1,617 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-oil-gas-installations/emodnet-oil-gas-installations.parquet` |
-| `infrastructure/gem-offshore-wind-and-fields-link` | Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog) | CC-BY-4.0 | `link-only` | — | none (link-only) |
+| `infrastructure/gem-offshore-wind-and-fields-link` | Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog) | CC-BY-4.0 | `open` | — | `https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet` |
 | `infrastructure/boem-wind-lease-areas` | Offshore wind lease areas, US Outer Continental Shelf (BOEM) | other | `open` | 52 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-wind-lease-areas/boem-wind-lease-areas.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a

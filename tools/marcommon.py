@@ -948,7 +948,7 @@ def write_collection(
     extensions = [PORTOLAN_SCHEMA, FILE_EXT]
     if data_path is not None or columns:
         extensions.append(TABLE_EXT)
-    if pmtiles_path is not None:
+    if pmtiles_path is not None or any(link.get("rel") == "pmtiles" for link in links):
         extensions.append(WEB_MAP_LINKS_EXT)
     coll: dict[str, Any] = {
         "type": "Collection",
@@ -1028,11 +1028,13 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
 
     files = []
     for key, v in a.items():
-        if "data" in v.get("roles", []) or key == "pmtiles":
+        if "data" in v.get("roles", []) or key == "pmtiles" or v.get("type", "").endswith("pmtiles"):
             kind = ("GeoParquet" if v["type"].endswith("parquet")
                     else "COG" if "geotiff" in v["type"] else "PMTiles")
             name = Path(v["href"]).name
-            files.append(f"| {kind} | [`{name}`]({PUBLIC_BASE}/{cpath}/{name}) | {size(v['file:size'])} |")
+            url = (v["href"] if v["href"].startswith(("http://", "https://"))
+                   else f"{PUBLIC_BASE}/{cpath}/{name}")  # absolute: served by another catalog
+            files.append(f"| {kind} | [`{name}`]({url}) | {size(v['file:size'])} |")
     styles = [v for k, v in a.items() if k.startswith("style-")]
     style_rows = "\n".join(
         f"| {s['title']}{' (default)' if 'default' in s['roles'] else ''} | {s['description']} |"

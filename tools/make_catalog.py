@@ -112,7 +112,12 @@ def main() -> int:
 
     def data_url(cid):
         name = data_name(cid)
-        return f"`{PUBLIC_BASE}/{coll_path(cid)}/{name}`" if name else "none (link-only)"
+        if not name:
+            return "none (link-only)"
+        href = colls[cid]["assets"]["data"]["href"]
+        if href.startswith(("http://", "https://")):
+            return f"`{href}`"  # served by another catalog: print it as it is
+        return f"`{PUBLIC_BASE}/{coll_path(cid)}/{name}`"
 
     def rows_of(cid):
         n = colls[cid].get("table:row_count")

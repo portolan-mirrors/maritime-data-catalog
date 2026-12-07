@@ -486,18 +486,18 @@
       "group": "infrastructure",
       "built": true,
       "tier": 3,
-      "join_role": "none here: use sibling catalog collections wind and oil-gas-extraction",
-      "geometry": "none",
+      "join_role": "is the vessel at an offshore wind phase or oil/gas field, or inside a mapped field outline",
+      "geometry": "polygon+point",
       "source_cache": "sources/gem-offshore-wind-and-fields-link/",
       "source_name": "GEM trackers (mirrored by sibling catalog)",
       "source_page": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Do not copy. Link to sibling catalog collections renewables-and-other-power/wind and oil-and-gas/oil-gas-extraction (both CC-BY-4.0). Verified live 2026-12-03 at both source.coop collection pages below.",
+      "license_note": "CC BY 4.0 permits redistribution, so this is not a link-only case. No data is copied: the assets point at the sibling catalog's published files (portolan-spec core.md:261). Verified live 2026-12-07.",
       "attribution": "Global Energy Monitor (CC BY 4.0)",
       "citation": "Global Energy Monitor, Global Wind Power Tracker, February 2026 release (33,248 phases at 27,010 project locations in 165 countries and areas, per source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind); Global Oil and Gas Extraction Tracker, March 2026 release (7,673 fields in 95 countries and areas, 972 mapped field outlines, per .../oil-and-gas/oil-gas-extraction).",
-      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
+      "changes_note": "No changes: no data is copied. The assets are the sibling catalog's files by absolute URL; the styles filter them to offshore rows.",
       "release": "Feb 2026 / Mar 2026",
       "providers": [
         {
@@ -510,20 +510,7 @@
           "url": "https://globalenergymonitor.org/"
         }
       ],
-      "source_assets": [
-        {
-          "key": "sibling-wind",
-          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind",
-          "type": "text/html",
-          "title": "Sibling catalog: Global Wind Power Tracker collection page (confirmed live 2026-12-03)"
-        },
-        {
-          "key": "sibling-oil-gas",
-          "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction",
-          "type": "text/html",
-          "title": "Sibling catalog: Global Oil and Gas Extraction Tracker collection page (confirmed live 2026-12-03)"
-        }
-      ],
+      "source_assets": [],
       "links": [
         {
           "rel": "related",
@@ -541,7 +528,7 @@
           "title": "oil-and-gas/oil-gas-extraction: Global Oil and Gas Extraction Tracker, March 2026 release, CC BY 4.0 - the actual offshore/onshore field data, built and published in the sibling catalog, not here."
         }
       ],
-      "license_class": "link-only"
+      "license_class": "open"
     },
     {
       "id": "boem-wind-lease-areas",

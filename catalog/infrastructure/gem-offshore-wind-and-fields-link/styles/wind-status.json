@@ -1,0 +1,123 @@
+{
+  "version": 8,
+  "name": "Offshore wind by status",
+  "metadata": {
+    "portolan:collection": "infrastructure/gem-offshore-wind-and-fields-link"
+  },
+  "sources": {
+    "wind": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "wind",
+      "type": "circle",
+      "source": "wind",
+      "source-layer": "wind",
+      "filter": [
+        "match",
+        [
+          "get",
+          "installation_type"
+        ],
+        [
+          "Offshore hard mount",
+          "Offshore mount unknown",
+          "Offshore floating"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "#1b7837",
+          "construction",
+          "#5aae61",
+          "pre-construction",
+          "#a6dba0",
+          "announced",
+          "#d9f0d3",
+          "shelved",
+          "#9970ab",
+          "shelved - inferred 2 y",
+          "#c2a5cf",
+          "cancelled",
+          "#b2182b",
+          "cancelled - inferred 4 y",
+          "#ef8a62",
+          "retired",
+          "#636363",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.0,
+          5,
+          4.0,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "construction",
+          "rgba(20,20,20,0.6)",
+          "pre-construction",
+          "rgba(20,20,20,0.6)",
+          "announced",
+          "rgba(20,20,20,0.6)",
+          "shelved",
+          "rgba(20,20,20,0.6)",
+          "shelved - inferred 2 y",
+          "rgba(20,20,20,0.6)",
+          "cancelled",
+          "rgba(255,255,255,0.85)",
+          "cancelled - inferred 4 y",
+          "rgba(20,20,20,0.6)",
+          "retired",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

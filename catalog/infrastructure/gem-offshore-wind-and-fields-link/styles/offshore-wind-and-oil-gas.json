@@ -1,0 +1,192 @@
+{
+  "version": 8,
+  "name": "Offshore wind and oil/gas",
+  "metadata": {
+    "portolan:collection": "infrastructure/gem-offshore-wind-and-fields-link"
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    },
+    "wind": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "outline-fill",
+      "type": "fill",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction-outlines",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#c9871f",
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "outline-line",
+      "type": "line",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction-outlines",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#3d1c00",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          12,
+          1.4
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "fields",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "filter": [
+        "match",
+        [
+          "get",
+          "onshore_offshore"
+        ],
+        "offshore",
+        true,
+        false
+      ],
+      "paint": {
+        "circle-color": "#c9871f",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          5,
+          3.3,
+          10,
+          5.0
+        ],
+        "circle-opacity": 0.85
+      }
+    },
+    {
+      "id": "wind",
+      "type": "circle",
+      "source": "wind",
+      "source-layer": "wind",
+      "filter": [
+        "match",
+        [
+          "get",
+          "installation_type"
+        ],
+        [
+          "Offshore hard mount",
+          "Offshore mount unknown",
+          "Offshore floating"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "installation_type"
+          ],
+          "Offshore hard mount",
+          "#1b6ca8",
+          "Offshore floating",
+          "#0b3c5d",
+          "Offshore mount unknown",
+          "#6fb1d9",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2.0,
+          5,
+          4.0,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "installation_type"
+          ],
+          "Offshore hard mount",
+          "rgba(255,255,255,0.85)",
+          "Offshore floating",
+          "rgba(255,255,255,0.85)",
+          "Offshore mount unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
