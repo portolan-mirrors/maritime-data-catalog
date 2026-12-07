@@ -29,6 +29,7 @@ CI. Run locally after every rebuild:
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -38,6 +39,7 @@ import marcommon  # noqa: E402
 
 CATALOG = ROOT / "catalog"
 PUBLISH = ROOT / "staging" / "publish"
+CI_LIGHT = os.environ.get("CI_LIGHT") == "1"
 
 errors: list[str] = []
 notes: list[str] = []
@@ -144,14 +146,19 @@ def main() -> int:
             # producer has not yet agreed to redistribution. The files exist under
             # staging/publish/, so both the structural and the value checks still
             # run: read the tile layer names from the staged PMTiles header.
+            # Under CI_LIGHT=1 there is no staging/ (a GitHub checkout holds no
+            # built data), so skip the read and the source-layer check.
             stage = PUBLISH / cid
-            for pm in sorted(stage.glob("*.pmtiles")):
-                tilesets[pm.name] = sorted(marcommon.pmtiles_layers(pm))
             data = stage / f"{cid.split('/')[-1]}.parquet"
-            if not tilesets:
-                errors.append(f"{cid}: data_held, but no PMTiles under {stage}")
+            if not CI_LIGHT:
+                for pm in sorted(stage.glob("*.pmtiles")):
+                    tilesets[pm.name] = sorted(marcommon.pmtiles_layers(pm))
+                if not tilesets:
+                    errors.append(f"{cid}: data_held, but no PMTiles under {stage}")
         else:
             data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
+        # A held collection under CI_LIGHT has no staged PMTiles to compare with.
+        skip_tiles = held and CI_LIGHT
         layers = sorted({ly for lys in tilesets.values() for ly in lys})
         pm_names = sorted(tilesets)
         style_assets = {k: v for k, v in coll["assets"].items() if "style" in v.get("roles", [])}
@@ -168,13 +175,13 @@ def main() -> int:
             if style.get("version") != 8:
                 errors.append(f"{name}: version is not 8")
             for sname, src in style.get("sources", {}).items():
-                if (src.get("type") == "vector"
+                if (not skip_tiles and src.get("type") == "vector"
                         and src.get("url") not in [f"pmtiles://../{n}" for n in pm_names]):
                     errors.append(f"{name}: source {sname} url {src.get('url')} is not one of "
                                   + ", ".join(f"pmtiles://../{n}" for n in pm_names))
             for layer in style.get("layers", []):
                 sl = layer.get("source-layer")
-                if sl and sl not in layers:
+                if sl and not skip_tiles and sl not in layers:
                     errors.append(f"{name}: source-layer {sl} is not in pmtiles:layers {layers}")
             # MapLibre draws a circle layer at every vertex of a polygon or line
             # feature. A circle layer that reads the same source-layer as a fill or
