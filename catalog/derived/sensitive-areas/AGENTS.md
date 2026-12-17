@@ -68,7 +68,8 @@ Which cable corridors are within 1 km of a vessel position, buffered or not?
 INSTALL spatial; LOAD spatial;
 WITH pos AS (SELECT ST_Point(2.95, 51.65) AS g)  -- Dutch North Sea
 SELECT s.sensitive_id, s.name, s.buffer_m, s.authority,
-       round(ST_Distance_Sphere(ST_Centroid(s.geometry), pos.g)) AS centroid_metres
+       round(ST_Distance_Sphere(ST_FlipCoordinates(ST_Centroid(s.geometry)),
+                                ST_FlipCoordinates(pos.g))) AS centroid_metres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/derived/sensitive-areas/sensitive-areas.parquet') s, pos
 WHERE s.sensitivity_kind = 'cable_corridor'
   AND ST_DWithin(

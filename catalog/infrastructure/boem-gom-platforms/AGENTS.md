@@ -48,8 +48,8 @@ water in the deep Gulf and matches nothing, which is what the join should do.
 
 The degree box in the `ON` clause is not decoration: it lets the reader's engine
 prune row groups with the `bbox` covering column before any distance is
-computed. `ST_Distance_Sphere` then gives metres, and it takes points only -
-which is all this collection holds.
+computed. `ST_Distance_Sphere` then gives metres. It takes points only, which is all this
+collection holds, and it reads (latitude, longitude), so both points are flipped.
 
 ```sql
 INSTALL spatial; LOAD spatial;
@@ -58,13 +58,15 @@ WITH vessels(mmsi, ts, lon, lat) AS (VALUES
   (367000002, TIMESTAMP '2026-06-01 12:05:00', -90.00000, 27.00000)
 )
 SELECT v.mmsi, p.structure_id, p.structure_type_desc, p.area_code, p.block_number,
-       round(ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry)) AS metres
+       round(ST_Distance_Sphere(ST_FlipCoordinates(ST_Point(v.lon, v.lat)),
+                           ST_FlipCoordinates(p.geometry))) AS metres
 FROM vessels v
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-platforms/boem-gom-platforms.parquet') p
   ON p.status = 'standing'
  AND p.bbox.xmin BETWEEN v.lon - 0.01 AND v.lon + 0.01
  AND p.bbox.ymin BETWEEN v.lat - 0.01 AND v.lat + 0.01
- AND ST_Distance_Sphere(ST_Point(v.lon, v.lat), p.geometry) <= 500
+ AND ST_Distance_Sphere(ST_FlipCoordinates(ST_Point(v.lon, v.lat)),
+                        ST_FlipCoordinates(p.geometry)) <= 500
 ORDER BY metres;
 ```
 

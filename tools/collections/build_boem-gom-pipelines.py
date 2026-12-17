@@ -278,8 +278,8 @@ def build_parquet(f: dict[str, Path]) -> dict:
 
     shift = con.execute(f"""
         SELECT round(min(d), 1), round(median(d), 1), round(max(d), 1) FROM (
-          SELECT ST_Distance_Sphere(ST_SetCRS(ST_Centroid(a.geometry), 'OGC:CRS84'),
-                                    ST_SetCRS(ST_Centroid(b.geometry), 'OGC:CRS84')) AS d
+          SELECT ST_Distance_Sphere(ST_FlipCoordinates(ST_Centroid(a.geometry)),
+                                    ST_FlipCoordinates(ST_Centroid(b.geometry))) AS d
           FROM (SELECT SEGMENT_NUM s, Shape geometry
                 FROM read_parquet('{wgs84}')) a
           JOIN (SELECT SEGMENT_NUM s, Shape geometry
@@ -754,11 +754,12 @@ FROM plats p
 JOIN ends e
   ON e.lon BETWEEN p.lon - 0.004 AND p.lon + 0.004
  AND e.lat BETWEEN p.lat - 0.004 AND p.lat + 0.004
- AND ST_Distance_Sphere(p.geometry, e.geometry) <= 250
+ AND ST_Distance_Sphere(ST_FlipCoordinates(p.geometry), ST_FlipCoordinates(e.geometry)) <= 250
 GROUP BY 1, 2 ORDER BY pipeline_ends DESC LIMIT 10;
 ```
 
-Both sides are points there, so `ST_Distance_Sphere` works directly; the degree
+Both sides are points there, so `ST_Distance_Sphere` works once both are flipped to
+(latitude, longitude), the order it reads; the degree
 box keeps the join from becoming a cross product of
 {f['pt_n']:,} endpoints against every standing structure.
 

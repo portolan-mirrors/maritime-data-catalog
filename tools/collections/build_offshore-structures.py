@@ -179,6 +179,7 @@ FROM '{src(NOAA)}'"""
 # The dedup. BUILDER_BRIEF "duckdb-spatial limits": ST_Distance_Spheroid returns
 # NaN and ST_DWithin_Spheroid is unusable on this build, so the exact test is
 # ST_Distance_Sphere, which takes POINT only - and every row here is a point.
+# It reads (latitude, longitude), so both points go through ST_FlipCoordinates.
 # Two prefilters keep an 82k x 82k self-join out of the plan:
 #   1. an equi-join on a 0.01 degree cell key (1.11 km of latitude, and 380 m of
 #      longitude at 70 N, both wider than the 150 m threshold), with the
@@ -209,11 +210,11 @@ spread AS (  -- the higher-priority (winning) side, in its 3x3 cell neighbourhoo
   FROM cells b, offsets o
 )
 SELECT a.structure_id AS dup, w.structure_id AS keep,
-       ST_Distance_Sphere(a.geometry, w.geometry) AS metres
+       ST_Distance_Sphere(ST_FlipCoordinates(a.geometry), ST_FlipCoordinates(w.geometry)) AS metres
 FROM cells a
 JOIN spread w ON w.cx = a.cx AND w.cy = a.cy AND w.priority < a.priority
 WHERE ST_DWithin(a.g6933, w.g6933, {PREFILTER_M})
-  AND ST_Distance_Sphere(a.geometry, w.geometry) <= {DEDUP_M};
+  AND ST_Distance_Sphere(ST_FlipCoordinates(a.geometry), ST_FlipCoordinates(w.geometry)) <= {DEDUP_M};
 
 -- One winner per duplicate: nearest, then the smaller id, so the build is
 -- deterministic when two winners are equidistant.
@@ -719,7 +720,7 @@ Read the flagged pairs back, with the distance recomputed:
 INSTALL spatial; LOAD spatial;
 SELECT d.structure_id, d.structure_kind, d.source_collection AS from_source,
        k.structure_id AS kept, k.structure_kind AS kept_kind, k.name AS kept_name,
-       round(ST_Distance_Sphere(d.geometry, k.geometry), 1) AS metres_apart
+       round(ST_Distance_Sphere(ST_FlipCoordinates(d.geometry), ST_FlipCoordinates(k.geometry)), 1) AS metres_apart
 FROM read_parquet('{url}') d
 JOIN read_parquet('{url}') k ON k.structure_id = d.duplicate_of
 ORDER BY metres_apart
@@ -729,7 +730,8 @@ LIMIT 10;
 ## Recipes (tested against this release)
 
 The headline join: the nearest structure within 1 km of a vessel position. `ST_Distance_Sphere`
-takes points only, which is all this table holds, and the `ST_DWithin` on EPSG:6933 is the cheap
+takes points only, which is all this table holds. It reads (latitude, longitude), so both
+points are flipped. The `ST_DWithin` on EPSG:6933 is the cheap
 prefilter before the exact test:
 
 ```sql
@@ -748,13 +750,15 @@ pos AS (
 near AS (
   SELECT p.mmsi, s.structure_id, s.structure_kind, s.name, s.status_class,
          s.source_collection, s.coverage_region,
-         ST_Distance_Sphere(s.geometry, p.g) AS metres,
-         row_number() OVER (PARTITION BY p.mmsi ORDER BY ST_Distance_Sphere(s.geometry, p.g)) AS rn
+         ST_Distance_Sphere(ST_FlipCoordinates(s.geometry), ST_FlipCoordinates(p.g)) AS metres,
+         row_number() OVER (PARTITION BY p.mmsi
+                            ORDER BY ST_Distance_Sphere(ST_FlipCoordinates(s.geometry),
+                                                        ST_FlipCoordinates(p.g))) AS rn
   FROM pos p
   JOIN read_parquet('{url}') s
     ON s.duplicate_of IS NULL
    AND ST_DWithin(ST_Transform(s.geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true), p.g6933, 1200)
-  WHERE ST_Distance_Sphere(s.geometry, p.g) <= 1000
+  WHERE ST_Distance_Sphere(ST_FlipCoordinates(s.geometry), ST_FlipCoordinates(p.g)) <= 1000
 )
 SELECT v.mmsi, n.structure_id, n.structure_kind, n.name, n.status_class,
        round(n.metres) AS metres, n.source_collection

@@ -82,7 +82,8 @@ WITH vessels(mmsi, lon, lat) AS (VALUES
     (636092932, 56.60, 26.20),     -- Strait of Hormuz
     (273000000, 142.80, 46.20))    -- off Sakhalin
 SELECT mmsi, line_name, line_type,
-       round(ST_Distance_Sphere(ST_ClosestPoint(geometry, pt), pt) / 1000.0, 2)
+       round(ST_Distance_Sphere(ST_FlipCoordinates(ST_ClosestPoint(geometry, pt)),
+                                ST_FlipCoordinates(pt)) / 1000.0, 2)
            AS km_to_boundary
 FROM (
   SELECT v.mmsi, b.line_name, b.line_type, b.geometry, ST_Point(v.lon, v.lat) AS pt,

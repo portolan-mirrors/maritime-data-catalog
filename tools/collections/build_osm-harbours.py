@@ -953,11 +953,11 @@ FROM (
     SELECT v.mmsi, h.harbour_id,
            coalesce(h.name, h.seamark_name, '(unnamed)') AS harbour_name,
            h.harbour_kind,
-           round(ST_Distance_Sphere(ST_Point(v.lon, v.lat),
-                                    ST_Point(h.rep_lon, h.rep_lat)) / 1000, 3) AS km,
+           round(ST_Distance_Sphere(ST_Point(v.lat, v.lon),
+                                    ST_Point(h.rep_lat, h.rep_lon)) / 1000, 3) AS km,
            row_number() OVER (PARTITION BY v.mmsi
-                              ORDER BY ST_Distance_Sphere(ST_Point(v.lon, v.lat),
-                                       ST_Point(h.rep_lon, h.rep_lat))) AS rn
+                              ORDER BY ST_Distance_Sphere(ST_Point(v.lat, v.lon),
+                                       ST_Point(h.rep_lat, h.rep_lon))) AS rn
     FROM vessels v
     JOIN read_parquet('{url}') h
       -- a degree box first: 0.07 degrees of latitude is about 7.8 km, and the longitude

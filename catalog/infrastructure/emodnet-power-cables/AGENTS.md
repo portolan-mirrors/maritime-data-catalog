@@ -87,7 +87,8 @@ WITH pos AS (SELECT ST_Point(5.70, 59.89) AS g),
            FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-power-cables/emodnet-power-cables.parquet')
            WHERE ST_DWithin(geometry, (SELECT g FROM pos), 0.5))
 SELECT cable_id, name, provider,
-       round(min(ST_Distance_Sphere(pt.geom, (SELECT g FROM pos)))) AS metres_to_nearest_vertex
+       round(min(ST_Distance_Sphere(ST_FlipCoordinates(pt.geom),
+                                     ST_FlipCoordinates((SELECT g FROM pos))))) AS metres_to_nearest_vertex
 FROM v GROUP BY 1, 2, 3 ORDER BY metres_to_nearest_vertex LIMIT 5;
 ```
 

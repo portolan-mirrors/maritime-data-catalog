@@ -503,7 +503,8 @@ WITH vessels(mmsi, lon, lat) AS (
          (538001234, -25.0, 45.0)        -- mid Atlantic, nothing near
 )
 SELECT v.mmsi, i.name, i.country_iso3, i.structure_class, i.current_status,
-       round(ST_Distance_Sphere(i.geometry, ST_Point(v.lon, v.lat))) AS metres
+       round(ST_Distance_Sphere(ST_FlipCoordinates(i.geometry),
+                                ST_FlipCoordinates(ST_Point(v.lon, v.lat)))) AS metres
 FROM vessels v
 LEFT JOIN read_parquet('{url}') i
   ON ST_DWithin_Spheroid(i.geometry, ST_Point(v.lon, v.lat), 500)

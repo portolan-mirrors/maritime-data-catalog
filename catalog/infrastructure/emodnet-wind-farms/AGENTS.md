@@ -56,7 +56,8 @@ the farm. The number is therefore a distance to the farm, not to its nearest edg
 INSTALL spatial; LOAD spatial;
 WITH pos AS (SELECT ST_Point(2.95, 51.65) AS g)
 SELECT w.name, w.country_iso3, w.status, w.geom_kind,
-       round(ST_Distance_Sphere(ST_PointOnSurface(w.geometry), pos.g)) AS metres
+       round(ST_Distance_Sphere(ST_FlipCoordinates(ST_PointOnSurface(w.geometry)),
+                                ST_FlipCoordinates(pos.g))) AS metres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-wind-farms/emodnet-wind-farms.parquet') w, pos
 WHERE ST_DWithin(w.geometry, pos.g, 0.3)   -- degrees: a cheap pre-filter
 ORDER BY metres

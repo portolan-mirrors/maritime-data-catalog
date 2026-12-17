@@ -133,11 +133,12 @@ FROM plats p
 JOIN ends e
   ON e.lon BETWEEN p.lon - 0.004 AND p.lon + 0.004
  AND e.lat BETWEEN p.lat - 0.004 AND p.lat + 0.004
- AND ST_Distance_Sphere(p.geometry, e.geometry) <= 250
+ AND ST_Distance_Sphere(ST_FlipCoordinates(p.geometry), ST_FlipCoordinates(e.geometry)) <= 250
 GROUP BY 1, 2 ORDER BY pipeline_ends DESC LIMIT 10;
 ```
 
-Both sides are points there, so `ST_Distance_Sphere` works directly; the degree
+Both sides are points there, so `ST_Distance_Sphere` works once both are flipped to
+(latitude, longitude), the order it reads; the degree
 box keeps the join from becoming a cross product of
 31,184 endpoints against every standing structure.
 

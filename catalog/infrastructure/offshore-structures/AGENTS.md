@@ -56,7 +56,7 @@ Read the flagged pairs back, with the distance recomputed:
 INSTALL spatial; LOAD spatial;
 SELECT d.structure_id, d.structure_kind, d.source_collection AS from_source,
        k.structure_id AS kept, k.structure_kind AS kept_kind, k.name AS kept_name,
-       round(ST_Distance_Sphere(d.geometry, k.geometry), 1) AS metres_apart
+       round(ST_Distance_Sphere(ST_FlipCoordinates(d.geometry), ST_FlipCoordinates(k.geometry)), 1) AS metres_apart
 FROM read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/offshore-structures.parquet') d
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/offshore-structures.parquet') k ON k.structure_id = d.duplicate_of
 ORDER BY metres_apart
@@ -66,7 +66,8 @@ LIMIT 10;
 ## Recipes (tested against this release)
 
 The headline join: the nearest structure within 1 km of a vessel position. `ST_Distance_Sphere`
-takes points only, which is all this table holds, and the `ST_DWithin` on EPSG:6933 is the cheap
+takes points only, which is all this table holds. It reads (latitude, longitude), so both
+points are flipped. The `ST_DWithin` on EPSG:6933 is the cheap
 prefilter before the exact test:
 
 ```sql
@@ -85,13 +86,15 @@ pos AS (
 near AS (
   SELECT p.mmsi, s.structure_id, s.structure_kind, s.name, s.status_class,
          s.source_collection, s.coverage_region,
-         ST_Distance_Sphere(s.geometry, p.g) AS metres,
-         row_number() OVER (PARTITION BY p.mmsi ORDER BY ST_Distance_Sphere(s.geometry, p.g)) AS rn
+         ST_Distance_Sphere(ST_FlipCoordinates(s.geometry), ST_FlipCoordinates(p.g)) AS metres,
+         row_number() OVER (PARTITION BY p.mmsi
+                            ORDER BY ST_Distance_Sphere(ST_FlipCoordinates(s.geometry),
+                                                        ST_FlipCoordinates(p.g))) AS rn
   FROM pos p
   JOIN read_parquet('https://data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/offshore-structures/offshore-structures.parquet') s
     ON s.duplicate_of IS NULL
    AND ST_DWithin(ST_Transform(s.geometry, 'OGC:CRS84', 'EPSG:6933', always_xy := true), p.g6933, 1200)
-  WHERE ST_Distance_Sphere(s.geometry, p.g) <= 1000
+  WHERE ST_Distance_Sphere(ST_FlipCoordinates(s.geometry), ST_FlipCoordinates(p.g)) <= 1000
 )
 SELECT v.mmsi, n.structure_id, n.structure_kind, n.name, n.status_class,
        round(n.metres) AS metres, n.source_collection
