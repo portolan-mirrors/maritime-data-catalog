@@ -99,46 +99,61 @@
       "group": "protected-areas",
       "built": true,
       "tier": 2,
-      "license_class": "link-only",
-      "join_role": "label point inside a Ramsar wetland site",
+      "license_class": "open",
+      "join_role": "label point inside a Ramsar wetland site (coastal and marine flag included)",
       "geometry": "polygon",
       "source_cache": "rsis.ramsar.org",
       "source_name": "Ramsar Sites Information Service (boundaries and centroids)",
       "source_page": "https://rsis.ramsar.org/ris-search/",
-      "license": "other",
-      "license_title": "Ramsar licence information (text not extracted)",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0), per the Ramsar licence information page",
       "license_url": "https://www.ramsar.org/licence-information",
-      "license_note": "Re-verified 2026-12-03: rsis.ramsar.org (both /ris-search/ and the bare domain) returned HTTP 502 to automated fetch, and ramsar.org/licence-information returned a Cloudflare interactive challenge (HTTP 403/418) to both WebFetch and curl - the licence text still cannot be read from this environment, confirming the dossier's original finding rather than resolving it. Link-only until the licence is read by a human browser and confirmed to allow redistribution. The RSIS map page is stated (per the dossier, unread this session) to carry an \"as-is and as-available\" materials notice.",
-      "attribution": "Ramsar Convention Secretariat (exact wording UNVERIFIED)",
-      "citation": "Ramsar Convention Secretariat, Ramsar Sites Information Service (version UNVERIFIED)",
-      "changes_note": "No changes: no data is mirrored. This record documents the producer's own metadata and links; nothing here is converted, reprojected or renamed.",
-      "release": "UNVERIFIED (about 2,536 sites per RSIS page)",
+      "license_note": "Read by the maintainer in a browser on 2026-12-07 (Cloudflare blocks automated fetches of ramsar.org, so the text is not machine-verifiable here). The page states: \"Unless otherwise indicated, other data displayed in the RSIS and included in downloads or exports are made available under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\" The Ramsar Information Sheet (RIS) photos are CC BY-NC 4.0, so this collection does not mirror photos. The page also asks: \"The Secretariat would appreciate receiving a link to, or a copy of, any product, publication or material that uses content of the Convention on Wetlands as a source.\" Contact: itadmin@ramsar.org.",
+      "attribution": "Ramsar Convention Secretariat, Ramsar Sites Information Service (RSIS), https://rsis.ramsar.org/, CC BY 4.0. Coastal and marine flag derived by this catalog against Natural Earth (public domain).",
+      "citation": "Ramsar Convention Secretariat. Ramsar Sites Information Service (RSIS), site boundaries and centroids, read from the RSIS WFS on 2026-12-09. https://rsis.ramsar.org/",
+      "changes_note": "Changes from the source: the RSIS boundary layer is dissolved to one row per site (7,468 features become 1,658 sites), converted to GeoParquet 2.0 and PMTiles, renamed to snake_case, cut at the antimeridian, and given derived area, perimeter, representative-point and coastal/marine columns. Columns marked *Derived.* are computed by this catalog. Every other value is as published.",
+      "release": "RSIS WFS read on 2026-12-09: 7,468 boundary features for 1,658 sites, and 2,536 site centroids",
       "providers": [
         {
           "name": "Ramsar Convention Secretariat",
-          "description": "Maintains the Ramsar Sites Information Service.",
-          "roles": ["producer", "licensor"],
+          "description": "Maintains the Ramsar Sites Information Service and the Convention on Wetlands.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
           "url": "https://rsis.ramsar.org/"
         }
       ],
       "source_assets": [
         {
-          "key": "ramsar-rsis-download",
-          "href": "https://rsis.ramsar.org/ris-search/",
-          "type": "text/html",
-          "title": "RSIS search and export page (Centroids and Boundaries downloads; formats UNVERIFIED; returned HTTP 502 to automated fetch 2026-12-03, unverified whether this is transient)"
-        }
-      ],
-      "links": [
-        {
-          "rel": "related",
-          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json",
-          "title": "protected-areas/protectedseas-navigator: the catalog's open MPA polygon layer; many Ramsar coastal/estuarine sites overlap an MPA, so this is the nearest open substitute for a wetland-protection label."
+          "key": "source-rsis-wfs-boundaries",
+          "href": "https://rsis.ramsar.org/geoserver/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ramsar_sdi:features_published&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+          "type": "application/json",
+          "title": "RSIS WFS layer ramsar_sdi:features_published, the boundary features this collection is built from (7,468 features, read 2026-12-09; page it with COUNT and STARTINDEX and send a browser User-Agent)"
         },
         {
-          "rel": "related",
-          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json",
-          "title": "protected-areas/osm-protected-areas: OpenStreetMap-tagged protected areas (ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors, patchily."
+          "key": "source-rsis-wfs-centroids",
+          "href": "https://rsis.ramsar.org/geoserver/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ramsar_sdi:features_centroid_published&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+          "type": "application/json",
+          "title": "RSIS WFS layer ramsar_sdi:features_centroid_published, one centroid for each of the 2,536 sites (read 2026-12-09), including the 878 sites that have no boundary in the boundary layer"
+        },
+        {
+          "key": "source-rsis-search",
+          "href": "https://rsis.ramsar.org/ris-search/",
+          "type": "text/html",
+          "title": "RSIS search page, the producer's own map and download page"
+        },
+        {
+          "key": "terms",
+          "href": "https://www.ramsar.org/licence-information",
+          "type": "text/html",
+          "title": "Ramsar licence information: CC BY 4.0 for RSIS data, CC BY-NC 4.0 for RIS photos (read by the maintainer 2026-12-07)"
+        },
+        {
+          "key": "source-natural-earth-ocean",
+          "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip",
+          "type": "application/zip",
+          "title": "Natural Earth 10m ocean polygon (public domain), the layer the coastal and marine flag is computed against"
         }
       ]
     },

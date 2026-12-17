@@ -3,23 +3,27 @@
   "stac_version": "1.1.0",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "protected-areas/ramsar-sites",
-  "title": "Ramsar Sites Information Service",
-  "description": "**No data is mirrored here.** This collection is a metadata-only pointer to the [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/) (RSIS), the Ramsar Convention Secretariat's database of Wetlands of International Importance, which the RSIS search page reports as covering 2,536 sites over 253,360,894 hectares. RSIS offers Centroids, Boundaries and a PDF map per site, plus a link to a stated [data licence](https://www.ramsar.org/licence-information). Neither page could be read on re-check 2026-12-03: `rsis.ramsar.org` returned HTTP 502 and `ramsar.org/licence-information` returned an interactive Cloudflare challenge (HTTP 403/418) to automated fetch, so the licence text still cannot be confirmed from this environment, and this collection stays link-only until a human reads the licence page directly.\n\nFor an open substitute that overlaps many coastal and estuarine Ramsar sites, see [protected-areas/protectedseas-navigator](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json) (MPA polygons, CC BY 4.0 pending confirmation) and [protected-areas/osm-protected-areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json) (OpenStreetMap-tagged protected areas, ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors. See [AGENTS.md](AGENTS.md) for what a reader can and cannot do with this pointer.",
-  "license": "other",
+  "title": "Ramsar Wetlands of International Importance (RSIS)",
+  "description": "1,658 [Ramsar Wetlands of International Importance](https://www.ramsar.org/) with a published boundary, from the Ramsar Convention Secretariat's [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/), across 122 countries. The RSIS lists 2,536 sites, so 878 have a centroid and no boundary: they are in the companion centroids file. Each row carries the Ramsar site number (`ramsar_id`), the site's official name and country, and two flags this catalog derives against the Natural Earth ocean polygon: `is_coastal_marine` and `marine_area_percent`. The join this exists for is \"is this vessel inside a Ramsar wetland\". Most sites are inland: 996 of 1,658 are inland, so filter on `is_coastal_marine` before treating a match as an at-sea event. A Ramsar listing is a recognition and carries no vessel rules of its own. Geometry is CRS84, with a `ramsar-sites-subdivided.parquet` companion for point-in-polygon joins. See the [agent guide](AGENTS.md) for recipes and quirks. [RSIS](https://rsis.ramsar.org/ris-search/) · [licence](https://www.ramsar.org/licence-information).",
+  "license": "CC-BY-4.0",
   "keywords": [
     "Ramsar",
     "wetlands",
-    "protected areas",
     "Wetlands of International Importance",
-    "license:link-only"
+    "protected areas",
+    "Convention on Wetlands",
+    "polygons",
+    "license:open"
   ],
   "providers": [
     {
       "name": "Ramsar Convention Secretariat",
-      "description": "Maintains the Ramsar Sites Information Service.",
+      "description": "Maintains the Ramsar Sites Information Service and the Convention on Wetlands.",
       "roles": [
         "producer",
         "licensor"
@@ -36,35 +40,226 @@
       "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
     }
   ],
-  "attribution": "Ramsar Convention Secretariat (exact wording UNVERIFIED)",
+  "attribution": "Ramsar Convention Secretariat, Ramsar Sites Information Service (RSIS), https://rsis.ramsar.org/, CC BY 4.0. Coastal and marine flag derived by this catalog against Natural Earth (public domain).",
   "extent": {
     "spatial": {
       "bbox": [
         [
-          -180.0,
-          -90.0,
-          180.0,
-          90.0
+          -171.760792,
+          -55.059972,
+          179.439789,
+          81.359141
         ]
       ]
     },
     "temporal": {
       "interval": [
         [
-          "2026-12-03T00:00:00Z",
+          "2026-12-09T00:00:00Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-04T21:53:52Z",
+  "updated": "2026-12-17T09:52:43Z",
   "assets": {
-    "ramsar-rsis-download": {
-      "href": "https://rsis.ramsar.org/ris-search/",
-      "type": "text/html",
-      "title": "RSIS search and export page (Centroids and Boundaries downloads; formats UNVERIFIED; returned HTTP 502 to automated fetch 2026-12-03, unverified whether this is transient)",
+    "data": {
+      "href": "./ramsar-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ramsar sites, GeoParquet (polygons, one row per site)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 100917142,
+      "file:checksum": "122045bd8ca26aba48211959101eed78302f7f4cc9dbd935ea4ce9ec85da5b150a8a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1658
+    },
+    "pmtiles": {
+      "href": "./ramsar-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ramsar sites, PMTiles (layer: ramsar-sites)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 11074304,
+      "file:checksum": "1220c7075c6bf40056cbbb5f252876b4a97c7e25ae804514bf36f37b2b464fddcfa6",
+      "pmtiles:layers": [
+        "ramsar-sites"
+      ]
+    },
+    "style-coastal-or-inland": {
+      "href": "./styles/coastal-or-inland.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coastal or marine versus inland",
+      "description": "Teal for sites within about 1 km of the Natural Earth 10m ocean polygon or overlapping it (`is_coastal_marine`), light green for inland sites. Most sites are inland, so this is the style that shows which ones matter to a vessel.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2838,
+      "file:checksum": "1220e3bf1655dad7fe53bcb303a1e4263508e902ea249b4d6640467c59b3355d2c91"
+    },
+    "style-marine-share": {
+      "href": "./styles/marine-share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Share of the site on the ocean",
+      "description": "Stepped blue by `marine_area_percent`: 0 (inland, or touching the coast without overlapping the ocean polygon), then 1-9%, 10-49%, 50-89%, 90-99% and 100%. The darkest sites are open water.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3259,
+      "file:checksum": "1220c38f4141e21220d32f5dc9d328f1541efa93ebe91dede56bbcd6428ed08ac8c1"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Country",
+      "description": "The ten countries with the most sites with a boundary take a colour each and the rest share grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4048,
+      "file:checksum": "122079d92fc00a68a98c8ec8bfdfe87f7772308067f926bc615a342af05198aef811"
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of the site",
+      "description": "Stepped green by geodesic area in square kilometres: under 1, 1-10, 10-100, 100-1,000, 1,000-10,000 and over 10,000.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3185,
+      "file:checksum": "1220952cf3618b576483c5a47acd9f75577d1ba72fcc27972474ba516b3da4951ca6"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Single colour",
+      "description": "Every site in one teal, as a plain overlay. No legend, by design.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1657,
+      "file:checksum": "1220cd3c44351c773634e61728356fe7de080050080a62a66749c5d3f3aeba299a97"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 144019,
+      "file:checksum": "1220539460aa48b18c98ce4d501428b9dec141f82057234ade920c606bd5422c2992"
+    },
+    "source-rsis-wfs-boundaries": {
+      "href": "https://rsis.ramsar.org/geoserver/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ramsar_sdi:features_published&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+      "type": "application/json",
+      "title": "RSIS WFS layer ramsar_sdi:features_published, the boundary features this collection is built from (7,468 features, read 2026-12-09; page it with COUNT and STARTINDEX and send a browser User-Agent)",
       "roles": [
         "source"
+      ]
+    },
+    "source-rsis-wfs-centroids": {
+      "href": "https://rsis.ramsar.org/geoserver/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ramsar_sdi:features_centroid_published&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+      "type": "application/json",
+      "title": "RSIS WFS layer ramsar_sdi:features_centroid_published, one centroid for each of the 2,536 sites (read 2026-12-09), including the 878 sites that have no boundary in the boundary layer",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-rsis-search": {
+      "href": "https://rsis.ramsar.org/ris-search/",
+      "type": "text/html",
+      "title": "RSIS search page, the producer's own map and download page",
+      "roles": [
+        "source"
+      ]
+    },
+    "terms": {
+      "href": "https://www.ramsar.org/licence-information",
+      "type": "text/html",
+      "title": "Ramsar licence information: CC BY 4.0 for RSIS data, CC BY-NC 4.0 for RIS photos (read by the maintainer 2026-12-07)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-natural-earth-ocean": {
+      "href": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip",
+      "type": "application/zip",
+      "title": "Natural Earth 10m ocean polygon (public domain), the layer the coastal and marine flag is computed against",
+      "roles": [
+        "source"
+      ]
+    },
+    "data-subdivided": {
+      "href": "./ramsar-sites-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ramsar sites, subdivided for point-in-polygon joins",
+      "description": "The same polygons as the default asset, cut into parts of at most 256 vertices each with `tools/collections/fisheries_subdivide.py`, with the key columns repeated on every part and a 0-based `part_index` added. 1,658 polygons become 68,905 parts (mean 111.9 vertices, largest 256). Use this file for a point-in-polygon join over many positions: a bbox filter skips almost all of it, where the un-subdivided file has to read whole coastline-following rings. A point can match several parts of one site, so `SELECT DISTINCT` on the key or `GROUP BY` it. Areas and perimeters on this file are the **parent's**, not the part's.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 104426533,
+      "file:checksum": "1220316cf520ae128622b07bf0148d70e2559d852bb4e2c3e66d43b88380a566a5a4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 68905
+    },
+    "data-centroids": {
+      "href": "./ramsar-sites-centroids.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ramsar site centroids, GeoParquet (points, all sites)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 153754,
+      "file:checksum": "122049ac0cd0c8e5d2f70c07621003218ea1454178599ccc1861d95b7b4463906c4f",
+      "description": "One point for each of the 2,536 sites in the RSIS, from `ramsar_sdi:features_centroid_published`, including the 878 sites with no boundary. `has_boundary` says whether the site is in the polygon file.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2536,
+      "table:columns": [
+        {
+          "name": "ramsar_id",
+          "type": "int32",
+          "description": "Source column `ramsarid`. The Ramsar site number. Unique."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Source column `officialname`."
+        },
+        {
+          "name": "iso3",
+          "type": "string",
+          "description": "Source column `iso3`."
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "description": "Source column `country_en`."
+        },
+        {
+          "name": "source_area_ha",
+          "type": "double",
+          "description": "Source column `area_off`. See the main file."
+        },
+        {
+          "name": "has_boundary",
+          "type": "boolean",
+          "description": "Derived. True where the boundary layer holds at least one feature with geometry for this `ramsar_id`, so the site is also a row in the polygon file."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry",
+          "description": "Derived. Point (WKB) in OGC:CRS84, the RSIS centroid as published."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+        }
       ]
     }
   },
@@ -85,13 +280,13 @@
       "rel": "self",
       "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/ramsar-sites/collection.json",
       "type": "application/json",
-      "title": "Ramsar Sites Information Service"
+      "title": "Ramsar Wetlands of International Importance (RSIS)"
     },
     {
       "rel": "icon",
       "href": "../../_assets/icons/ramsar-sites.png",
       "type": "image/png",
-      "title": "Ramsar Sites Information Service icon"
+      "title": "Ramsar Wetlands of International Importance (RSIS) icon"
     },
     {
       "rel": "describedby",
@@ -115,23 +310,22 @@
       "rel": "license",
       "href": "https://www.ramsar.org/licence-information",
       "type": "text/html",
-      "title": "Ramsar licence information (text not extracted)"
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0), per the Ramsar licence information page"
     },
     {
-      "rel": "related",
-      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/protectedseas-navigator/collection.json",
-      "title": "protected-areas/protectedseas-navigator: the catalog's open MPA polygon layer; many Ramsar coastal/estuarine sites overlap an MPA, so this is the nearest open substitute for a wetland-protection label."
-    },
-    {
-      "rel": "related",
-      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/osm-protected-areas/collection.json",
-      "title": "protected-areas/osm-protected-areas: OpenStreetMap-tagged protected areas (ODbL, share-alike), which includes some Ramsar sites tagged directly by contributors, patchily."
+      "rel": "pmtiles",
+      "href": "./ramsar-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ramsar sites, PMTiles (layer: ramsar-sites)",
+      "pmtiles:layers": [
+        "ramsar-sites"
+      ]
     },
     {
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/ramsar-sites/collection.json",
       "type": "text/html",
-      "title": "Ramsar Sites Information Service in the Portolan data browser"
+      "title": "Ramsar Wetlands of International Importance (RSIS) in the Portolan data browser"
     },
     {
       "rel": "vcs",
@@ -152,5 +346,95 @@
       "title": "Hosting page on Source Cooperative"
     }
   ],
-  "maritime:source_release": "UNVERIFIED (about 2,536 sites per RSIS page)"
+  "table:row_count": 1658,
+  "table:columns": [
+    {
+      "name": "ramsar_id",
+      "type": "int32",
+      "description": "Source column `ramsarid`. The Ramsar site number, the id the Convention uses for the site in the [Ramsar Sites Information Service](https://rsis.ramsar.org/ris-search/) and in the Ramsar Sites List. Unique over all rows (checked at build time) and the primary key of this collection."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `officialname`. The site's official name as the RSIS records it, in the language and script the RSIS holds, whitespace trimmed. Not unique: use `ramsar_id` as the key."
+    },
+    {
+      "name": "iso3",
+      "type": "string",
+      "description": "Source column `iso3`. ISO 3166-1 alpha-3 code of the country the site is listed under, as the RSIS spells it. Joins to the other country columns in this catalog."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "Source column `country_en`. The country's name in English."
+    },
+    {
+      "name": "source_area_ha",
+      "type": "double",
+      "description": "Source column `area_off`. The site's official area as the RSIS records it. The RSIS layer does not state a unit. The measured `area_km2` agrees with `source_area_ha / 100` for most sites (the median ratio is in the README), so the unit is read here as hectares. Kept beside the measured area so a reader can compare them."
+    },
+    {
+      "name": "boundary_features",
+      "type": "int32",
+      "description": "Derived. The number of RSIS boundary features dissolved into this row. A site that the RSIS publishes as several features has one row here: see the README, \"Dissolved to one row per site\"."
+    },
+    {
+      "name": "setting",
+      "type": "string",
+      "description": "Derived. `coastal or marine` where `is_coastal_marine` is true, otherwise `inland`. The same flag as a string, so a map style can colour it with a legend."
+    },
+    {
+      "name": "is_coastal_marine",
+      "type": "boolean",
+      "description": "Derived. True where the site's boundary lies within about 1 km (0.01 degrees) of, or overlaps, the Natural Earth 10m ocean polygon ([source](https://www.naturalearthdata.com/downloads/10m-physical-vectors/), public domain). Computed by `shapely.intersects(ocean, site.buffer(0.01))`. Not the producer's flag: the RSIS has none. Natural Earth's coastline is generalised for 1:10m maps, so a small island, a narrow estuary or a lagoon may fall either side of the line. Read the README, \"The coastal and marine flag\"."
+    },
+    {
+      "name": "marine_area_percent",
+      "type": "double",
+      "description": "Derived. The share of the site's area, 0 to 100, that lies on the Natural Earth 10m ocean polygon, from a geodesic area of the intersection divided by `area_km2`. Zero for a site that touches the coast without overlapping the ocean polygon, and for every inland site. An estimate bounded by the coastline's generalisation."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. Area of the polygon on the WGS 84 ellipsoid in square kilometres, from [`pyproj.Geod.geometry_area_perimeter`](https://pyproj4.github.io/pyproj/stable/api/geod.html) over the published CRS84 geometry. A true geodesic area, not a planar one in square degrees. Computed here rather than with DuckDB `ST_Area_Spheroid`, which reads its coordinates in the opposite order and returns `nan` past 90 degrees of longitude."
+    },
+    {
+      "name": "perimeter_km",
+      "type": "double",
+      "description": "Derived. Perimeter of the polygon in kilometres, from `pyproj.Geod.geometry_length` on the same geometry."
+    },
+    {
+      "name": "part_count",
+      "type": "int32",
+      "description": "Derived. Number of polygon parts, from `shapely.get_num_geometries`. More than one means the site covers separated patches."
+    },
+    {
+      "name": "vertex_count",
+      "type": "int32",
+      "description": "Derived. Number of vertices in the published geometry, from `shapely.get_num_coordinates`. Read it with the `*-subdivided` companion asset: a point-in-polygon join over millions of vessel positions should use that file, not this one, wherever this number is large."
+    },
+    {
+      "name": "point_lon",
+      "type": "double",
+      "description": "Derived. Longitude in CRS84 of a representative point inside the polygon, from `shapely.representative_point`, rounded to six decimals. A label position, not a regulatory point."
+    },
+    {
+      "name": "point_lat",
+      "type": "double",
+      "description": "Derived. Latitude of the same representative point."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. MultiPolygon (WKB) in OGC:CRS84 (longitude, latitude), passed through `shapely.make_valid` and cut at the antimeridian so no ring spans more than 180 degrees of longitude. Longitudes are -180..180."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax) in CRS84, so a reader can skip row groups on a spatial filter."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "RSIS WFS read on 2026-12-09: 7,468 boundary features for 1,658 sites, and 2,536 site centroids",
+  "maritime:subdivided_max_vertices": 256
 }

@@ -23,7 +23,7 @@ collection under its theme. A collection id is its path from the root, for examp
 | `maritime-zones/marineregions-high-seas` | High Seas, Marine Regions v2 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-eez-boundaries` | Maritime Boundaries (EEZ boundary lines), Marine Regions v12 | CC-BY-4.0 | `open` | — | none (link-only) |
 | `maritime-zones/marineregions-iho-sea-areas` | IHO Sea Areas (Marine Regions) | CC-BY-NC-SA-4.0 | `link-only` | — | none (link-only) |
-| `protected-areas/ramsar-sites` | Ramsar Sites Information Service | other | `link-only` | — | none (link-only) |
+| `protected-areas/ramsar-sites` | Ramsar Wetlands of International Importance (RSIS) | CC-BY-4.0 | `open` | 1,658 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/ramsar-sites/ramsar-sites.parquet` |
 | `protected-areas/noaa-mpa-inventory` | Marine protected areas in US waters (NOAA MPA Inventory) | LicenseRef-US-Gov-Public-Domain | `open` | 981 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/noaa-mpa-inventory/noaa-mpa-inventory.parquet` |
 | `protected-areas/eea-natura2000-marine` | Marine and coastal Natura 2000 sites (EEA, end 2024) | CC-BY-4.0 | `open` | 4,418 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/protected-areas/eea-natura2000-marine/eea-natura2000-marine.parquet` |
 | `ports/port-approaches` | Port approaches: berth, anchorage and fairway partition | ODbL-1.0 | `share-alike` | 29,793 | `https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/port-approaches/port-approaches.parquet` |

@@ -1,0 +1,213 @@
+{
+  "version": 8,
+  "name": "Ramsar sites by country",
+  "metadata": {
+    "portolan:collection": "protected-areas/ramsar-sites"
+  },
+  "sources": {
+    "ramsar-sites": {
+      "type": "vector",
+      "url": "pmtiles://../ramsar-sites.pmtiles",
+      "attribution": "Ramsar Convention Secretariat, Ramsar Sites Information Service (RSIS), CC BY 4.0."
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "fill",
+      "source": "ramsar-sites",
+      "source-layer": "ramsar-sites",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "iso3"
+          ],
+          "GBR",
+          "#0b4f63",
+          "IND",
+          "#1b7f96",
+          "SWE",
+          "#4fb0c4",
+          "ITA",
+          "#8fbf7a",
+          "NOR",
+          "#4f9f6a",
+          "CHN",
+          "#1f6b49",
+          "NLD",
+          "#7fb3a0",
+          "FRA",
+          "#2c8c8c",
+          "DZA",
+          "#a8d6c0",
+          "AUS",
+          "#5d8f7b",
+          "#b3b9ab"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "country-outline",
+      "type": "line",
+      "source": "ramsar-sites",
+      "source-layer": "ramsar-sites",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "iso3"
+          ],
+          "GBR",
+          "#0b4f63",
+          "IND",
+          "#1b7f96",
+          "SWE",
+          "#4fb0c4",
+          "ITA",
+          "#8fbf7a",
+          "NOR",
+          "#4f9f6a",
+          "CHN",
+          "#1f6b49",
+          "NLD",
+          "#7fb3a0",
+          "FRA",
+          "#2c8c8c",
+          "DZA",
+          "#a8d6c0",
+          "AUS",
+          "#5d8f7b",
+          "#b3b9ab"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "country-dot",
+      "type": "circle",
+      "source": "ramsar-sites",
+      "source-layer": "ramsar-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "iso3"
+          ],
+          "GBR",
+          "#0b4f63",
+          "IND",
+          "#1b7f96",
+          "SWE",
+          "#4fb0c4",
+          "ITA",
+          "#8fbf7a",
+          "NOR",
+          "#4f9f6a",
+          "CHN",
+          "#1f6b49",
+          "NLD",
+          "#7fb3a0",
+          "FRA",
+          "#2c8c8c",
+          "DZA",
+          "#a8d6c0",
+          "AUS",
+          "#5d8f7b",
+          "#b3b9ab"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "iso3"
+          ],
+          "GBR",
+          "rgba(255,255,255,0.85)",
+          "IND",
+          "rgba(255,255,255,0.85)",
+          "SWE",
+          "rgba(20,20,20,0.6)",
+          "ITA",
+          "rgba(20,20,20,0.6)",
+          "NOR",
+          "rgba(20,20,20,0.6)",
+          "CHN",
+          "rgba(255,255,255,0.85)",
+          "NLD",
+          "rgba(20,20,20,0.6)",
+          "FRA",
+          "rgba(20,20,20,0.6)",
+          "DZA",
+          "rgba(20,20,20,0.6)",
+          "AUS",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Point",
+          "MultiPoint"
+        ],
+        true,
+        false
+      ]
+    }
+  ]
+}

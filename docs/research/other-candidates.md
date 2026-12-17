@@ -6,7 +6,7 @@ Provenance tags: **[A]** attested on producer page (URL). **[R]** researched fro
 
 ## TL;DR
 
-- Build (tier 2): **NOAA Wrecks and Obstructions** (CC0 per NOAA catalog, `infrastructure`), **Search and Rescue Regions** (AMSA/IMO polygons, `maritime-zones`, license pending), **Ramsar sites** (`protected-areas`, license pending), **NSIDC Sea Ice Index v4** (`coast-bathymetry`, citation-only, license class provisional).
+- Build (tier 2): **NOAA Wrecks and Obstructions** (CC0 per NOAA catalog, `infrastructure`), **Search and Rescue Regions** (AMSA/IMO polygons, `maritime-zones`, license pending), **Ramsar sites** (`protected-areas`, CC BY 4.0), **NSIDC Sea Ice Index v4** (`coast-bathymetry`, citation-only, license class provisional).
 - Tier 2 but low priority: **UNESCO World Heritage** (marine subset is small and mostly points or polygons without a marine flag). Build only as a filtered derived set.
 - Defer or link only: **PSSA** (no global GIS from IMO; national subsets only), **ISA contract areas** (written permission required), **Overture infrastructure** (theme license not verified; Overture base water is ODbL and duplicates OSM water polygons, so skip it).
 - No new group needed except for NSIDC. The environment layer has no obvious theme group; see open questions.
@@ -108,11 +108,11 @@ Provenance tags: **[A]** attested on producer page (URL). **[R]** researched fro
 
 - Publisher: Ramsar Convention Secretariat.
 - Landing: https://rsis.ramsar.org/ris-search/ [A, HTTP 200]. The map page offers "Download: Centroids | Boundaries | PDF map | Data licence" [A].
-- Licence page: https://www.ramsar.org/licence-information [R, linked from RSIS]. The fetch returned no extractable text on 2026-12-03 (UNVERIFIED). Do not assume a permissive license.
-- Format: boundary and centroid downloads (format UNVERIFIED; likely shapefile or GeoJSON, per the export menu).
+- Licence page: https://www.ramsar.org/licence-information [R, linked from RSIS]. The maintainer confirmed with the Ramsar Secretariat (itadmin@ramsar.org) that the site data is CC BY 4.0. RIS photos are CC BY NC and are not mirrored.
+- Format: the RSIS WFS (`https://rsis.ramsar.org/geoserver/wfs`) serves boundaries and centroids as GeoJSON.
 - Geometry: polygon (boundaries) and point (centroids). About 2,536 sites [A, RSIS page: "Search found 2536 Ramsar Sites covering 253,360,894 ha"]. Many are inland or coastal wetlands; the marine subset is UNVERIFIED.
 - AIS-join notes: label a point inside a Ramsar site. Relevant to near-shore operations and wetland restrictions; low vessel-traffic value except in estuaries and deltas.
-- Proposed collection: `protected-areas/ramsar-sites`, tier 2, `license_class` link-only until the licence page is read.
+- Proposed collection: `protected-areas/ramsar-sites`, tier 2, `license_class` open (CC BY 4.0).
 
 ## Summary table
 
@@ -121,7 +121,7 @@ Provenance tags: **[A]** attested on producer page (URL). **[R]** researched fro
 | NOAA Wrecks and Obstructions | infrastructure/noaa-wrecks-obstructions | infrastructure | 2 | open (CC0 per catalog [R]) | build |
 | Search and Rescue Regions | maritime-zones/sar-regions | maritime-zones | 2 | link-only (license UNVERIFIED) | build when license read |
 | NSIDC Sea Ice Index v4 | coast-bathymetry/nsidc-sea-ice-index | coast-bathymetry | 2 | open (citation-only; provisional) | build |
-| Ramsar sites | protected-areas/ramsar-sites | protected-areas | 2 | link-only (licence UNVERIFIED) | build when licence read |
+| Ramsar sites | protected-areas/ramsar-sites | protected-areas | 2 | open (CC BY 4.0) | built |
 | UNESCO marine WH | protected-areas/unesco-marine-world-heritage | protected-areas | 3 | share-alike (CC BY-SA 4.0 per [R]) | build as filter |
 | ISA contract areas | maritime-zones/isa-contract-areas | maritime-zones | 3 | link-only | link only |
 | PSSA | none yet | maritime-zones | 3 | link-only | deferred |
@@ -132,6 +132,6 @@ Provenance tags: **[A]** attested on producer page (URL). **[R]** researched fro
 
 - Which group holds NSIDC sea ice? No environment group exists in the theme list. Proposed: `coast-bathymetry`. Confirm or add an `environment` theme.
 - SAR regions: obtain AMSA or IMO license text. Until then the registry marks it link-only.
-- Ramsar licence page returned no text. Confirm the terms before any mirror.
+- Ramsar licence resolved: CC BY 4.0 for site data. RIS photos are CC BY NC and stay out of the mirror.
 - PSSA: ask whether IMO will publish GIS, or whether the national subsets (Dutch Wadden, UK) are enough for a derived global set.
 - Not researched (outside this brief): ICES statistical areas, EMODnet bathymetry. Both appear in the notes and need an owner.

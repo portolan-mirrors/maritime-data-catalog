@@ -360,6 +360,26 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
             "max_tile_bytes": max(z["max_bytes"] for z in stats["per_zoom"])}
 
 
+def ensure_geo_metadata(path: Path) -> None:
+    """Add GeoParquet `geo` metadata to a plain-WKB parquet file that lacks it.
+
+    gpio 1.7 reads an un-annotated BINARY column as a blob and fails on ST_XMin.
+    The geometry is WKB in OGC:CRS84, as every builder here writes it.
+    """
+    import pyarrow.parquet as pq
+    schema = pq.read_schema(path)
+    if b"geo" in (schema.metadata or {}):
+        return
+    from pyproj import CRS
+    crs = CRS.from_user_input("OGC:CRS84").to_json_dict()
+    geo = {"version": "1.1.0", "primary_column": "geometry",
+           "columns": {"geometry": {"encoding": "WKB", "geometry_types": [],
+                                    "crs": crs}}}
+    table = pq.read_table(path)
+    table = table.replace_schema_metadata({**(schema.metadata or {}), b"geo": json.dumps(geo).encode()})
+    pq.write_table(table, path, compression="zstd")
+
+
 def gpio_sort(unsorted: Path, out: Path, row_group_size: int = 16384) -> str:
     """Hilbert-sort, write GeoParquet 2.0 with a bbox covering column, zstd.
 
@@ -368,6 +388,7 @@ def gpio_sort(unsorted: Path, out: Path, row_group_size: int = 16384) -> str:
     covering column stays for 1.x readers. Row groups of ~10k rows let a
     reader skip most of a file on a bbox filter.
     """
+    ensure_geo_metadata(unsorted)
     run([BIN / "gpio", "sort", "hilbert", "--add-bbox", "--geoparquet-version", "2.0",
          "--compression", "zstd", "--row-group-size", str(row_group_size), "--overwrite", unsorted, out])
     chk = subprocess.run([str(BIN / "gpio"), "check", "all", str(out)], capture_output=True, text=True)
