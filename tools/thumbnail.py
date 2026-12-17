@@ -132,7 +132,7 @@ def draw_remote(coll, style, cid, args) -> None:
     land().plot(ax=ax, color="#f6f4ef", edgecolor="#c9c4b8", linewidth=0.2)
     for gdf, _ in remote_circles(coll, style):
         gdf.plot(ax=ax, color=gdf["_c"], markersize=args.size * 2, linewidth=0)
-    w, h = maxx - minx, maxy - miny
+    w = maxx - minx
     cy = (miny + maxy) / 2
     miny, maxy = cy - w / 3, cy + w / 3
     ax.set_xlim(minx, maxx)
