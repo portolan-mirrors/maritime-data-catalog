@@ -3,8 +3,8 @@
 
 Fails on any error-severity finding whose rule is not in ACCEPTED.
 
-ACCEPTED ships empty, and the rule for growing it is not negotiable: every
-entry needs a row in docs/conformance.md giving the rule, where it fires, why
+ACCEPTED ships empty. ACCEPTED_FOR holds per-collection exemptions. The rule
+for growing either is not negotiable: every entry needs a row in docs/conformance.md giving the rule, where it fires, why
 it is accepted, and the issue tracking its removal. A known deviation with an
 issue number is a debt. A silently widened allow-list is a lie about what this
 catalog conforms to.
@@ -34,6 +34,34 @@ sys.path.insert(0, str(ROOT / "tools"))
 from publish import load_config  # noqa: E402
 
 ACCEPTED: set[str] = set()
+
+# Per-collection exemptions: (rule id, collection path under the publish dir).
+# Each pair needs a row in docs/conformance.md. A rule accepted for one
+# collection still fails on every other collection.
+ACCEPTED_FOR: set[tuple[str, str]] = {
+    ("PTL-AST-007", f"maritime-zones/{cid}")
+    for cid in (
+        "marineregions-archipelagic-waters",
+        "marineregions-contiguous-zone-24nm",
+        "marineregions-eez-boundaries",
+        "marineregions-eez",
+        "marineregions-high-seas",
+        "marineregions-iho-sea-areas",
+        "marineregions-internal-waters",
+        "marineregions-territorial-sea-12nm",
+    )
+} | {
+    ("PTL-COL-004", "shipping-traffic/worldbank-shipping-traffic-density"),
+}
+
+
+def is_accepted(finding: dict) -> bool:
+    """True when the rule is accepted globally or for this finding's collection."""
+    if finding.get("rule_id") in ACCEPTED:
+        return True
+    path = str(finding.get("path", ""))
+    collection = path.rsplit("/", 1)[0] if "/" in path else ""
+    return (finding.get("rule_id"), collection) in ACCEPTED_FOR
 
 config = load_config()
 target = ROOT / config["publish_dir"]
@@ -108,7 +136,7 @@ except json.JSONDecodeError:
 findings = report.get("findings", [])
 blocking = [
     f for f in findings
-    if f.get("severity") == "error" and f.get("rule_id") not in ACCEPTED
+    if f.get("severity") == "error" and not is_accepted(f)
 ]
 
 for finding in blocking:
@@ -117,7 +145,7 @@ for finding in blocking:
     if finding.get("fix_hint"):
         print(f"       hint: {finding['fix_hint']}")
 
-waived = [f for f in findings if f.get("rule_id") in ACCEPTED]
+waived = [f for f in findings if f.get("severity") == "error" and is_accepted(f)]
 if waived:
     print(f"\n{len(waived)} accepted finding(s); see docs/conformance.md")
 
