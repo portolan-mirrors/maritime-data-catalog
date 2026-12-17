@@ -401,7 +401,7 @@ def gpio_sort(unsorted: Path, out: Path, row_group_size: int = 16384) -> str:
 # GFW distance from port), and a raster asset in this catalog is always a COG.
 COG_TYPE = "image/tiff; application=geotiff; profile=cloud-optimized"
 RASTER_EXT = "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
-PROJ_EXT = "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+PROJ_EXT = "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
 
 
 def _bundled_proj_data() -> str | None:
@@ -664,7 +664,13 @@ def raster_style_doc(collection_id: str, cog_name: str, name: str, *,
 def xyz_link(collection_id: str, cog_name: str, params: dict[str, Any],
              title: str) -> dict:
     """A web-map-links `xyz` link for a COG, for a client that wants tiles only."""
-    return {"rel": "xyz", "href": titiler_tiles(cog_url(collection_id, cog_name), params),
+    # PTL-LNK-006 rejects a literal {z}/{x}/{y} in a link href (RFC 3986), so
+    # the placeholders are percent-encoded here. The MapLibre styles keep the
+    # literal template, because a style `tiles` array is not a link.
+    href = titiler_tiles(cog_url(collection_id, cog_name), params)
+    for ch, enc in (("{", "%7B"), ("}", "%7D")):
+        href = href.replace(ch, enc)
+    return {"rel": "xyz", "href": href,
             "type": "image/png", "title": title}
 
 
@@ -790,7 +796,18 @@ def style_asset(coll_dir: Path, filename: str, title: str, default: bool, descri
 # --- Providers and licensing from the registry -----------------------------------
 def providers(collection_id: str) -> list[dict]:
     t = entry(collection_id)
-    return [*t["providers"], HOST_PROVIDER]
+    # PTL-PRV-002: exactly one provider carries the host role, and it is this
+    # catalog. A registry provider that only hosted the producer's own copy
+    # (CEDA for GEBCO, NCEI for the gazetteer) loses the role. A provider with
+    # no other role stays listed without roles, so the attribution survives.
+    out = []
+    for p in t["providers"]:
+        roles = [r for r in p.get("roles", []) if r != "host"]
+        q = {k: v for k, v in p.items() if k != "roles"}
+        if roles:
+            q["roles"] = roles
+        out.append(q)
+    return [*out, HOST_PROVIDER]
 
 
 def license_link(collection_id: str) -> dict:

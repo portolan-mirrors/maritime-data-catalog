@@ -56,7 +56,7 @@
       "source_cache": "protected-areas/noaa-mpa-inventory",
       "source_name": "NOAA Marine Protected Areas Inventory (IUCN MPAs, feature service)",
       "source_page": "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/",
-      "license": "LicenseRef-US-Gov-Public-Domain",
+      "license": "other",
       "license_title": "US Government work, public domain",
       "license_url": "https://www.fisheries.noaa.gov/inport/item/69506",
       "license_note": "InPort: 'These data are in the Public domain. The data are not to be used for navigation.' The producer's AGOL download item adds 'The MPA Center shall not be held liable for improper or incorrect use of the data... These data and related graphics are not legal documents and are not intended to be used as such.' (verified 2026-12-04 on https://www.arcgis.com/sharing/rest/content/items/b63cfce03a1e4ca2b09ac1f0b0e6952e?f=json).",

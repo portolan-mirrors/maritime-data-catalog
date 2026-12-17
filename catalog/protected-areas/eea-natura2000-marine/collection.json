@@ -37,8 +37,7 @@
       "name": "Cogea Srl for EMODnet Human Activities",
       "description": "Republishes the EEA release as a marine-and-coastal subset with the EEA's marine-area percentage and its own coastline calculation attached",
       "roles": [
-        "processor",
-        "host"
+        "processor"
       ],
       "url": "https://emodnet.ec.europa.eu/"
     },
