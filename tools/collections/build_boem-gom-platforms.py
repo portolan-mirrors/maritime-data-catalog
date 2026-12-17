@@ -318,7 +318,8 @@ def build_parquet(f: dict[str, Path]) -> dict:
     # Datum shift actually applied, measured rather than quoted.
     shift = con.execute(f"""
         SELECT round(min(d), 1), round(median(d), 1), round(max(d), 1) FROM (
-          SELECT ST_Distance_Sphere(ST_FlipCoordinates(a.geom), ST_FlipCoordinates(b.geom)) AS d
+          SELECT ST_Distance_Sphere(ST_FlipCoordinates(ST_SetCRS(a.geom, 'EPSG:4326')),
+                                    ST_FlipCoordinates(ST_SetCRS(b.geom, 'EPSG:4326'))) AS d
           FROM (SELECT COMPLEX_ID_NUM c, STRUCTURE_NUMBER s, geom FROM ST_Read('{wgs84}')) a
           JOIN (SELECT COMPLEX_ID_NUM c, STRUCTURE_NUMBER s, geom FROM ST_Read('{nad27}')) b
             USING (c, s))""").fetchone()

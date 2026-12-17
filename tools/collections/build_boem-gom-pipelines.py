@@ -278,8 +278,9 @@ def build_parquet(f: dict[str, Path]) -> dict:
 
     shift = con.execute(f"""
         SELECT round(min(d), 1), round(median(d), 1), round(max(d), 1) FROM (
-          SELECT ST_Distance_Sphere(ST_FlipCoordinates(ST_Centroid(a.geometry)),
-                                    ST_FlipCoordinates(ST_Centroid(b.geometry))) AS d
+          SELECT ST_Distance_Sphere(
+                     ST_FlipCoordinates(ST_SetCRS(ST_Centroid(a.geometry), 'OGC:CRS84')),
+                     ST_FlipCoordinates(ST_SetCRS(ST_Centroid(b.geometry), 'OGC:CRS84'))) AS d
           FROM (SELECT SEGMENT_NUM s, Shape geometry
                 FROM read_parquet('{wgs84}')) a
           JOIN (SELECT SEGMENT_NUM s, Shape geometry
