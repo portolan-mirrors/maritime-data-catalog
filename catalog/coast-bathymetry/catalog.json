@@ -7,7 +7,7 @@
   "id": "coast-bathymetry",
   "title": "Coast and bathymetry",
   "description": "Coastlines, depth and distance from shore: water and land polygons from [OpenStreetMap coastline data](https://osmdata.openstreetmap.de/), the [GEBCO 2025](https://www.gebco.net/) global bathymetric grid and the undersea feature names, NASA's distance-to-coast grid, polygonized depth bands, and a multi-band raster of distances to shore, structures, cables and EEZ boundaries. Distance to shore and depth are the two covariates most vessel analyses attach to a position, and the land and water polygons separate a position on land (a bad fix, or a vessel in dry dock) from a position at sea. The OpenStreetMap-derived coastline products are share-alike (ODbL); the grids are open.",
-  "updated": "2026-12-17T09:52:43Z",
+  "updated": "2026-12-18T16:32:58Z",
   "links": [
     {
       "rel": "root",

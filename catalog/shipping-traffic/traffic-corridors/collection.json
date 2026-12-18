@@ -1,0 +1,359 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "shipping-traffic/traffic-corridors",
+  "title": "Traffic corridors: vectorized global shipping routes",
+  "description": "859,429 vectorized shipping corridors, built here from one input in this catalog, [`shipping-traffic/worldbank-shipping-traffic-density`](../../shipping-traffic/worldbank-shipping-traffic-density/README.md): six vessel-class density rasters (all, commercial, fishing, oil and gas, passenger, leisure), each reclassified by its own p90/p99/p99.9 density thresholds (computed over ocean cells only, masked with GEBCO elevation, and stored on every row as `pct_threshold`/`min_density`/`max_density`), sieved, polygonized, simplified and unioned into `vessel_class`, `density_band` (high|very_high|core) and `area_km2`. 431,469 corridors come from the `all` layer alone. The name avoids \"lanes\": these are emergent corridors read off six years of AIS-derived density, not a legal traffic separation scheme. The AIS basis behind the input is January 2015 to February 2021: this is a historical baseline, with none of the post-2021 Red Sea diversions or Panama Canal drought restrictions, not current traffic. Use it to answer whether a vessel position sits on a known corridor, off-route entirely, or (comparing its reported `vessel_class` against a cargo ship sitting inside a `fishing` corridor) somewhere its declared type does not belong. See the [agent guide](AGENTS.md) for the join keys, the exact build pipeline and tested queries, and the [design note](https://github.com/portolan-mirrors/maritime-data-catalog/blob/main/docs/research/derived-collections.md) for why this collection exists.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "shipping traffic",
+    "shipping corridors",
+    "vessel density",
+    "AIS",
+    "derived",
+    "vessel context",
+    "world bank",
+    "polygonized raster",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Portolan maritime-data-catalog",
+      "description": "Builds this collection from the source collection listed in inputs.",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open maritime data (maritime zones, protected areas, ports and anchorages, offshore infrastructure, submarine cables, maritime security areas, fishing areas, shipping traffic, coastlines and bathymetry) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a vessel position can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog"
+    }
+  ],
+  "attribution": "Derived by the Portolan maritime-data-catalog from the World Bank / IMF Global Shipping Traffic Density rasters (Cerdeiro et al., 2020).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.995311,
+          -74.727352,
+          179.999689,
+          81.727648
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-01T00:00:00Z",
+          "2021-02-28T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-18T16:32:58Z",
+  "assets": {
+    "data": {
+      "href": "./traffic-corridors.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Shipping corridors, GeoParquet (one polygon part per corridor)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 490324097,
+      "file:checksum": "1220a7d9b175dd27c4ea6837d77e430f138b99bc34f66465d53e83b84e42c180dd00",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 859429
+    },
+    "pmtiles": {
+      "href": "./traffic-corridors.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Shipping corridors, PMTiles (layer: traffic-corridors)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 783642178,
+      "file:checksum": "122027f3185d2fefd49b2d7fcaaf1e0893121d1fc532ae10e3f92a2a019ee8f82371",
+      "pmtiles:layers": [
+        "traffic-corridors"
+      ]
+    },
+    "style-density-band": {
+      "href": "./styles/density-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Density band",
+      "description": "Default. `step`/`match` on `density_band`: pale pink `high` (p90), magenta `very_high` (p99), dark magenta `core` (p99.9), using the shipping-traffic group's own hue family (`#a62c6b`), three warm stops as fills, with a real legend the raster this is built from cannot give.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2887,
+      "file:checksum": "1220fdfef67bdaf0df0b7354b388c7d63d3a03840f73d8813ca4054aebc1f526e69d"
+    },
+    "style-vessel-class-all": {
+      "href": "./styles/vessel-class-all.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: All vessel types",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'all'` only. The busiest, most continuous corridor network.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3255,
+      "file:checksum": "12206bba220cbfbe85cfab5ad8aaab3edcaa71ed1385f915bd6b98266c2c9142f221"
+    },
+    "style-vessel-class-commercial": {
+      "href": "./styles/vessel-class-commercial.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: Commercial",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'commercial'` only. Dominated by the container, tanker and bulk-carrier lanes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3291,
+      "file:checksum": "1220c4df2c98dec91ffcf9ef86546143cfa7161f89ac6f18c704a3ec48731143e379"
+    },
+    "style-vessel-class-fishing": {
+      "href": "./styles/vessel-class-fishing.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: Fishing",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'fishing'` only. Shelf-hugging blobs; the other classes draw longer, great-circle threads.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3270,
+      "file:checksum": "122073ead1947a62262bad9e912c3242ffe2249867fdc4750dfe433ad5695318f47c"
+    },
+    "style-vessel-class-oil-gas": {
+      "href": "./styles/vessel-class-oil-gas.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: Oil and gas",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'oil_gas'` only. Clustered on offshore fields and platforms, not open-water lanes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3274,
+      "file:checksum": "1220ae2ff833f95d8552213b3f17f103024653afc64b35307a17da01a180df9f6d7b"
+    },
+    "style-vessel-class-passenger": {
+      "href": "./styles/vessel-class-passenger.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: Passenger",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'passenger'` only. Concentrated on scheduled routes and ferry crossings.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3284,
+      "file:checksum": "1220203ee260af7f8f3c5ac74e491e3f5747aa638d27dc01a30ed07498bf2b155151"
+    },
+    "style-vessel-class-leisure": {
+      "href": "./styles/vessel-class-leisure.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel class: Leisure",
+      "description": "The `density_band` ramp above, filtered to `vessel_class = 'leisure'` only. Coastal and concentrated near marinas and cruising grounds.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3270,
+      "file:checksum": "12205ac4b4739e765b2160ade3d08193fd1085d5b54175ed648d0a897c754b928841"
+    },
+    "style-monochrome": {
+      "href": "./styles/monochrome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plain overlay",
+      "description": "One warm slate colour for every corridor, any class or band. Use it as a backdrop under a vessel track layer; it carries no legend, because the colour is constant.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1566,
+      "file:checksum": "1220b9bc17ee9976a66c4ba2262c34a3269b0ccf07750821a98088732b9b324020f7"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1725630,
+      "file:checksum": "1220ec5059bfcc1bc6d9157995d36c10d46026c5ffde17d6686cf5c37850d831c224"
+    },
+    "traffic-corridors-subdivided": {
+      "href": "./traffic-corridors-subdivided.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Shipping corridors, subdivided companion GeoParquet (~256 vertices per part)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 401349282,
+      "file:checksum": "1220a8e693326c8bccae7293e5cbfd600e81a7ea0aa85240e372bb5b7db8c9f3f665",
+      "description": "Large corridor polygons split into ~256-vertex parts with the same key columns plus part_index, so a point-in-polygon join over millions of AIS positions stays fast. Use the main table unless the join is at that scale.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2691704
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global maritime data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shipping traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/traffic-corridors/collection.json",
+      "type": "application/json",
+      "title": "Traffic corridors: vectorized global shipping routes"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/traffic-corridors.png",
+      "type": "image/png",
+      "title": "Traffic corridors: vectorized global shipping routes icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Vectorized global shipping corridors (derived here) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (inherited from the World Bank density rasters)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./traffic-corridors.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Shipping corridors, PMTiles (layer: traffic-corridors)",
+      "pmtiles:layers": [
+        "traffic-corridors"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/traffic-corridors/collection.json",
+      "type": "text/html",
+      "title": "Traffic corridors: vectorized global shipping routes in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/maritime-data-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 859429,
+  "table:columns": [
+    {
+      "name": "corridor_id",
+      "type": "string",
+      "description": "Derived. `<vessel_class>:<density_band>:<sequence>`, stable only within this build: rebuilding reassigns the sequence part."
+    },
+    {
+      "name": "vessel_class",
+      "type": "string",
+      "description": "Derived. One of `all`, `commercial`, `fishing`, `oil_gas`, `passenger`, `leisure`: which World Bank density layer this corridor was polygonized from. `oil_gas` is offshore structures and drilling units, not tankers (tankers are `commercial`); see [`shipping-traffic/worldbank-shipping-traffic-density`](../../shipping-traffic/worldbank-shipping-traffic-density/README.md) for the full AIS ship-type groupings."
+    },
+    {
+      "name": "density_band",
+      "type": "string",
+      "description": "Derived. One of `high`, `very_high`, `core`: `high` (>= this vessel class's own p90, over water cells), `very_high` (>= p99), `core` (>= p99.9)."
+    },
+    {
+      "name": "pct_threshold",
+      "type": "string",
+      "description": "Derived. Which percentile defines `density_band`: `'90'`, `'99'` or `'99.9'`."
+    },
+    {
+      "name": "min_density",
+      "type": "int64",
+      "description": "Derived. The lower raw-density bound of this row's `(vessel_class, density_band)`, i.e. that class's own threshold at `pct_threshold`. The same value on every row sharing that class and band: it describes the band, not this one polygon. See README.md's threshold table for the actual values computed in this build."
+    },
+    {
+      "name": "max_density",
+      "type": "int64",
+      "description": "Derived. The upper raw-density bound of this row's `(vessel_class, density_band)`: the next threshold up, or (for `core`) that class's observed maximum over water cells in this build."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Derived. This polygon's area, measured by transforming to EPSG:6933 (the group's equal-area metric CRS) and dividing by 1e6. Every row is >= 5 km2 contributed from at least one simplified fragment that itself met that threshold before the union step; a unioned, exploded corridor is never smaller."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Derived. Always `shipping-traffic/worldbank-shipping-traffic-density`: the STAC path of the one collection this table is built from."
+    },
+    {
+      "name": "derived_at",
+      "type": "string",
+      "description": "Derived. The ISO date this build ran, so a reader can tell which World Bank snapshot a row traces to without cross-referencing `collection.json`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Polygon (WKB, OGC:CRS84). Always a single `POLYGON`, never `MULTIPOLYGON`: the union-by-class-and-band step's result is exploded with `ST_Dump` before the area filter runs, so one row is always one simple polygon."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "maritime:source_release": "rebuilt when the input changes; carries derived_at and input_versions",
+  "maritime:inputs": [
+    "shipping-traffic/worldbank-shipping-traffic-density"
+  ],
+  "maritime:input_versions": {
+    "shipping-traffic/worldbank-shipping-traffic-density": "v5, files dated 2021-05-03 (dataset metadata last updated 2023-01-18)"
+  },
+  "maritime:derived_at": "2026-12-18T16:32:57Z",
+  "maritime:license_class_computed": "open",
+  "maritime:ais_basis": "2015-01 to 2021-02"
+}

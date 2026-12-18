@@ -173,8 +173,8 @@
     },
     {
       "id": "traffic-corridors",
-      "group": "derived",
-      "built": false,
+      "group": "shipping-traffic",
+      "built": true,
       "tier": 2,
       "license_class": "open",
       "join_role": "is this vessel on a known shipping corridor, or off-route - and with vessel_class, is a vessel broadcasting cargo sitting inside a fishing corridor",
@@ -187,7 +187,7 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_note": "Single CC BY 4.0 input: the cleanest licence story in the derived group.",
       "attribution": "Derived by the Portolan maritime-data-catalog from the World Bank / IMF Global Shipping Traffic Density rasters (Cerdeiro et al., 2020).",
-      "citation": "Portolan maritime-data-catalog. derived/traffic-corridors. Built from shipping-traffic/worldbank-shipping-traffic-density; cite Cerdeiro, Komaromi, Liu and Saeed (2020) as well.",
+      "citation": "Portolan maritime-data-catalog. shipping-traffic/traffic-corridors. Built from shipping-traffic/worldbank-shipping-traffic-density; cite Cerdeiro, Komaromi, Liu and Saeed (2020) as well.",
       "release": "rebuilt when the input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 1",
       "inputs": [
@@ -449,9 +449,9 @@
       "license": "CC-BY-4.0",
       "license_title": "Creative Commons Attribution 4.0 International (inherited from the three derived inputs)",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "license_note": "Inherits `open` from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and derived/traffic-corridors. If distance-fields becomes share-alike (the NASA dist2coast hold), so does this.",
+      "license_note": "Inherits `open` from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and shipping-traffic/traffic-corridors. If distance-fields becomes share-alike (the NASA dist2coast hold), so does this.",
       "attribution": "Derived by the Portolan maritime-data-catalog from its own derived collections; attribute the original producers listed in those collections.",
-      "citation": "Portolan maritime-data-catalog. derived/ocean-context-grid. Built from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and derived/traffic-corridors.",
+      "citation": "Portolan maritime-data-catalog. derived/ocean-context-grid. Built from coast-bathymetry/distance-fields, coast-bathymetry/depth-bands and shipping-traffic/traffic-corridors.",
       "release": "rebuilt when an input changes; carries derived_at and input_versions",
       "design": "docs/research/derived-collections.md section 8",
       "inputs": [

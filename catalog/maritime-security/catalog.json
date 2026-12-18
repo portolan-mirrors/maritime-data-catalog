@@ -7,7 +7,7 @@
   "id": "maritime-security",
   "title": "Maritime security",
   "description": "Piracy and armed-robbery incident reports, military danger and restricted zones, and the areas the shipping industry designates as high risk. The public-domain [NGA Anti-Shipping Activity Messages](https://msi.nga.mil/Piracy) are the only open global incident set with coordinates; the IMB and ReCAAP reporting centres publish reports but forbid redistribution of the underlying data, so their collections are `link-only`. Industry risk-area boundaries are published as prose and chart coordinates rather than as data files, so any polygon version is a digitization; a collection that carries one documents the digitization in its README.",
-  "updated": "2026-12-17T09:52:43Z",
+  "updated": "2026-12-18T16:32:58Z",
   "links": [
     {
       "rel": "root",
@@ -74,6 +74,18 @@
       "href": "https://source.coop/portolan-mirrors/maritime-data-catalog",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./imb-piracy-reports/collection.json",
+      "type": "application/json",
+      "title": "ICC IMB Piracy Reporting Centre incident reports"
+    },
+    {
+      "rel": "child",
+      "href": "./recaap-incidents/collection.json",
+      "type": "application/json",
+      "title": "ReCAAP ISC piracy and armed robbery incident reports"
     },
     {
       "rel": "child",

@@ -8,6 +8,7 @@ Observed and designated shipping traffic: the [World Bank global traffic density
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
+| [Traffic corridors: vectorized global shipping routes](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/traffic-corridors/collection.json) | [Vectorized global shipping corridors (derived here)](https://github.com/portolan-mirrors/maritime-data-catalog) | [Creative Commons Attribution 4.0 International (inherited from the World Bank density rasters)](https://creativecommons.org/licenses/by/4.0/) | `open` | 859,429 | [README](traffic-corridors/README.md) · [agent guide](traffic-corridors/AGENTS.md) |
 | [Shipping fairways, lanes and zones in US waters (NOAA)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/noaa-shipping-fairways-lanes/collection.json) | [NOAA Shipping Fairways, Lanes, and Zones for US waters](https://www.fisheries.noaa.gov/inport/item/39986) | [US Government work; use constraint: coastal and ocean use planning, not for navigation](https://www.fisheries.noaa.gov/inport/item/39986) | `open` | 332 | [README](noaa-shipping-fairways-lanes/README.md) · [agent guide](noaa-shipping-fairways-lanes/AGENTS.md) |
 | [Global shipping traffic density, AIS positions 2015 to February 2021](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/shipping-traffic/worldbank-shipping-traffic-density/collection.json) | [World Bank Global Shipping Traffic Density](https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | — | [README](worldbank-shipping-traffic-density/README.md) · [agent guide](worldbank-shipping-traffic-density/AGENTS.md) |
 
@@ -34,6 +35,7 @@ producer's own download page, and a link to the open alternative in this catalog
 
 | Collection | Group | License | Class |
 |---|---|---|---|
+| [Traffic corridors: vectorized global shipping routes](traffic-corridors/README.md) | shipping-traffic | [Creative Commons Attribution 4.0 International (inherited from the World Bank density rasters)](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Shipping fairways, lanes and zones in US waters (NOAA)](noaa-shipping-fairways-lanes/README.md) | shipping-traffic | [US Government work; use constraint: coastal and ocean use planning, not for navigation](https://www.fisheries.noaa.gov/inport/item/39986) | `open` |
 | [Global shipping traffic density, AIS positions 2015 to February 2021](worldbank-shipping-traffic-density/README.md) | shipping-traffic | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
 
