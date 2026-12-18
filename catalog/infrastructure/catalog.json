@@ -133,7 +133,7 @@
       "rel": "child",
       "href": "./gem-offshore-wind-and-fields-link/collection.json",
       "type": "application/json",
-      "title": "Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)"
+      "title": "Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog)"
     },
     {
       "rel": "child",

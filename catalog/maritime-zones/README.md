@@ -17,7 +17,6 @@ Maritime jurisdiction and named sea areas: exclusive economic zones, territorial
 | [High Seas, Marine Regions v2](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-high-seas/collection.json) | [World High Seas v2](https://www.marineregions.org/downloads.php) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | — | [README](marineregions-high-seas/README.md) · [agent guide](marineregions-high-seas/AGENTS.md) |
 | [Maritime Boundaries (EEZ boundary lines), Marine Regions v12](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-eez-boundaries/collection.json) | [World EEZ v12 boundary polylines](https://www.marineregions.org/downloads.php) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | — | [README](marineregions-eez-boundaries/README.md) · [agent guide](marineregions-eez-boundaries/AGENTS.md) |
 | [IHO Sea Areas (Marine Regions)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/marineregions-iho-sea-areas/collection.json) | [IHO Sea Areas v3](https://www.marineregions.org/downloads.php) | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) | `link-only` | — | [README](marineregions-iho-sea-areas/README.md) · [agent guide](marineregions-iho-sea-areas/AGENTS.md) |
-| [Search and Rescue Regions (AMSA/IMO)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/maritime-zones/sar-regions/collection.json) | [Search and Rescue Regions (ArcGIS view)](https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer) | [No published license; ArcGIS service copyright field only (UNVERIFIED)](https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2?f=json) | `link-only` | — | [README](sar-regions/README.md) · [agent guide](sar-regions/AGENTS.md) |
 
 Each collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -51,15 +50,14 @@ producer's own download page, and a link to the open alternative in this catalog
 | [High Seas, Marine Regions v2](marineregions-high-seas/README.md) | maritime-zones | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Maritime Boundaries (EEZ boundary lines), Marine Regions v12](marineregions-eez-boundaries/README.md) | maritime-zones | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [IHO Sea Areas (Marine Regions)](marineregions-iho-sea-areas/README.md) | maritime-zones | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) | `link-only` |
-| [Search and Rescue Regions (AMSA/IMO)](sar-regions/README.md) | maritime-zones | [No published license; ArcGIS service copyright field only (UNVERIFIED)](https://services.arcgis.com/UpqbsAzIhYvD0Asu/arcgis/rest/services/Search_and_Rescue_Regions_view/FeatureServer/2?f=json) | `link-only` |
 
 ## The other groups
 
-- [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 6 collections
+- [Marine protected areas](../protected-areas/README.md), 3 collections
+- [Ports, harbours and anchorages](../ports/README.md), 5 collections
 - [Offshore infrastructure](../infrastructure/README.md), 11 collections
-- [Shipping traffic](../shipping-traffic/README.md), 4 collections
-- [Maritime security](../maritime-security/README.md), 3 collections
+- [Shipping traffic](../shipping-traffic/README.md), 3 collections
+- [Maritime security](../maritime-security/README.md), 1 collection
 - [Fishing areas](../fisheries/README.md), 2 collections
 - [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
 - [Cross-theme aggregates](../derived/README.md), 2 collections

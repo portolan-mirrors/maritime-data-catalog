@@ -17,7 +17,7 @@ Fixed offshore structures: oil and gas platforms, wind farms, submarine telecom 
 | [Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-gom-pipelines/collection.json) | [BOEM/BSEE Gulf of Mexico pipelines](https://www.data.boem.gov/Main/Mapping.aspx) | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html) | `open` | 15,592 | [README](boem-gom-pipelines/README.md) · [agent guide](boem-gom-pipelines/AGENTS.md) |
 | [Offshore wind farms in European seas (EMODnet Human Activities)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-wind-farms/collection.json) | [EMODnet Human Activities, Energy, Wind Farms](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | 1,231 | [README](emodnet-wind-farms/README.md) · [agent guide](emodnet-wind-farms/AGENTS.md) |
 | [Offshore oil and gas installations in European seas (EMODnet Human Activities)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/emodnet-oil-gas-installations/collection.json) | [EMODnet Human Activities, Oil and Gas, Offshore Installations](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | 1,617 | [README](emodnet-oil-gas-installations/README.md) · [agent guide](emodnet-oil-gas-installations/AGENTS.md) |
-| [Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/gem-offshore-wind-and-fields-link/collection.json) | [GEM trackers (mirrored by sibling catalog)](https://github.com/portolan-mirrors/global-energy-monitor-catalog) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `link-only` | — | [README](gem-offshore-wind-and-fields-link/README.md) · [agent guide](gem-offshore-wind-and-fields-link/AGENTS.md) |
+| [Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/gem-offshore-wind-and-fields-link/collection.json) | [GEM trackers (mirrored by sibling catalog)](https://github.com/portolan-mirrors/global-energy-monitor-catalog) | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` | — | [README](gem-offshore-wind-and-fields-link/README.md) · [agent guide](gem-offshore-wind-and-fields-link/AGENTS.md) |
 | [Offshore wind lease areas, US Outer Continental Shelf (BOEM)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/maritime-data-catalog/infrastructure/boem-wind-lease-areas/collection.json) | [BOEM Renewable Energy: wind lease outlines and active wind leases](https://www.boem.gov/renewable-energy/mapping-and-data/renewable-energy-gis-data) | [U.S. Government Work (public domain)](https://www.usa.gov/publicdomain/label/1.0/) | `open` | 52 | [README](boem-wind-lease-areas/README.md) · [agent guide](boem-wind-lease-areas/AGENTS.md) |
 
 Each collection you can query in place over HTTP has a GeoParquet or COG file, a
@@ -52,16 +52,16 @@ producer's own download page, and a link to the open alternative in this catalog
 | [Offshore pipelines, Gulf of Mexico OCS (BSEE/BOEM)](boem-gom-pipelines/README.md) | infrastructure | [US Government work, no proprietary rights](https://www.data.boem.gov/Mapping/Files/ppl_arcs_meta.html) | `open` |
 | [Offshore wind farms in European seas (EMODnet Human Activities)](emodnet-wind-farms/README.md) | infrastructure | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Offshore oil and gas installations in European seas (EMODnet Human Activities)](emodnet-oil-gas-installations/README.md) | infrastructure | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
-| [Global Energy Monitor offshore wind and oil/gas fields (see sibling catalog)](gem-offshore-wind-and-fields-link/README.md) | infrastructure | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `link-only` |
+| [Global Energy Monitor offshore wind and oil/gas fields (served by the sibling catalog)](gem-offshore-wind-and-fields-link/README.md) | infrastructure | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [Offshore wind lease areas, US Outer Continental Shelf (BOEM)](boem-wind-lease-areas/README.md) | infrastructure | [U.S. Government Work (public domain)](https://www.usa.gov/publicdomain/label/1.0/) | `open` |
 
 ## The other groups
 
-- [Maritime zones](../maritime-zones/README.md), 10 collections
-- [Marine protected areas](../protected-areas/README.md), 4 collections
-- [Ports, harbours and anchorages](../ports/README.md), 6 collections
-- [Shipping traffic](../shipping-traffic/README.md), 4 collections
-- [Maritime security](../maritime-security/README.md), 3 collections
+- [Maritime zones](../maritime-zones/README.md), 9 collections
+- [Marine protected areas](../protected-areas/README.md), 3 collections
+- [Ports, harbours and anchorages](../ports/README.md), 5 collections
+- [Shipping traffic](../shipping-traffic/README.md), 3 collections
+- [Maritime security](../maritime-security/README.md), 1 collection
 - [Fishing areas](../fisheries/README.md), 2 collections
 - [Coast and bathymetry](../coast-bathymetry/README.md), 7 collections
 - [Cross-theme aggregates](../derived/README.md), 2 collections

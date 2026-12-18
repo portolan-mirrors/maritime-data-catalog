@@ -77,18 +77,6 @@
     },
     {
       "rel": "child",
-      "href": "./imb-piracy-reports/collection.json",
-      "type": "application/json",
-      "title": "ICC IMB Piracy Reporting Centre incident reports"
-    },
-    {
-      "rel": "child",
-      "href": "./recaap-incidents/collection.json",
-      "type": "application/json",
-      "title": "ReCAAP ISC piracy and armed robbery incident reports"
-    },
-    {
-      "rel": "child",
       "href": "./marinecadastre-danger-zones-restricted-areas/collection.json",
       "type": "application/json",
       "title": "Danger zones and restricted areas in US waters (33 CFR 334)"

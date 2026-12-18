@@ -79,13 +79,7 @@
       "rel": "child",
       "href": "./ramsar-sites/collection.json",
       "type": "application/json",
-      "title": "Ramsar Sites Information Service"
-    },
-    {
-      "rel": "child",
-      "href": "./wdpa-marine/collection.json",
-      "type": "application/json",
-      "title": "World Database on Protected Areas (WDPA) — marine subset"
+      "title": "Ramsar Wetlands of International Importance (RSIS)"
     },
     {
       "rel": "child",
